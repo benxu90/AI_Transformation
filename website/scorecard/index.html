@@ -124,20 +124,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .fine { font-size: 0.875rem; color: var(--ink-soft); }
 .lede { font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
 
-/* Hidden from sight, kept for screen readers */
-.vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* ==========================================================================
    3. The sheet: masthead, ruled rows, colophon
    ========================================================================== */
@@ -260,7 +246,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); /* three, or fewer when the text is set very large */
   margin-block: 1.75rem;
   border-block: 1px solid var(--rule);
 }
@@ -330,13 +316,13 @@ button, input, textarea { font: inherit; color: inherit; }
   .step-item { padding-top: 0.75rem; color: var(--ink-soft); }
   .step-text {
     display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    grid-template-columns: 1.5rem minmax(min-content, 1fr) auto;
     column-gap: 0.25rem;
     align-items: baseline;
     margin-bottom: 0.625rem;
   }
   .step-num { font-variant-numeric: tabular-nums; }
-  .step-status { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .step-status { font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .step-bar { height: 2px; }
   .step-item.is-current { color: var(--ink); }
   .step-item.is-current .step-name { font-weight: 600; }
@@ -472,6 +458,7 @@ legend { padding: 0; }
 .nowrap { white-space: nowrap; }
 
 .band-message { margin-top: 0.875rem; }
+.band-link { margin-top: 0.375rem; }
 .band-range { margin-top: 0.75rem; }
 
 /* Score by area: a short schedule that foots to the total */
@@ -512,10 +499,7 @@ legend { padding: 0; }
   height: 100%;
   border-radius: 0 4px 4px 0;
   background: var(--accent);
-  transform-origin: left center;
-  animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-@keyframes grow { from { transform: scaleX(0); } }
 
 .sched-pts {
   grid-column: 2;
@@ -558,7 +542,7 @@ legend { padding: 0; }
 .echo dd.is-empty { font-weight: 400; color: var(--ink-soft); }
 
 @media (min-width: 40rem) {
-  .echo-row { grid-template-columns: minmax(0, 1fr) fit-content(15rem); column-gap: 1.5rem; align-items: baseline; }
+  .echo-row { grid-template-columns: minmax(0, 1fr) fit-content(18rem); column-gap: 1.5rem; align-items: baseline; }
   .echo dd { text-align: right; }
 }
 
@@ -577,6 +561,7 @@ legend { padding: 0; }
 .ans-pts { padding-left: 0.75rem; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Actions */
+.keep-note { margin-bottom: 0.875rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .action-status { min-height: 1.5rem; margin-top: 0.75rem; font-size: 0.9375rem; }
 .copy-fallback { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
@@ -604,7 +589,7 @@ legend { padding: 0; }
 
 @media (forced-colors: active) {
   .opt input { -webkit-appearance: auto; appearance: auto; }
-  .opt input:checked + label { outline: 1px solid; outline-offset: -1px; }
+  .opt input:checked:not(:focus-visible) + label { outline: 1px solid; outline-offset: -1px; }
   .meter { border: 1px solid CanvasText; }
   .meter-fill, .step-bar-fill { forced-color-adjust: none; background: Highlight; }
   .step-bar { border: 1px solid CanvasText; }
@@ -639,8 +624,11 @@ legend { padding: 0; }
   .no-print { display: none !important; }
 
   /* The result fits on one page: the same two columns, with tighter rows */
-  .row-side { padding: 1.25rem 1rem 1.25rem 0; }
-  .row-main { padding-block: 1.25rem; }
+  .row-side { padding: 1rem 1rem 1rem 0; }
+  .row-main { padding-block: 1rem; }
+  .sched-row { padding-block: 0.625rem; }
+  .sched-total { padding-block: 0.25rem 0; }
+  .echo-row { padding-block: 0.5rem; }
   .hero-num { font-size: 3.25rem; }
 
   /* The questions print without the progress column, a step to a page */
@@ -673,7 +661,6 @@ legend { padding: 0; }
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .meter-fill { animation: none; }
 }
 </style>
 </head>
@@ -703,7 +690,7 @@ legend { padding: 0; }
             <div><dt>Score</dt><dd>Out of 36</dd></div>
           </dl>
           <p class="no-print"><button type="button" class="btn btn-primary" id="btn-start">Start the scorecard</button></p>
-          <p class="fine intro-privacy">Your answers stay in this browser. They are not sent to anyone, and you will not be asked for an email address.</p>
+          <p class="fine intro-privacy">Your answers stay on this page and are not sent to anyone. Closing or reloading the page clears them. You will not be asked for an email address.</p>
         </div>
       </div>
       <div class="row">
@@ -751,6 +738,7 @@ legend { padding: 0; }
         <div class="row-main">
           <h1 id="band-name"></h1>
           <p class="lede band-message" id="band-message"></p>
+          <p class="no-print band-link" id="course-line" hidden><a id="course-link" href="https://www.anthropic.com/news/claude-for-small-business">Read about the free course on Anthropic’s site</a></p>
           <p class="fine band-range" id="band-range"></p>
         </div>
       </div>
@@ -758,7 +746,7 @@ legend { padding: 0; }
       <div class="row">
         <h2 class="row-side side-head" id="areas-title">Score by area</h2>
         <div class="row-main">
-          <ul class="schedule" id="area-list" role="list" aria-labelledby="areas-title"></ul>
+          <ul id="area-list" role="list" aria-labelledby="areas-title"></ul>
         </div>
       </div>
 
@@ -779,7 +767,7 @@ legend { padding: 0; }
                  While that is empty, this button and the line above it stay hidden. -->
             <a class="btn btn-primary" id="book-link">Book a 15-minute review</a>
           </div>
-          <p class="no-print site-link"><a id="site-link" href="../index.html">See how the process works and what each step costs</a></p>
+          <p class="no-print site-link"><a id="site-link" href="../index.html#path">See how the process works and what each step costs</a></p>
         </div>
       </div>
 
@@ -800,6 +788,7 @@ legend { padding: 0; }
 
       <div class="row no-print">
         <div class="row-main">
+          <p class="fine keep-note">This page does not keep your result. Copy or print it before you close the page.</p>
           <div class="actions">
             <button type="button" class="btn" id="btn-copy">Copy summary</button>
             <button type="button" class="btn" id="btn-print" hidden>Print</button>
@@ -818,7 +807,7 @@ legend { padding: 0; }
 
   <footer class="colophon">
     <p><span data-firm-name>[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic.</p>
-    <p>Your answers stay in this browser and are not sent to anyone.</p>
+    <p>Your answers stay on this page and are not sent to anyone.</p>
   </footer>
 
 </div>
@@ -857,7 +846,7 @@ legend { padding: 0; }
       id: "foundations",
       name: "Foundations",
       about: "Where books, documents and AI accounts live.",
-      tip: "AI works on what it can reach. Getting books and documents into cloud systems comes before any automation.",
+      tip: "AI works on what it can reach. Move books and documents into cloud systems before you connect them to AI. A first workflow can start from exported files.",
       questions: [
         {
           text: "Where do your clients’ books live?",
@@ -944,7 +933,7 @@ legend { padding: 0; }
             "Not at all",
             "A few people, on their own",
             "Several people for real work, each in their own way",
-            "A team shares the same prompts or skills on a regular workflow"
+            "A team shares the same prompts or saved instructions for a regular task"
           ]
         },
         {
@@ -962,7 +951,7 @@ legend { padding: 0; }
       id: "governance",
       name: "Governance",
       about: "AI policy, client data rules and what clients are told.",
-      tip: "A one-page policy answers most data worries.",
+      tip: "Start with a one-page policy that says which data may go into AI tools.",
       showTemplateLink: true,
       questions: [
         {
@@ -1284,7 +1273,6 @@ legend { padding: 0; }
           id: name,
           name: name,
           inputmode: "numeric",
-          autocomplete: "off",
           maxlength: "5",
           "aria-describedby": name + "-hint"
         }),
@@ -1362,8 +1350,10 @@ legend { padding: 0; }
     else next.textContent = "See my results";
   }
 
-  function show(step, moveFocus) {
+  function show(step, moveFocus, fromHistory) {
     state.step = step;
+    // Each step a person moves to is a stop for the browser's Back button.
+    if (moveFocus && !fromHistory && !FRAMED) history.pushState({ step: step }, "");
     const inQuiz = step >= 1 && step <= STEP_FIRM;
 
     $("view-intro").hidden = step !== STEP_INTRO;
@@ -1482,6 +1472,7 @@ legend { padding: 0; }
     $("result-date").append("Completed ", el("span", { class: "nowrap", text: today() }));
     $("band-name").textContent = result.band.name;
     $("band-message").textContent = result.band.message;
+    $("course-line").hidden = result.band !== BANDS[0];
     $("band-range").textContent = "Scores of " + result.band.min + " to " + result.band.max + " fall in this band.";
 
     const list = $("area-list");
@@ -1489,7 +1480,6 @@ legend { padding: 0; }
     AREAS.forEach(function (area, index) {
       const fill = el("span", { class: "meter-fill" });
       fill.style.width = (AREA_MAX[index] ? (result.areas[index] / AREA_MAX[index]) * 100 : 0) + "%";
-      fill.style.animationDelay = (index * 80) + "ms";
       list.append(el("li", { class: "sched-row" },
         el("span", { class: "sched-label" },
           el("span", { class: "sched-name", text: area.name }),
@@ -1763,6 +1753,15 @@ legend { padding: 0; }
     persist();
   }
 
+  // With the keyboard, bring the whole question into view, not only the answer that has
+  // the focus. Where the question is taller than the window, the browser decides.
+  function onReach(event) {
+    const group = event.target.closest(".q");
+    if (group && event.target.matches(".opt input:focus-visible") && group.offsetHeight <= window.innerHeight) {
+      group.scrollIntoView({ block: "nearest" });
+    }
+  }
+
   function onQuizClick(event) {
     const focusButton = event.target.closest("[data-focus]");
     if (focusButton) {
@@ -1840,6 +1839,7 @@ legend { padding: 0; }
     $("view-quiz").addEventListener("change", onAnswer);
     $("view-quiz").addEventListener("input", onType);
     $("view-quiz").addEventListener("click", onQuizClick);
+    $("view-quiz").addEventListener("focusin", onReach);
     $("btn-copy").addEventListener("click", copySummary);
     $("btn-edit").addEventListener("click", function () { show(1, true); });
     $("btn-restart").addEventListener("click", restart);
@@ -1865,20 +1865,43 @@ legend { padding: 0; }
       wasOpen = null;
     });
 
-    // Until the booking link is a real address, the button stays hidden.
-    // Once it is, it also prints with the results.
-    if (isFilled(SITE.reviewCallUrl)) $("book-link").setAttribute("href", SITE.reviewCallUrl.trim());
+    // Until the review link is a web address, the button stays hidden. Once it is, it
+    // also prints with the results. An address typed without https:// still works.
+    const review = isFilled(SITE.reviewCallUrl) ? SITE.reviewCallUrl.trim() : "";
+    if (/^https?:\/\//i.test(review)) $("book-link").setAttribute("href", review);
+    else if (/^[^\s@\/]+\.[^\s@\/]+(\/\S*)?$/.test(review)) $("book-link").setAttribute("href", "https://" + review);
     if (realLink("book-link")) $("book-link").closest(".cta").classList.remove("no-print");
     else $("book-link").closest(".cta").hidden = true;
 
     // When this page is the whole window, links on the results open in a new tab
     // so the results stay open. Inside a frame the viewer decides how links open.
     if (!FRAMED) {
-      ["book-link", "template-link", "site-link"].forEach(function (id) {
+      ["book-link", "course-link", "template-link", "site-link"].forEach(function (id) {
         $(id).target = "_blank";
         $(id).rel = "noopener";
       });
     }
+
+    // The browser's Back and Forward buttons move between the steps. A step that
+    // cannot be shown, because an earlier answer is missing, is passed over.
+    const furthest = function () {
+      const gap = state.answers.indexOf(null);
+      return gap === -1 ? STEP_RESULTS : QUESTIONS[gap].area + 1;
+    };
+    window.addEventListener("popstate", function (event) {
+      const step = event.state ? event.state.step : STEP_INTRO;
+      if (step > furthest()) history.back();
+      else show(step, true, true);
+    });
+
+    // Coming back from another page, the browser may tick the old answers again.
+    // Count them, and show the step the person left.
+    window.addEventListener("pageshow", function () {
+      if (!untouched()) return;
+      document.querySelectorAll("#steps input:checked").forEach(function (input) { onAnswer({ target: input }); });
+      document.querySelectorAll("#steps input[type=text]").forEach(function (input) { if (input.value) onType({ target: input }); });
+      if (!untouched() && history.state) show(Math.min(history.state.step, furthest()), false);
+    });
 
     show(STEP_INTRO, false);
   }

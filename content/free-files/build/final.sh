@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Rebuilds the two free policy files from the policy source and checks them.
 #
-#   bash final.sh                         keeps the [Your firm] placeholder in the footer
-#   bash final.sh "Your business name"    prints that name in the footer instead
+#   bash final.sh                         prints the name the website uses in the footer: firmName
+#                                         in website/site-settings.js, or else yourName. While both
+#                                         are empty, the footer keeps the [Your firm] placeholder.
+#   bash final.sh "Another name"          prints that name instead
 #
 # What the computer needs is listed in README.md in this folder. This script installs nothing.
 # Working files go to a temporary folder outside the repository. The two finished files are
@@ -47,6 +49,17 @@ if [ -z "$OFFICE_COMMAND" ]; then
 fi
 [ -n "$OFFICE_COMMAND" ] || fail "LibreOffice is not installed (no 'soffice' command). See README.md in $HERE"
 read -r -a OFFICE <<< "$OFFICE_COMMAND"
+SETTINGS="$REPO/website/site-settings.js"
+if [ "$#" -eq 0 ] && [ -f "$SETTINGS" ]; then
+  FIRM="$(node -e '
+    global.window = {};
+    require(process.argv[1]);
+    const { firmName, yourName } = window.SITE_SETTINGS;
+    const filled = (name) => typeof name === "string" && name.trim() !== "" && !/[\[\]]/.test(name);
+    process.stdout.write(([firmName, yourName].find(filled) || "").trim());
+  ' "$SETTINGS" 2>/dev/null)" || fail "cannot read $SETTINGS. This names the line to fix: python3 tools/check_website.py"
+  echo "Name in the footer, from website/site-settings.js: ${FIRM:-none yet, so it stays [Your firm]}"
+fi
 case "$FIRM" in *"["*|*"]"*) fail "type the business name without square brackets" ;; esac
 
 TEMP_BASE="${TMPDIR:-/tmp}"

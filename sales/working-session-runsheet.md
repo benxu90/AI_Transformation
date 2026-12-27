@@ -8,7 +8,7 @@ Plan on three hours of your time for each session, counting preparation and foll
 
 Choose work that meets all of these:
 
-- It recurs at least weekly, and one person does it.
+- It recurs at least weekly, counting all the firm's clients, and one person does it.
 - Its inputs can be exported as files today.
 - Its output is a draft or a list that a person reviews.
 - It needs no data from the off-limits group in the policy.

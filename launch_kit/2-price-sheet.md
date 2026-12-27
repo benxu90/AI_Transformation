@@ -2,7 +2,7 @@
 
 *For bookkeeping and accounting firms. Prices in US dollars, valid from [month year].*
 
-These services put Claude to work on a firm's own processes, train the team to use it, and keep it working as the tools change.
+These services put Claude to work on a firm's own processes, train the team to use it, and keep it under review as the tools change.
 
 | Service | What you get | How long | Price |
 |--------|------------------------|-----------|---------|

@@ -57,7 +57,7 @@ Most files here are plain text with light formatting marks. You do not send them
 - **Contracts.** Word copies for your attorney are in [`contracts/word/`](contracts/word/).
 - **The policy template.** The Word document and the PDF in [`content/free-files/`](content/free-files/) are the versions to give away.
 - **The website.** [`website/`](website/) is a finished site: one page that explains your process and prices step by step, and the scorecard. Fill in one settings file, then put the folder on a web host. [`website/README.md`](website/README.md) has the steps. You do not need it to start conversations.
-- **The scorecard.** It is part of the website. Share the link to it once the site is online. Do not send the file on its own: it takes your name and its links from the rest of the folder.
+- **The scorecard.** It is part of the website. Share the link to it once the site is online. Until then, offer the policy template at the end of a conversation. Do not send the file on its own: it takes your name and its links from the rest of the folder.
 - **Starter skills.** The ZIP files in [`practice_lab/skill-zips/`](practice_lab/skill-zips/) are what a firm uploads before a working session.
 
 If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches.
@@ -89,6 +89,7 @@ If you change a source file, ask Claude to run `python3 tools/make_word_copies.p
 **Tested here.**
 
 - The scorecard page: scores, result bands and the area to start with, for a set of test answers, in one browser (Chromium).
+- The website: its prices and shared wording against the price sheet and the other documents, the links between its pages, and its layout at ten screen widths from 320 to 1920 pixels, in one browser (Chromium).
 - The practice lab: the sample data is rebuilt identically on each run, a separate check found every planted exception, and a second Claude agent that had not seen the answer key matched it on all four exercises, in one run each. The results and their limits are in [`practice_lab/README.md`](practice_lab/README.md).
 - The policy template: the Word document and the PDF are one page each and match the source text.
 - The Word copies: each one-page document fits on one page when opened in LibreOffice.
@@ -96,12 +97,12 @@ If you change a source file, ask Claude to run `python3 tools/make_word_copies.p
 **Not tested.**
 
 - Uploading a skill ZIP file in the Claude app. Do this yourself on day 4.
-- Any file in Microsoft Word, or the scorecard in Safari or Firefox.
+- Any file in Microsoft Word, or the website in Safari, in Firefox or on a web host.
 - The prices, the messages and the scorecard's score bands with real firms.
 
 **Not verified.** Most market figures in the report and the research notes came from search-result excerpts and were not read at the source.
 
-**Not reviewed by a lawyer.** The contract drafts and the policy template.
+**Not reviewed by a lawyer.** The contract drafts, the policy template, and the data and refund promises on the website.
 
 **Not checked.** The name candidates, against trademarks, registries or domains.
 

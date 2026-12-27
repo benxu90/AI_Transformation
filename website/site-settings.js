@@ -2,9 +2,10 @@
 // in your name, your links and your dates. The main page and the scorecard both
 // read it.
 //
-// Put each value between the quotation marks. Leave a value empty ("") if you do
-// not have it yet: the site then shows a bracketed placeholder or leaves the
-// line out, and the preview bar on the main page lists what is still missing.
+// Put each value between the quotation marks, all on one line, and keep the comma
+// after it. Do not put a quotation mark (") inside a text. Leave a value empty
+// ("") if you do not have it yet: the site then shows a bracketed placeholder or
+// leaves the line out, and the preview bar on the main page lists what is missing.
 window.SITE_SETTINGS = {
 
   // Your own name.
@@ -18,7 +19,8 @@ window.SITE_SETTINGS = {
   // tested.
   background: "",
 
-  // The address firms can write to. It is shown on the page.
+  // The address firms can write to. It is shown on the page. Fill it in even if
+  // you have a booking link, so that a firm with a question can ask.
   email: "",
 
   // Where a firm books a working session: a scheduling page or a payment link.

@@ -2,7 +2,7 @@
 
 Twelve questions that take about five minutes. The scorecard does two jobs: it tells a firm owner where the firm stands, and it tells you who is ready for which offer.
 
-In month one, offer it at the end of each owner conversation. The page is in `website/scorecard/`. Share its link once the website is online. Publish it more widely once the wording has held up with a few owners, and make it the call to action on case-study and teardown videos. It asks for no email address. If you start an email list later, you can add a sign-up after the result.
+Once the website is online, offer it at the end of each owner conversation. The page is in `website/scorecard/`. Publish it more widely once the wording has held up with a few owners, and make it the call to action on case-study and teardown videos. It asks for no email address. If you start an email list later, you can add a sign-up after the result.
 
 ## Scored questions
 
@@ -68,7 +68,7 @@ Each answer scores 0 to 3, so the maximum is 36.
 - 0: Not at all
 - 1: A few people, on their own
 - 2: Several people for real work, each in their own way
-- 3: A team shares the same prompts or skills on a regular workflow
+- 3: A team shares the same prompts or saved instructions for a regular task
 
 **9. What AI training has the team had?**
 
@@ -120,10 +120,10 @@ These qualify the lead and open the conversation.
 
 Give each firm one sentence on its lowest-scoring area:
 
-- **Foundations:** AI works on what it can reach. Getting books and documents into cloud systems comes before any automation.
+- **Foundations:** AI works on what it can reach. Move books and documents into cloud systems before you connect them to AI. A first workflow can start from exported files.
 - **Process:** A workflow that is not written down cannot be handed to AI or measured. Start with the close checklist.
 - **People:** Without an owner, AI tools tend to be quietly dropped. Name one person and give them time.
-- **Governance:** A one-page policy answers most data worries. [Link to the free template.]
+- **Governance:** Start with a one-page policy that says which data may go into AI tools. [Link to the free template.]
 
 ## Notes for you
 

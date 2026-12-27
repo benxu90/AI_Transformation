@@ -6,7 +6,7 @@
 It changes nothing and needs nothing installed. It reports two things:
 
   Problems      wording, prices, links or files that do not match the sources
-  Still to fill the settings a visitor would see as a placeholder
+  Still to fill what a visitor would see as a placeholder
 
 Run it after you change a price, a repeated sentence or the policy template, and
 again before you publish the site.
@@ -14,6 +14,8 @@ again before you publish the site.
 import filecmp
 import re
 import sys
+import zipfile
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -105,6 +107,21 @@ def check_links(page, pages, problems):
             problems.append(f"{where}: the link {address} points at a part of the page that does not exist")
 
 
+def first_slip(text):
+    """The first line of the settings file that is not `name: "value",`, or 0. One slip makes a browser skip the file."""
+    lines = [(number, line.strip()) for number, line in enumerate(text.splitlines(), 1)]
+    lines = [(number, line) for number, line in lines if line and not line.startswith("//")]
+    for place, (number, line) in enumerate(lines, 1):
+        if place in (1, len(lines)):
+            fine = line == ("window.SITE_SETTINGS = {" if place == 1 else "};")
+        else:
+            entry = re.fullmatch(r'\w+:\s*(?:"(?:[^"\\]|\\.)*"|true|false)\s*(,?)\s*(?://.*)?', line)
+            fine = entry and (entry[1] or place == len(lines) - 1)
+        if not fine:
+            return number
+    return 0
+
+
 def main():
     home_path = SITE / "index.html"
     if not home_path.is_file():
@@ -125,6 +142,13 @@ def main():
     for price in sorted(sheet - dollars(home.text)):
         problems.append(f"index.html: the price {price} is on the price sheet but not on the page")
 
+    # A half-day workshop can cost the same as the audit, so the two lists above can miss an old audit price.
+    row = re.search(r"\*\*Audit plus first workflow\*\*.*", PRICE_SHEET.read_text(encoding="utf-8"))
+    for audit in dollars(row.group()) if row else ():
+        for words in (f"about 30 days later {audit} fixed", f"comes next, for a fixed {audit}.", f"Fixed fee {audit}"):
+            if words not in home.text:
+                problems.append(f'index.html: the audit costs {audit} on the price sheet, but the page does not say "{words}"')
+
     for page in pages.values():
         where = page.path.relative_to(SITE)
         for name, pattern in NOT_ALLOWED.items():
@@ -142,22 +166,43 @@ def main():
         if source.is_file() and not filecmp.cmp(source, copy, shallow=False):
             problems.append(f"files/{copy.name}: older than the one in content/free-files/. Copy that one here.")
 
+    settings, missing = {}, []
+    filled = lambda key: settings.get(key, "").strip() and not re.search(r"[\[\]]", settings[key])
     settings_path = SITE / "site-settings.js"
     if settings_path.is_file():
-        settings = dict(re.findall(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)"', settings_path.read_text(encoding="utf-8"), re.M))
-        filled = lambda key: settings.get(key, "").strip() and not re.search(r"[\[\]]", settings[key])
+        text = settings_path.read_text(encoding="utf-8-sig")
+        if first_slip(text):
+            problems.append(f"site-settings.js, line {first_slip(text)}: not written the way the site needs, and one slip can "
+                            "make a browser skip the whole file. Put each value on one line, between straight double "
+                            "quotation marks, with a comma after it.")
+        settings = dict(re.findall(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)"', text, re.M))
         missing = [f"{what} ({key})" for key, what in SETTINGS_A_VISITOR_SEES.items() if not filled(key)]
         if not filled("email") and not filled("bookingUrl"):
             missing.append("an email address or a booking link (email, bookingUrl)")
+
+    # final.sh takes the name at the bottom of the policy template from the settings.
+    policy = SITE / "files" / "ai-acceptable-use-policy-template.docx"
+    if policy.is_file():
+        with zipfile.ZipFile(policy) as word:
+            footers = [word.read(part).decode("utf-8") for part in word.namelist() if part.startswith("word/footer")]
+        footer = unescape(re.sub(r"<[^>]+>", "", " ".join(footers)))
+        name = next((settings[key].strip() for key in ("firmName", "yourName") if filled(key)), "")
+        rebuild = "bash content/free-files/build/final.sh"
+        if "[Your firm]" in footer:
+            missing.append(f"your name in the policy template. Once it is in the settings, run: {rebuild}")
+        elif name and name not in footer:
+            problems.append(f'files/{policy.name}: the name at the bottom is not "{name}". Run: {rebuild}')
 
     print(f"Checked {len(pages)} page(s) in {SITE}")
     print(f"\nProblems: {len(problems) or 'none'}")
     for problem in problems:
         print(f"  - {problem}")
     if settings_path.is_file():
-        print(f"\nStill to fill in site-settings.js: {len(missing) or 'nothing'}")
+        print(f"\nStill to fill in: {len(missing) or 'nothing'}")
         for item in missing:
             print(f"  - {item}")
+        print(f"\nThe facts about Claude were last read on {settings.get('seatPriceCheckedOn')} (seat price) and "
+              f"{settings.get('trainingFactCheckedOn')} (data training). Read both again before you publish.")
     return 1 if problems else 0
 
 

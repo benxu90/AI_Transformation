@@ -18,7 +18,7 @@
 |---|---|---|
 | Open | Public information; our own procedures and templates; records with client names and identifiers removed | Fine to use |
 | Client working data | Ledgers, bank transactions, invoices and bills needed for the task in hand | Firm workspace only, and only what the task needs |
-| Off limits | Tax-return information; Social Security numbers; full bank account and card numbers; payroll records with personal identifiers; protected health information; passwords and access keys; anything a client has asked us to keep out of AI tools | Never, unless [partner name] has approved it in writing |
+| Off limits | Tax-return information; Social Security numbers and other government identifiers; full bank account and card numbers; payroll records with personal identifiers; protected health information; passwords and access keys; anything a client has asked us to keep out of AI tools | Never, unless [partner name] has approved it in writing. Health information: never on a Team plan |
 
 **3. A qualified person checks everything.** Before AI-assisted work goes into a client's books, to a client, or to a tax authority or lender, someone qualified to do that work reviews it and is responsible for it. Advice that touches tax, credit, lending, payroll or hiring gets partner review, and we tell the client AI was used.
 

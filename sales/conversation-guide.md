@@ -26,7 +26,7 @@ You promised not to pitch, so do not. Describe what you offer only when they ask
 
 Finish at 20 minutes. If the conversation is going well, ask "Do you have ten more minutes?" before you carry on.
 
-**The scorecard.** Offer it at the close: "I've turned these questions into a twelve-question scorecard that gives your firm a score. Would you like me to send it?" Do not run it on the call unless they ask.
+**The scorecard.** Once the website is online, offer it at the close: "I've turned these questions into a twelve-question scorecard that gives your firm a score. Would you like me to send it?" Until then, offer the policy template. Do not run the scorecard on the call unless they ask.
 
 ## How to listen
 

@@ -326,7 +326,7 @@ a:hover { color: var(--accent-strong); }
   /* A long answer takes a line of its own under its term */
   .account .account-long { display: block; }
   .account-long dd { text-align: left; }
-  .account .ruled-off dd { font-size: 1.125rem; }
+  .account .ruled-off dd { font-size: 1.125rem; text-align: right; }
 }
 
 /* The margin stays beside the reader for the whole step, if the window is tall
@@ -387,6 +387,12 @@ a:hover { color: var(--accent-strong); }
   .path-what, .path-length { grid-column: 1 / -1; margin-left: 1.5rem; }
   .path .path-length { grid-row: 2; font-weight: 600; }
   .path .path-fee { grid-area: 1 / 2; }
+}
+
+/* A phone with its text set very large: the fee goes on a line of its own */
+@media (max-width: 19.99rem) {
+  .path tr { grid-template-columns: minmax(0, 1fr); }
+  .path .path-fee { grid-area: auto; }
 }
 
 @media print, (min-width: 48rem) {
@@ -550,6 +556,7 @@ a:hover { color: var(--accent-strong); }
 .relay-heads th { font-size: 0.8125rem; line-height: 1.35; color: var(--ink-soft); }
 /* Every figure ends at the right of a box of one width, so 14 foots under 5, 4 and 5 */
 .fig { display: inline-block; min-width: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.relay tfoot td:nth-child(2) { white-space: nowrap; }  /* the cell beside it is empty */
 
 @container main (max-width: 39.99rem) {
   .relay, .relay thead, .relay tbody, .relay tfoot, .relay-who, .relay-who th { display: block; }
@@ -560,7 +567,6 @@ a:hover { color: var(--accent-strong); }
   .relay-heads th { align-self: end; }
   .relay tfoot tr { padding-block: 0.4375rem; border-bottom: 3px double var(--ink); }
   .relay tfoot b { display: block; width: fit-content; }
-  .relay tfoot td:nth-child(2) { white-space: nowrap; }  /* the cell beside it is empty */
 }
 @container main (min-width: 40rem) {
   .relay { table-layout: fixed; }
@@ -568,7 +574,7 @@ a:hover { color: var(--accent-strong); }
   .relay-who th { padding-block: 0 0.75rem; }
   .relay-heads th { vertical-align: bottom; border-top: 1px solid var(--ink); }
   .relay tbody th, .relay tbody td { border-top: 1px solid var(--rule); }
-  .relay tfoot td { padding-block: 0.4375rem 0.375rem; white-space: nowrap; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+  .relay tfoot td { padding: 0.4375rem 0.25rem 0.375rem 0; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
 }
 
 /* ==========================================================================
@@ -613,6 +619,7 @@ a:hover { color: var(--accent-strong); }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 1rem;
+  align-items: baseline;
   padding-block: 0.6875rem;
   border-top: 1px solid var(--rule);
 }
@@ -635,7 +642,7 @@ a:hover { color: var(--accent-strong); }
 @container main (min-width: 36rem) {
   .sched tr { grid-template-columns: clamp(8.5rem, 20cqi, 11rem) minmax(0, 1fr) 7.5rem; column-gap: 2rem; }
   .sched-what { grid-column: 2; grid-row: 1; }
-  .sched td.sched-side { grid-column: 3; padding-top: 0.125rem; text-align: right; }
+  .sched td.sched-side { grid-column: 3; text-align: right; }
   .sched-side b { display: block; }
 }
 
@@ -759,7 +766,7 @@ a:hover { color: var(--accent-strong); }
       <ul role="list">
         <li><a href="#path">Steps and fees</a></li>
         <li><a href="#example">An example</a></li>
-        <li><a href="#stays-out">What stays out</a></li>
+        <li><a href="#stays-out">Sensitive data</a></li>
         <li><a href="#questions">Questions</a></li>
         <li><a href="#about">About</a></li>
       </ul>
@@ -809,7 +816,7 @@ a:hover { color: var(--accent-strong); }
             <th role="rowheader" scope="row"><div class="path-name"><span class="path-num"></span><a href="#scorecard">Readiness scorecard</a></div></th>
             <td role="cell" class="path-what">
               <p>Twelve questions, a score out of 36 and the one area to start with.</p>
-              <p class="path-more"><b>If you stop here,</b> you keep your score and the policy template.</p>
+              <p class="path-more"><b>If you stop here,</b> you keep your score and a <span class="whole">one-page</span> AI policy template.</p>
             </td>
             <td role="cell" class="path-length">About five minutes</td>
             <td role="cell" class="path-fee"><span class="ruled-off">Free</span></td>
@@ -817,7 +824,7 @@ a:hover { color: var(--accent-strong); }
           <tr role="row">
             <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">1</span><a href="#working-session">Working session</a><span class="flag">Start here</span></div></th>
             <td role="cell" class="path-what">
-              <p>We build one workflow live on your own work. The person who does the work today operates Claude while I guide.</p>
+              <p>We build one workflow live on your own work, by video call. The person who does the work today operates Claude while I guide.</p>
               <p class="path-more"><b>Your time:</b> that person’s 90 minutes, plus about 30 minutes to prepare.</p>
               <p class="path-more"><b>If you stop here,</b> you keep the workflow file and a <span class="whole">one-page</span> summary.</p>
             </td>
@@ -828,7 +835,7 @@ a:hover { color: var(--accent-strong); }
             <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
             <td role="cell" class="path-what">
               <p>Your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a <span class="whole">one-page</span> AI policy and a written roadmap.</p>
-              <p class="path-more"><b>Your time:</b> about five hours from the owner or operations lead, an hour or two from each person I interview, and the team training.</p>
+              <p class="path-more"><b>Your time:</b> about five hours from the owner or operations lead, an hour or two from each person I interview, a team training of 60 to 90 minutes, and time to prepare past examples.</p>
               <p class="path-more"><b>If you stop here,</b> you keep the workflow, the policy and the roadmap.</p>
             </td>
             <td role="cell" class="path-length">Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</td>
@@ -861,7 +868,7 @@ a:hover { color: var(--accent-strong); }
         </tbody>
       </table>
       <div class="row path-foot">
-        <p class="row-main">Start with a working session, or go straight to the audit if you already know what you want. Each step stands on its own. Claude seats are extra, and your firm buys them itself.</p>
+        <p class="row-main">Start with a working session, or go straight to the audit if you already know what you want. Each step stands on its own. Claude seats are extra, and your firm buys them itself. In every step, <a href="#stays-out">sensitive data stays out</a>.</p>
       </div>
     </section>
 
@@ -879,7 +886,7 @@ a:hover { color: var(--accent-strong); }
       <h2 class="row-side" id="example-title">What a workflow looks like</h2>
       <div class="row-main">
         <p class="lede">A workflow is your own procedure, written down so that Claude can follow it, with a checklist for the person who approves the result. This one drafts reminder emails for missing client documents, one of <a href="#first-choices">four good first choices</a>.</p>
-        <p class="text sample"><span class="flag">Sample data</span> The firm, its clients and its staff are invented. The drafts were produced in a test on December 27, 2026. This is not a client result.</p>
+        <p class="text sample"><span class="flag">Sample data</span> The firm, its clients and its staff are invented. The drafts were produced in a test on December 27, 2026, as if it were Monday, December 7. This is not a client result.</p>
 
         <div class="spread">
           <div>
@@ -891,7 +898,7 @@ a:hover { color: var(--accent-strong); }
                 <div class="band">
                   <p><span>From:</span> <mark>Dana</mark></p>
                   <p><span>Subject:</span> <b>Action needed by Wednesday, December 9: your November books are on hold</b></p>
-                  <p class="note"><b>The tone follows the reminder count.</b> One request had already had four, so the tone is “firm” and Dana, the partner, signs.</p>
+                  <p class="note"><b>The tone follows the reminder count.</b> One request had already had four reminders, so the tone is “firm” and Dana, the partner, signs.</p>
                 </div>
               </div>
               <div class="sheet-body">
@@ -924,7 +931,7 @@ a:hover { color: var(--accent-strong); }
           <div>
             <h3>What a person checks</h3>
             <ul class="checks" role="list">
-              <li>Each item is still outstanding today. The export may be hours or days old.</li>
+              <li>Each item is still outstanding today. The exported list may be hours or days old.</li>
               <li>The contact and email address are the right ones for this request.</li>
               <li>The last reminder date. Hold the draft if the client was contacted in the last day or two.</li>
               <li>The tone suits the relationship. The partner reads every email with the “firm” tone before it goes.</li>
@@ -943,7 +950,7 @@ a:hover { color: var(--accent-strong); }
             <colgroup><col style="width: 24%"></colgroup>
             <thead role="rowgroup">
               <tr role="row" class="relay-who">
-                <th role="columnheader" scope="colgroup" colspan="2"><b>Your team</b> exports the list of open requests.</th>
+                <th role="columnheader" scope="colgroup" colspan="2"><b>Your team</b> exports three lists: open requests, clients and the close checklist.</th>
                 <th role="columnheader" scope="colgroup" colspan="2"><b>Claude</b> writes one draft for each client. The highest number of reminders already sent sets the tone.</th>
                 <th role="columnheader" scope="colgroup"><b>Your team</b> checks, edits and sends each one.</th>
               </tr>
@@ -974,10 +981,11 @@ a:hover { color: var(--accent-strong); }
       <h2 class="row-side" id="rules-title">In every step</h2>
       <div class="row-main">
         <dl>
-          <div class="entry"><dt>Fixed fees</dt><dd>Every price is agreed before work starts.</dd></div>
-          <div class="entry"><dt>Your accounts, your files</dt><dd>The workspace and the data are yours. Your own staff operate it while I guide, and I never use another person’s login. You own what I build for you, with a permanent right to use the templates behind it. Everything is handed over in writing.</dd></div>
+          <div class="entry"><dt>Fixed fees</dt><dd>Every price is agreed before work starts. The audit and the rollout start with a signed statement of work.</dd></div>
+          <div class="entry"><dt>Your accounts, your files</dt><dd>The Claude workspace and the data are yours. Your own staff operate Claude while I guide, and I never use another person’s login. You own what I build for you, and you keep a permanent right to use the templates it is built on. Everything is handed over in writing.</dd></div>
+          <div class="entry"><dt>Your firm stays private</dt><dd>I never use your data for another client. I publish nothing about your firm without your written approval.</dd></div>
           <div class="entry"><dt>A person approves</dt><dd>Nothing I set up sends money, emails a client or changes your books without someone at your firm approving it.</dd></div>
-          <div class="entry"><dt>Measured, not promised</dt><dd>I measure each process before and after and report what changed. A working session gives you timings only. I do not guarantee savings or revenue.</dd></div>
+          <div class="entry"><dt>Measured, not promised</dt><dd>I measure each process before and after and report what changed. A working session is too short for that and gives you three timings. I do not guarantee savings or revenue.</dd></div>
           <div class="entry" id="stays-out"><dt>Sensitive data stays out</dt>
             <dd>
               <ul class="two-up" role="list">
@@ -1039,22 +1047,22 @@ a:hover { color: var(--accent-strong); }
         <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
       </div>
       <div class="row-main">
-        <p class="lede">We build one workflow live on your own work, by video call. The person who does the work today operates Claude from their own seat and shares their screen while I guide. The owner or a manager may watch.</p>
+        <p class="lede">We build one workflow live on your own work, by video call. The person who does the work today operates Claude from their own account and shares their screen while I guide. The owner or a manager may watch.</p>
 
         <div class="block">
           <h3>Which work to bring</h3>
           <dl>
-            <div class="entry"><dt>Fits</dt><dd>Work that one person does at least weekly. It starts from files you can export today, such as a bank statement, and ends in a draft or a list that someone checks.</dd></div>
-            <div class="entry"><dt>Left out</dt><dd>Live connections to the ledger, payroll, anything involving <span class="whole">tax-return</span> information, and anything that sends, pays, posts or files.</dd></div>
+            <div class="entry"><dt>Fits</dt><dd>Work that one person does at least weekly, counting all your clients. It starts from files you can export today, such as a bank statement or a ledger export from QuickBooks or Xero, and ends in a draft or a list that someone checks.</dd></div>
+            <div class="entry"><dt>Left out</dt><dd>Payroll, live connections to the ledger, anything involving <span class="whole">tax-return</span> information, and anything that sends, pays, posts or files.</dd></div>
             <div class="entry" id="first-choices"><dt>Four good first choices</dt>
               <dd>
                 <table class="choices" aria-label="Four good first choices">
                   <thead><tr><th scope="col">What Claude prepares</th><th scope="col">What a person approves</th></tr></thead>
                   <tbody>
-                    <tr><td>Reminder emails for missing client documents</td><td>Each send</td></tr>
+                    <tr><td>Reminder emails for missing client documents</td><td>Each email</td></tr>
                     <tr><td>Reconciliation exceptions and a <span class="whole">close-status</span> summary, from exported files</td><td>Every adjustment</td></tr>
                     <tr><td>Draft commentary for a monthly client report, from the profit and loss</td><td>The final text</td></tr>
-                    <tr><td>A weekly report for the firm owner, from the close checklist, open document requests and timesheets</td><td>Nothing is sent. It is read-only.</td></tr>
+                    <tr><td>A weekly report for the firm owner, from the close checklist, open document requests and timesheets</td><td>Any action it suggests. Nothing is sent.</td></tr>
                   </tbody>
                 </table>
               </dd>
@@ -1068,10 +1076,10 @@ a:hover { color: var(--accent-strong); }
             <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Minutes</th><th role="columnheader" scope="col">What happens</th><th role="columnheader" scope="col">Timing</th></tr></thead>
             <tbody role="rowgroup">
               <tr role="row" style="--from: 0; --to: 5"><th role="rowheader" scope="row">0 to 5</th><td role="cell" class="sched-what"><b>Set up.</b> We agree on the goal, the data rules and whether to record.</td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 5; --to: 20"><th role="rowheader" scope="row">5 to 20</th><td role="cell" class="sched-what"><b>Watch.</b> Your team member does the task once, the way they do it today, on the first example. I time it and write down each step.</td><td role="cell" class="sched-side">Timed by hand</td></tr>
+              <tr role="row" style="--from: 5; --to: 20"><th role="rowheader" scope="row">5 to 20</th><td role="cell" class="sched-what"><b>Watch.</b> Your team member does the task once, the way they do it today, on the first of your three examples. I time it and write down each step.</td><td role="cell" class="sched-side">Timed by hand</td></tr>
               <tr role="row" style="--from: 20; --to: 35"><th role="rowheader" scope="row">20 to 35</th><td role="cell" class="sched-what"><b>Write the procedure.</b> We write the steps down in order and agree on what a person must check every time.</td><td role="cell" class="sched-side"></td></tr>
               <tr role="row" style="--from: 35; --to: 65"><th role="rowheader" scope="row">35 to 65</th><td role="cell" class="sched-what"><b>Build.</b> We put your procedure into a starter workflow, run it on the first example and fix what fails.</td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 65; --to: 80"><th role="rowheader" scope="row">65 to 80</th><td role="cell" class="sched-what"><b>Test.</b> Your team member runs it untouched on the other two examples and compares each with the result you know is right. I time each run, review included, and note every failure.</td><td role="cell" class="sched-side">Timed twice</td></tr>
+              <tr role="row" style="--from: 65; --to: 80"><th role="rowheader" scope="row">65 to 80</th><td role="cell" class="sched-what"><b>Test.</b> Your team member runs the workflow as it stands on the other two examples and compares each with the result you know is right. I time each run, review included, and note every failure.</td><td role="cell" class="sched-side">Timed twice</td></tr>
               <tr role="row" style="--from: 80; --to: 90"><th role="rowheader" scope="row">80 to 90</th><td role="cell" class="sched-what"><b>Wrap up.</b> I show how to run it tomorrow and what it cannot do. We agree on one next step.</td><td role="cell" class="sched-side"></td></tr>
             </tbody>
           </table>
@@ -1083,20 +1091,21 @@ a:hover { color: var(--accent-strong); }
             <ul role="list">
               <li>The person who does the work today, for the 90 minutes</li>
               <li>One piece of recurring work, with three past examples where you already know the right result</li>
-              <li>About 30 minutes to prepare the examples and install a small workflow file</li>
+              <li>About 30 minutes to prepare the examples and upload to Claude the starter workflow file I send you</li>
             </ul>
           </div>
           <div class="tac-side">
             <h3>What you receive, within two business days</h3>
             <ul role="list">
-              <li>The workflow file</li>
+              <li>The finished workflow file</li>
               <li>A one-page summary: what was built and how to run it, the reviewer’s checklist, each failure seen and what was changed, and the timings <small>One timing is by hand and two are with the workflow. One timing against two is not a measurement.</small></li>
               <li>The recording, if you want one. I record only if you agree.</li>
             </ul>
           </div>
         </div>
         <dl class="entries">
-          <div class="entry"><dt>Before you share examples</dt><dd>Replace client names with Client A, Client B and so on. Remove Social Security numbers and other government identifiers, bank account and card numbers, home addresses, phone numbers and personal email addresses. Keep the dates and the amounts. If that is not practical, use records from one client who has agreed in writing.</dd></div>
+          <div class="entry"><dt>Before you share examples</dt><dd>Replace client names with Client A, Client B and so on. Remove Social Security numbers and other government identifiers, bank account and card numbers, home addresses, phone numbers and personal email addresses. Keep the dates and the amounts. If removing names and contact details is not practical, use records from one client who has agreed in writing, still without the <a href="#stays-out">sensitive data</a>.</dd></div>
+          <div class="entry"><dt>Which Claude plan</dt><dd>Your firm’s own Team workspace is best. On a personal plan, every example must have client details removed.</dd></div>
           <div class="entry"><dt>No Claude account, or nothing to share</dt><dd>We can still run the session. I share my screen and we build on sample data. You receive the same files and can run them later in your own account.</dd></div>
           <div class="entry" id="refund"><dt>The refund</dt><dd>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200.</dd></div>
         </dl>
@@ -1115,7 +1124,7 @@ a:hover { color: var(--accent-strong); }
         <p class="step-no">Step 2 of 4</p>
         <h2 id="audit-title">Audit plus first workflow</h2>
         <dl class="account">
-          <div class="account-long"><dt>Length</dt><dd>Three weeks, plus a follow-up measurement about 30 days later</dd></div>
+          <div class="account-long"><dt>Length</dt><dd>Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</dd></div>
           <div><dt>At the start</dt><dd>half</dd></div>
           <div><dt>At the readout</dt><dd>half</dd></div>
           <div class="ruled-off"><dt>Fixed fee</dt><dd>$2,500</dd></div>
@@ -1131,9 +1140,9 @@ a:hover { color: var(--accent-strong); }
           <table class="sched" role="table" aria-labelledby="weeks-title" style="--span: 52">
             <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Week</th><th role="columnheader" scope="col">What happens</th><th role="columnheader" scope="col">Payment</th></tr></thead>
             <tbody role="rowgroup">
-              <tr role="row" style="--from: 0; --to: 7"><th role="rowheader" scope="row">Week 1</th><td role="cell" class="sched-what"><b>Measure.</b> Kickoff, interviews with the owner and up to three staff, and timing of your top candidate processes. <p><span class="flag">Owner needed</span> for the kickoff and one interview</p></td><td role="cell" class="sched-side"><b>Half the fee</b> at the start</td></tr>
-              <tr role="row" style="--from: 7; --to: 14"><th role="rowheader" scope="row">Week 2</th><td role="cell" class="sched-what"><b>Choose and build.</b> We agree on one workflow, I build it around your own procedure, and we test it on past work.</td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 14; --to: 21"><th role="rowheader" scope="row">Week 3</th><td role="cell" class="sched-what"><b>Run and hand over.</b> Team training, the first live run, the readout, where I present the results, and the handover. <p><span class="flag">Owner needed</span> for the readout</p></td><td role="cell" class="sched-side"><b>Half the fee</b> at the readout</td></tr>
+              <tr role="row" style="--from: 0; --to: 7"><th role="rowheader" scope="row">Week 1</th><td role="cell" class="sched-what"><b>Measure.</b> Kickoff, interviews with the owner and up to three staff, and timing of the three to five processes we might choose from. <p><span class="flag">Owner needed</span> for the kickoff and one interview</p></td><td role="cell" class="sched-side"><b>Half the fee</b> at the start</td></tr>
+              <tr role="row" style="--from: 7; --to: 14"><th role="rowheader" scope="row">Week 2</th><td role="cell" class="sched-what"><b>Choose and build.</b> We agree on one workflow, I build it around your own procedure, and we test it on past work. <p><span class="flag">Owner needed</span> to draft the AI policy with me</p></td><td role="cell" class="sched-side"></td></tr>
+              <tr role="row" style="--from: 14; --to: 21"><th role="rowheader" scope="row">Week 3</th><td role="cell" class="sched-what"><b>Run and hand over.</b> Team training, the first live run, the readout (a call where I present the results) and the handover. <p><span class="flag">Owner needed</span> for the readout</p></td><td role="cell" class="sched-side"><b>Half the fee</b> at the readout</td></tr>
               <tr role="row" style="--from: 51; --to: 52"><th role="rowheader" scope="row">About 30 days later</th><td role="cell" class="sched-what"><b>Measure again.</b> I measure the workflow once more, if you can supply the figures.</td><td role="cell" class="sched-side"><b>No charge</b></td></tr>
             </tbody>
           </table>
@@ -1145,11 +1154,11 @@ a:hover { color: var(--accent-strong); }
             <ul role="list">
               <li>About five hours of the owner’s or operations lead’s time over the three weeks</li>
               <li>An hour or two from each person I interview</li>
-              <li>One person named as your AI lead</li>
+              <li>One person named as your AI lead, who can make decisions and operates Claude while I guide</li>
               <li>Your own Claude Team workspace</li>
               <li>A list of the systems you use</li>
-              <li>Three to five past examples of each candidate process, with client details removed or from a client who has agreed</li>
-              <li>If you prepare tax returns, whether your written information security plan covers AI tools</li>
+              <li>Three to five past examples of each process we time, with client details removed or from a client who has agreed</li>
+              <li>If you prepare tax returns, a yes or no on whether your written information security plan covers AI tools</li>
             </ul>
           </div>
           <div class="tac-side">
@@ -1230,7 +1239,7 @@ a:hover { color: var(--accent-strong); }
         <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
       </div>
       <div class="row-main">
-        <p class="lede">I keep your setup working as the tools change.</p>
+        <p class="lede">I review your setup every month as the tools change.</p>
         <div class="block">
           <h3>What you receive</h3>
           <ul class="two-up" role="list">
@@ -1271,12 +1280,12 @@ a:hover { color: var(--accent-strong); }
       <h2 class="row-side" id="questions-title">Questions you may have</h2>
       <div class="row-main asks">
         <div><h3>“Have you done this before?”</h3><p>Not for a paying firm yet. You would be among my first, which is why the first paid step is $200 and carries <a href="#refund">a refund promise</a>. What I have built and tested is under <a href="#about">About</a>.</p></div>
-        <div><h3>“Is our client data safe in Claude?”</h3><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default. I last checked that on <span data-site="trainingFactCheckedOn">December 26, 2026</span>. You control who has a seat, and a <span class="whole">one-page</span> policy keeps the <a href="#stays-out">sensitive data</a> out. I am not your compliance adviser, and your written security plan should cover whichever AI tool you choose.</p></div>
+        <div><h3>“Is our client data safe in Claude?”</h3><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">December 26, 2026</span>). You control who has a seat, and a <span class="whole">one-page</span> policy tells your team which <a href="#stays-out">sensitive data</a> to keep out. I am not your compliance adviser, and your written security plan should cover whichever AI tool you choose.</p></div>
         <div><h3>“How much time will it save?”</h3><p>I don’t know yet, and I would distrust anyone who told you before measuring. In the audit we time the work before and after, and you see the number.</p></div>
-        <div><h3>“We tried it and the output was wrong.”</h3><p>Show me the example. It will be wrong sometimes, which is why every workflow I build has a review step.</p></div>
-        <div><h3>“Will this replace my staff?”</h3><p>That is not what I set up. Everything I build prepares work for a person to approve. What you do with the time is your decision.</p></div>
+        <div><h3>“We tried it and the output was wrong.”</h3><p>I would ask to see the example. Claude will be wrong sometimes, which is why every workflow I build has a review step.</p></div>
+        <div><h3>“Will this replace my staff?”</h3><p>That is not what I set up. Everything I build prepares work for a person to approve. What you do with any time it frees up is your decision.</p></div>
         <div><h3>“Can’t my team do this themselves?”</h3><p>Yes, they can. It takes time, and one person who owns it. The <a href="#free-material">policy template and the scorecard</a> are yours either way.</p></div>
-        <div><h3>“We already use ChatGPT or Copilot.”</h3><p>Good. I would ask what for, and on which accounts. Policy, measurement and consistency across the team matter with any tool. I have chosen to specialize in Claude.</p></div>
+        <div><h3>“We already use ChatGPT or Copilot.”</h3><p>Good. I would ask what you use it for, and on which accounts. Policy, measurement and consistency across the team matter with any tool. I have chosen to specialize in Claude.</p></div>
         <!-- Shown only when takenAnthropicCourse is true -->
         <div data-course hidden><h3>“Anthropic gives away training. Why would we pay you?”</h3><p>Use it. Its free AI Fluency for Small Business course and its Small Business plugin are good starting points. What I offer is the step after: your procedures, your data rules, measured on your own work.</p></div>
       </div>
@@ -1318,9 +1327,9 @@ a:hover { color: var(--accent-strong); }
       <h2 class="row-side" id="book-title">The next step</h2>
       <div class="row-main">
         <dl>
-          <div class="entry"><dt>At booking</dt><dd>You pay the $200. I send a short note on what to bring and a small workflow file to install.</dd></div>
+          <div class="entry"><dt>At booking</dt><dd>You pay the $200 and agree by email to the session terms, which cover cancellation. I send a short note on what to bring and the starter workflow file.</dd></div>
           <div class="entry"><dt>On the day</dt><dd>We meet for 90 minutes, by video call.</dd></div>
-          <div class="entry"><dt>Within two business days</dt><dd>You have the workflow file, the summary and any recording.</dd></div>
+          <div class="entry"><dt>Within two business days</dt><dd>You have the finished workflow file, the summary and any recording.</dd></div>
           <div class="entry"><dt>After that</dt><dd>It is up to you. You can stop there.</dd></div>
         </dl>
         <div class="actions">
@@ -1426,7 +1435,9 @@ a:hover { color: var(--accent-strong); }
   if (!filled("pricesValidFrom")) missing.push("the month your prices apply from");
 
   const say = [];
-  if (missing.length) {
+  if (!window.SITE_SETTINGS) {
+    say.push("The page cannot read site-settings.js, so none of your settings show. Look for a missing comma, a missing or curly quotation mark, a quotation mark inside a text, or a text that runs over two lines. Undo your last change, or ask Claude to repair the file.");
+  } else if (missing.length) {
     const last = missing.pop();
     say.push("Still missing from site-settings.js: " + (missing.length ? missing.join(", ") + " and " + last : last) + ".");
   }

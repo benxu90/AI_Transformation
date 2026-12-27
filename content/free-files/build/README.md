@@ -15,10 +15,10 @@ From the top folder of this repository:
 bash content/free-files/build/final.sh
 ```
 
-When the business has a name, put it in the footer in place of `[Your firm]`. Type the name inside the quotes, without square brackets:
+The footer shows the name the website uses. The script takes it from `website/site-settings.js`: `firmName`, or else `yourName`. While both are empty, the footer keeps `[Your firm]`. To print another name, type it inside quotes, without square brackets:
 
 ```
-bash content/free-files/build/final.sh "Your business name"
+bash content/free-files/build/final.sh "Another name"
 ```
 
 The script builds the Word file, makes the PDF from it, runs the checks and draws a picture of each page. It ends with `DONE` if every check passed. If a check fails it stops and leaves the two finished files as they were. Look at the two page pictures before you publish. The script prints where they are.

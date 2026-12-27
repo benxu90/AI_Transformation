@@ -11,7 +11,7 @@ A short note for the firm. It takes about 30 minutes to prepare.
 
 Pick something that:
 
-- happens at least weekly and is done by one person;
+- happens at least weekly, counting all your clients, and is done by one person;
 - starts from files you can export today, such as a bank statement, a ledger export or a list of open requests; and
 - ends in a draft or a list that someone checks.
 
@@ -30,11 +30,12 @@ Before the session, in each file:
 - Keep the dates and the amounts.
 - Check the file name and the header rows as well as the contents.
 
-If removing the details is not practical, use records from one client who has agreed in writing.
+If removing names and contact details is not practical, use records from one client who has agreed in writing. Everything listed under "What to leave out" still stays out.
 
 ## Your Claude account
 
 - Have the person who will operate it signed in, on the computer they will use.
+- If you are on a personal plan, turn off model training in the settings first, and bring only examples with client details removed.
 - Install the small file I send beforehand. It is a ZIP file. Upload it in Claude, switch it on, and run it once on the sample file I send with it. Tell me if anything fails.
 - If skills are switched off for your organization, an Owner can turn them on in Organization settings.
 

@@ -41,7 +41,7 @@ Three answers decide most of what follows, so get them this month:
 
 ## How the pieces fit
 
-1. Offer the scorecard at the end of each conversation, and publish it as a free page once the wording has held up.
+1. Once the website is online, offer the scorecard at the end of each conversation. Publish it more widely once the wording has held up.
 2. Describe the working session to anyone who asks what you offer, and offer the audit when a session goes well.
 3. Give the policy template away. It is the first video and the first thing an audit delivers.
 4. Send the price sheet when someone asks what you offer, not before.

@@ -22,7 +22,7 @@ I look at how your firm's recurring work runs today, measure it, and build one w
 
 | Week | What happens |
 |--|------------------------|
-| 1 | Kickoff, interviews with the owner and up to three staff, and timing of your top candidate processes |
+| 1 | Kickoff, interviews with the owner and up to three staff, and timing of the three to five processes we might choose from |
 | 2 | We agree on one workflow, I build it around your own procedure, and we test it on past work |
 | 3 | Team training, the first live run, the readout and the handover |
 
@@ -35,12 +35,12 @@ About 30 days later I measure the workflow again at no charge, if you can supply
 - One person named as your AI lead
 - Your own Claude Team workspace, which you buy from Anthropic
 - A list of the systems you use
-- Three to five past examples of each candidate process, with client details removed or from a client who has agreed
-- If you prepare tax returns, whether your written information security plan covers AI tools
+- Three to five past examples of each process we time, with client details removed or from a client who has agreed
+- If you prepare tax returns, a yes or no on whether your written information security plan covers AI tools
 
 ## What it is not
 
-- It does not use tax-return information, Social Security numbers, full account or card numbers, payroll records with personal identifiers, health information or passwords.
+- It does not use tax-return information, Social Security numbers or other government identifiers, full account or card numbers, payroll records with personal identifiers, health information or passwords.
 - Nothing I set up sends, pays, files or deletes without a person at your firm approving.
 - I do not promise hours or money saved. I measure, and you see the numbers.
 - It is not accounting, tax or legal advice.
