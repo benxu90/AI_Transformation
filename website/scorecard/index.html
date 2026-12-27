@@ -153,6 +153,8 @@ button, input, textarea { font: inherit; color: inherit; }
   border-bottom: 2px solid var(--ink);
 }
 .brand { font-weight: 700; }
+.brand a { color: inherit; text-decoration: none; }
+.brand a:hover { text-decoration: underline; }
 .doc-name { font-size: 0.9375rem; color: var(--ink-soft); }
 
 .row {
@@ -542,6 +544,7 @@ legend { padding: 0; }
 .tip { margin-top: 1rem; font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
 .cta { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 .cta-lead { margin-bottom: 0.875rem; }
+.site-link { margin-top: 1.25rem; }
 
 /* About your firm */
 .echo-row { display: grid; gap: 0.125rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
@@ -674,7 +677,7 @@ legend { padding: 0; }
 <div class="page">
 
   <header class="masthead">
-    <p class="brand" data-firm-name></p>
+    <p class="brand"><a href="../index.html" data-firm-name>[Your firm]</a></p>
     <p class="doc-name">AI readiness scorecard</p>
   </header>
 
@@ -762,18 +765,17 @@ legend { padding: 0; }
           <p class="tip-note" id="tip-note"></p>
           <p class="tip">
             <span id="tip-text"></span>
-            <!-- FREE TEMPLATE LINK. This link shows only when Governance is the area to start with,
-                 and only once it is a real address. Replace #template in the href below with the
-                 real address of your free AI policy template. -->
-            <a id="template-link" href="#template" hidden>Get the free template.</a>
+            <!-- FREE TEMPLATE LINK. It shows only when Governance is the area to start with.
+                 It opens the part of the main page where the template can be downloaded. -->
+            <a id="template-link" href="../index.html#free-material" hidden>Get the free template.</a>
           </p>
           <div class="cta no-print">
             <p class="cta-lead">Go through these results with me on a short call.</p>
-            <!-- BOOKING LINK. Replace #book in the href below with your real scheduling link,
-                 for example the address of your booking page. Until you do, this button
-                 and the line above it stay hidden. -->
-            <a class="btn btn-primary" id="book-link" href="#book">Book a 15-minute review</a>
+            <!-- BOOKING LINK. The address comes from reviewCallUrl in site-settings.js.
+                 While that is empty, this button and the line above it stay hidden. -->
+            <a class="btn btn-primary" id="book-link">Book a 15-minute review</a>
           </div>
+          <p class="no-print site-link"><a id="site-link" href="../index.html">See how the process works and what each step costs</a></p>
         </div>
       </div>
 
@@ -811,12 +813,14 @@ legend { padding: 0; }
   </main>
 
   <footer class="colophon">
-    <p><span data-firm-name></span> is independent and is not affiliated with or endorsed by Anthropic.</p>
+    <p><span data-firm-name>[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic.</p>
     <p>Your answers stay in this browser and are not sent to anyone.</p>
   </footer>
 
 </div>
 
+<!-- Your name and links are in this file, which the main page reads too. -->
+<script src="../site-settings.js"></script>
 <script>
 (function () {
   "use strict";
@@ -825,9 +829,21 @@ legend { padding: 0; }
      Settings. Everything you are likely to change is in this block.
      ======================================================================== */
 
-  // The name of your firm. Change it here only: the header, the footer and
-  // the copied summary all use this one value.
-  const FIRM_NAME = "[Your firm]";
+  // Your name and links are in site-settings.js, one folder up. Without that
+  // file the page still works and shows the placeholder name.
+  const SITE = window.SITE_SETTINGS || {};
+
+  // The header, the footer and the copied summary all use this one value.
+  const FIRM_NAME = [SITE.firmName, SITE.yourName].find(isFilled) || "[Your firm]";
+
+  // True when the page runs inside another page, such as the Claude viewer.
+  const FRAMED = (function () {
+    try {
+      return window.self !== window.top;
+    } catch (error) {
+      return true;
+    }
+  })();
 
   // The scored questions, grouped by area. An answer scores its place in the
   // list: the first option scores 0 and the last scores 3.
@@ -1150,7 +1166,12 @@ legend { padding: 0; }
     }
   }
 
-  // A real web address, as opposed to a placeholder such as #book.
+  // A setting that holds a real value, not an empty one or a [placeholder].
+  function isFilled(value) {
+    return typeof value === "string" && value.trim() !== "" && !/[\[\]]/.test(value);
+  }
+
+  // The address of a link that goes to another website, or nothing.
   function realLink(id) {
     const href = $(id).getAttribute("href") || "";
     return /^https?:\/\//i.test(href) ? href : "";
@@ -1488,7 +1509,7 @@ legend { padding: 0; }
     $("tip-area").textContent = startArea.name;
     $("tip-note").textContent = lowestNote(result);
     $("tip-text").textContent = startArea.tip;
-    $("template-link").hidden = !(startArea.showTemplateLink && realLink("template-link"));
+    $("template-link").hidden = !startArea.showTemplateLink;
 
     const echo = $("firm-echo");
     echo.textContent = "";
@@ -1518,6 +1539,13 @@ legend { padding: 0; }
     $("copy-fallback").hidden = true;
   }
 
+  // The full address of the free template, for the copied summary. There is one
+  // only when the page is on a web host and is the whole window.
+  function templateAddress() {
+    if (FRAMED || !/^https?:$/.test(location.protocol)) return "";
+    return new URL($("template-link").getAttribute("href"), location.href).href;
+  }
+
   // The plain-text summary that the Copy summary button puts on the clipboard.
   function buildSummary() {
     const result = score(state.answers);
@@ -1538,8 +1566,8 @@ legend { padding: 0; }
     lines.push("Where to start: " + startArea.name);
     lines.push(lowestNote(result));
     lines.push(startArea.tip);
-    if (startArea.showTemplateLink && realLink("template-link")) {
-      lines.push("Free template: " + realLink("template-link"));
+    if (startArea.showTemplateLink && templateAddress()) {
+      lines.push("Free template: " + templateAddress());
     }
     lines.push("");
 
@@ -1815,13 +1843,7 @@ legend { padding: 0; }
     // Scripts cannot open the print dialog inside an embedded frame such as
     // the Claude artifact viewer, so the Print button is offered only when
     // this page is the whole window.
-    let framed = true;
-    try {
-      framed = window.self !== window.top;
-    } catch (error) {
-      framed = true;
-    }
-    if (framed || typeof window.print !== "function") {
+    if (FRAMED || typeof window.print !== "function") {
       $("btn-print").remove();
     } else {
       $("btn-print").hidden = false;
@@ -1841,17 +1863,16 @@ legend { padding: 0; }
 
     // Until the booking link is a real address, the button stays hidden.
     // Once it is, it also prints with the results.
+    if (isFilled(SITE.reviewCallUrl)) $("book-link").setAttribute("href", SITE.reviewCallUrl.trim());
     if (realLink("book-link")) $("book-link").closest(".cta").classList.remove("no-print");
     else $("book-link").closest(".cta").hidden = true;
 
-    // When this page is the whole window, real links open in a new tab so the
-    // results stay open. Inside a frame the viewer decides how links open.
-    if (!framed) {
-      ["book-link", "template-link"].forEach(function (id) {
-        if (realLink(id)) {
-          $(id).target = "_blank";
-          $(id).rel = "noopener";
-        }
+    // When this page is the whole window, links on the results open in a new tab
+    // so the results stay open. Inside a frame the viewer decides how links open.
+    if (!FRAMED) {
+      ["book-link", "template-link", "site-link"].forEach(function (id) {
+        $(id).target = "_blank";
+        $(id).rel = "noopener";
       });
     }
 

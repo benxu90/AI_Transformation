@@ -120,6 +120,16 @@ cp "$WORK/$NAME.pdf" "$OUT_DIR/$NAME.pdf"
 cmp "$WORK/$NAME.docx" "$OUT_DIR/$NAME.docx"
 cmp "$WORK/$NAME.pdf" "$OUT_DIR/$NAME.pdf"
 
+# The website gives away the same two files. A build into another folder leaves it alone.
+SITE_FILES="$REPO/website/files"
+if [ "$OUT_DIR" = "$(cd "$HERE/.." && pwd)" ] && [ -d "$SITE_FILES" ]; then
+  echo "== 7. Refresh the copies on the website"
+  trap 'echo "STOPPED while copying the files into $SITE_FILES. The files in $OUT_DIR are good." >&2' ERR
+  cp "$OUT_DIR/$NAME.docx" "$OUT_DIR/$NAME.pdf" "$SITE_FILES/"
+  cmp "$OUT_DIR/$NAME.docx" "$SITE_FILES/$NAME.docx"
+  cmp "$OUT_DIR/$NAME.pdf" "$SITE_FILES/$NAME.pdf"
+fi
+
 echo
 echo "DONE. Every check passed and both files are one page."
 echo "  $OUT_DIR/$NAME.docx"

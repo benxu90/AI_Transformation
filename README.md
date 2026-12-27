@@ -56,7 +56,8 @@ Most files here are plain text with light formatting marks. You do not send them
 - **Pages for a firm.** Word copies of the price sheet, the audit on one page and the "what to bring" note are in [`sales/word/`](sales/word/). The notes meant only for you are already removed. Open one in Word or Google Docs, fill in the brackets and save it as a PDF.
 - **Contracts.** Word copies for your attorney are in [`contracts/word/`](contracts/word/).
 - **The policy template.** The Word document and the PDF in [`content/free-files/`](content/free-files/) are the versions to give away.
-- **The scorecard.** [`scorecard/index.html`](scorecard/index.html) is one file that opens in any browser. To share it, put it on any web host, or attach the file to an email. It is also saved as a private page in your Claude account.
+- **The website.** [`website/`](website/) is a finished site: one page that explains your process and prices step by step, and the scorecard. Fill in one settings file, then put the folder on a web host. [`website/README.md`](website/README.md) has the steps. You do not need it to start conversations.
+- **The scorecard.** It is part of the website. Share the link to it once the site is online. Do not send the file on its own: it takes your name and its links from the rest of the folder.
 - **Starter skills.** The ZIP files in [`practice_lab/skill-zips/`](practice_lab/skill-zips/) are what a firm uploads before a working session.
 
 If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches.
@@ -75,10 +76,10 @@ If you change a source file, ask Claude to run `python3 tools/make_word_copies.p
 | [`sales/`](sales/) | Messages, conversation guide, working-session run-sheet, the "what to bring" note, the audit on one page, and three inquiries to send |
 | [`contracts/`](contracts/) | Drafts for an attorney: services agreement, audit statement of work, session terms, data-handling statement |
 | [`content/`](content/) | Positioning, the first video script, an outline for the second, LinkedIn copy, and the policy template as a Word document and a PDF |
-| [`scorecard/`](scorecard/) | The readiness scorecard as a web page that works offline |
+| [`website/`](website/) | The website: the page that explains how you work, the readiness scorecard, and the files firms can download |
 | [`practice_lab/`](practice_lab/) | Fictional sample data, an answer key, four exercises and the starter skills as ZIP files |
 | [`.claude/skills/`](.claude/skills/) | Four starter skills for the exercises and for client sessions |
-| [`tools/`](tools/) | The scripts that write the Word copies |
+| [`tools/`](tools/) | The scripts that write the Word copies and check the website |
 | [`research_notes/`](research_notes/) | The research behind the report |
 
 ## What has been checked, and what has not

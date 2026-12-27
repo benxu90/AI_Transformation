@@ -20,10 +20,10 @@ This repository is the working folder for a new one-person business. The busines
 | `sales/` | Outreach messages, conversation guide, working-session run-sheet, "what to bring" note, the audit on one page, first-week inquiries, pipeline template |
 | `contracts/` | Drafts for attorney review |
 | `content/` | Positioning, video scripts, LinkedIn copy, free downloads |
-| `scorecard/` | The interactive readiness scorecard page |
+| `website/` | The public website: the page that explains the process and prices, the readiness scorecard, and copies of the free downloads. Names, links and dates are in `website/site-settings.js` only |
 | `practice_lab/` | Fictional sample data, answer key, practice exercises and skill ZIP files |
 | `.claude/skills/` | Four starter skills used in the practice lab and in client sessions |
-| `tools/` | Scripts that write the Word copies in `sales/word/` and `contracts/word/` |
+| `tools/` | Scripts that write the Word copies in `sales/word/` and `contracts/word/`, and `check_website.py` |
 
 ## Rules that hold in every document
 
@@ -57,7 +57,8 @@ Plain English and short sentences. Be specific and avoid hype. Use US spelling a
 
 - After changing a page in `sales/`, `contracts/` or the price sheet, run `python3 tools/make_word_copies.py`.
 - After changing a `SKILL.md`, run `python3 practice_lab/make_skill_zips.py`, and rerun the matching exercise against the answer key.
-- After changing the policy template, run `bash content/free-files/build/final.sh`.
+- After changing the policy template, run `bash content/free-files/build/final.sh`. It also refreshes the copies in `website/files/`.
+- The website repeats the prices, the wording listed above and the working-session and audit pages in `sales/`. After changing any of these, change `website/index.html` to match and run `python3 tools/check_website.py`.
 - Change the sample data only through `practice_lab/generate_sample_data.py`.
 
 ## The founder's connected accounts

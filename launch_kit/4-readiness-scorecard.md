@@ -2,7 +2,7 @@
 
 Twelve questions that take about five minutes. The scorecard does two jobs: it tells a firm owner where the firm stands, and it tells you who is ready for which offer.
 
-In month one, offer it at the end of each owner conversation. The page in `scorecard/` is ready to share. Publish it more widely once the wording has held up with a few owners, and make it the call to action on case-study and teardown videos. It asks for no email address. If you start an email list later, you can add a sign-up after the result.
+In month one, offer it at the end of each owner conversation. The page is in `website/scorecard/`. Share its link once the website is online. Publish it more widely once the wording has held up with a few owners, and make it the call to action on case-study and teardown videos. It asks for no email address. If you start an email list later, you can add a sign-up after the result.
 
 ## Scored questions
 
