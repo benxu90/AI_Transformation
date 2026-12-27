@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI readiness scorecard</title>
+<meta name="claude:search" content="An AI readiness scorecard for bookkeeping and accounting firms. A person answers twelve multiple-choice questions in four areas (foundations, process, people, governance) and gets a score out of 36, a result band, a bar for each area and one note on the area to start with. It is a calm, ledger-style, step-by-step form with light and dark themes. Also known as a self-assessment quiz, maturity assessment or readiness check.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+:root {
+  /* Plan: one ledger sheet. Side heads sit in a margin column, hairlines rule
+     the rows, and the four area scores foot to a double-ruled total. */
+  --paper: #F5F7F4;         /* the page */
+  --surface: #FFFFFF;       /* answer rows and inputs */
+  --ink: #15211D;           /* text and strong rules */
+  --rule: #D3DAD4;          /* hairlines */
+  --accent: #1F6B55;        /* ledger green: bars, buttons, links */
+  --flag: #6F4A00;          /* ochre: marks the one area to start with */
+
+  /* Steps of the six colors above */
+  --ink-soft: #52605A;      /* secondary text */
+  --control: #738279;       /* outlines of radios, inputs and quiet buttons */
+  --accent-strong: #174F3F; /* hover */
+  --on-accent: #FFFFFF;     /* text on the accent */
+  --tint: #D9E7DF;          /* bar tracks and the chosen answer */
+  --flag-tint: #F7E9C8;
+  --error: #A3271B;
+  --error-tint: #FBEAE7;
+
+  --font-display: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --side: 13.5rem;          /* margin column, on wide screens */
+  --main-pad: 3rem;         /* space between the column rule and the content */
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1A18;
+    --surface: #16231F;
+    --ink: #E6EEE9;
+    --rule: #2A3B36;
+    --accent: #7FC8AE;
+    --flag: #EEC56F;
+    --ink-soft: #A5B5AD;
+    --control: #7E9289;
+    --accent-strong: #A0DAC5;
+    --on-accent: #0C1815;
+    --tint: #1F3A32;
+    --flag-tint: #3A2F13;
+    --error: #F3A79C;
+    --error-tint: #3A1D19;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0F1A18;
+  --surface: #16231F;
+  --ink: #E6EEE9;
+  --rule: #2A3B36;
+  --accent: #7FC8AE;
+  --flag: #EEC56F;
+  --ink-soft: #A5B5AD;
+  --control: #7E9289;
+  --accent-strong: #A0DAC5;
+  --on-accent: #0C1815;
+  --tint: #1F3A32;
+  --flag-tint: #3A2F13;
+  --error: #F3A79C;
+  --error-tint: #3A1D19;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+[hidden] { display: none !important; }
+
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.45rem + 2.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--accent); text-underline-offset: 0.16em; }
+a:hover { color: var(--accent-strong); }
+
+button, input, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.fine { font-size: 0.875rem; color: var(--ink-soft); }
+.lede { font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
+
+/* Hidden from sight, kept for screen readers */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   3. The sheet: masthead, ruled rows, colophon
+   ========================================================================== */
+.page {
+  max-width: calc(var(--side) + var(--main-pad) + 40rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.125rem 1rem;
+  padding-block: 1.125rem 0.875rem;
+  border-bottom: 2px solid var(--ink);
+}
+.brand { font-weight: 700; }
+.doc-name { font-size: 0.9375rem; color: var(--ink-soft); }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.875rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.view > .row:first-child { border-top: 0; }
+
+.side-head { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+
+.colophon {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 1.25rem 2.5rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.notice {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+}
+
+/* Wide screens and paper: side heads move into a margin column */
+@media print, (min-width: 56rem) {
+  .masthead {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    gap: 0;
+  }
+  .doc-name { padding-left: var(--main-pad); }
+
+  .row {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    row-gap: 0;
+    padding-block: 0;
+  }
+  /* The column rule runs the full height of every row */
+  .row::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1;
+    border-right: 1px solid var(--rule);
+  }
+  .row-side { grid-column: 1; grid-row: 1; padding: 2.25rem 2rem 2.25rem 0; }
+  .row-main { grid-column: 2; grid-row: 1; padding: 2.25rem 0 2.25rem var(--main-pad); }
+
+  .colophon { padding-left: calc(var(--side) + var(--main-pad)); }
+}
+
+/* ==========================================================================
+   4. Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+
+.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: var(--on-accent); }
+
+.link-btn {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--accent-strong); }
+
+/* ==========================================================================
+   5. Intro
+   ========================================================================== */
+.intro-title { margin-bottom: 1rem; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 1.75rem;
+  border-block: 1px solid var(--rule);
+}
+.facts > div { padding: 0.75rem 0.75rem 0.75rem 0; }
+.facts > div + div { padding-left: 0.875rem; border-left: 1px solid var(--rule); }
+.facts dt { font-size: 0.8125rem; color: var(--ink-soft); }
+.facts dd { font-weight: 600; line-height: 1.3; }
+
+.intro-privacy { margin-top: 1rem; max-width: 33rem; }
+
+.covers li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.covers li:first-child { padding-top: 0; border-top: 0; }
+.covers-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.covers-name { font-weight: 600; }
+.covers-about { grid-column: 2; color: var(--ink-soft); }
+.covers-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+@media (min-width: 40rem) {
+  .covers li { grid-template-columns: 1.75rem 8.5rem minmax(0, 1fr); }
+  .covers-about { grid-column: 3; }
+}
+
+/* ==========================================================================
+   6. Progress
+   ========================================================================== */
+.progress-now {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.progress-now strong { color: var(--ink); font-weight: 600; }
+
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+
+.step-bar { display: block; height: 4px; background: var(--rule); }
+.step-bar-fill { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease-out; }
+.step-item.is-current .step-bar { background: var(--control); }
+
+/* On narrow screens the step names are read out but not shown */
+@media (max-width: 55.99rem) {
+  .step-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 56rem) {
+  .progress { position: sticky; top: 1.5rem; }
+  .progress-now { display: grid; gap: 0.125rem; margin-bottom: 1.25rem; }
+
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step-item { padding-top: 0.75rem; color: var(--ink-soft); }
+  .step-text {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    column-gap: 0.25rem;
+    align-items: baseline;
+    margin-bottom: 0.625rem;
+  }
+  .step-num { font-variant-numeric: tabular-nums; }
+  .step-status { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .step-bar { height: 2px; }
+  .step-item.is-current { color: var(--ink); }
+  .step-item.is-current .step-name { font-weight: 600; }
+}
+
+/* ==========================================================================
+   7. Questions
+   ========================================================================== */
+.step-about { margin-top: 0.5rem; color: var(--ink-soft); max-width: 33rem; }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+
+.q { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+
+.q legend,
+.q-label {
+  display: block;
+  position: relative;
+  width: 100%;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.q-num { color: var(--ink-soft); font-weight: 400; font-variant-numeric: tabular-nums; }
+.optional { font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+.q-hint { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.q-error { margin-top: 0.5rem; font-weight: 600; color: var(--error); }
+
+.opts {
+  display: grid;
+  margin-top: 0.875rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.q.has-error .opts { border-color: var(--error); }
+
+/* Each row draws its own top and left hairline; the outer ones are clipped by the box */
+.opt {
+  position: relative;
+  margin: -1px 0 0 -1px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.opt input {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1.5px solid var(--control);
+  border-radius: 50%;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+.opt input:checked {
+  border-color: var(--accent);
+  background-image: radial-gradient(circle, var(--accent) 0 0.28rem, transparent 0.33rem);
+}
+.opt input:focus-visible { outline: none; }
+
+.opt label {
+  display: block;
+  min-height: 3rem;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.opt label:hover { background: var(--paper); }
+.opt input:checked + label { background: var(--tint); box-shadow: inset 3px 0 0 var(--accent); }
+.opt input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: -3px; }
+
+.clear { margin-top: 0.625rem; font-size: 0.9375rem; }
+
+.input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin-top: 0.875rem; }
+.text-input {
+  width: 7rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.q.has-error .text-input { border-color: var(--error); }
+.input-suffix { color: var(--ink-soft); }
+
+.error-summary {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--error);
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: var(--error-tint);
+}
+.error-title { font-weight: 600; }
+.error-summary ul { display: grid; gap: 0.25rem; margin-top: 0.5rem; }
+.error-summary .link-btn { color: var(--error); font-weight: 600; }
+
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 40rem) {
+  /* Short option lists sit side by side; each column is as wide as its longest label */
+  .opts-cols { grid-template-columns: repeat(var(--cols), auto); }
+  .opts-cols .opt label { height: 100%; }
+}
+
+@media (min-width: 56rem) {
+  /* Question numbers hang in the margin, like line references */
+  .q-num { position: absolute; top: 0; right: 100%; margin-right: 0.5rem; }
+}
+
+/* ==========================================================================
+   8. Results
+   ========================================================================== */
+.hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.625rem; margin-top: 0.25rem; }
+.hero-num { font-size: clamp(3.75rem, 3rem + 3.6vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.hero-of { font-size: 1.0625rem; color: var(--ink-soft); }
+.result-date { margin-top: 0.75rem; }
+.nowrap { white-space: nowrap; }
+
+.band-message { margin-top: 0.875rem; }
+.band-range { margin-top: 0.75rem; }
+
+/* Score by area: a short schedule that foots to the total */
+.sched-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--rule);
+}
+.sched-row:first-child { padding-top: 0; border-top: 0; }
+.sched-label { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; }
+.sched-name { font-weight: 600; }
+
+.flag {
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  background: var(--flag-tint);
+  color: var(--flag);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.meter {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  height: 10px;
+  border-left: 1px solid var(--control);
+  border-radius: 0 4px 4px 0;
+  background: var(--tint);
+}
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes grow { from { transform: scaleX(0); } }
+
+.sched-pts {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(2.75rem, max-content);
+  column-gap: 0.3rem;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.sched-pts b { font-weight: 600; text-align: right; }
+.sched-pts .of { font-size: 0.875rem; color: var(--ink-soft); white-space: nowrap; }
+
+.sched-total { border-top: 0; padding-block: 0.25rem 0; }
+.sched-total .sched-pts {
+  padding-block: 0.375rem 0.3rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+@media (min-width: 40rem) {
+  .sched-row { grid-template-columns: 12.5rem minmax(0, 1fr) auto; }
+  .meter { grid-column: 2; grid-row: 1; }
+  .sched-pts { grid-column: 3; }
+}
+
+/* Where to start */
+.tip-area { font-family: var(--font-display); font-size: 1.625rem; font-weight: 400; line-height: 1.2; }
+.tip-note { margin-top: 0.375rem; font-size: 0.9375rem; color: var(--ink-soft); max-width: 33rem; }
+.tip { margin-top: 1rem; font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
+.cta { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.cta-lead { margin-bottom: 0.875rem; }
+
+/* About your firm */
+.echo-row { display: grid; gap: 0.125rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
+.echo-row:first-child { padding-top: 0; border-top: 0; }
+.echo dt { font-size: 0.9375rem; color: var(--ink-soft); }
+.echo dd { font-weight: 600; }
+.echo dd.is-empty { font-weight: 400; color: var(--ink-soft); }
+
+@media (min-width: 40rem) {
+  .echo-row { grid-template-columns: minmax(0, 1fr) fit-content(15rem); column-gap: 1.5rem; align-items: baseline; }
+  .echo dd { text-align: right; }
+}
+
+/* Your answers */
+.answers-box summary { width: fit-content; padding-block: 0.25rem; font-weight: 600; cursor: pointer; }
+.answers { margin-top: 1rem; }
+.answers li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.ans-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+.ans-q { display: block; font-size: 0.9375rem; color: var(--ink-soft); }
+.ans-pts { padding-left: 0.75rem; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Actions */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.action-status { min-height: 1.5rem; margin-top: 0.75rem; font-size: 0.9375rem; }
+.copy-fallback { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.copy-fallback textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   9. Motion, forced colors, print
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .opt input { -webkit-appearance: auto; appearance: auto; }
+  .opt input:checked + label { outline: 1px solid; outline-offset: -1px; }
+  .meter { border: 1px solid CanvasText; }
+  .meter-fill, .step-bar-fill { forced-color-adjust: none; background: Highlight; }
+  .step-bar { border: 1px solid CanvasText; }
+}
+
+@media print {
+  /* Paper is white and ink is dark, whatever theme is on screen */
+  :root:root:root {
+    --paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #15211D;
+    --rule: #C9D1CB;
+    --accent: #1F6B55;
+    --flag: #6F4A00;
+    --ink-soft: #46534D;
+    --control: #738279;
+    --accent-strong: #174F3F;
+    --on-accent: #FFFFFF;
+    --tint: #D9E7DF;
+    --flag-tint: #F7E9C8;
+    --error: #A3271B;
+    --error-tint: #FBEAE7;
+    --side: 11rem;
+    --main-pad: 1.5rem;
+    color-scheme: light;
+  }
+  @page { margin: 16mm; }
+
+  /* Everything is sized in rem, so this one line scales the sheet for paper */
+  html { font-size: 87.5%; }
+  .page { max-width: none; padding: 0; }
+  .no-print { display: none !important; }
+
+  /* The result fits on one page: the same two columns, with tighter rows */
+  .row-side { padding: 1.25rem 1rem 1.25rem 0; }
+  .row-main { padding-block: 1.25rem; }
+  .hero-num { font-size: 3.25rem; }
+
+  /* The questions print without the progress column, a step to a page */
+  #view-quiz .row::before { content: none; }
+  #view-quiz .row-main { grid-column: 1 / -1; padding-left: 0; }
+  .q { margin-top: 1.25rem; padding-top: 1.25rem; }
+  .opt label { min-height: 2.5rem; padding-block: 0.5rem; }
+  .opt input { top: 0.625rem; }
+
+  /* The full list of answers prints on a page of its own. The script opens the
+     list before printing; if it is still closed, the whole row is left out. */
+  .firm-row { border-bottom: 1px solid var(--ink); }
+  .answers-row { break-before: page; border-top: 2px solid var(--ink); }
+  .answers-row:has(details:not([open])) { display: none; }
+  .answers-box summary { display: none; }
+  .answers { margin-top: 0; }
+  .answers li:first-child { padding-top: 0; border-top: 0; }
+
+  /* On paper a button is a line of text, and a real link shows its address */
+  .cta { margin-top: 1.25rem; padding-top: 1rem; }
+  .cta-lead { margin-bottom: 0.25rem; }
+  .cta .btn { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; }
+  a { color: inherit; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
+
+  .sched-row, .echo-row, .answers li, .q, .tip, .hero, .cta { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+
+  .meter, .meter-fill, .flag, .step-bar, .step-bar-fill, .opt label {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .meter-fill { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <p class="brand" data-firm-name></p>
+    <p class="doc-name">AI readiness scorecard</p>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <p class="notice">This scorecard needs JavaScript. Turn it on in your browser, then reload the page.</p>
+    </noscript>
+
+    <!-- ================= 1. Intro ================= -->
+    <section class="view" id="view-intro" aria-labelledby="intro-title">
+      <div class="row">
+        <p class="row-side fine">For bookkeeping and accounting firms</p>
+        <div class="row-main">
+          <h1 class="intro-title" id="intro-title" tabindex="-1">AI readiness scorecard</h1>
+          <p class="lede">Twelve questions that take about five minutes. You will see where your firm stands with AI and which area to work on first.</p>
+          <dl class="facts">
+            <div><dt>Questions</dt><dd>12</dd></div>
+            <div><dt>Time</dt><dd>About five minutes</dd></div>
+            <div><dt>Score</dt><dd>Out of 36</dd></div>
+          </dl>
+          <p class="no-print"><button type="button" class="btn btn-primary" id="btn-start">Start the scorecard</button></p>
+          <p class="fine intro-privacy">Your answers stay in this browser. They are not sent to anyone, and you will not be asked for an email address.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h2 class="row-side side-head" id="covers-title">What it covers</h2>
+        <div class="row-main">
+          <ol class="covers" id="covers" role="list" aria-labelledby="covers-title"></ol>
+          <p class="fine covers-note">Each answer scores 0 to 3, so the maximum is 36. A few optional questions about your firm come at the end.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. Questions ================= -->
+    <!-- Not a form element on purpose: some embedded viewers block form submission,
+         so the buttons and the Enter key are handled by the script instead. -->
+    <div class="view" id="view-quiz" hidden>
+      <div class="row">
+        <div class="row-side no-print">
+          <div class="progress">
+            <p class="progress-now"><strong id="progress-step">Step 1 of 5</strong> <span id="progress-count">0 of 12 answered</span></p>
+            <ol class="steps" id="step-list" role="list" aria-label="Steps"></ol>
+          </div>
+        </div>
+        <div class="row-main">
+          <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+            <p class="error-title" id="error-title"></p>
+            <ul id="error-list" role="list"></ul>
+          </div>
+          <div id="steps"></div>
+          <div class="step-nav no-print">
+            <button type="button" class="btn" id="btn-back">Back</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 3. Results ================= -->
+    <section class="view" id="view-results" aria-labelledby="band-name" hidden>
+      <div class="row">
+        <div class="row-side" id="result-top" tabindex="-1">
+          <p class="fine">Your result</p>
+          <p class="hero"><span class="hero-num" id="score-total">0</span> <span class="hero-of">out of <span id="score-max">36</span></span></p>
+          <p class="fine result-date" id="result-date"></p>
+        </div>
+        <div class="row-main">
+          <h1 id="band-name"></h1>
+          <p class="lede band-message" id="band-message"></p>
+          <p class="fine band-range" id="band-range"></p>
+        </div>
+      </div>
+
+      <div class="row">
+        <h2 class="row-side side-head" id="areas-title">Score by area</h2>
+        <div class="row-main">
+          <ul class="schedule" id="area-list" role="list" aria-labelledby="areas-title"></ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <h2 class="row-side side-head">Where to start</h2>
+        <div class="row-main">
+          <h3 class="tip-area" id="tip-area"></h3>
+          <p class="tip-note" id="tip-note"></p>
+          <p class="tip">
+            <span id="tip-text"></span>
+            <!-- FREE TEMPLATE LINK. This link shows only when Governance is the area to start with,
+                 and only once it is a real address. Replace #template in the href below with the
+                 real address of your free AI policy template. -->
+            <a id="template-link" href="#template" hidden>Get the free template.</a>
+          </p>
+          <div class="cta no-print">
+            <p class="cta-lead">Go through these results with me on a short call.</p>
+            <!-- BOOKING LINK. Replace #book in the href below with your real scheduling link,
+                 for example the address of your booking page. Until you do, this button
+                 and the line above it stay hidden. -->
+            <a class="btn btn-primary" id="book-link" href="#book">Book a 15-minute review</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row firm-row">
+        <h2 class="row-side side-head">About your firm</h2>
+        <dl class="row-main echo" id="firm-echo"></dl>
+      </div>
+
+      <div class="row answers-row">
+        <h2 class="row-side side-head">Your answers</h2>
+        <div class="row-main">
+          <details class="answers-box" id="answers-box">
+            <summary>All 12 questions and your answers</summary>
+            <ol class="answers" id="answer-list" role="list"></ol>
+          </details>
+        </div>
+      </div>
+
+      <div class="row no-print">
+        <div class="row-main">
+          <div class="actions">
+            <button type="button" class="btn" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn" id="btn-print" hidden>Print</button>
+            <button type="button" class="btn" id="btn-edit">Change answers</button>
+            <button type="button" class="btn" id="btn-restart">Start again</button>
+          </div>
+          <p class="action-status" id="action-status" role="status"></p>
+          <div class="copy-fallback" id="copy-fallback" hidden>
+            <label for="summary-text">Copying is blocked in this window. Select the text below and copy it.</label>
+            <textarea id="summary-text" rows="12" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p><span data-firm-name></span> is independent and is not affiliated with or endorsed by Anthropic.</p>
+    <p>Your answers stay in this browser and are not sent to anyone.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ========================================================================
+     Settings. Everything you are likely to change is in this block.
+     ======================================================================== */
+
+  // The name of your firm. Change it here only: the header, the footer and
+  // the copied summary all use this one value.
+  const FIRM_NAME = "[Your firm]";
+
+  // The scored questions, grouped by area. An answer scores its place in the
+  // list: the first option scores 0 and the last scores 3.
+  // If you add or remove questions, also update the wording of the intro above.
+  const AREAS = [
+    {
+      id: "foundations",
+      name: "Foundations",
+      about: "Where books, documents and AI accounts live.",
+      tip: "AI works on what it can reach. Getting books and documents into cloud systems comes before any automation.",
+      questions: [
+        {
+          text: "Where do your clients’ books live?",
+          options: [
+            "Desktop software or spreadsheets on our own machines",
+            "A mix of desktop and cloud",
+            "Nearly all in a cloud ledger such as QuickBooks Online or Xero",
+            "All in a cloud ledger, set up to a firm standard"
+          ]
+        },
+        {
+          text: "Where do documents and email live?",
+          options: [
+            "Local drives, paper and personal inboxes",
+            "A mix",
+            "Google Workspace or Microsoft 365 for everyone",
+            "Workspace or 365, with the same folder structure for every client"
+          ]
+        },
+        {
+          text: "Which AI accounts does the team use today?",
+          options: [
+            "None, or I don’t know",
+            "Personal or free accounts",
+            "A few individually paid accounts",
+            "A firm-owned business plan with a seat for each person"
+          ]
+        }
+      ]
+    },
+    {
+      id: "process",
+      name: "Process",
+      about: "The month-end close, time tracking and review.",
+      tip: "A workflow that is not written down cannot be handed to AI or measured. Start with the close checklist.",
+      questions: [
+        {
+          text: "Is your month-end close written down?",
+          options: [
+            "It lives in people’s heads",
+            "Partly",
+            "A written checklist exists",
+            "A checklist is tracked for every client, every month"
+          ]
+        },
+        {
+          text: "Do you know how long recurring work takes?",
+          options: [
+            "No",
+            "A rough guess",
+            "Time is tracked per client",
+            "Time is tracked per task and reviewed monthly"
+          ]
+        },
+        {
+          text: "How does work get checked before it reaches a client?",
+          options: [
+            "It usually doesn’t",
+            "A partner catches things when there is time",
+            "A second person reviews most work",
+            "Every deliverable has a review step with a checklist"
+          ]
+        }
+      ]
+    },
+    {
+      id: "people",
+      name: "People",
+      about: "Who owns AI, how the team uses it, and training.",
+      tip: "Without an owner, AI tools tend to be quietly dropped. Name one person and give them time.",
+      questions: [
+        {
+          text: "Who would own AI at the firm?",
+          options: [
+            "Nobody",
+            "The owner, when there is time",
+            "A named person, with no time set aside",
+            "A named person with hours set aside every week"
+          ]
+        },
+        {
+          text: "How does the team use AI now?",
+          options: [
+            "Not at all",
+            "A few people, on their own",
+            "Several people for real work, each in their own way",
+            "A team shares the same prompts or skills on a regular workflow"
+          ]
+        },
+        {
+          text: "What AI training has the team had?",
+          options: [
+            "None",
+            "People have watched videos on their own",
+            "One session for the whole firm",
+            "Training by role, on our own work"
+          ]
+        }
+      ]
+    },
+    {
+      id: "governance",
+      name: "Governance",
+      about: "AI policy, client data rules and what clients are told.",
+      tip: "A one-page policy answers most data worries.",
+      showTemplateLink: true,
+      questions: [
+        {
+          text: "Do you have a written AI policy?",
+          options: [
+            "No",
+            "Unwritten rules",
+            "Written",
+            "Written, signed by everyone and reviewed in the last six months"
+          ]
+        },
+        {
+          text: "Do your security rules say which client data may go into AI tools?",
+          options: [
+            "No rules",
+            "Unwritten",
+            "Written",
+            "Written, and AI tools are listed in our information security plan"
+          ]
+        },
+        {
+          text: "Do clients know you use AI?",
+          options: [
+            "We haven’t considered it",
+            "We would say so if asked",
+            "We mention it informally",
+            "It is in our engagement letters"
+          ]
+        }
+      ]
+    }
+  ];
+
+  // The result bands. They are a first guess: change min and max here to re-cut them.
+  const BANDS = [
+    {
+      min: 0,
+      max: 12,
+      name: "Set the foundations",
+      message: "Fix the lowest-scoring area first. Anthropic’s free AI Fluency for Small Business course is a good place to start."
+    },
+    {
+      min: 13,
+      max: 24,
+      name: "Ready for a first workflow",
+      message: "The firm has enough in place to get one workflow working and measured."
+    },
+    {
+      min: 25,
+      max: 36,
+      name: "Ready to roll out",
+      message: "The firm is past experimenting. The gap is consistency across the team."
+    }
+  ];
+
+  // The optional questions. They are not scored. The answers are only shown
+  // back on the results screen and in the copied summary.
+  const FIRM_QUESTIONS = [
+    {
+      id: "size",
+      text: "How many people work at the firm?",
+      options: ["1–4", "5–9", "10–24", "25–50", "51 or more"],
+      columns: 5
+    },
+    {
+      id: "role",
+      text: "What is your role?",
+      options: ["Owner or partner", "Operations or firm administrator", "Staff"],
+      columns: 3
+    },
+    {
+      id: "sink",
+      text: "Which takes the most time each month?",
+      options: ["Reconciliations", "Chasing clients for documents", "Writing reports", "Coding bills", "Payroll prep", "Client email"],
+      columns: 3
+    },
+    {
+      id: "hours",
+      text: "Roughly how many hours a month does that take?"
+    }
+  ];
+
+  /* ========================================================================
+     Setup
+     ======================================================================== */
+
+  const DOC_NAME = "AI readiness scorecard";
+
+  // One flat list of the scored questions, numbered from 1.
+  const QUESTIONS = [];
+  AREAS.forEach(function (area, areaIndex) {
+    area.questions.forEach(function (question) {
+      QUESTIONS.push({
+        number: QUESTIONS.length + 1,
+        area: areaIndex,
+        text: question.text,
+        options: question.options
+      });
+    });
+  });
+
+  const AREA_MAX = AREAS.map(function (area) {
+    return area.questions.reduce(function (sum, question) {
+      return sum + question.options.length - 1;
+    }, 0);
+  });
+  const TOTAL_MAX = AREA_MAX.reduce(function (sum, value) { return sum + value; }, 0);
+
+  // Steps: 0 is the intro, then one step per area, then the firm questions, then the results.
+  const STEP_INTRO = 0;
+  const STEP_FIRM = AREAS.length + 1;
+  const STEP_RESULTS = AREAS.length + 2;
+
+  const HOURS_PATTERN = /^\d{1,5}$/;
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        const value = attrs[key];
+        if (value === null || value === undefined || value === false) return;
+        if (key === "text") node.textContent = value;
+        else if (key === "class") node.className = value;
+        else node.setAttribute(key, value === true ? "" : String(value));
+      });
+    }
+    for (let i = 2; i < arguments.length; i += 1) {
+      const child = arguments[i];
+      if (Array.isArray(child)) child.forEach(function (c) { if (c !== null && c !== undefined) node.append(c); });
+      else if (child !== null && child !== undefined) node.append(child);
+    }
+    return node;
+  }
+
+  function freshState() {
+    const firm = {};
+    FIRM_QUESTIONS.forEach(function (question) {
+      firm[question.id] = question.options ? null : "";
+    });
+    return {
+      step: STEP_INTRO,
+      answers: QUESTIONS.map(function () { return null; }),
+      firm: firm
+    };
+  }
+
+  let state = freshState();
+
+  /* ========================================================================
+     Scoring
+     ======================================================================== */
+
+  // Works out the area scores, the total, the band and the area to start with.
+  // On a tie, the area to start with is the first tied area in scorecard order.
+  function score(answers) {
+    const areas = AREAS.map(function () { return 0; });
+    QUESTIONS.forEach(function (question, index) {
+      areas[question.area] += answers[index] === null ? 0 : answers[index];
+    });
+    const total = areas.reduce(function (sum, value) { return sum + value; }, 0);
+    const band = BANDS.find(function (b) { return total >= b.min && total <= b.max; }) || BANDS[BANDS.length - 1];
+    const low = Math.min.apply(null, areas);
+    const tied = [];
+    areas.forEach(function (value, index) { if (value === low) tied.push(index); });
+    return { areas: areas, total: total, band: band, lowest: tied[0], tied: tied };
+  }
+
+  function joinNames(names) {
+    if (names.length < 2) return names.join("");
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  // One honest sentence on why this area is shown.
+  function lowestNote(result) {
+    const first = AREAS[result.lowest].name;
+    const points = result.areas[result.lowest] + " out of " + AREA_MAX[result.lowest];
+    const names = result.tied.map(function (index) { return AREAS[index].name; });
+    const everyArea = names.length === AREAS.length;
+    if (everyArea && result.areas[result.lowest] === AREA_MAX[result.lowest]) {
+      return "Every area scored " + points + ". The note for " + first + ", the first area, is shown.";
+    }
+    if (names.length === 1) {
+      return first + " is your lowest-scoring area, at " + points + ".";
+    }
+    if (everyArea) {
+      return "Every area scored " + points + ". " + first + " comes first in the scorecard, so its note is shown.";
+    }
+    return joinNames(names) + " tied for your lowest score, at " + points + ". " + first + " comes first in the scorecard, so its note is shown.";
+  }
+
+  function firmAnswer(question) {
+    const value = state.firm[question.id];
+    if (question.options) return value === null ? "" : question.options[value];
+    return HOURS_PATTERN.test(value) ? String(Number(value)) : "";
+  }
+
+  function today() {
+    const language = /^en\b/i.test(navigator.language || "") ? navigator.language : "en-US";
+    try {
+      return new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(new Date());
+    } catch (error) {
+      return new Date().toDateString();
+    }
+  }
+
+  // A real web address, as opposed to a placeholder such as #book.
+  function realLink(id) {
+    const href = $(id).getAttribute("href") || "";
+    return /^https?:\/\//i.test(href) ? href : "";
+  }
+
+  /* ========================================================================
+     Building the page
+     ======================================================================== */
+
+  const stepItems = [];
+
+  function buildCovers() {
+    AREAS.forEach(function (area, index) {
+      $("covers").append(el("li", null,
+        el("span", { class: "covers-num", text: String(index + 1) }),
+        el("span", { class: "covers-name", text: area.name }),
+        el("span", { class: "covers-about", text: area.about })
+      ));
+    });
+  }
+
+  function buildStepList() {
+    const names = AREAS.map(function (area) { return area.name; }).concat("Your firm");
+    names.forEach(function (name, index) {
+      const status = el("span", { class: "step-status" });
+      const fill = el("span", { class: "step-bar-fill" });
+      const item = el("li", { class: "step-item" },
+        el("span", { class: "step-text" },
+          el("span", { class: "step-num", text: String(index + 1) }),
+          " ",
+          el("span", { class: "step-name", text: name }),
+          " ",
+          status
+        ),
+        el("span", { class: "step-bar", "aria-hidden": "true" }, fill)
+      );
+      $("step-list").append(item);
+      stepItems.push({ item: item, status: status, fill: fill });
+    });
+  }
+
+  function buildOptions(name, options, columns) {
+    const box = el("div", { class: columns ? "opts opts-cols" : "opts" },
+      options.map(function (label, index) {
+        const id = name + "-" + index;
+        return el("div", { class: "opt" },
+          el("input", { type: "radio", name: name, id: id, value: String(index) }),
+          el("label", { for: id, text: label })
+        );
+      })
+    );
+    if (columns) box.style.setProperty("--cols", String(columns));
+    return box;
+  }
+
+  function buildQuestion(question) {
+    const name = "q" + question.number;
+    return el("div", { class: "q", id: name + "-group" },
+      el("fieldset", null,
+        el("legend", null,
+          el("span", { class: "q-num", text: question.number + "." }),
+          " ",
+          el("span", { text: question.text })
+        ),
+        el("p", { class: "q-error", id: name + "-error", hidden: true, text: "Choose one answer." }),
+        buildOptions(name, question.options)
+      )
+    );
+  }
+
+  function buildFirmQuestion(question) {
+    const name = "firm-" + question.id;
+    if (question.options) {
+      return el("div", { class: "q", id: name + "-group" },
+        el("fieldset", null,
+          el("legend", null,
+            el("span", { text: question.text }),
+            " ",
+            el("span", { class: "optional", text: "Optional" })
+          ),
+          buildOptions(name, question.options, question.columns),
+          el("button", {
+            type: "button",
+            class: "link-btn clear",
+            id: name + "-clear",
+            "data-clear": question.id,
+            "aria-label": "Clear answer: " + question.text,
+            hidden: true,
+            text: "Clear answer"
+          })
+        )
+      );
+    }
+    return el("div", { class: "q", id: name + "-group" },
+      el("label", { class: "q-label", for: name },
+        el("span", { text: question.text }),
+        " ",
+        el("span", { class: "optional", text: "Optional" })
+      ),
+      el("p", { class: "q-hint", id: name + "-hint", text: "A whole number, such as 20." }),
+      el("p", { class: "q-error", id: name + "-error", hidden: true, text: "Enter a whole number, such as 20, or leave this blank." }),
+      el("div", { class: "input-row" },
+        el("input", {
+          type: "text",
+          class: "text-input",
+          id: name,
+          name: name,
+          inputmode: "numeric",
+          autocomplete: "off",
+          maxlength: "5",
+          "aria-describedby": name + "-hint"
+        }),
+        el("span", { class: "input-suffix", text: "hours a month" })
+      )
+    );
+  }
+
+  function buildSteps() {
+    AREAS.forEach(function (area, areaIndex) {
+      const step = areaIndex + 1;
+      const section = el("section", { class: "step", id: "step-" + step, "aria-labelledby": "step-" + step + "-title", hidden: true },
+        el("h1", { id: "step-" + step + "-title", tabindex: "-1", text: area.name }),
+        el("p", { class: "step-about", text: area.about })
+      );
+      QUESTIONS.forEach(function (question) {
+        if (question.area === areaIndex) section.append(buildQuestion(question));
+      });
+      $("steps").append(section);
+    });
+
+    const firm = el("section", { class: "step", id: "step-" + STEP_FIRM, "aria-labelledby": "step-" + STEP_FIRM + "-title", hidden: true },
+      el("h1", { id: "step-" + STEP_FIRM + "-title", tabindex: "-1", text: "About your firm" }),
+      el("p", { class: "step-about", text: "These questions are optional and are not scored. Your answers appear with your results." })
+    );
+    FIRM_QUESTIONS.forEach(function (question) { firm.append(buildFirmQuestion(question)); });
+    $("steps").append(firm);
+  }
+
+  /* ========================================================================
+     Progress and navigation
+     ======================================================================== */
+
+  function answeredInArea(areaIndex) {
+    let count = 0;
+    QUESTIONS.forEach(function (question, index) {
+      if (question.area === areaIndex && state.answers[index] !== null) count += 1;
+    });
+    return count;
+  }
+
+  function firmAnswered() {
+    return FIRM_QUESTIONS.filter(function (question) { return firmAnswer(question) !== ""; }).length;
+  }
+
+  function updateProgress() {
+    const answered = state.answers.filter(function (value) { return value !== null; }).length;
+    $("progress-step").textContent = "Step " + state.step + " of " + STEP_FIRM;
+    $("progress-count").textContent = answered + " of " + QUESTIONS.length + " answered";
+
+    stepItems.forEach(function (entry, index) {
+      const step = index + 1;
+      let done;
+      let outOf;
+      if (step <= AREAS.length) {
+        outOf = AREAS[index].questions.length;
+        done = answeredInArea(index);
+        entry.status.textContent = done + " of " + outOf;
+      } else {
+        outOf = FIRM_QUESTIONS.length;
+        done = firmAnswered();
+        entry.status.textContent = "Optional";
+      }
+      entry.fill.style.width = (outOf ? (done / outOf) * 100 : 0) + "%";
+      entry.item.classList.toggle("is-current", step === state.step);
+      if (step === state.step) entry.item.setAttribute("aria-current", "step");
+      else entry.item.removeAttribute("aria-current");
+    });
+  }
+
+  function updateNavButtons() {
+    const next = $("btn-next");
+    if (state.step < AREAS.length) next.textContent = "Next: " + AREAS[state.step].name;
+    else if (state.step === AREAS.length) next.textContent = "Next: About your firm";
+    else next.textContent = "See my results";
+  }
+
+  function show(step, moveFocus) {
+    state.step = step;
+    const inQuiz = step >= 1 && step <= STEP_FIRM;
+
+    $("view-intro").hidden = step !== STEP_INTRO;
+    $("view-quiz").hidden = !inQuiz;
+    $("view-results").hidden = step !== STEP_RESULTS;
+
+    for (let s = 1; s <= STEP_FIRM; s += 1) $("step-" + s).hidden = s !== step;
+
+    clearErrors();
+    if (inQuiz) {
+      updateProgress();
+      updateNavButtons();
+    }
+    if (step === STEP_RESULTS) renderResults();
+    persist();
+
+    if (moveFocus) {
+      let target = $("intro-title");
+      if (inQuiz) target = $("step-" + step + "-title");
+      if (step === STEP_RESULTS) target = $("result-top");
+      window.scrollTo(0, 0);
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  /* ========================================================================
+     Errors
+     ======================================================================== */
+
+  function clearGroupError(groupId) {
+    const group = $(groupId + "-group");
+    if (!group || !group.classList.contains("has-error")) return;
+    group.classList.remove("has-error");
+    $(groupId + "-error").hidden = true;
+    const field = group.querySelector("fieldset") || $(groupId);
+    const described = (field.getAttribute("aria-describedby") || "")
+      .split(" ")
+      .filter(function (id) { return id && id !== groupId + "-error"; })
+      .join(" ");
+    if (described) field.setAttribute("aria-describedby", described);
+    else field.removeAttribute("aria-describedby");
+    field.removeAttribute("aria-invalid");
+
+    const entry = $("error-list").querySelector('[data-group="' + groupId + '"]');
+    if (entry) entry.remove();
+    if (!$("error-list").children.length) $("error-summary").hidden = true;
+    else setErrorTitle($("error-list").children.length);
+  }
+
+  function clearErrors() {
+    Array.prototype.slice.call(document.querySelectorAll(".q.has-error")).forEach(function (group) {
+      clearGroupError(group.id.replace(/-group$/, ""));
+    });
+    $("error-list").textContent = "";
+    $("error-summary").hidden = true;
+  }
+
+  function setErrorTitle(count) {
+    $("error-title").textContent = count === 1
+      ? "1 question still needs an answer"
+      : count + " questions still need an answer";
+  }
+
+  // items: [{ groupId, focusId, label }]
+  function showErrors(items, title) {
+    $("error-list").textContent = "";
+    items.forEach(function (item) {
+      const group = $(item.groupId + "-group");
+      group.classList.add("has-error");
+      $(item.groupId + "-error").hidden = false;
+      const field = group.querySelector("fieldset") || $(item.groupId);
+      const described = (field.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+      if (described.indexOf(item.groupId + "-error") === -1) described.push(item.groupId + "-error");
+      field.setAttribute("aria-describedby", described.join(" "));
+      if (field.tagName === "INPUT") field.setAttribute("aria-invalid", "true");
+
+      $("error-list").append(el("li", { "data-group": item.groupId },
+        el("button", { type: "button", class: "link-btn", "data-focus": item.focusId, text: item.label })
+      ));
+    });
+    if (title) $("error-title").textContent = title;
+    else setErrorTitle(items.length);
+    const box = $("error-summary");
+    box.hidden = false;
+    box.focus();
+    box.scrollIntoView({ block: "start" });
+  }
+
+  function missingOnStep(step) {
+    const items = [];
+    QUESTIONS.forEach(function (question, index) {
+      if (question.area === step - 1 && state.answers[index] === null) {
+        items.push({
+          groupId: "q" + question.number,
+          focusId: "q" + question.number + "-0",
+          label: question.number + ". " + question.text
+        });
+      }
+    });
+    return items;
+  }
+
+  /* ========================================================================
+     Results
+     ======================================================================== */
+
+  function renderResults() {
+    const result = score(state.answers);
+    const startArea = AREAS[result.lowest];
+    // No flag when every area has full marks: there is nothing to start on.
+    const flagged = result.areas[result.lowest] < AREA_MAX[result.lowest] ? result.lowest : -1;
+
+    $("score-total").textContent = String(result.total);
+    $("score-max").textContent = String(TOTAL_MAX);
+    $("result-date").textContent = "";
+    $("result-date").append("Completed ", el("span", { class: "nowrap", text: today() }));
+    $("band-name").textContent = result.band.name;
+    $("band-message").textContent = result.band.message;
+    $("band-range").textContent = "Scores of " + result.band.min + " to " + result.band.max + " fall in this band.";
+
+    const list = $("area-list");
+    list.textContent = "";
+    AREAS.forEach(function (area, index) {
+      const fill = el("span", { class: "meter-fill" });
+      fill.style.width = (AREA_MAX[index] ? (result.areas[index] / AREA_MAX[index]) * 100 : 0) + "%";
+      fill.style.animationDelay = (index * 80) + "ms";
+      list.append(el("li", { class: "sched-row" },
+        el("span", { class: "sched-label" },
+          el("span", { class: "sched-name", text: area.name }),
+          index === flagged ? el("span", { class: "flag", text: "Start here" }) : null
+        ),
+        el("span", { class: "meter", "aria-hidden": "true" }, fill),
+        el("span", { class: "sched-pts" },
+          el("b", { id: "area-score-" + area.id, text: String(result.areas[index]) }),
+          el("span", { class: "of", text: "of " + AREA_MAX[index] })
+        )
+      ));
+    });
+    list.append(el("li", { class: "sched-row sched-total" },
+      el("span", { class: "sched-name", text: "Total" }),
+      el("span", { class: "sched-pts" },
+        el("b", { id: "schedule-total", text: String(result.total) }),
+        el("span", { class: "of", text: "of " + TOTAL_MAX })
+      )
+    ));
+
+    $("tip-area").textContent = startArea.name;
+    $("tip-note").textContent = lowestNote(result);
+    $("tip-text").textContent = startArea.tip;
+    $("template-link").hidden = !(startArea.showTemplateLink && realLink("template-link"));
+
+    const echo = $("firm-echo");
+    echo.textContent = "";
+    FIRM_QUESTIONS.forEach(function (question) {
+      const answer = firmAnswer(question);
+      echo.append(el("div", { class: "echo-row" },
+        el("dt", { text: question.text }),
+        el("dd", { class: answer ? null : "is-empty", text: answer || "Not answered" })
+      ));
+    });
+
+    const answers = $("answer-list");
+    answers.textContent = "";
+    QUESTIONS.forEach(function (question, index) {
+      const value = state.answers[index];
+      answers.append(el("li", null,
+        el("span", { class: "ans-num", text: question.number + "." }),
+        el("span", null,
+          el("span", { class: "ans-q", text: question.text }),
+          el("span", { text: question.options[value] })
+        ),
+        el("span", { class: "ans-pts", text: value + " of " + (question.options.length - 1) })
+      ));
+    });
+
+    setStatus("");
+    $("copy-fallback").hidden = true;
+  }
+
+  // The plain-text summary that the Copy summary button puts on the clipboard.
+  function buildSummary() {
+    const result = score(state.answers);
+    const startArea = AREAS[result.lowest];
+    const lines = [DOC_NAME, FIRM_NAME, "Completed " + today(), ""];
+
+    lines.push("Score: " + result.total + " out of " + TOTAL_MAX);
+    lines.push("Result: " + result.band.name);
+    lines.push(result.band.message);
+    lines.push("");
+
+    lines.push("Score by area");
+    AREAS.forEach(function (area, index) {
+      lines.push(area.name + ": " + result.areas[index] + " out of " + AREA_MAX[index]);
+    });
+    lines.push("");
+
+    lines.push("Where to start: " + startArea.name);
+    lines.push(lowestNote(result));
+    lines.push(startArea.tip);
+    if (startArea.showTemplateLink && realLink("template-link")) {
+      lines.push("Free template: " + realLink("template-link"));
+    }
+    lines.push("");
+
+    lines.push("About your firm");
+    FIRM_QUESTIONS.forEach(function (question) {
+      lines.push(question.text + " " + (firmAnswer(question) || "Not answered"));
+    });
+    lines.push("");
+
+    lines.push("Your answers");
+    QUESTIONS.forEach(function (question, index) {
+      const value = state.answers[index];
+      lines.push(question.number + ". " + question.text + " " + question.options[value] + " (" + value + " of " + (question.options.length - 1) + ")");
+    });
+
+    if (realLink("book-link")) {
+      lines.push("");
+      lines.push("Book a 15-minute review: " + realLink("book-link"));
+    }
+    return lines.join("\n");
+  }
+
+  function setStatus(message) {
+    $("action-status").textContent = message;
+  }
+
+  function copyWithSelection(text) {
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.setAttribute("readonly", "");
+    box.style.position = "fixed";
+    box.style.top = "0";
+    box.style.left = "0";
+    box.style.opacity = "0";
+    document.body.append(box);
+    box.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    box.remove();
+    return copied;
+  }
+
+  function copySummary() {
+    const text = buildSummary();
+    const done = function () {
+      $("copy-fallback").hidden = true;
+      setStatus("Summary copied. Paste it into an email or a note.");
+    };
+    const blocked = function () {
+      if (copyWithSelection(text)) {
+        $("btn-copy").focus();
+        done();
+        return;
+      }
+      setStatus("");
+      $("summary-text").value = text;
+      $("copy-fallback").hidden = false;
+      $("summary-text").focus();
+      $("summary-text").select();
+      $("summary-text").scrollTop = 0;
+    };
+    // Where the browser can say in advance that the clipboard is off limits
+    // for this frame, skip straight to the older way of copying.
+    const policy = document.featurePolicy;
+    const allowed = !policy || !policy.allowsFeature || policy.allowsFeature("clipboard-write");
+    if (allowed && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(done, blocked);
+      } catch (error) {
+        blocked();
+      }
+    } else {
+      blocked();
+    }
+  }
+
+  /* ========================================================================
+     Keeping answers through a live update
+     ========================================================================
+     Opened from a file or on your own site, this section does nothing: the
+     answers live only in the page and are gone when it closes. Inside the
+     Claude artifact viewer, a republish reloads the page for anyone who has it
+     open. There the viewer hands the answers back to the reloaded page, so a
+     person who is halfway through does not lose them. */
+
+  const hot = window.claude && window.claude.hot;
+  let canPersist = false;
+
+  function persist() {
+    if (!canPersist || !hot || !hot.snapshot) return;
+    try {
+      hot.snapshot(function () { return state; });
+    } catch (error) {
+      /* Nothing to do: the page works without it. */
+    }
+  }
+
+  function syncInputs() {
+    QUESTIONS.forEach(function (question, index) {
+      question.options.forEach(function (option, optionIndex) {
+        $("q" + question.number + "-" + optionIndex).checked = state.answers[index] === optionIndex;
+      });
+    });
+    FIRM_QUESTIONS.forEach(function (question) {
+      const name = "firm-" + question.id;
+      if (question.options) {
+        question.options.forEach(function (option, optionIndex) {
+          $(name + "-" + optionIndex).checked = state.firm[question.id] === optionIndex;
+        });
+        $(name + "-clear").hidden = state.firm[question.id] === null;
+      } else {
+        $(name).value = state.firm[question.id];
+      }
+    });
+  }
+
+  function untouched() {
+    return state.step === STEP_INTRO
+      && state.answers.every(function (value) { return value === null; })
+      && firmAnswered() === 0;
+  }
+
+  function restore(saved) {
+    if (!saved || typeof saved !== "object") return;
+    const next = freshState();
+
+    if (Array.isArray(saved.answers)) {
+      QUESTIONS.forEach(function (question, index) {
+        const value = saved.answers[index];
+        if (Number.isInteger(value) && value >= 0 && value < question.options.length) next.answers[index] = value;
+      });
+    }
+    if (saved.firm && typeof saved.firm === "object") {
+      FIRM_QUESTIONS.forEach(function (question) {
+        const value = saved.firm[question.id];
+        if (question.options) {
+          if (Number.isInteger(value) && value >= 0 && value < question.options.length) next.firm[question.id] = value;
+        } else if (typeof value === "string" && value.length <= 5) {
+          next.firm[question.id] = value;
+        }
+      });
+    }
+
+    let step = Number.isInteger(saved.step) ? Math.min(Math.max(saved.step, STEP_INTRO), STEP_RESULTS) : STEP_INTRO;
+    // Never land beyond a question that still needs an answer.
+    const firstGap = next.answers.indexOf(null);
+    if (firstGap !== -1) step = Math.min(step, QUESTIONS[firstGap].area + 1);
+    if (step === STEP_RESULTS) {
+      FIRM_QUESTIONS.forEach(function (question) {
+        if (!question.options && !HOURS_PATTERN.test(next.firm[question.id])) next.firm[question.id] = "";
+      });
+    }
+
+    state = next;
+    syncInputs();
+    show(step, false);
+  }
+
+  /* ========================================================================
+     Events
+     ======================================================================== */
+
+  function onAnswer(event) {
+    const input = event.target;
+    if (input.type !== "radio") return;
+    const scored = /^q(\d+)$/.exec(input.name);
+    if (scored) {
+      state.answers[Number(scored[1]) - 1] = Number(input.value);
+      clearGroupError(input.name);
+    } else if (input.name.indexOf("firm-") === 0) {
+      const id = input.name.slice(5);
+      state.firm[id] = Number(input.value);
+      $(input.name + "-clear").hidden = false;
+    }
+    updateProgress();
+    persist();
+  }
+
+  function onType(event) {
+    const input = event.target;
+    if (input.type !== "text" || input.name.indexOf("firm-") !== 0) return;
+    state.firm[input.name.slice(5)] = input.value.trim();
+    clearGroupError(input.name);
+    updateProgress();
+    persist();
+  }
+
+  function onQuizClick(event) {
+    const focusButton = event.target.closest("[data-focus]");
+    if (focusButton) {
+      const target = $(focusButton.getAttribute("data-focus"));
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ block: "center" });
+      }
+      return;
+    }
+    const clearButton = event.target.closest("[data-clear]");
+    if (clearButton) {
+      const id = clearButton.getAttribute("data-clear");
+      const name = "firm-" + id;
+      state.firm[id] = null;
+      Array.prototype.slice.call(document.getElementsByName(name)).forEach(function (radio) { radio.checked = false; });
+      clearButton.hidden = true;
+      $(name + "-0").focus();
+      updateProgress();
+      persist();
+    }
+  }
+
+  function onNext() {
+    if (state.step >= 1 && state.step <= AREAS.length) {
+      const missing = missingOnStep(state.step);
+      if (missing.length) {
+        showErrors(missing);
+        return;
+      }
+      show(state.step + 1, true);
+      return;
+    }
+    if (state.step === STEP_FIRM) {
+      const invalid = FIRM_QUESTIONS.filter(function (question) {
+        return !question.options && state.firm[question.id] !== "" && !HOURS_PATTERN.test(state.firm[question.id]);
+      });
+      if (invalid.length) {
+        showErrors(invalid.map(function (question) {
+          return { groupId: "firm-" + question.id, focusId: "firm-" + question.id, label: question.text };
+        }), "Check your answer to one question");
+        return;
+      }
+      show(STEP_RESULTS, true);
+    }
+  }
+
+  // Enter in an answer or in the hours field moves on, as it would in a form.
+  function onEnter(event) {
+    if (event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+    event.preventDefault();
+    onNext();
+  }
+
+  function restart() {
+    state = freshState();
+    syncInputs();
+    $("answers-box").open = false;
+    show(STEP_INTRO, true);
+  }
+
+  function start() {
+    Array.prototype.slice.call(document.querySelectorAll("[data-firm-name]")).forEach(function (node) {
+      node.textContent = FIRM_NAME;
+    });
+
+    buildCovers();
+    buildStepList();
+    buildSteps();
+
+    $("btn-start").addEventListener("click", function () { show(1, true); });
+    $("btn-back").addEventListener("click", function () { show(state.step - 1, true); });
+    $("btn-next").addEventListener("click", onNext);
+    $("view-quiz").addEventListener("keydown", onEnter);
+    $("view-quiz").addEventListener("change", onAnswer);
+    $("view-quiz").addEventListener("input", onType);
+    $("view-quiz").addEventListener("click", onQuizClick);
+    $("btn-copy").addEventListener("click", copySummary);
+    $("btn-edit").addEventListener("click", function () { show(1, true); });
+    $("btn-restart").addEventListener("click", restart);
+
+    // Scripts cannot open the print dialog inside an embedded frame such as
+    // the Claude artifact viewer, so the Print button is offered only when
+    // this page is the whole window.
+    let framed = true;
+    try {
+      framed = window.self !== window.top;
+    } catch (error) {
+      framed = true;
+    }
+    if (framed || typeof window.print !== "function") {
+      $("btn-print").remove();
+    } else {
+      $("btn-print").hidden = false;
+      $("btn-print").addEventListener("click", function () { window.print(); });
+    }
+
+    // A printed copy always includes the full list of answers.
+    let wasOpen = null;
+    window.addEventListener("beforeprint", function () {
+      if (wasOpen === null) wasOpen = $("answers-box").open;
+      $("answers-box").open = true;
+    });
+    window.addEventListener("afterprint", function () {
+      if (wasOpen !== null) $("answers-box").open = wasOpen;
+      wasOpen = null;
+    });
+
+    // Until the booking link is a real address, the button stays hidden.
+    // Once it is, it also prints with the results.
+    if (realLink("book-link")) $("book-link").closest(".cta").classList.remove("no-print");
+    else $("book-link").closest(".cta").hidden = true;
+
+    // When this page is the whole window, real links open in a new tab so the
+    // results stay open. Inside a frame the viewer decides how links open.
+    if (!framed) {
+      ["book-link", "template-link"].forEach(function (id) {
+        if (realLink(id)) {
+          $(id).target = "_blank";
+          $(id).rel = "noopener";
+        }
+      });
+    }
+
+    show(STEP_INTRO, false);
+  }
+
+  // Build the page straight away, then put back any answers the viewer hands over.
+  function handBack(saved) {
+    if (untouched()) restore(saved);
+    canPersist = true;
+    persist();
+  }
+
+  start();
+  if (hot && hot.ready) hot.ready(handBack);
+  else handBack(hot && hot.data);
+})();
+</script>
+</body>
+</html>

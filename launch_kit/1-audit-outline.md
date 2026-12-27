@@ -1,6 +1,6 @@
 # Audit plus first workflow: delivery outline
 
-The audit is the offer that separates you from Anthropic's free onboarding. In two to three weeks a firm gets its recurring work reviewed and measured, one workflow in daily use, a one-page AI policy and a written roadmap. The launch price is $2,500, rising to $3,500 after five deliveries.
+The audit is the offer that separates you from Anthropic's free onboarding. In three weeks a firm gets its recurring work reviewed and measured, one workflow built around its own procedure and run by its team on live work, a one-page AI policy and a written roadmap. A follow-up measurement comes about 30 days later. The launch price is $2,500, rising to $3,500 after five deliveries.
 
 Budget 20 to 25 hours of your own time per audit. At $2,500 that works out to $100 to $125 an hour. This is a planning figure, not a benchmark, so track your real hours on the first three audits.
 
@@ -15,20 +15,31 @@ Sell it to a firm that meets all of these:
 
 Narrow the scope first, or do not sell it, when:
 
-- The work depends on protected health information. Team plans cannot be made HIPAA-ready; that takes Enterprise, which has a 20-seat minimum.
+- The work depends on protected health information. Team plans cannot be made HIPAA-ready; that takes Enterprise, which has a 20-seat minimum (see `product-facts.md`).
 - The firm wants tax-return information in scope before its written information security plan covers AI tools.
 - The firm wants an agent to send payments or client emails without a person approving each one.
 - Nobody with authority will attend the kickoff and the readout.
 
 ## Before kickoff
 
-- [ ] Statement of work and AI rider signed; first payment received
-- [ ] Claude Team workspace bought by the firm in its own name. The minimum is two seats, at a list price of $20 per standard seat a month billed annually or $25 billed monthly (December 26, 2026).
-- [ ] A named seat for you inside the firm's workspace, paid for by the firm. Never run client work through your own subscription, and never share a login.
+- [ ] Services agreement and statement of work signed; first payment received
+- [ ] Claude Team workspace bought by the firm in its own name. The minimum is two seats, at a list price of $20 per standard seat a month billed annually or $25 billed monthly (read on December 27, 2026; see `product-facts.md`).
+- [ ] Agreement on how you will work in the firm's workspace (see "Working in the firm's workspace" below). Never run client work through your own subscription, and never share a login.
 - [ ] One person named as the firm's AI lead
 - [ ] List of systems in use: ledger, payroll, practice management, document storage, email
-- [ ] A copy of the firm's written information security plan, if it prepares tax returns
+- [ ] If the firm prepares tax returns, whether its written information security plan covers AI tools. Ask to see the relevant section if they are willing to share it.
 - [ ] Agreement on which client files may be used for testing: redacted records, or one client who has consented
+
+## Working in the firm's workspace
+
+Anthropic's help pages, read on December 27, 2026, set two rules that shape how you work. Each Team seat belongs to one named individual, and nobody else may use it. An invitation must go to an address on one of the organization's allowed email domains. An Owner can add domains to that list. Neither the help pages nor the Commercial Terms mention outside consultants, so ask Anthropic (see `sales/three-inquiries.md`).
+
+There are two ways to work, and the first needs no answer from Anthropic:
+
+1. **The firm's AI lead operates, and you guide.** You write and test the skill on sample or de-identified records outside the firm's workspace. The firm approves that use in the statement of work. The AI lead then loads it and runs it on real records while sharing their screen. This is slower, and it leaves the AI lead able to run everything without you.
+2. **You hold your own seat in the firm's workspace.** The Owner invites you as a named individual, either at an address on the firm's domain or after adding your business email domain to the allowed list. The firm pays for the seat and removes it at handover.
+
+Start with the first. Move to the second only if the firm prefers it and Anthropic has confirmed it is permitted.
 
 ## Week 1: discover and measure
 
@@ -43,7 +54,7 @@ Narrow the scope first, or do not sell it, when:
 5. Which report or email do you write again every month with small changes?
 6. When did a mistake last reach a client, and how was it caught?
 7. Which AI tools do you use now, on which account, and for what?
-8. If you got four hours back each week, what would you do with them?
+8. Which recurring task would you most like off your plate, and why?
 
 **Process inventory.** Fill in one row for each recurring process.
 
@@ -69,7 +80,7 @@ A job with no baseline produces no case study. Do not skip this step, even when 
 
 | Criterion | What a 5 looks like |
 |---|---|
-| Impact | Many hours a month saved, or days cut from a deadline |
+| Impact | Takes many hours a month today, or holds up a deadline |
 | Feasibility | Data reachable through an available connector; steps already written down |
 | Low risk | Read-only, low-sensitivity data, with errors caught in review |
 | Time to value | Can be live within a week |
@@ -94,13 +105,13 @@ A job with no baseline produces no case study. Do not skip this step, even when 
 | Shared inbox triage | Mail sorted into needs-reply, drafted and for-information | Each reply | `inbox-manager` |
 | Engagement letters and proposals | Drafts from the firm's own templates | The final document | `proposal-builder` |
 
-The first four are the safest starting points. Outside marketing, reporting was the most common use case at Anthropic's small-business workshops. The best-documented result in this industry, by Anthropic's own account, is a 20-person bookkeeping firm that cut a two-hour monthly report to about ten seconds. Leave payroll for later, because it carries the most personal data.
+The first four are the safest starting points. Outside marketing, reporting was the most common use case at Anthropic's small-business workshops. The best-documented result in this industry, by Anthropic's own account, is a 20-person bookkeeping firm that cut a two-hour monthly report to about ten seconds. The same firm built redaction of personal data and a register of its workflows before rolling out to staff. Leave payroll for later, because it carries the most personal data.
 
 **Build.** Write the firm's own procedure into a custom skill. Test it on three to five past instances where the correct result is known, and write down each way it failed. Then draft the reviewer's checklist: what the person approving must look at every time.
 
 **Draft the policy.** Fill in [`3-ai-acceptable-use-policy-template.md`](3-ai-acceptable-use-policy-template.md) with the owner.
 
-## Week 3: put it in use and hand over
+## Week 3: put it to work and hand over
 
 - **Train (60 to 90 minutes).** Run the workflow with the team on live work. Walk through the reviewer's checklist and the policy.
 - **Supervise the first live cycle** and measure the same four numbers again. One cycle is not a trend, so say that and book a second measurement at 30 days.
@@ -111,9 +122,9 @@ The first four are the safest starting points. Outside marketing, reporting was 
 ## What the firm receives
 
 - [ ] Process inventory with baseline measurements
-- [ ] One workflow in daily use, with its skill files and reviewer's checklist
-- [ ] One-page AI acceptable-use policy, signed by the team
-- [ ] Training session and its recording
+- [ ] One workflow built around the firm's procedure, tested on past work and run by the team on live work, with its skill files and reviewer's checklist
+- [ ] One-page AI acceptable-use policy, ready for the firm's adviser to review and the team to sign
+- [ ] Training session, and its recording if the firm wants one
 - [ ] Before-and-after measurements for the first workflow
 - [ ] Roadmap with a fixed-price rollout proposal
 - [ ] Handover file
@@ -128,9 +139,9 @@ The first four are the safest starting points. Outside marketing, reporting was 
 
 ## Rules to hold yourself to
 
-- **Measure first.** Nate Herk's advice for audits applies: "Do not take the order and immediately start building."
+- **Measure first.** Nate Herk's advice for audits, as quoted in the research notes, applies: "Do not take the order and immediately start building."
 - **The client owns everything.** The workspace, any API keys and everything built belong to the firm.
 - **No unapproved write access.** No agent gets write access to money, client communications or client records without a human approval step and a tested way to restore.
-- **Schedule only reports.** Anthropic advises against scheduled tasks that touch sensitive files, send messages, make purchases or take actions that are hard to undo.
+- **Schedule only reports.** Anthropic advises against scheduled tasks that touch sensitive files, send messages, make purchases or take actions that are hard to undo (see `product-facts.md`).
 - **Use what the plan measures.** Where the firm's plan includes usage analytics, report weekly active users and skill use from there. Otherwise keep a simple weekly tally with the AI lead.
 - **Ask for the case study in writing** at the readout, and publish numbers only with the firm's approval.

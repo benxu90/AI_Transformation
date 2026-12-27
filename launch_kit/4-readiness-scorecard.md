@@ -2,7 +2,7 @@
 
 Twelve questions that take about five minutes. The scorecard does two jobs: it tells a firm owner where the firm stands, and it tells you who is ready for which offer.
 
-Use it first as your question list in the first 20 owner conversations. Once the wording has survived those, publish it as an email-gated quiz and make it the call to action on case-study and teardown videos. In vendor data, about 40% of people who start a quiz become leads; measure your own rate.
+In month one, offer it at the end of each owner conversation. The page in `scorecard/` is ready to share. Publish it more widely once the wording has held up with a few owners, and make it the call to action on case-study and teardown videos. It asks for no email address. If you start an email list later, you can add a sign-up after the result.
 
 ## Scored questions
 
@@ -114,9 +114,9 @@ These qualify the lead and open the conversation.
 
 | Score | Result | What to tell them | Your next step |
 |---|---|---|---|
-| 0–12 | Set the foundations | Fix the lowest-scoring area first. Anthropic's free AI Fluency for Small Business course is a good place to start. | Add them to the email list and offer a working session ($200) |
-| 13–24 | Ready for a first workflow | The firm has enough in place to get one workflow working and measured. | Offer the audit ($2,500) |
-| 25–36 | Ready to roll out | The firm is past experimenting. The gap is consistency across the team. | Offer the audit as the first step of a rollout, or a team workshop |
+| 0–12 | Set the foundations | Fix the lowest-scoring area first. Anthropic's free AI Fluency for Small Business course is a good place to start. | Send the free policy template. Ask whether they would like to hear from you again. |
+| 13–24 | Ready for a first workflow | The firm has enough in place to get one workflow working and measured. | If they ask what you offer, describe the working session ($200). Offer the audit ($2,500) after a session that goes well. |
+| 25–36 | Ready to roll out | The firm is past experimenting. The gap is consistency across the team. | If they ask what you offer, describe the working session and the audit. A team workshop may also fit. |
 
 Give each firm one sentence on its lowest-scoring area:
 

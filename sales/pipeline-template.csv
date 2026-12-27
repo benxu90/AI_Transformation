@@ -1,0 +1,2 @@
+name,firm,role,firm_size,ledger,how_i_know_them,channel,first_contact,last_contact,status,conversation_date,scorecard_score,top_pain_in_their_words,hours_per_month,asked_what_i_offer,next_step,next_step_date,introduced_by,notes
+EXAMPLE (delete this row),Example Bookkeeping Co,Owner,18,QuickBooks Online,Former colleague,Email,2027-01-04,2027-01-08,conversation held,2027-01-08,17,"We chase the same three clients for statements every month",25,yes,Send working session details,2027-01-11,,Uses personal AI accounts and has no written policy

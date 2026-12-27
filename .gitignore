@@ -1,0 +1,12 @@
+# Real contact lists, conversation notes and client material must never be committed.
+# Keep them in a private spreadsheet or folder outside this repository.
+sales/pipeline.csv
+sales/pipeline*.xlsx
+private/
+notes-private/
+*.private.*
+
+# Local clutter
+.DS_Store
+__pycache__/
+*.pyc

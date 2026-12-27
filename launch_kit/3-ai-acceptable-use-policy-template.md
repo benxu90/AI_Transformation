@@ -8,7 +8,7 @@
 
 **Version** [1.0] · **Effective** [date] · **AI lead** [name] · **Next review** [date, three months out]
 
-**Why this exists.** Clients trust us with their financial records. AI helps us do the work faster, and this page says how we use it without putting that trust at risk.
+**Why this exists.** Clients trust us with their financial records. We use AI to help prepare some of our work, and this page says how we do that without putting that trust at risk.
 
 **1. Use the firm's workspace.** Do firm and client work only in [Firm name]'s Claude Team workspace, signed in to your own seat. Do not use personal or free AI accounts for client work, and do not share a login. Other approved AI tools: [list, or "none"].
 
@@ -38,12 +38,14 @@
 
 ## Notes for rolling it out
 
+These notes are for you, not for the firm. The version to give away is the Word document and the PDF in `content/free-files/`, which contain the policy only. Sources for the statements about Anthropic are in `product-facts.md`.
+
 - **One meeting is enough.** Read it through with the whole team, take questions and collect signatures. One practitioner source in the research considers a one-page policy sufficient for firms of 5 to 200 people.
-- **Why a firm needs one.** In one industry tracker, 63% of AI-using accounting firms and small businesses had no formal AI policy.
+- **Why a firm needs one.** The research has one figure on this, from a search excerpt: in one industry tracker, 63% of AI-using accounting firms and small businesses had no formal AI policy. Do not quote it until you have read the source.
 - **Tax preparers.** The Safeguards Rule requires a written information security plan, and a trade-press analysis from December 2026 says any AI tool that sees client data belongs in it. The same analysis says the IRS has not stated whether entering return information into an AI tool is a disclosure under Section 7216. Until the firm's adviser settles that, keep return information off limits, as the template does.
 - **CPA firms.** Check the AICPA's confidentiality rules on passing client information to third-party service providers, and any state board rules. This point comes from general knowledge, not from the research notes, so confirm it with the firm's adviser.
 - **Health data.** Team plans cannot be made HIPAA-ready. A firm that handles protected health information for medical clients must keep it out entirely or move to an Enterprise plan.
 - **Rule 3 follows Anthropic's usage policy.** For high-risk recommendations in areas that include finance, credit and employment, it requires review by a qualified person and telling the affected person that AI was used.
 - **Rule 8 is required.** Anthropic's Service Specific Terms require a business customer to tell its users that the workspace is administered and that Anthropic's policies apply.
-- **Make the workspace settings match the page.** On December 26, 2026, Cowork was on by default for Team plans and started in Auto mode, and owners chose which plugins members see under Organization settings. Set these to fit rules 4 and 5, and confirm the current defaults before the meeting.
+- **Make the workspace settings match the page.** On December 26, 2026, Cowork was on by default for Team plans, new conversations usually started in Auto mode, and Cowork had no separate setting for plugin access. Set the organization's connector, plugin and skill settings to fit rules 4 and 5, and confirm the current defaults before the meeting.
 - **Review every quarter.** The tools change weekly. Put the next review date in the calendar on the day the policy is signed.

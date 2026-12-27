@@ -1,0 +1,76 @@
+date,ref,description,amount
+2026-11-01,CARD-001,Point of sale software subscription,-69.00
+2026-11-02,DEP-001,Card sales settlement,3303.16
+2026-11-02,DEP-002,Cash sales deposit,824.00
+2026-11-02,EFT-001,Rent - November - Stonecrop Property Management,-3400.00
+2026-11-02,CHK-2041,Community newsletter advertisement,-150.00
+2026-11-03,DEP-003,Card sales settlement,1283.83
+2026-11-03,EFT-002,Millrace Flour Co - weekly flour order,-1281.65
+2026-11-03,CARD-002,Nailkeg Hardware - shelf brackets,-55.37
+2026-11-04,DEP-004,Card sales settlement,1339.49
+2026-11-04,DEP-005,Customer payment - wholesale invoice 3104,574.44
+2026-11-04,EFT-003,Dapplecow Dairy - weekly order,-446.99
+2026-11-05,DEP-006,Card sales settlement,1337.23
+2026-11-05,CHK-2042,Greenhusk Produce - fruit and eggs,-343.78
+2026-11-05,EFT-004,Business insurance premium,-318.50
+2026-11-06,DEP-007,Card sales settlement,1580.90
+2026-11-06,PAY-001,Payroll - net pay,-6344.66
+2026-11-06,CHK-2043,Brightwick Packaging - boxes and bags,-362.49
+2026-11-06,EFT-005,Sudsbury Linen Service - weekly,-86.00
+2026-11-07,CARD-003,Cleaning supplies,-49.40
+2026-11-09,DEP-008,Card sales settlement,3507.06
+2026-11-09,EFT-006,Kettlecroft Coffee - beans,-685.79
+2026-11-09,CHK-2044,Ironkettle Appliance Repair - mixer repair,-285.00
+2026-11-09,DEP-009,Cash sales deposit,840.00
+2026-11-10,DEP-010,Card sales settlement,1542.42
+2026-11-10,DEP-011,Customer payment - wholesale invoice 3107,1116.86
+2026-11-10,EFT-007,Millrace Flour Co - weekly flour order,-1191.21
+2026-11-10,EFT-008,Dapplecow Dairy - weekly order,-386.75
+2026-11-10,EFT-009,Electricity and gas - Hollowbrook Power and Gas,-667.66
+2026-11-10,CARD-004,Farmers market stall fee,-40.00
+2026-11-12,DEP-012,Card sales settlement,2409.88
+2026-11-12,EFT-010,Dapplecow Dairy - weekly order,-386.75
+2026-11-12,CHK-2045,Greenhusk Produce - fruit and eggs,-314.51
+2026-11-12,EFT-011,Maplewick Bookkeeping - monthly fee,-520.00
+2026-11-13,DEP-013,Card sales settlement,1182.60
+2026-11-13,CHK-2046,Water and sewer,-137.71
+2026-11-13,EFT-012,Sudsbury Linen Service - weekly,-86.00
+2026-11-14,CARD-005,Nailkeg Hardware - light bulbs,-26.75
+2026-11-16,DEP-014,Card sales settlement,3206.60
+2026-11-16,DEP-015,Cash sales deposit,1034.00
+2026-11-16,EFT-013,Internet and phone,-89.99
+2026-11-16,TRF-001,Transfer to savings,-2000.00
+2026-11-16,EFT-014,Equipment loan payment,-412.75
+2026-11-17,DEP-016,Card sales settlement,1945.91
+2026-11-17,EFT-015,Millrace Flour Co - weekly flour order,-927.60
+2026-11-17,CARD-006,Delivery van fuel,-53.46
+2026-11-18,DEP-017,Card sales settlement,1926.63
+2026-11-18,DEP-018,Customer payment - wholesale invoice 3109,729.08
+2026-11-18,EFT-016,Dapplecow Dairy - weekly order,-491.45
+2026-11-18,EFT-017,Waste collection,-112.00
+2026-11-19,DEP-019,Card sales settlement,1567.94
+2026-11-19,CHK-2047,Greenhusk Produce - fruit and eggs,-340.66
+2026-11-19,CARD-007,Printer paper and till rolls,-25.58
+2026-11-20,DEP-020,Card sales settlement,1343.42
+2026-11-20,PAY-002,Payroll - net pay,-6510.31
+2026-11-20,CHK-2048,Brightwick Packaging - boxes and bags,-297.74
+2026-11-20,EFT-018,Sudsbury Linen Service - weekly,-86.00
+2026-11-21,EFT-019,Ovenbird Equipment Leasing - oven lease,-475.00
+2026-11-22,CARD-008,Delivery van fuel,-57.40
+2026-11-23,DEP-021,Card sales settlement,3803.90
+2026-11-23,DEP-022,Cash sales deposit,1066.00
+2026-11-23,EFT-020,Kettlecroft Coffee - beans,-687.68
+2026-11-24,DEP-023,Card sales settlement,1853.54
+2026-11-24,DEP-024,Customer payment - wholesale invoice 3115,961.78
+2026-11-24,EFT-021,Millrace Flour Co - weekly flour order,-1304.72
+2026-11-25,DEP-025,Card sales settlement,1447.04
+2026-11-25,EFT-022,Dapplecow Dairy - weekly order,-401.86
+2026-11-25,CHK-2049,Greenhusk Produce - fruit and eggs,-328.38
+2026-11-25,CARD-009,Holiday window display,-65.00
+2026-11-27,DEP-026,Card sales settlement,2314.93
+2026-11-27,EFT-023,Sudsbury Linen Service - weekly,-86.00
+2026-11-27,CHK-2050,Ironkettle Appliance Repair - oven service,-612.40
+2026-11-28,CARD-010,Cleaning supplies,-35.48
+2026-11-30,DEP-027,Card sales settlement,3972.82
+2026-11-30,DEP-028,Cash sales deposit,749.00
+2026-11-30,TRF-002,Transfer to savings,-1500.00
