@@ -21,7 +21,7 @@ Edit this block for each firm. The steps below refer to these settings by name.
 | Period | the month before the As-of date |
 | Hours week | the latest week_start in the timesheet file |
 | Escalation point | 3 reminders sent. At or above this, email has not worked and the Owner phones the client. |
-| Length | one page: about 350 words and three small tables |
+| Length | one page: about 350 words and the two tables in the output format |
 | Tone | plain and factual. Hours are reported by task type and client, never by person. |
 
 ## Inputs
@@ -70,7 +70,7 @@ Then one sentence naming the two largest task types, and one sentence giving the
 
 **4. Three things to act on.** Numbered 1 to 3. Each gives the client, the due date and days to due, the steps done, the action, and who does it.
 
-**Data questions.** Only if step 4 found any.
+**Data questions.** Only if step 4 found any. If it found none, say in Sources that the blocked steps and the open requests agree.
 
 **Sources.** Each file name, its row count, and what was read from it.
 

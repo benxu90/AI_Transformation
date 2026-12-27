@@ -95,5 +95,5 @@ End with "Check before sending" (items that may already be in, or "none"), **Sou
 - Prepare and stage only. Never send, post, pay, file or delete anything. Never schedule a send or mark a request as chased. A person sends each email.
 - One email per client, covering all of that client's open items. Never one email per document.
 - Flag uncertainty instead of guessing. Use only what is in the files. Do not invent a deadline, a fee, a penalty or a reason the client is late. Put anything unclear under "Check before sending".
-- Never include tax-return information, Social Security numbers, full account or card numbers, payroll records with personal identifiers, health information, or passwords and access keys. Refer to a document by its name and month only.
+- Never include tax-return information, Social Security numbers, full account or card numbers, payroll records with personal identifiers, health information, or passwords and access keys. Refer to a document in the words of the request, and add no identifying detail to it.
 - Say which file each figure came from.

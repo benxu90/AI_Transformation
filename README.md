@@ -88,7 +88,7 @@ If you change a source file, ask Claude to run `python3 tools/make_word_copies.p
 **Tested here.**
 
 - The scorecard page: scores, result bands and the area to start with, for a set of test answers, in one browser (Chromium).
-- The practice lab: the sample data is rebuilt identically on each run, and a separate check found every planted exception. The results are in [`practice_lab/README.md`](practice_lab/README.md).
+- The practice lab: the sample data is rebuilt identically on each run, a separate check found every planted exception, and a second Claude agent that had not seen the answer key matched it on all four exercises, in one run each. The results and their limits are in [`practice_lab/README.md`](practice_lab/README.md).
 - The policy template: the Word document and the PDF are one page each and match the source text.
 - The Word copies: each one-page document fits on one page when opened in LibreOffice.
 

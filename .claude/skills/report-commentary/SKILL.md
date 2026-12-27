@@ -57,6 +57,8 @@ Stop if a column is missing or a category is not one of the three. If no balance
 
 **[Client]: [month] report commentary. DRAFT for review.**
 
+Take the client's name from the request. If none was given, use the client id from the file name and say so in the reviewer notes.
+
 *Part 1: client-facing text.* The summary paragraph, then the line paragraphs. Last line: "Figures are from [file name]. A line is discussed when it moved by at least $500 and at least 10% against [prior month] or against budget."
 
 *Part 2: reviewer notes, not for the client.*

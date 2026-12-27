@@ -182,7 +182,7 @@ Do not edit the CSV files or the answer key by hand. To change the data, change 
 
 ## Test run, December 27, 2026
 
-These checks were run by Claude, the AI model that built the lab, in the session that created the files.
+These checks were run by Claude, the AI model that built the lab, on the day the files were created.
 
 **Generator.** Run twice. All nine CSV files and the answer key came out identical both times, compared by SHA-256 checksum. Its built-in checks passed, including that the planted exceptions explain the whole gap between each ledger and bank statement, and that every blocked step agrees with the open document requests.
 
@@ -206,7 +206,32 @@ The result was the same when the three pass 3 tests were applied in a different 
 
 Judgment: a bookkeeper could work from each output as a first draft. Every figure traces to a file, every action is a proposal, and each output ends with the list of what a person must check. None is ready to go out as it stands, and that is by design. The reconciliation is a work list, and its "No bank counterpart" item still has to be investigated. The commentary is unfinished until the bookkeeper answers its three questions. The Firm reminder is blunt about the reports being late, and the partner should read it before it goes.
 
-**Instructions fixed because of these runs.**
+**Blind run.** A separate Claude agent then ran all four exercises once. It had not seen the answer key, this file or the generator. It followed each `SKILL.md` as written, used short scripts for the matching and the arithmetic, and reported what it produced. The results were then compared with the answer key.
+
+| Skill | Run on | Result against the answer key |
+|---|---|---|
+| `month-end-exceptions` | C01 | 7 of 7 planted exceptions found, none extra, same types. 46 pairs matched in pass 1 and 24 in pass 2. Proof ties at -1546.15. Close status matches. |
+| `client-document-chase` | All 14 open requests | 3 drafts. Tones, signers, item counts, ask-by date, call day and lateness wording match. |
+| `report-commentary` | `pl-C03-2026-11.csv` | All six totals match. The same 4 lines are discussed, the same 1 line is listed as not material, and the same 3 questions go to the bookkeeper. |
+| `weekly-firm-report` | All four input files | Status counts, blocked detail, the hours table and the three actions match. |
+
+What this does and does not show. It shows that an agent with no knowledge of the answers reaches them from the instructions alone. It was one run per exercise, by the same AI model that wrote the skills, and it did not cover C02. It read the skill files directly. It did not load them by name in Claude Code or through an upload in the Claude app.
+
+The blind run also reported instructions it found unclear. These were tightened afterwards, each in the direction the run had already taken, and the exercises were not run again after the edits:
+
+- `month-end-exceptions`: a gap of exactly five days was not clearly inside or outside the date window. Read the other way, the two C01 checks that cleared in exactly five days stop matching, and the result no longer agrees with the answer key. The skill now says it is inside. It also says "pairs" where it said "rows", and names the reviewer when a close checklist is given.
+- `client-document-chase`: one rule said to refer to a document "by its name and month only", while two requests carry a day. The rule now says to use the words of the request.
+- `report-commentary`: the title needs the client's name, and the file does not hold it. The skill now says to take it from the request, or from the file name.
+- `weekly-firm-report`: the length setting said three tables and the format has two. A report with no data questions now says that the cross-check found none.
+
+Points it raised that are left for you to judge:
+
+- The reconciliation proof compares net movement only. It uses no opening or closing balances.
+- A duplicate is rated high confidence because the two descriptions match, even for a supplier who is paid every week.
+- For a client whose close is due the next day, the Firm reminder asks for documents after the due date, and the weekly report tells the partner to phone the same client. The reviewer decides which to do.
+- The commentary states the fall in gross margin and does not explain it.
+
+**Instructions fixed because of the first runs.**
 
 - `month-end-exceptions`: said only "sort by date", which is unclear when the ledger and bank dates differ. It now says which date to sort by, where to say that no outstanding list was given, and where to list rows that need a person.
 - `client-document-chase`: the Firm email said all items were first requested on the oldest date and merged the reminder counts, which was wrong for newer items. The opening was rewritten. Fixed wording was added for what each close step holds up, how dates are written, tied dates, an overdue close and a missing sender, and the summary table gained a last-reminder column so that the reviewer can see when the client was last contacted.
@@ -214,12 +239,13 @@ Judgment: a bookkeeper could work from each output as a first draft. Every figur
 - `weekly-firm-report`: the hours table had two possible orders. It now has one, and a fixed number format.
 - All four: the output now ends with the list from "What a person must check", so the reviewer sees it without opening the skill file. The off-limits rule was widened to match the list in the policy template.
 
-**Format checks.** All four skills pass Anthropic's skill validator and `claude plugin validate .claude/skills` (Claude Code 2.1.358). Each one packages with Anthropic's packaging script into a zip that holds the skill folder with `SKILL.md` inside. Each file is between 92 and 103 lines. The ZIP files in `skill-zips/` were written by `make_skill_zips.py`, which gave identical files on two runs.
+**Format checks.** All four skills pass Anthropic's skill validator and `claude plugin validate .claude/skills` (Claude Code 2.1.358). Each one packages with Anthropic's packaging script into a zip that holds the skill folder with `SKILL.md` inside. Each file is between 93 and 103 lines. The ZIP files in `skill-zips/` were written by `make_skill_zips.py`, which gave identical files on two runs.
 
 **Not tested.**
 
 - A new Claude Code session. The skills were created during the session that built the lab, and that session did not load them: asking for `month-end-exceptions` by name returned "Unknown skill". Whether the sentences above trigger the skills in a new session is the first thing to check when you open the lab.
-- A blind run. The hand runs were made by the same model that planted the exceptions. They show that the instructions can be followed and lead to the answer key. They do not show that a fresh session will follow them the same way every time. Your own repeated runs are the real test.
+- Repeated runs. Each exercise had one blind run. Results can differ from run to run, so your own repeated runs are the real test.
+- The exercises after the last wording edits, and a blind run on C02.
 - The Claude app upload route, and live connectors such as QuickBooks, Xero or email.
 - Parts of the skills that the sample data does not exercise: a bank payment missing from the ledger; a list of last month's outstanding items; a deposit in transit at month end; a duplicate where neither copy matched; batched deposits and split payments; a request whose step is already done; a close that is already overdue; a cause stated in the bookkeeper's notes; a balance sheet; data questions in the weekly report.
 - The time targets.

@@ -41,7 +41,7 @@ Compare amounts to the cent. Every row must end up either matched or in exactly 
 1. **Load and total.** For each file note the row count, the first and last date, and the net movement (the sum of the amount column).
 2. **Prior-month items.** If an outstanding list was given, pair each item with the bank row of the same amount and set both aside. If none was given, say so in the output.
 3. **Pass 1, exact.** Take the ledger rows in file order. Match each to the first unused bank row with the same amount and the same date.
-4. **Pass 2, date window.** Take the remaining ledger rows in file order. Match each to an unused bank row with the same amount and a date within the Date window, before or after. If several qualify, take the closest date, then the earliest.
+4. **Pass 2, date window.** Take the remaining ledger rows in file order. Match each to an unused bank row with the same amount and a date within the Date window, before or after. A gap of exactly the Date window is inside it: with 5 days, the 13th and the 18th match. If several qualify, take the closest date, then the earliest.
 5. **Pass 3, likely errors.** Test the rows still unmatched in this order:
    - a. Same amount, wrong date: an unmatched ledger row and an unmatched bank row with the same amount, dated further apart than the Date window.
    - b. Transposed digits: an unmatched ledger row and an unmatched bank row with the same sign, dated within the Date window, whose amounts are the same digits with two adjacent digits swapped (927.60 and 972.60). The difference is always divisible by 9.
@@ -60,7 +60,7 @@ Compare amounts to the cent. Every row must end up either matched or in exactly 
 
 **Reconciliation: [client], [month]**
 
-Three lines first: rows, date range and net movement for each file; how many rows matched in pass 1, how many in pass 2, and how many exceptions there are; whether a prior-month outstanding list was given.
+Three lines first: rows, date range and net movement for each file; how many pairs matched in pass 1, how many in pass 2, and how many exceptions there are; whether a prior-month outstanding list was given. If a close checklist was given, add a fourth line naming the Reviewer.
 
 | # | Type | Ledger entry | Bank line | Proposed action (needs approval) | Confidence |
 |---|---|---|---|---|---|
