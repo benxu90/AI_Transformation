@@ -22,7 +22,7 @@ Narrow the scope first, or do not sell it, when:
 
 ## Before kickoff
 
-- [ ] Services agreement and statement of work signed; first payment received
+- [ ] Services agreement and statement of work signed; first payment received, less the $200 if the firm paid for a working session
 - [ ] Claude Team workspace bought by the firm in its own name. The minimum is two seats, at a list price of $20 per standard seat a month billed annually or $25 billed monthly (read on December 27, 2026; see `product-facts.md`).
 - [ ] Agreement on how you will work in the firm's workspace (see "Working in the firm's workspace" below). Never run client work through your own subscription, and never share a login.
 - [ ] One person named as the firm's AI lead

@@ -33,7 +33,7 @@ Every weekday, before anything else, send five messages and update your pipeline
 | 9 | Run your first working session, with someone who knows you. | [`sales/working-session-runsheet.md`](sales/working-session-runsheet.md), [`sales/working-session-what-to-bring.md`](sales/working-session-what-to-bring.md), [`contracts/working-session-terms.md`](contracts/working-session-terms.md) |
 | 10 | Record the second video. Read your Friday numbers and your notes from every conversation so far. | [`content/video-02-outline.md`](content/video-02-outline.md), [`launch_kit/5-first-12-videos.md`](launch_kit/5-first-12-videos.md) |
 
-**If the attorney or the broker has not answered by day 9.** Whether to run the session anyway is your decision. The session terms set the data rules and limit your liability, and insurance covers what the terms do not. Without them you rely on goodwill. What keeps the stakes low is how the first sessions run: with people who know you, in the firm's own account or on sample data, and on records with client details removed. If you are unsure, ask the attorney for a quick view on the half-page terms alone.
+**If the attorney or the broker has not answered by day 9.** Whether to run the session anyway is your decision. The session terms set the data rules and limit your liability, and insurance covers what the terms do not. Without them you rely on goodwill. What keeps the stakes low is how the first sessions run: with people who know you, in the firm's own account or on sample data, and on records with client details removed. If you are unsure, ask the attorney for a quick view on the session terms alone.
 
 ## Where you should be after two weeks
 
@@ -102,7 +102,7 @@ If you change a source file, ask Claude to run `python3 tools/make_word_copies.p
 
 **Not verified.** Most market figures in the report and the research notes came from search-result excerpts and were not read at the source.
 
-**Not reviewed by a lawyer.** The contract drafts, the policy template, and the data and refund promises on the website.
+**Not reviewed by a lawyer.** The contract drafts, the policy template, and the data, refund and credit promises on the website.
 
 **Not checked.** The name candidates, against trademarks, registries or domains.
 

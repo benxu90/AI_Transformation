@@ -112,7 +112,7 @@ Consultant will measure the chosen process before and after the workflow goes li
 
 The fee is **$[2,500]**, fixed.
 
-- 50% is due on signing. Work starts when it is received.
+- 50% is due on signing. If Client has paid for a working session and that fee has not been refunded or already credited, $[200] comes off this payment. Work starts when the payment is received.
 - 50% is due at the readout and handover.
 
 Client pays its AI provider directly for its own subscriptions. `[ATTORNEY: check against section 2 of the services agreement]`

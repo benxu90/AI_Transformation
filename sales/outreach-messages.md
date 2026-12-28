@@ -121,7 +121,7 @@ Send this from day one to the people who know you best. Do not combine it with t
 >
 > **Your Claude account:** it works best in your firm's own account, with your person operating it. If you have no account yet, or cannot share examples, we build on sample data on my screen and you still get the files.
 >
-> **Price:** $200, paid at booking. If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200.
+> **Price:** $200, paid at booking. If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. The next step, if you want one, is a three-week audit of your recurring work for $2,500. If you go on to the audit, the $200 comes off its price.
 >
 > I'm an independent consultant and not affiliated with Anthropic.
 
@@ -135,7 +135,7 @@ Send this only if the session went well.
 >
 > When [person] did [task] by hand once, while talking me through it, it took [X] minutes. The workflow took [Y] minutes on each of two other examples, including review. That is one timing against two, so I wouldn't plan around it.
 >
-> If you want it measured properly and run by the team on live work, that is the audit. It takes three weeks: your recurring work reviewed and timed, one workflow built around your own procedure, a one-page AI policy and a written roadmap. It is $2,500, half at the start and half at the readout. I can send the one-page description if you'd like to see it.
+> If you want it measured properly and run by the team on live work, that is the audit. It takes three weeks: your recurring work reviewed and timed, one workflow built around your own procedure, a one-page AI policy and a written roadmap. It is $2,500, half at the start and half at the readout, and the $200 you paid for the session comes off the first half. I can send the one-page description if you'd like to see it.
 
 ## People who already serve these firms
 

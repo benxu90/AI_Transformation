@@ -6,7 +6,7 @@ These services put Claude to work on a firm's own processes, train the team to u
 
 | Service | What you get | How long | Price |
 |--------|------------------------|-----------|---------|
-| **Working session** | One workflow built live on your own work, with the files to keep and a recording if you want one | 90 minutes | $200 |
+| **Working session** | One workflow built live on your own work, with the files to keep and a recording if you want one | 90 minutes | $200, credited toward the audit |
 | **Audit plus first workflow** | Your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a one-page AI policy and a written roadmap | Three weeks, plus a follow-up measurement about 30 days later | $2,500 |
 | **Rollout** | Claude set up for 5 to 30 people: workspace and data rules, connections to your systems, 5 to 15 workflows built around your procedures, team training, usage reporting and a handover file | 4 to 6 weeks | $7,500 to $15,000, fixed and quoted after the audit |
 | **Care plan** | Monthly usage review, one new or revised workflow, onboarding for new staff, a briefing on product changes, a policy check and a quarterly roadmap | Monthly | $1,500 to $3,000 a month |
@@ -26,8 +26,8 @@ You buy your own Claude Team seats from Anthropic. The list price on [date you c
 
 ## Payment
 
-- **Working session:** paid at booking.
-- **Audit:** half at the start, half at the readout.
+- **Working session:** paid at booking. If you go on to the audit, the $200 comes off its price.
+- **Audit:** half at the start, less the $200 if you have paid for a working session, and half at the readout.
 - **Rollout:** 40% at the start, 40% at the midpoint, 20% at handover.
 - **Care plan:** billed monthly in advance; cancel with 30 days' notice.
 - **Workshops:** invoiced separately as employee training.
@@ -47,4 +47,5 @@ You buy your own Claude Team seats from Anthropic. The list price on [date you c
 - **Training invoices.** Keep workshops on a separate invoice. Some state workforce funds reimburse employee training but not consulting or software, so a clean training invoice lets a client apply. Do not promise reimbursement.
 - **Working sessions.** Build in the firm's own account, with the firm's person operating it. If the firm has no account or cannot share examples, share your own screen and build on the practice-lab sample data. Identifiable client data never goes into your own account. If the firm only has a personal plan, use sample or redacted data and have them switch off model training in settings first.
 - **The refund.** If you offer the working-session refund, use the sentence in `sales/working-session-runsheet.md` word for word.
+- **The $200 credit.** Take it off the first half of the audit fee. Each audit takes one credit, each session fee counts once, and a fee you refunded does not count. It has no end date. If you set one, write it into the sentence under Payment ("If you go on to the audit within 12 months, ..."). Then use the same words everywhere the credit appears, including the website, the session terms and the statement of work.
 - **What this sheet is testing.** Whether three owners will pay $2,500 for the audit. If forty conversations produce no sale, change the segment or the offer before you change the price.

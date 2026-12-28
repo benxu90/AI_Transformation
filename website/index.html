@@ -297,10 +297,13 @@ a:hover { color: var(--accent-strong); }
 .account dt { color: var(--ink-soft); }
 .account dd { text-align: right; }
 /* The figure keeps to one line. A long label wraps beside it, or above it if there is no room */
-.account .ruled-off { display: flex; flex-wrap: wrap; align-items: baseline; border-top-color: var(--ink); }
-.account .ruled-off + .ruled-off { border-top: 0; }
-.account .ruled-off dt { flex: 1 1 5rem; color: var(--ink); }
-.account .ruled-off dd { margin-left: auto; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.account .ruled-off, .account .account-less { display: flex; flex-wrap: wrap; align-items: baseline; }
+.account .ruled-off { border-top-color: var(--ink); }
+.account .ruled-off + * { border-top: 0; }
+.account .ruled-off dt, .account-less dt { flex: 1 1 5rem; }
+.account .ruled-off dt { color: var(--ink); }
+.account .ruled-off dd, .account-less dd { margin-left: auto; font-variant-numeric: tabular-nums; }
+.account .ruled-off dd { font-weight: 600; white-space: nowrap; }
 
 .step-no { font-size: 0.875rem; color: var(--ink-soft); }
 .step h2 { margin-top: 0.125rem; }
@@ -387,6 +390,7 @@ a:hover { color: var(--accent-strong); }
   .path-what, .path-length { grid-column: 1 / -1; margin-left: 1.5rem; }
   .path .path-length { grid-row: 2; font-weight: 600; }
   .path .path-fee { grid-area: 1 / 2; }
+  .path .ruled-off { width: fit-content; margin-left: auto; } /* as wide as the figure, not the note under it */
 }
 
 /* A phone with its text set very large: the fee goes on a line of its own */
@@ -829,7 +833,7 @@ a:hover { color: var(--accent-strong); }
               <p class="path-more"><b>If you stop here,</b> you keep the workflow file and a <span class="whole">one-page</span> summary.</p>
             </td>
             <td role="cell" class="path-length">90 minutes</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">$200</span></td>
+            <td role="cell" class="path-fee"><span class="ruled-off">$200</span> <small>credited toward the audit</small></td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
@@ -1113,7 +1117,7 @@ a:hover { color: var(--accent-strong); }
 
         <div class="close">
           <div><h3>If you stop here</h3><p>You keep the files, and there is nothing more to pay me.</p></div>
-          <div><h3>If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $2,500.</p></div>
+          <div><h3>If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $2,500. The $200 you paid comes off that.</p></div>
         </div>
       </div>
     </section>
@@ -1128,6 +1132,7 @@ a:hover { color: var(--accent-strong); }
           <div><dt>At the start</dt><dd>half</dd></div>
           <div><dt>At the readout</dt><dd>half</dd></div>
           <div class="ruled-off"><dt>Fixed fee</dt><dd>$2,500</dd></div>
+          <div class="account-less"><dt>After a working session</dt><dd>$200 off the first half</dd></div>
         </dl>
         <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
       </div>
@@ -1330,7 +1335,7 @@ a:hover { color: var(--accent-strong); }
           <div class="entry"><dt>At booking</dt><dd>You pay the $200 and agree by email to the session terms, which cover cancellation. I send a short note on what to bring and the starter workflow file.</dd></div>
           <div class="entry"><dt>On the day</dt><dd>We meet for 90 minutes, by video call.</dd></div>
           <div class="entry"><dt>Within two business days</dt><dd>You have the finished workflow file, the summary and any recording.</dd></div>
-          <div class="entry"><dt>After that</dt><dd>It is up to you. You can stop there.</dd></div>
+          <div class="entry"><dt>After that</dt><dd>It is up to you. You can stop there. If you go on to the <a href="#audit">audit</a>, the $200 comes off its price.</dd></div>
         </dl>
         <div class="actions">
           <strong data-book>Book a working session</strong>

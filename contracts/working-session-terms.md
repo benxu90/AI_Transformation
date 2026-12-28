@@ -18,15 +18,17 @@ These terms apply when you book a working session with [Your firm] ("I", "me"). 
 
 **7. Refund.** *[Optional]* If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200.
 
-**8. What is yours.** You own the workflow file and the summary produced for you in the session. They are built on my general methods and templates, which remain mine, and you keep a permanent right to use them inside your firm.
+**8. Credit toward the audit.** If your firm later signs a statement of work for my audit, the $200 you paid for this session comes off the audit's price. Each audit takes one credit, each session fee counts once, and a fee I have refunded does not count. `[ATTORNEY: whether to set an end date]`
 
-**9. Liability.** To the extent the law allows, my total liability arising from the session is limited to the fee you paid. `[ATTORNEY]`
+**9. What is yours.** You own the workflow file and the summary produced for you in the session. They are built on my general methods and templates, which remain mine, and you keep a permanent right to use them inside your firm.
 
-**10. Independence.** [Your firm] is independent and is not affiliated with or endorsed by Anthropic.
+**10. Liability.** To the extent the law allows, my total liability arising from the session is limited to the fee you paid. `[ATTORNEY]`
+
+**11. Independence.** [Your firm] is independent and is not affiliated with or endorsed by Anthropic.
 
 ---
 
 ## Notes for you (delete before sending)
 
 - Replace `[Your firm]` with your own name until you have a business name.
-- Remove section 7 if you are not offering the refund, and remove every `[ATTORNEY]` note once the review is done.
+- Remove section 7 if you are not offering the refund, or section 8 if you stop offering the credit. Then renumber the sections after it, and remove every `[ATTORNEY]` note once the review is done.

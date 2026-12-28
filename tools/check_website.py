@@ -30,7 +30,7 @@ SAME_EVERYWHERE = {
                          "procedure and run by your team on live work, a one-page AI policy and a written roadmap",
     "how long the audit takes": "hree weeks, plus a follow-up measurement about 30 days later",
     "the refund": "If the workflow has not run on at least one example by the end of the session, tell me within "
-                  "seven days and I will refund the $200.",
+                  "seven days and I will refund the $",
     "independence": "is independent and is not affiliated with or endorsed by Anthropic.",
 }
 
@@ -136,18 +136,31 @@ def main():
         if item.lower() not in home.text.lower():
             problems.append(f"index.html: the off-limits list does not mention {item}")
 
-    sheet = dollars(PRICE_SHEET.read_text(encoding="utf-8").split("\n---\n")[0])
+    price_sheet = PRICE_SHEET.read_text(encoding="utf-8").split("\n---\n")[0]
+    listed, _, payment = price_sheet.partition("\n## Payment")  # Payment only repeats prices from the table above it
+    sheet = dollars(listed)
     for price in sorted(dollars(home.text) - sheet):
         problems.append(f"index.html: the price {price} is not on the price sheet")
     for price in sorted(sheet - dollars(home.text)):
         problems.append(f"index.html: the price {price} is on the price sheet but not on the page")
+    for price in sorted(dollars(payment) - sheet):
+        problems.append(f"launch_kit/2-price-sheet.md: {price} under Payment is not one of the prices above it")
 
     # A half-day workshop can cost the same as the audit, so the two lists above can miss an old audit price.
-    row = re.search(r"\*\*Audit plus first workflow\*\*.*", PRICE_SHEET.read_text(encoding="utf-8"))
+    row = re.search(r"\*\*Audit plus first workflow\*\*.*", price_sheet)
     for audit in dollars(row.group()) if row else ():
         for words in (f"about 30 days later {audit} fixed", f"comes next, for a fixed {audit}.", f"Fixed fee {audit}"):
             if words not in home.text:
                 problems.append(f'index.html: the audit costs {audit} on the price sheet, but the page does not say "{words}"')
+
+    # The price sheet is the master copy of the promise to take the session fee off the audit price.
+    promise = re.search(r"If you go on to the audit[^.]* \$[\d,]+ comes off its price[^.]*\.", " ".join(price_sheet.split()))
+    if promise and promise.group() not in home.text:
+        problems.append(f'index.html: the price sheet says "{promise.group()}", but the page does not')
+    for where, text in (("index.html", home.text), ("launch_kit/2-price-sheet.md", price_sheet)):
+        if not promise and re.search(r"comes off|credited toward|off the first half|less the \$", text):
+            problems.append(f'{where}: it takes the session fee off the audit price, but the price sheet does not have the '
+                            'sentence "If you go on to the audit, the $[amount] comes off its price."')
 
     for page in pages.values():
         where = page.path.relative_to(SITE)

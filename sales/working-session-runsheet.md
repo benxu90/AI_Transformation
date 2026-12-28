@@ -119,6 +119,14 @@ Use one sentence everywhere, word for word:
 
 It is a suggestion. Keep it only if you will honor it.
 
+## The credit toward the audit
+
+Use one sentence here too, word for word:
+
+> If you go on to the audit, the $200 comes off its price.
+
+Take it off the first half of the audit fee. Each audit takes one credit, each session fee counts once, and a fee you refunded does not count.
+
 ## Notes
 
 - **Recording.** Record only if they agree, and ask again at the start. Some US states require everyone on a call to consent to recording. This is general knowledge, not from the research, so check the rule where you and the client are.

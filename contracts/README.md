@@ -13,7 +13,7 @@ Word copies for your attorney are in [`word/`](word/).
 
 ## How they fit together
 
-The services agreement holds the terms that do not change from project to project. Each project then gets a short statement of work. The working session has its own half-page of terms, so that a $200 purchase does not need a four-page contract.
+The services agreement holds the terms that do not change from project to project. Each project then gets a short statement of work. The working session has its own page of terms, so that a $200 purchase does not need a four-page contract.
 
 ## What the drafts are built to do
 
@@ -39,6 +39,7 @@ Most are marked `[ATTORNEY]` in the drafts. The first three have no clause yet a
 - Whether the liability cap holds in your state, and which exceptions to accept
 - How the warranty disclaimer must be worded and formatted to be effective
 - How acceptance in the statement of work fits with the warranty, and how a part refund is worked out when one fee covers several deliverables
+- Whether the $200 session credit needs an end date, and what happens to it if the audit ends early
 - What happens to fees and to part-finished work if a project ends early, and whether you may end a project in progress
 - Who owns material produced with AI, given that the law on it is unsettled
 - How long you may keep client data, and how fast you must report an incident

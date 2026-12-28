@@ -63,7 +63,7 @@ I don't know yet, and I would distrust anyone who told you before measuring. In 
 Yes, you can. It takes time, and one person who owns it. The policy template and the scorecard are yours either way.
 
 **"What does it cost?"**
-$200 for a working session and $2,500 for the audit. You buy Claude seats from Anthropic yourself. The list price was $20 to $25 a seat a month when I checked on [date you checked].
+$200 for a working session and $2,500 for the audit. If you go on to the audit, the $200 comes off its price. You buy Claude seats from Anthropic yourself. The list price was $20 to $25 a seat a month when I checked on [date you checked].
 
 **"Will this replace my staff?"**
 That is not what I set up. Everything I build prepares work for a person to approve. What you do with the time is your decision.

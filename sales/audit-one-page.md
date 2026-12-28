@@ -2,7 +2,7 @@
 
 - **For:** bookkeeping and accounting firms of 10 to 50 people
 - **Length:** three weeks, plus a follow-up measurement about 30 days later
-- **Price:** $2,500, fixed
+- **Price:** $2,500, fixed, less the $200 if you have paid for a working session
 
 ## What it is
 
@@ -47,7 +47,7 @@ About 30 days later I measure the workflow again at no charge, if you can supply
 
 ## Payment
 
-Half at the start and half at the readout.
+Half at the start and half at the readout. If you have paid for a working session, the $200 comes off the first half.
 
 *[Your firm] is independent and is not affiliated with or endorsed by Anthropic.*
 

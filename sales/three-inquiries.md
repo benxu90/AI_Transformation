@@ -16,7 +16,7 @@ Ask for a fixed fee and a date. Attach the Word copies from `contracts/word/` an
 >
 > I'm starting a one-person consulting practice in [state] that helps accounting firms adopt a third-party AI tool. I have drafts and would like a fixed-fee quote to review them:
 >
-> 1. Short terms for a $200, 90-minute paid session (half a page)
+> 1. Short terms for a $200, 90-minute paid session (one page)
 > 2. A one-page AI policy template that I plan to give away free
 > 3. A services agreement (about four pages)
 > 4. A statement of work for a three-week fixed-fee project
