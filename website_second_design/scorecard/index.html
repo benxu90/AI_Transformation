@@ -115,7 +115,7 @@
 /* ==========================================================================
    4. Questions
    ========================================================================== */
-#view-quiz h1 { font-size: var(--t5); line-height: 1.12; letter-spacing: -0.012em; }
+#view-quiz h1 { font-size: min(var(--t5), 13vw); line-height: 1.12; letter-spacing: -0.012em; }
 #view-quiz .row { padding-top: 3.5rem; }
 .step-about { margin-top: 0.75rem; color: var(--ink-soft); }
 
@@ -181,7 +181,7 @@ legend { padding: 0; }
   padding: 0.75rem 1rem 0.75rem 3.25rem;
   cursor: pointer;
 }
-@media (hover: hover) { .opt label:hover { background: var(--paper); } }
+@media (hover: hover) { .opt label:hover { background: var(--tint); } }
 .opt input:checked + label { background: var(--mark-soft); }
 .opt input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: -3px; }
 

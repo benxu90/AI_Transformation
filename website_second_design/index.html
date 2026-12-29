@@ -210,8 +210,9 @@
 .stage .path-num { font: 400 var(--t2)/1.75rem var(--font-body); }
 .stage .closed { font-size: var(--t4); line-height: 1.2; }
 
-/* A click anywhere on a step or a line opens its part of the page */
-.path tr { position: relative; }
+/* A click anywhere on the head of a step or a line opens its part of the page. The fees stay
+   outside that area, so that a reader can select and copy them. */
+.path th { position: relative; }
 .path-name a::after { content: ""; position: absolute; inset: 0; }
 .path .line { align-items: baseline; row-gap: 0.625rem; }
 
@@ -307,7 +308,8 @@
 /* Notes to the fees */
 .notes { display: grid; gap: 1.25rem var(--gap); padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: var(--t1); color: var(--ink-soft); }
 .notes h3 { margin-bottom: 0.125rem; font-size: var(--t1); color: var(--ink); }
-.notes > * { max-width: 34rem; }
+.notes > * { max-width: 46rem; }
+@media screen { .notes > * { max-width: 34rem; } }  /* paper takes the longer line, and saves a sheet */
 @media (min-width: 62rem) {
   .notes { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .notes > p { grid-column: 1 / span 4; }
@@ -337,7 +339,8 @@
 @media (hover: hover) { .checks label:hover input { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 45%, transparent); } }
 .verdict { padding-top: 1rem; border-top: 1px solid var(--ink); font-weight: 600; line-height: 1.42; }
 /* Room for the longest message, so that no box moves while a reader ticks them */
-@media (max-width: 26.99rem) { .spread .signoff dd { min-height: 2lh; } .spread .sheet-status { min-height: 4.4375rem; } }
+@media (max-width: 31.99rem) { .spread .signoff dd { min-height: 2lh; } }
+@media (max-width: 26.99rem) { .spread .sheet-status span { flex-basis: 100%; } }
 
 @media (min-width: 62rem) {
   /* The checks take the last four of the twelve columns */
@@ -352,7 +355,7 @@
   .spread .checks label:first-child { border-top: 0; }
   .spread .verdict { min-height: calc(4.26em + 2.3125rem + 1px); padding-block: 1.125rem 1.1875rem; background: var(--surface); }
   .spread:has(.checks :checked) .verdict { position: sticky; bottom: 0; }  /* after the first tick, the result stays in view */
-  .checks input { scroll-margin-bottom: 5rem; }
+  .checks input { scroll-margin-bottom: 12rem; }  /* a box reached with the Tab key stands clear of that result */
   .spread .signoff { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)) calc(var(--checks) - 1px); }
   .spread .signoff > div { padding-block: 1.125rem 1.25rem; }
   .spread .signoff > :last-child { padding-left: calc(var(--gap) / 2); }
@@ -601,7 +604,8 @@
    8. Folded parts. Their look is in site.css. On phones the script also folds
    each part marked data-fold, so a step fits on a few screens.
    ========================================================================== */
-.folds details > p { max-width: 35rem; }
+.folds details > p { max-width: 42rem; }
+@media screen { .folds details > p { max-width: 35rem; } }
 .folds details > p + p { margin-top: 0.75rem; }
 .folds details > :last-child { padding-bottom: 1.375rem; }
 

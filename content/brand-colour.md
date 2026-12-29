@@ -19,7 +19,7 @@ The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and
 - **Write on it in ink.** Near-black text on dark yellow is easy to read, with a contrast of nearly 9 to 1. White text on it is not.
 - **Never write in it on white.** The contrast is only 2 to 1, which is too faint. On charcoal it is about 8 to 1, so a word in dark yellow works there.
 - **In a document, one line is enough.** The Word copies and the policy template have one dark yellow line under the title.
-- **Use the exact code.** A little redder, and it looks like gold. A little greener, and it looks like olive. Brighter, and it looks like a warning sign beside black, or like somebody else's brand.
+- **Use the exact code, and keep it flat.** The line between dark yellow and gold is thin. In a public survey of colour names, the names closest to this shade are "gold", "burnt yellow" and "dark yellow". A shine, a gradient or a dark green beside it pushes it towards gold. A little redder, and it turns to ochre. A little greener, and it turns to mustard. Brighter, and it looks like a warning sign beside black, or like somebody else's brand.
 
 ## Where to set it
 
@@ -33,4 +33,4 @@ The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and
 
 The Stripe steps were read as search excerpts and the Cal.com steps on its help page, both on 29 December 2026.
 
-Sources: [Stripe, branding your account](https://docs.stripe.com/get-started/account/branding), [Cal.com, customisation](https://cal.com/help/quick-start/customization).
+Sources: [Stripe, branding your account](https://docs.stripe.com/get-started/account/branding), [Cal.com, customisation](https://cal.com/help/quick-start/customization), and the xkcd colour survey of 949 names, in the copy that comes with the matplotlib software (version 3.9.2).

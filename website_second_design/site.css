@@ -142,7 +142,8 @@ section[id] { scroll-margin-top: 0; }      /* a section brings its own white spa
 
 /* Running text stops near 70 characters */
 .lede { max-width: 42rem; font-size: var(--t3); line-height: 1.48; }
-.text { max-width: 35rem; }
+.text { max-width: 42rem; }
+@media screen { .text { max-width: 35rem; } }
 .fine { font-size: var(--t1); line-height: 1.5; color: var(--ink-soft); }
 .whole { display: inline-block; }  /* words that stay on one line, unless the line is too short for them */
 
