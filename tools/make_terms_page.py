@@ -34,10 +34,15 @@ SETTINGS = {
 
 def paragraphs(contract):
     """The terms themselves: no heading, no notes for the lawyer, nothing below the line."""
-    body = contract.split("\n---\n")[0]
+    body = re.split(r"\n---\s*\n+## Notes for you", contract)[0]
     body = re.sub(r"\s*`\[LAWYER[^`]*\]`", "", body)
     body = body.replace("*[Optional]* ", "")
     body = re.sub(r"\[(\d+)\]", r"\1", body)  # a number the lawyer may change
+    # The page can show a clause title in bold, and no other Markdown: a visitor would read the marks themselves.
+    rest = re.sub(r"(?m)\A# .*|^\*Draft.*|^\*\*\d+\. [^*]+\*\*", "", body)
+    other = re.search(r"(?m)(?:^\s*(?:[-+] |#+ |\d+\. |---)|.{0,30}(?:[*`]|\]\()).{0,40}", rest)
+    if other:
+        raise ValueError(f'the page cannot show bold words, lists, links, lines or headings inside a clause. Look at "{other.group().strip()}"')
     found = [" ".join(part.split()) for part in body.split("\n\n")]
     return [part for part in found if part and not part.startswith(("#", "*Draft"))]
 
@@ -55,10 +60,10 @@ def terms_html(contract):
     """One ruled row for the introduction and one for each clause."""
     rows = []
     for part in paragraphs(contract):
-        clause = re.match(r"\*\*(\d+)\. (.+?)\.\*\* (.+)", part)
+        clause = re.fullmatch(r"\*\*(\d+)\. ([^*]+?)\.?\*\*\.?(?: (.+))?", part)
         if clause:
             number, title, text = clause.groups()
-            rows.append((number, title, [text]))
+            rows.append((number, title, [text] if text else []))
         elif rows:
             rows[-1][2].append(part)
         else:

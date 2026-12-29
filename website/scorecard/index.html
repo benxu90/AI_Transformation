@@ -5,7 +5,7 @@
 <title>AI readiness scorecard</title>
 <meta name="claude:search" content="An AI readiness scorecard for Australian bookkeeping and accounting firms. A person answers twelve multiple-choice questions in four areas (foundations, process, people, governance) and gets a score out of 36, a result band, a bar for each area and one note on the area to start with. It is a calm, step-by-step form in charcoal, white and dark yellow, with the look of an advisory firm’s report. Also known as a self-assessment quiz, maturity assessment or readiness check.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
+<meta name="format-detection" content="telephone=no">  <!-- an iPhone may turn a long number into a phone link -->
 <meta name="description" content="Twelve questions, about five minutes. See where an Australian bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
 <meta property="og:title" content="AI readiness scorecard">
 <meta property="og:description" content="Twelve questions, about five minutes. See where an Australian bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
@@ -94,6 +94,7 @@
 }
 
 @media (min-width: 62rem) {
+  #view-quiz .row-side { align-self: stretch; }  /* as tall as the questions, so that the list can stay in view */
   .progress { position: sticky; top: 2rem; max-width: min(19rem, 100% - 2rem); }  /* the room on the right is for the question numbers */
   .progress-now { display: grid; gap: 0.125rem; margin-bottom: 1.25rem; }
 
@@ -131,6 +132,7 @@ legend { padding: 0; }
   position: relative;
   width: 100%;
   font: 500 var(--t3)/1.35 var(--font-display);
+  text-wrap: balance;
 }
 .q-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .optional { font: 400 var(--t1)/1.35 var(--font-body); color: var(--ink-soft); white-space: nowrap; }
@@ -180,6 +182,7 @@ legend { padding: 0; }
   display: block;
   min-height: 3rem;
   padding: 0.75rem 1rem 0.75rem 3.25rem;
+  text-wrap: pretty;
   cursor: pointer;
 }
 @media (hover: hover) { .opt label:hover { background: var(--tint); } }
@@ -352,6 +355,7 @@ legend { padding: 0; }
 }
 
 @media (forced-colors: active) {
+  #result-top .fine { position: relative; }
   .opt input { -webkit-appearance: auto; appearance: auto; }
   .opt input:checked:not(:focus-visible) + label { outline: 1px solid; outline-offset: -1px; }
   .meter { border: 1px solid CanvasText; }
@@ -361,7 +365,7 @@ legend { padding: 0; }
 
 @media print {
   /* The result fits on one page */
-  :root:root:root { --side: 13rem; font-size: 87.5%; }
+  :root:root:root { font-size: 87.5%; }
   .row-side { padding: 1rem 1rem 1rem 0; }
   .row-main, .row-side + .row-main { padding-block: 1rem; }
   #view-results .row.row { padding-block: 0; }
@@ -370,7 +374,7 @@ legend { padding: 0; }
   .hero-num { font-size: 3.25rem; }
 
   /* The questions print without the progress column, a step to a page */
-  #view-quiz .row-main { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+  #view-quiz .row-main { grid-column: 1 / -1; }
   .q { margin-top: 1.25rem; padding-top: 1.25rem; }
   .opt label { min-height: 2.5rem; padding-block: 0.5rem; }
   .opt input { top: 0.5rem; }
@@ -427,7 +431,7 @@ legend { padding: 0; }
             <p class="fine intro-privacy">Your answers stay on this page and are not sent to anyone. Closing or reloading the page clears them. You will not be asked for an email address.</p>
           </div>
           <dl class="account">
-            <div class="long"><dt>For</dt><dd>Australian bookkeeping and accounting firms</dd></div>
+            <div><dt>For</dt><dd>Australian bookkeeping and accounting firms</dd></div>
             <div><dt>Questions</dt><dd>12</dd></div>
             <div><dt>Time</dt><dd>About five minutes</dd></div>
             <div class="total"><dt>Score</dt><dd class="closed">Out of 36</dd></div>
@@ -455,7 +459,7 @@ legend { padding: 0; }
           </div>
         </div>
         <div class="row-main">
-          <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+          <div class="error-summary" id="error-summary" role="group" aria-labelledby="error-title" tabindex="-1" hidden>
             <p class="error-title" id="error-title"></p>
             <ul id="error-list" role="list"></ul>
           </div>
@@ -743,7 +747,7 @@ legend { padding: 0; }
       min: 25,
       max: 36,
       name: "Ready to roll out",
-      message: "The firm is past experimenting. The gap is consistency across the team. Roll out client by client, as each one agrees."
+      message: "The firm is past experimenting. Roll out client by client, as each one agrees."
     }
   ];
 
@@ -1596,9 +1600,10 @@ legend { padding: 0; }
     $("btn-restart").addEventListener("click", restart);
 
     // Scripts cannot open the print dialog inside an embedded frame such as
-    // the Claude artifact viewer, so the Print button is offered only when
-    // this page is the whole window.
-    if (FRAMED || typeof window.print !== "function") {
+    // the Claude artifact viewer, nor in the window that an app on a phone opens
+    // for a link, so the Print button is offered only in a browser of its own.
+    const inApp = /; wv\)|AppleWebKit(?!.*Safari\/)/.test(navigator.userAgent);
+    if (FRAMED || inApp || typeof window.print !== "function") {
       $("btn-print").remove();
     } else {
       $("btn-print").hidden = false;
@@ -1618,9 +1623,8 @@ legend { padding: 0; }
 
     // Until the review link is a web address, the button stays hidden. Once it is, it
     // also prints with the results. An address typed without https:// still works.
-    const review = isFilled(SITE.reviewCallUrl) ? SITE.reviewCallUrl.trim() : "";
-    if (/^https?:\/\//i.test(review)) $("book-link").setAttribute("href", review);
-    else if (/^[^\s@\/]+\.[^\s@\/]+(\/\S*)?$/.test(review)) $("book-link").setAttribute("href", "https://" + review);
+    const review = isFilled(SITE.reviewCallUrl) ? SITE.reviewCallUrl.trim().replace(/^https?:\/\//i, "") : "";
+    if (/^[^\s@\/]+\.[^\s@\/]+(\/\S*)?$/.test(review)) $("book-link").setAttribute("href", "https://" + review);
     if (realLink("book-link")) $("book-link").closest(".cta").classList.remove("no-print");
     else $("book-link").closest(".cta").hidden = true;
 
@@ -1639,6 +1643,7 @@ legend { padding: 0; }
       const gap = state.answers.indexOf(null);
       return gap === -1 ? STEP_RESULTS : QUESTIONS[gap].area + 1;
     };
+    if (!FRAMED) history.scrollRestoration = "manual";
     window.addEventListener("popstate", function (event) {
       const step = event.state ? event.state.step : STEP_INTRO;
       if (step > furthest()) history.back();

@@ -147,4 +147,4 @@ I record only if you ask for it and everyone on the call has said yes.
 - **GST.** Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the fee becomes $2,750 and the credit becomes $220.
 - **Section 6.** Choose the first option until Anthropic has confirmed in writing that you may hold a seat in a firm's workspace. The question is in `sales/three-inquiries.md`.
 - **The AI lead's ten hours.** This is my estimate, not a measurement: the kick-off, the settings check, an interview, building and testing together, the training, the first live run and the results call. Correct it after your first audit.
-- **Keep it in step.** This page must match `sales/audit-one-page.md` and the prices in `launch_kit/2-price-sheet.md`. If you change one, change the others.
+- **Keep it in step.** This page must match `sales/audit-one-page.md` and the prices in `launch_kit/2-price-sheet.md`. If you change one, change the others. `launch_kit/1-audit-outline.md` points to section 4 of this page, so change that too if the lawyer renumbers it.

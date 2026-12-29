@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <!-- A page on charcoal, with one line still to be signed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
 /* The colours, the fonts and the parts that all three pages share are in site.css.
@@ -37,7 +38,8 @@
 @media (min-width: 48rem) {
   .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 62rem) {
+/* "screen" here and below: Safari asks the window, not the sheet, how wide it is when it prints */
+@media screen and (min-width: 62rem) {
   .thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.75rem; }
 
   /* A part with its heading beside it */
@@ -66,6 +68,7 @@
 .masthead nav a { color: var(--ink-soft); text-decoration-color: transparent; }
 @media (hover: hover) { .masthead nav a:hover { color: var(--ink); text-decoration-color: var(--mark); } }
 .masthead-book { margin-left: auto; font-weight: 600; }
+.masthead-book a, .line + .stage { -webkit-tap-highlight-color: var(--tap-dark); }  /* they stand on yellow */
 @media (max-width: 61.99rem) {
   .masthead { padding-block: 0.625rem 0.25rem; }
   .masthead nav { order: 1; flex-basis: 100%; }
@@ -75,11 +78,11 @@
 @media (min-width: 62rem) {
   .masthead-book { align-self: center; }
   .masthead-book a { padding: 0.6875rem 1.125rem 0.5rem; border-radius: 2px; background: var(--mark); color: var(--on-mark); line-height: 1.25; text-decoration: none; }
-  .masthead-book a:hover { background: var(--ink); color: var(--paper); }
+  @media (hover: hover) { .masthead-book a:hover { background: var(--ink); color: var(--paper); } }
 }
 /* On a window tall enough, the masthead stays in view, and so does the button in it */
 @media screen and (min-width: 62rem) and (min-height: 40rem) {
-  html { scroll-padding-top: 4.4375rem; }
+  html { scroll-padding-top: 4.4375rem; }  /* one line of the masthead; the script takes its real height */
   header.cover { position: sticky; top: 0; z-index: 3; }
 }
 
@@ -158,9 +161,9 @@
 .sheet-status span { color: var(--ink-soft); }
 .sheet-head { margin-inline: var(--inset); padding-block: 1rem; border-bottom: 1px solid var(--rule); }
 /* To, From and Subject in one column, and what follows them in another */
-.sheet-head p:not(.note) { display: grid; grid-template-columns: 4.125rem minmax(0, 1fr); justify-items: start; }
+.sheet-head p:not(.note) { display: grid; grid-template-columns: minmax(4.125rem, max-content) minmax(0, 1fr); justify-items: start; }
 .sheet-head p + p:not(.note), .sheet-head p + .band { margin-top: 0.25rem; }
-.sheet-head p:not(.note) > span { color: var(--ink-soft); }
+.sheet-head p:not(.note) > span { padding-right: 0.375rem; color: var(--ink-soft); }
 @media (max-width: 17rem) {
   .sheet-head p:not(.note), .terms-strip > div { grid-template-columns: minmax(0, 1fr) !important; overflow-wrap: anywhere; }
 }
@@ -274,7 +277,7 @@
   .path .line > :not(th) { padding-left: var(--in); }
   .path .stage + .line { border-top-color: var(--ink); }
 
-  .path .stage { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .path .stage { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
   .path .stage > * { padding-inline: var(--in); }
   .line + .stage::after { content: ""; position: absolute; top: 0; left: 0; width: calc(var(--cols) * 100%); border-top: 1px solid var(--ink); }
   .stage:nth-child(odd)::before { content: ""; position: absolute; inset: 1px auto 0 0; border-left: 1px solid var(--rule); }
@@ -285,7 +288,7 @@
   .path .stage .path-fee { grid-row: 2; padding-block: 1.125rem 1.25rem; }
   .path .stage .path-length { grid-row: 3; padding-block: 1rem 0; border-top: 1px solid var(--rule); font-weight: 600; }
   .path .stage .path-what { grid-row: 4; padding-block: 0.625rem 2.25rem; }
-  .stage .closed { white-space: nowrap; }
+  .stage .closed { display: inline-block; margin-right: -1.25rem; }
   .line + .stage th, .line + .stage .path-fee { background: var(--mark); }
 }
 @media (min-width: 48rem) and (max-width: 61.99rem) {
@@ -295,12 +298,12 @@
   .line .path-fee { grid-area: 1 / 2; }
   .path .line > .path-length { grid-area: 3 / 1; margin-top: 0.25rem; padding-left: 0; }
 }
-@media (min-width: 62rem) {
+@media screen and (min-width: 62rem) {
   .path-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-bottom: 3rem; }
   .path-intro h2 { grid-column: 1 / span 4; }
   .path-intro p { grid-column: 5 / -1; padding-top: 0.375rem; }
   .path { --cols: 4; }
-  .path .line { grid-template-columns: 4fr 4fr 2.5fr 2.5fr; }
+  .path .line { grid-template-columns: calc((100% - 11 * var(--gap)) / 3 + 4 * var(--gap) - var(--in)) 4fr 2.5fr 2.5fr; }
   .path .line:has(+ .stage) { padding-bottom: 2.5rem; }
   .path .line > :last-child { padding-right: 0; text-align: right; }
   .stage + .stage::before { content: ""; position: absolute; inset: 1px auto 0 0; border-left: 1px solid var(--rule); }
@@ -330,6 +333,7 @@
 .sheet-body > .band + p { margin-top: 0.875rem; }
 .note { margin-block: 0.75rem 0.25rem; padding: 0.625rem 0.75rem; background: #F4F4F5; font-size: var(--t1); line-height: 1.4; color: var(--ink-soft); }
 .note b { color: var(--ink); }
+.note b::before { content: "Comment: "; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }  /* heard, not seen: otherwise a comment sounds like a line of the email */
 
 /* Real tick boxes: a reader can do what Dana would do */
 .checks { margin: 0; padding: 0; border: 0; }
@@ -343,7 +347,7 @@
 @media (max-width: 31.99rem) { .spread .signoff dd { min-height: 2lh; } }
 @media (max-width: 26.99rem) { .spread .sheet-status span { flex-basis: 100%; } }
 
-@media (min-width: 62rem) {
+@media screen and (min-width: 62rem) {
   /* The checks take the last four of the twelve columns */
   .spread { --checks: calc((100% - 11 * var(--gap)) / 3 + 3.5 * var(--gap)); --rule: #DADADA; gap: 0; grid-template-columns: minmax(0, 1fr) var(--checks); overflow: clip; border: 1px solid #B8B8BB; border-radius: 3px; background: var(--surface); box-shadow: 0 1px 3px rgb(29 30 33 / 0.14); }
   .spread .window, .spread .sheet { container: none; display: contents; }
@@ -363,7 +367,7 @@
   .spread .signoff dd { font-size: var(--t3); }
 }
 
-@media (min-width: 73.5rem) { .spread .verdict { min-height: calc(2.84em + 2.3125rem + 1px); } }
+@media screen and (min-width: 73.5rem) { .spread .verdict { min-height: calc(2.84em + 2.3125rem + 1px); } }
 
 /* Where the draft is wide enough, the comments stand in a margin beside it, level with their lines */
 @container window ((min-width: 43rem) and (max-width: 56.99rem)) or (min-width: 66rem) {
@@ -402,7 +406,7 @@
   .relay-heads th { align-self: end; }
   .relay tfoot tr { border-bottom: 1px solid var(--ink); }
   .relay tfoot b { display: block; }
-  .relay tfoot td:empty { display: none; }
+  .relay tfoot td:empty { position: absolute; }
   .relay tfoot tr > :nth-child(2) { grid-column: 1 / span 2; }
   .relay tr:not(.relay-who) > :last-child { background: none; }
   .relay tbody tr > :last-child, .relay tfoot tr > :last-child { justify-self: start; padding: 0 0.375rem 0.125rem; background: var(--mark) !important; }
@@ -454,8 +458,9 @@
 .facts .total dd { font-size: var(--t5); line-height: 1.1; }
 
 @media (min-width: 48rem) {
-  .facts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
-  .facts > div, .facts > div + div { position: relative; display: block; grid-row: 1; grid-column: span 3; padding: 1rem 0 1.25rem; border: 0; }
+  .facts { display: grid; grid-template: auto 1fr / repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  /* The labels share one row and the values the next, so that every value starts at the same height */
+  .facts > div, .facts > div + div { position: relative; grid-row: 1 / span 2; grid-column: span 3; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 0; align-content: start; align-items: start; padding: 1rem 0 1.25rem; border: 0; }
   .facts > div:not(:first-child)::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--gap) / -2); border-left: 1px solid var(--rule); }
   .facts dt, .facts .total dt { font-size: var(--t1); color: var(--ink-soft); }
   .facts dd, .facts .long dd { margin-top: 0.125rem; }
@@ -555,9 +560,9 @@
 .tac:has(+ .folds) ul { border-bottom: 0; }
 .tac + .folds { margin-top: 0.75rem; }
 .tac-side + .tac-side { margin-top: var(--part); }
-@media (min-width: 62rem) {
+@media screen and (min-width: 62rem) {
   .tac { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
-  .tac > .tac-side { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin: 0; }
+  .tac > .tac-side { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; margin: 0; }
   .tac h3 { align-self: end; }
   .tac ul { align-self: start; }
 }
@@ -585,6 +590,7 @@
 .later { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--section) var(--edge); background: var(--tint); --rule: #CFCFD0; }
 .later > section + section { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
 .later .lead { margin-top: 0.75rem; }
+.later > section:first-child { scroll-margin-top: 2.5rem; }  /* these three have no white space of their own above the title */
 .later .account { display: flex; flex-direction: column; margin-top: 1.5rem; }
 .later .account > div { border-top: 1px solid var(--rule); }
 .later .account .total { order: -1; display: block; padding-block: 0.75rem; }
@@ -597,8 +603,10 @@
 .later .stop { margin-top: 1.5rem; }
 @media (min-width: 62rem) {
   .later { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--gap); }
-  .later > section, .later > section + section { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; align-items: start; margin: 0; padding: 0; border: 0; }
+  .later > section, .later > section + section { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; align-items: start; margin: 0; padding: 0; border: 0; }
+  .later > section { scroll-margin-top: 2.5rem; }
   .later > section + section::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--gap) / -2); border-left: 1px solid var(--rule); }
+  .later .back { display: none; }
 }
 
 /* ==========================================================================
@@ -652,7 +660,8 @@
    10. Contrast themes and paper
    ========================================================================== */
 @media (forced-colors: active) {
-  .sheet mark, .signoff .open, .line + .stage .path-fee, .relay tr > :last-child, .masthead-book a { outline: 1px solid; }
+  .sheet mark { color: CanvasText; background: Canvas; }
+  .sheet mark, .signoff .open, .relay tr > :last-child, .masthead-book a:not(:focus-visible) { outline: 1px solid; }
   .scale span, .weeks > li::before { border: 1px solid; }
   .checks input { appearance: auto; -webkit-appearance: auto; }
 }
@@ -666,10 +675,10 @@
   .with-draft figcaption { min-height: 0; }
   .terms-strip { width: auto; margin-top: 1.25rem; }
   .sheet { box-shadow: none; }
-  .sheet, .path tr, .relay tr, .choices tr, .cells > *, .never li, .fit li, .checks label, .tac li, .promise, .folds details, .account, .weeks > li, .later > section { break-inside: avoid; }
+  .sheet, .path tr, .relay tr, .choices tr, .cells > *, .never li, .fit li, .checks label, .tac li, .promise, .close, .folds details, .account, .weeks > li, .later > section { break-inside: avoid; }
   .signoff .open, .scale span, .relay tr > :last-child, .line + .stage th, .line + .stage td, .line + .stage::before, .weeks > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .scale span { border: 1px solid var(--ink); background: none; color: var(--ink); }
-  dt, .step-no, .row-side.row-side, .row-side > :last-child { break-after: avoid; }  /* here a title stands above its text, not beside it */
+  dt, .step-no, .scale, .fold > summary, .row-side.row-side, .row-side > :last-child { break-after: avoid; }  /* here a title stands above its text, not beside it */
   #working-session, #audit { break-before: page; }  /* each of these steps can be handed over by itself */
   .example, .later, .promise, .on-tint { background: none; box-shadow: none; }
   .on-tint { padding-block: 0; clip-path: none; }
@@ -750,7 +759,7 @@
   <section class="path-part" id="path" aria-labelledby="path-title">
     <div class="path-intro">
       <h2 id="path-title">The path at a glance</h2>
-      <p class="text">Start with a working session, or go straight to the audit if you already know what you want. You can stop after any step and keep what I built.</p>
+      <p class="text">Start with a working session, or <span data-write>write to me</span> if you already know that you want the audit. You can stop after any step and keep what I built.</p>
     </div>
     <table class="path" role="table" aria-labelledby="path-title">
       <thead role="rowgroup">
@@ -783,7 +792,7 @@
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
           <td role="cell" class="path-what">
             <p>Your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a <span class="whole">one-page</span> AI policy and a written roadmap.</p>
-            <p class="path-more"><b>Your time:</b> about five hours from the owner or practice manager, about ten from the person who will run the workflow, an hour or two from each person I interview, and a team training of 60 to 90 minutes.</p>
+            <p class="path-more"><b>Your time:</b> about five hours from the owner or practice manager, about ten from the person you name as AI lead, an hour or two from each person I interview, and a team training of 60 to 90 minutes.</p>
           </td>
           <td role="cell" class="path-length">Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</td>
           <td role="cell" class="path-fee"><span class="closed">$2,500</span> <small>fixed</small></td>
@@ -941,7 +950,7 @@
         <div id="clients-agree"><dt>Your clients agree first</dt><dd>A client’s records go into an AI tool, or in front of me, only after that client has agreed. Until then we work on sample data, or on records that nobody could link to a client. <a class="whole" href="#allowed">What the regulator says</a></dd></div>
         <div><dt>Your accounts, your files</dt><dd>The Claude workspace and the data are yours. In your workspace your own staff operate Claude while I guide, and I never use another person’s login. You own what I build for you once it is paid for, and you keep a permanent right to use the templates it is built on. Everything is handed over in writing.</dd></div>
         <div><dt>Your firm stays private</dt><dd>I never use your data for another client. I publish nothing about your firm without your written approval.</dd></div>
-        <div><dt>Measured, not promised</dt><dd>In the audit I time the chosen process before and after, and report what changed. A working session gives you three timings, too few to measure anything by. I do not guarantee savings or revenue.</dd></div>
+        <div><dt>Measured, not promised</dt><dd>In the audit we time the chosen process before and after, and I report what changed. A working session gives you three timings, too few to measure anything by. I do not guarantee savings or revenue.</dd></div>
       </dl>
     </div>
   </section>
@@ -973,6 +982,7 @@
         <div><dt>Length</dt><dd>About five minutes</dd></div>
         <div class="total"><dt>Fee</dt><dd class="closed">Free</dd></div>
       </dl>
+      <p class="fine back"><a href="#path">All steps</a></p>
     </div>
     <div class="row-main">
       <div>
@@ -1130,6 +1140,7 @@
             <li>An hour or two from each person I interview</li>
             <li>Your own Claude Team workspace, with a seat for each person who will run the workflow</li>
             <li>A list of the systems you use</li>
+            <li>Your team’s own timing of the three to five processes we might choose from</li>
             <li>Three to five past examples of the process we choose, either ones that nobody could link to a client or from a client who has agreed</li>
           </ul>
         </div>
@@ -1162,6 +1173,8 @@
       </div>
 
       <div class="close">
+      <!-- The script turns this into a link to your email address, and takes it out while email is not set -->
+      <div class="actions"><strong data-write="btn">Write to me about the audit</strong></div>
       <div class="next">
         <div><h3 class="label">If you stop here</h3><p>What I built is stored in your accounts, and you remove any access you gave me. The <span class="whole">follow-up</span> measurement is still included.</p></div>
         <div><h3 class="label">If you go on</h3><p>The <a href="#rollout">rollout</a> comes next, at a fixed price I quote after the audit.</p></div>
@@ -1183,6 +1196,7 @@
         <div><dt>At handover</dt><dd>20%</dd></div>
         <div class="total long"><dt>Fee, fixed and quoted after the audit</dt><dd class="closed">$7,500 to $15,000</dd></div>
       </dl>
+      <p class="fine back"><a href="#path">All steps</a></p>
       <div class="gets" data-fold>
         <h3 class="label">What you receive</h3>
         <ul role="list">
@@ -1209,6 +1223,7 @@
         <div><dt>Billed</dt><dd>in advance</dd></div>
         <div class="total long"><dt>Monthly fee</dt><dd class="closed">$1,500 to $3,000</dd></div>
       </dl>
+      <p class="fine back"><a href="#path">All steps</a></p>
       <div class="gets" data-fold>
         <h3 class="label">What you receive</h3>
         <ul role="list">
@@ -1235,6 +1250,7 @@
         <div class="total"><dt>Half day</dt><dd class="closed">$2,500</dd></div>
         <div class="total"><dt>Full day</dt><dd class="closed">$4,500</dd></div>
       </dl>
+      <p class="fine back"><a href="#path">All steps</a></p>
       <div class="gets">
       <h3 class="label">Training hours</h3>
       <p>The workshop is structured training, so it may count towards your CPD or CPE. You decide, under your own body’s rules. I give everyone an attendance record. The Tax Practitioners Board and the professional associations have not accredited or approved it.</p>
@@ -1385,6 +1401,32 @@
     box.hidden = !booking && !email;
   });
 
+  //    An audit starts with an email, so these words become a link once email is
+  //    set. The button has the address under it, for paper and for copying.
+  all("[data-write]", function (text) {
+    const box = text.closest(".actions");
+    const to = "mailto:" + email + "?subject=" + encodeURIComponent("Audit plus first workflow");
+    const line = document.createElement("span");
+    line.textContent = email;
+    if (email) {
+      text.replaceWith(link(to, text.textContent, text.getAttribute("data-write")));
+      if (box) box.append(line);
+    } else if (box) {
+      box.remove();
+    }
+  });
+
+  // A long name can put the masthead on two lines. A jump, or the Tab key, then
+  // stops below the masthead as it really is.
+  const cover = document.querySelector("header.cover");
+  function makeRoom() {
+    const stays = getComputedStyle(cover).position === "sticky";
+    document.documentElement.style.scrollPaddingTop = stays ? cover.offsetHeight + "px" : "";
+  }
+  makeRoom();
+  window.addEventListener("resize", makeRoom);
+  if (window.ResizeObserver) new ResizeObserver(makeRoom).observe(cover);
+
   // 3. Lines that stay hidden until they are true.
   if (address("youtubeUrl")) {
     all("[data-youtube-link]", function (a) { a.href = address("youtubeUrl"); });
@@ -1415,7 +1457,7 @@
     const last = missing.pop();
     say.push("Still missing from site-settings.js: " + (missing.length ? missing.join(", ") + " and " + last : last) + ".");
   }
-  ["bookingUrl", "youtubeUrl"].forEach(function (name) {
+  ["bookingUrl", "reviewCallUrl", "youtubeUrl"].forEach(function (name) {
     if (filled(name) && !address(name)) say.push(name + " in site-settings.js is not a web address, so the page leaves it out: " + SITE[name]);
   });
   if (typed && !email) say.push("The email address in site-settings.js does not look right, so the page leaves it out: " + typed);
@@ -1451,6 +1493,7 @@
           : left + (left === 1 ? " check" : " checks") + " to go. The draft stays unsent.";
     };
     checks.addEventListener("change", show);
+    window.addEventListener("pageshow", show);  // after Back, the browser may tick the old boxes again
     verdict.hidden = false;
     show();
   }
@@ -1459,11 +1502,16 @@
   //    data-open starts open. Wide screens and browsers without JavaScript show
   //    every part open.
   if (window.matchMedia("(max-width: 47.99rem)").matches) {
+    all(".relay-who th", function (line) { line.setAttribute("role", "cell"); });
     all("[data-fold]", function (part) {
       const heading = part.querySelector("h3");
       const fold = document.createElement("details");
       const line = document.createElement("summary");
-      line.append(...heading.childNodes);
+      const words = document.createElement("span");
+      words.setAttribute("role", "heading");
+      words.setAttribute("aria-level", "3");
+      words.append(...heading.childNodes);
+      line.append(words);
       heading.id && (line.id = heading.id);
       heading.remove();
       fold.className = "fold";
@@ -1474,15 +1522,15 @@
     });
   }
   // A link to a folded part opens it, also when the reader has closed that part again.
-  function unfold(hash) {
+  function unfold(hash, stay) {
     const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
     const fold = target && target.closest("details");
-    if (fold && !fold.open) { fold.open = true; target.scrollIntoView(); }
+    if (fold && !fold.open) { fold.open = true; if (!stay) target.scrollIntoView(); }
   }
   window.addEventListener("hashchange", function () { unfold(location.hash); });
   document.addEventListener("click", function (event) {
     const link = event.target.closest('a[href^="#"]');
-    if (link) unfold(link.hash);
+    if (link) unfold(link.hash, true);  // the browser goes there itself, so Back returns to this place
   });
   unfold(location.hash);
 

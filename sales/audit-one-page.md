@@ -32,7 +32,7 @@ About 30 days later I measure the workflow again at no charge, if you can supply
 
 - **Before week 1.** A yes or no: do your signed engagement letters let you put client information into AI tools, and let me see it? If not, we can still start, on sample data. The first live run needs one client's written consent to both, in words from your adviser or professional body. The week 3 dates move until you have it.
 - **In week 2.** Three to five past examples of the process we choose, either ones that nobody could link to a client or from a client who has agreed
-- A list of the systems you use, about five hours from the owner or practice manager, and an hour or two from each person I interview
+- A list of the systems you use, your team's own timing of three to five processes, about five hours from the owner or practice manager, and an hour or two from each person I interview
 - One person named as your AI lead, who can decide and operates Claude while I guide: about ten hours
 - Your own Claude Team workspace, bought from Anthropic, with a seat for each person who will run the workflow and at least two in all. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia.
 

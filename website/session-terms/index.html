@@ -7,6 +7,7 @@
 <meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
 <meta name="description" content="What a firm and I agree to when it books a 90-minute working session: data, recording, the fee, changes, the refund and who owns the files.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 <style>
 /* The colours, the fonts and the parts that all three pages share are in site.css,
@@ -235,10 +236,12 @@
 
   // 4. The preview bar lists what these terms still need, and goes when nothing is missing.
   const missing = [];
+  if (!filled("firmName")) missing.push("your name");
   if (!filled("abnName")) missing.push("the name on your ABN record");
   if (!filled("abn")) missing.push("your ABN");
   if (!email) missing.push("an email address");
   if (!filled("gstLine")) missing.push("a line saying whether GST is added");
+  if (!filled("pricesValidFrom")) missing.push("the month your prices apply from");
   if (!filled("homeState")) missing.push("the state or territory whose law applies");
   if (!filled("sessionTermsFrom")) missing.push("the day these terms start, once a lawyer has read them");
 

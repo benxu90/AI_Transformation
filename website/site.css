@@ -50,6 +50,8 @@
   --mark: var(--brand);     /* a person decides or acts here */
   --on-mark: #18191B;
   --mark-soft: #F9F1D1;     /* the same yellow, behind running text */
+  --tap: rgb(221 179 0 / 0.3);      /* what a finger touches turns yellow for a moment, */
+  --tap-dark: rgb(24 25 27 / 0.3);  /* and what is yellow already turns darker */
 
   --error: #A3271B;
   --error-tint: #FBECEA;
@@ -57,7 +59,7 @@
   --font-display: "Source Serif 4", "Source Serif Pro", Charter, Georgia, "Times New Roman", serif;
   --font-body: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-  /* Six sizes, and no others */
+  /* Six sizes. The main page's title on wide screens and the score on the scorecard have their own, on those pages */
   --t1: 0.9375rem;                                     /* labels and notes */
   --t2: 1.0625rem;                                     /* text */
   --t3: clamp(1.1875rem, 1.13rem + 0.25vw, 1.3125rem); /* opening paragraphs, small headings */
@@ -75,8 +77,8 @@
   color-scheme: light;
 }
 
-/* The opening, the list of what stays out and the foot of the page. Everything
-   inside takes its colours from the field. */
+/* The opening, the list of what stays out, the scorecard's result and the foot of
+   the page. Everything inside takes its colours from the field. */
 .cloth {
   --ink: var(--on-cloth);
   --ink-soft: var(--on-cloth-soft);
@@ -107,7 +109,7 @@
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: rgb(221 179 0 / 0.3); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: var(--tap); }
 
 body {
   margin: 0;
@@ -179,6 +181,8 @@ section[id] { scroll-margin-top: 0; }      /* a section brings its own white spa
   cursor: pointer;
 }
 .btn-primary { border-color: var(--mark); background: var(--mark); color: var(--on-mark); }
+.btn-primary, .sun { -webkit-tap-highlight-color: var(--tap-dark); }
+.sun .btn-primary { -webkit-tap-highlight-color: var(--tap); }
 /* A pointer over the button, then the press. A phone has only the press */
 @media (hover: hover) {
   .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -264,7 +268,7 @@ header.cover { border-bottom: 1px solid var(--rule); background: var(--paper); }
 .folds summary::-webkit-details-marker, .fold > summary::-webkit-details-marker { display: none; }
 .folds summary::after, .fold > summary::after { content: ""; flex: none; width: 0.625rem; height: 0.625rem; margin: -0.3125rem 0.25rem 0 0; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .folds details[open] > summary::after, .fold[open] > summary::after { margin-top: 0.3125rem; transform: rotate(-135deg); }
-.folds summary:hover, .fold > summary:hover { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+@media (hover: hover) { .folds summary:hover, .fold > summary:hover { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 0.2em; } }
 
 .colophon { padding: 2.25rem var(--edge) 3rem; font-size: var(--t1); line-height: 1.55; color: var(--ink-soft); }
 .colophon p + p { margin-top: 0.25rem; }
@@ -317,6 +321,6 @@ header.cover { border-bottom: 1px solid var(--rule); background: var(--paper); }
   .flag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   /* The script opens the folded parts, so their signs to open them are not needed */
-  .folds summary { min-height: 0; }
-  .folds summary::after { display: none; }
+  .folds summary, .fold > summary { min-height: 0; }
+  .folds summary::after, .fold > summary::after { display: none; }
 }

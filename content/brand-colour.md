@@ -2,7 +2,7 @@
 
 *Chosen on 29 December 2026.*
 
-The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and greys, and nothing else: no green, no blue and no gold effects.
+The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and greys, and nothing else: no green, no blue and no gold effects. The scorecard has two exceptions: a pale tint of the yellow, `#F9F1D1`, behind a chosen answer, and dark red, `#A3271B` on `#FBECEA`, for a question that was missed.
 
 | Colour | Code | Red, green, blue | What it is for |
 |---|---|---|---|
@@ -25,7 +25,7 @@ The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and
 
 | Place | What to do |
 |---|---|
-| Word copies, policy template | Already done |
+| Website, Word copies, policy template | Already done |
 | Stripe | Settings, Business, Branding. Brand colour `#DDB300`, accent colour `#1D1E21`. Stripe uses the brand colour on receipts and invoices, and the accent colour behind emails and pages. Look at a test receipt before the first real one. |
 | Cal.com | Settings, My account, Appearance, "Customize brand identity". Try `#DDB300`. If Cal.com warns that it is too faint, use charcoal, `#1D1E21`. It may need a paid plan. The booking page works without it. |
 | LinkedIn and YouTube banners | Charcoal background, white words, one dark yellow line or block |

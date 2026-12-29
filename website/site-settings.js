@@ -20,7 +20,8 @@ window.SITE_SETTINGS = {
   background: "",
 
   // The address firms can write to. It is shown on the page and in the session
-  // terms, because a firm needs it to ask a question or to claim the refund.
+  // terms, because a firm needs it to ask a question, to ask for the audit or to
+  // claim the refund.
   email: "",
 
   // Where a firm books a working session: a scheduling page or a payment link.
@@ -62,6 +63,8 @@ window.SITE_SETTINGS = {
 
   // The day you last read each fact on Anthropic's own pages. Check them again
   // before you put the site online. The sources are in launch_kit/product-facts.md.
+  // The second date stands beside three facts: model training, where data is
+  // stored, and the Xero and MYOB connections.
   seatPriceCheckedOn: "29 December 2026",
   trainingFactCheckedOn: "29 December 2026",
 
