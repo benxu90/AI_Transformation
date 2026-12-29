@@ -87,7 +87,7 @@ Ask each person you meet whether you may write to them, and note when and where 
 Most files here are plain text with light formatting marks. You do not send them as they are.
 
 - **Messages.** Copy the text of a message into your email or LinkedIn, fill in the brackets and keep the footer.
-- **Pages for a firm.** Word copies of the price sheet, the audit on one page and the "what to bring" note are in [`sales/word/`](sales/word/). The notes meant only for you are already removed. Open one in Word or Google Docs, fill in the brackets and save it as a PDF.
+- **Pages for a firm.** Word copies of the price sheet, the audit on one page and the "what to bring" note are in [`sales/word/`](sales/word/). The notes meant only for you are already removed. Open one in Word or Google Docs, save it under a new name, fill in the brackets and save it as a PDF.
 - **Contracts.** Word copies for your lawyer are in [`contracts/word/`](contracts/word/). Send a firm nothing from there while it still has a "Draft" line or a `[LAWYER]` note in it.
 - **The policy template.** The Word document and the PDF in [`content/free-files/`](content/free-files/) are the versions to give away. Both still say `[Your firm]` at the bottom, so first ask Claude for copies with your name there, saved outside this folder while it is public. The firm fills in the other brackets.
 - **The website.** [`website/`](website/) is a finished site: one page that explains your process and prices step by step, the session terms, and the scorecard. Fill in one settings file, then put the folder on a web host. [`website/README.md`](website/README.md) has the steps. You do not need it to start conversations.

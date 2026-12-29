@@ -14,7 +14,7 @@ Everything needed to get from a list of names to a first paid working session. T
 | [`audit-one-page.md`](audit-one-page.md) | The audit described on one page, to send to a firm that asks |
 | [`word/`](word/) | Word copies of the pages you send to a firm: the price sheet, the audit on one page and the "what to bring" note |
 
-The Word copies have the "Notes for you" sections removed. Fill in the brackets before you send one. If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches.
+The Word copies have the "Notes for you" sections removed. Save one under a new name and fill in the brackets before you send it. If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches.
 
 ## Your pipeline sheet
 

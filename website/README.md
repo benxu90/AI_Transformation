@@ -72,24 +72,24 @@ Any web host that serves a folder of files will do. This is often called static 
 
 ## Change a price
 
-A price stands in many files. Give Claude the new amount and the day it starts, and ask it to follow steps 1 to 5. Step 6 is yours.
+A price stands in many files, and these steps take the old one out of all of them. So start on the day the new price applies, not before. Give Claude the new amount and that date, and ask it to follow steps 1 to 5. Step 6 is yours, on the same day.
 
 1. **The price sheet.** Start with [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md), because every other price is copied from it. Change the price in the table, under "Payment" and in the notes, which also give its total with GST. Change the month at the top too, if you have filled it in.
-2. **The website.** Change every place in `index.html` that shows the price, and the fee at the top of `session-terms/index.html`. The answer to "Have you done this before?" gives a reason for the session's price, so check that it is still true.
+2. **The website.** Change every place in `index.html` that shows the price, and the fee at the top of `session-terms/index.html`. The answer to "Have you done this before?" gives a reason for the session's price. Once that reason is no longer true, the answer needs new words from you, here and in [`sales/conversation-guide.md`](../sales/conversation-guide.md).
 3. **The settings.** Put the month when the new prices start in `pricesValidFrom`. If the session's fee changes and `sessionTermsFrom` has a date, put the new start date of the terms there. If it is empty, leave it empty. The terms page then says that it is a draft, which is true until a lawyer has reviewed the terms.
 4. **Every other file,** except `reports/` and the US notes in `research_notes/`, which are a record.
    - Look in `sales/`, `contracts/`, the rest of `launch_kit/`, the Australian research note, the main `README.md` and `CLAUDE.md`.
    - Search for the old price with GST and without it. Leave out the dollar sign, because the statement of work puts a bracket after it.
    - Read each place before you change it. The same number can be another seller's price, a fine or part of a colour code, and a sentence about the first five firms needs new words.
-   - Work out again what comes from the price: the card fees from the full price, and the hourly rates from the price without GST.
-5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The check looks for old prices on the website and in the pages, contracts and messages for firms. It does not read your own notes.
+   - Work out again what comes from the price: the card fees from the full price, and the hourly rates from the price without GST. To find the rates, search for "an hour".
+5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The second one writes every Word copy again, and stops if somebody changed one in Word. The check looks for old prices on the website and in the pages, contracts, messages and answers for firms. It does not read your own notes.
 6. **What is outside this folder.** Upload the website again. If you saved a PDF of a page for firms, or a payment link, make it again, because the old one keeps the old price. If the session's fee changes, change your booking page on the same day, because nothing in this folder does. Only you can set the price it charges, and the amounts in its text change too (steps 5 and 3 of [`sales/booking-setup.md`](../sales/booking-setup.md)).
 
 A firm that already has your quote keeps its price. A firm's credit is always the amount that it paid for its own session.
 
 ### If you register for GST
 
-From the day your registration starts, every price is its total with GST, which is the price plus 10%. The totals are in the notes on the price sheet. Follow the six steps above, and do these as well:
+From the day your registration starts, every price is its total with GST, which is the price plus 10%. The totals are in the notes on the price sheet. Follow the six steps above on that day. Do these as well, before the commands in step 5, because the commands copy the GST line too:
 
 - **The GST line.** Put "Prices include GST." in `gstLine` and on your booking page. Then search for `[GST line]` and for "not registered for GST", and put the new line in every page, contract and message for firms. The services agreement has its own words for it, in its notes.
 - **What stays the same.** Leave every hourly rate as it is, and the comparison in the Australian research note too. You do not keep the GST, and most of the other sellers' prices are shown without it.

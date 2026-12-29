@@ -68,10 +68,11 @@ PRICE_PLACES = {
     "Team workshop": ("{0} or {1} half day or full day", "Half day {0} Full day {1}"),
 }
 
-# Amounts in a contract or on a page that are not prices, such as a limit that a lawyer sets. Write them like this: {"$10,000"}
-OTHER_AMOUNTS = set()
+# Amounts that are not your prices. $110 is a public program's fee, in the conversation guide. Add others, such as a limit that
+# a lawyer sets, like this: {"$110", "$10,000"}
+OTHER_AMOUNTS = {"$110"}
 
-# In these files only the lines that start with ">" go to a firm. The rest are the founder's own notes.
+# A firm reads what starts with ">" in these files, and hears the answers in the conversation guide. The rest are your own notes.
 MESSAGES = ("sales/booking-setup.md", "sales/conversation-guide.md", "sales/outreach-messages.md", "sales/working-session-runsheet.md")
 
 # The shared sentences that the session terms repeat too.
@@ -176,8 +177,8 @@ class Page(HTMLParser):
 
 
 def dollars(text):
-    """Every amount. "US$25" and "$25" are two different amounts."""
-    return set(re.findall(r"(?:US)?\$(?:\d{1,3}(?:,\d{3})+|\d+)", text))
+    """Every amount, except insurance cover such as "$1 million". "US$25" and "$25" are two different amounts."""
+    return set(re.findall(r"(?:US)?\$(?:\d{1,3}(?:,\d{3})+|\d+)(?![\d,.]*\smillion)", text))
 
 
 def outside(address):
@@ -235,8 +236,8 @@ def check_firm_pages(prices, gst_line, problems):
     texts = {source: NOTES.sub("", read(REPO / source)) for source, _, _ in COPIES}
     for source, copy, _ in COPIES:
         rebuild = "Run: python3 tools/make_word_copies.py"
-        if not (REPO / copy).is_file():
-            problems.append(f"{copy} is not there. {rebuild}")
+        if not zipfile.is_zipfile(REPO / copy):
+            problems.append(f"{copy} is not there, or it is not a Word file. {rebuild}")
             continue
         with zipfile.ZipFile(REPO / copy) as word:
             text = re.sub(r"</w:p>|<w:(?:br|tab)\b[^>]*>", "\n", word.read("word/document.xml").decode("utf-8"))
@@ -245,12 +246,12 @@ def check_firm_pages(prices, gst_line, problems):
             problems.append(f"{copy}: its prices or its GST line are not the ones in {source}. {rebuild}")
     for name in (*MESSAGES, "CLAUDE.md"):
         text = read(REPO / name)
-        quoted = [line for line in text.splitlines() if line.startswith(">")]
-        # The refund and the credit hold the session's fee. They also stand in answers to say aloud, and in CLAUDE.md.
-        texts[name] = "\n".join(quoted + re.findall(r"(?:refund the|on to the audit, the) \$[\d,]*\d", text))
+        said = re.findall(r'(?m)^(?:>|\*\*").*(?:\n.+)*', text)  # a message, or a question with its answer
+        # The refund and the credit hold the session's fee. They also stand in CLAUDE.md.
+        texts[name] = "\n".join(said + re.findall(r"(?:refund the|on to the audit, the) \$[\d,]*\d", text))
     for name, text in texts.items():
         other = (". If it is not one of your prices, such as a limit that a lawyer set, add it to OTHER_AMOUNTS near the top of "
-                 "tools/check_website.py" if name.startswith("contracts/") else "")
+                 "tools/check_website.py" if name.startswith(("contracts/", "sales/conversation-guide")) else "")
         for price in sorted(amounts(text) - prices):
             problems.append(f"{name}: the price {price} is not in the table on the price sheet{other}")
         for line in sorted(typed(text) - {gst_line}) if gst_line else ():
@@ -321,7 +322,7 @@ def main():
 
     price_sheet = read(PRICE_SHEET).split("\n---\n")[0]
     sheet = dollars(price_sheet.partition("\n## Payment")[0])  # Payment only repeats prices from the table above it
-    prices = sheet | OTHER_AMOUNTS
+    prices = sheet.union(OTHER_AMOUNTS)
     for price in sorted(dollars(home.text) - prices):
         problems.append(f"index.html: the price {price} is not on the price sheet")
     for price in sorted(sheet - dollars(home.text)):
@@ -334,7 +335,8 @@ def main():
         for place in places:
             words = place.format(*amounts) if place.count("{") == len(amounts) else ""
             if words not in home.plain:
-                problems.append(f'index.html: {offer} costs {" and ".join(amounts)} on the price sheet, but the page does not say "{words}"')
+                problems.append(f'index.html: {offer} costs {" and ".join(amounts)} on the price sheet, but the page does not say "{words}". '
+                                'If you changed those words on purpose, change PRICE_PLACES near the top of tools/check_website.py')
 
     # The price sheet is the master copy of the promise to take the session fee off the audit price.
     promise = re.search(r"If you go on to the audit[^.]* \$[\d,]+ comes off its price[^.]*\.", " ".join(price_sheet.split()))
@@ -409,7 +411,8 @@ def main():
         for key in settings:
             if not any(re.search(rf'SITE\.{key}\b|"{key}"', page.source) for page in pages.values()):
                 problems.append(f"site-settings.js: no page uses a setting called {key}. Is it misspelt?")
-        check_settings(settings, filled, sheet, problems)
+        table = dollars(" ".join(re.findall(r"(?m)^\|.*", price_sheet)))  # your own prices, without Anthropic's seat prices
+        check_settings(settings, filled, table, problems)
         draft = CONTRACT.is_file() and re.search(r"(?m)^\*Draft|\[LAWYER", read(CONTRACT).split("## Notes for you")[0])
         if filled("sessionTermsFrom") and draft:
             problems.append(f"site-settings.js: sessionTermsFrom hides the word Draft on the terms page, but contracts/{CONTRACT.name} still "

@@ -52,7 +52,7 @@ The links were read on 29 December 2026. Only the business.gov.au page could be 
 ## Before you send one
 
 - [ ] Reviewed by your lawyer
-- [ ] You are sending the Word copy from [`word/`](word/), not the file in this folder
+- [ ] You are sending the Word copy from [`word/`](word/), saved under a new name, not the file in this folder
 - [ ] Every `[bracket]` filled in, and every `[LAWYER]` note and every line at the top meant for the lawyer removed
 - [ ] Your legal name and ABN match ABN Lookup, and any trading name is a registered business name
 - [ ] The GST line is right, and your invoices say "tax invoice" only if you are registered for GST

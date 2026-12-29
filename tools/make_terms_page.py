@@ -37,7 +37,8 @@ def read(path):
     try:
         return path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
-        sys.exit(f"{path} is not there. Run this in a copy of the whole repository, with that file in its place.")
+        sys.exit(f"{path} is not there. Run this in a copy of the whole repository, with that file in its place. If you renamed "
+                 "or removed it on purpose, change its name in the scripts in tools/ too, or take it out there.")
     except UnicodeDecodeError:
         sys.exit(f"{path} is not saved as UTF-8. Save it again with the encoding UTF-8 (in Notepad: File, Save as, "
                  "Encoding), then run this again.")
