@@ -240,12 +240,18 @@ def check_settings(settings, filled, sheet, problems):
             found = not shape and re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), value)
             if found and not (name == "an American spelling" and key.endswith("Name")):  # a person or a firm can be called that
                 problems.append(f'site-settings.js: {name}, "{found.group()}", in {key}')
-    # A round price with GST on top can be divided by 11: $300 becomes $330. "US$" prices are Anthropic's own.
+    # A round price with GST on top can be divided by 11: $300 becomes $330. So can $5,500, the price planned for the audit,
+    # before GST is added, so it counts as a price without GST. "US$" prices are Anthropic's own.
     prices = sorted(int(price[1:].replace(",", "")) for price in sheet if price.startswith("$"))
-    left = ", ".join(f"${price:,}" for price in prices if price % 11)
-    if settings.get("gstLine", "").strip() == "Prices include GST." and left:
+    left = ", ".join(f"${price:,}" for price in prices if price % 11 or price == 5500)
+    line = settings.get("gstLine", "").strip()
+    if line == "Prices include GST." and left:
         problems.append(f"site-settings.js: gstLine says that prices include GST, but the price sheet still has {left}. Change every "
-                        "price there to its total with GST: $300 becomes $330. A total that you rounded yourself can stay.")
+                        "price there to its total with GST: $300 becomes $330. A price that already includes GST can stay, such as "
+                        "a total that you rounded yourself.")
+    elif line.startswith("I am not registered") and prices and not left:
+        problems.append("site-settings.js: gstLine says that no GST is added, but every price on the price sheet looks like a total "
+                        'with GST. If you are registered, change gstLine to "Prices include GST."')
 
 
 def first_slip(text):
@@ -327,8 +333,10 @@ def main():
         if page is not home:
             if SAME_EVERYWHERE["independence"] not in page.plain:
                 problems.append(f"{where}: the sentence for independence is missing or worded differently")
+            copied = (f". If it stands in a clause, change contracts/{CONTRACT.name}, then run: python3 tools/make_terms_page.py"
+                      if page is terms else "")
             for price in sorted(dollars(page.text) - sheet):
-                problems.append(f"{where}: the price {price} is not on the price sheet")
+                problems.append(f"{where}: the price {price} is not on the price sheet{copied}")
         filled_in = re.findall(r'data-(?:site|firm-name)[^>]*>(\[[^<]*\])<', page.source)
         for gap in sorted(set(re.findall(r"\[[^\]]+\]", page.text)) - set(filled_in)):
             problems.append(f"{where}: a visitor reads {gap}, and no setting fills it in")

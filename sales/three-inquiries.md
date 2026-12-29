@@ -154,6 +154,6 @@ Put these questions in the application's free-text field, or send them to whiche
 > Thank you,
 > [Your name]
 
-- **Use the same GST line everywhere:** the price sheet, `gstLine` in the website settings, the session terms, the booking page and your invoices. "Prices include GST." also means that every price changes to its total, such as $330 for the session.
+- **Use the same GST line everywhere:** the price sheet, `gstLine` in the website settings, the session terms, the booking page and your invoices. "Prices include GST." also means that every price changes to its total, such as $330 for the session. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
 - **Watch the threshold.** You must register within 21 days of becoming aware that your turnover will go over $75,000 ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), read on 29 December 2026). Two care plans at $3,000 a month come to $72,000 a year, and one audit on top of them goes over it. So does the report's full plan for the first year.
 - **Leave GST coding out of every workflow** until the lawyer or the accountant has answered question 6 in writing.

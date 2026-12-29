@@ -219,7 +219,7 @@ If they asked what you offer, add:
 > [Footer]
 
 - Keep the refund promise only if you are willing to honour it. It is fair to a firm that is taking a chance on someone new.
-- Step 1 of [`booking-setup.md`](booking-setup.md) says which GST line to use. If you are registered, every price in these messages becomes its total with GST.
+- Step 1 of [`booking-setup.md`](booking-setup.md) says which GST line to use. If you are registered, every price in these messages must be its total with GST, so $330 and $4,290.
 
 ### 11. After the session: offering the audit
 

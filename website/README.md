@@ -38,9 +38,9 @@ What you put in this file is public once the site is online. While this reposito
 ## Before it goes online
 
 1. **Fill in the settings.** The page tells a sceptical owner to read about your background, so do not go online without those two sentences.
-2. **Settle GST with your accountant.** If you are registered, a public page has to show the full price with GST included, because a sole practitioner or a partnership may read it. In that case change every price first, with the steps under ["Change a price"](#change-a-price), and use the line "Prices include GST."
+2. **Settle GST with your accountant.** If you are registered, a public page has to show the full price with GST included, because a sole practitioner or a partnership may read it. In that case, first follow the steps under ["If you register for GST"](#if-you-register-for-gst).
 3. **Put your name in the policy template.** The Word file and the PDF in `files/` still say `[Your firm]` at the bottom. After you fill in the settings, ask Claude to run `bash content/free-files/build/final.sh`. It takes your name from the settings.
-4. **Decide on the refund, the credit and the changes.** The page promises to refund the $300 if the workflow has not run by the end of the session, to take the $300 off the audit price if a firm goes on, and to refund a cancellation made at least 24 hours ahead. Keep each promise, or take it out of every document that has it. If you take out the refund or the changes, also ask Claude to delete their sentences near the top of `tools/check_website.py`, or the check keeps asking for them.
+4. **Decide on the refund, the credit and the changes.** The page promises to refund the session fee if the workflow has not run by the end of the session, to take that fee off the audit price if a firm goes on, and to refund a cancellation made at least 24 hours ahead. Keep each promise, or take it out of every document that has it. If you take out the refund or the changes, also ask Claude to delete their sentences near the top of `tools/check_website.py`, or the check keeps asking for them.
 5. **Read the facts again.** They are the seat price, the statement about training on business data, the sentence about where Anthropic stores data, the sentence about the Xero and MYOB connections, and the Tax Practitioners Board's guidance. The sources are in [`launch_kit/product-facts.md`](../launch_kit/product-facts.md) and [`launch_kit/australian-facts.md`](../launch_kit/australian-facts.md). Then change the two dates in the settings.
 6. **Ask a lawyer to read the terms and the data promises.** The terms are in [`contracts/working-session-terms.md`](../contracts/working-session-terms.md), and the page says that a firm agrees to them when it books. The data promises are under "In every step" and "Sensitive data stays out", in the answers about client data, in the working session and at the end of the audit and the rollout. They come from the price sheet, [`contracts/data-handling-statement.md`](../contracts/data-handling-statement.md), the "what to bring" note and the conversation guide. "Your booking details", at the end of the terms page, is a promise too. It is not in the contract, so send the lawyer that text as well. No lawyer has reviewed any of them.
 7. **Copy the final terms to the site.** Run `python3 tools/make_terms_page.py` after every change to the contract, or ask Claude to. It copies the clauses to `session-terms/index.html`, without the notes for the lawyer and for you.
@@ -62,7 +62,7 @@ Any web host that serves a folder of files will do. This is often called static 
 |---|---|
 | **Your first client has paid** | Change what is no longer true in `index.html`: "I'm starting a practice that helps" (once in the opening, and twice in the descriptions at the top of the file, which search engines and link previews show), "I'm starting this practice on my own" under About, and the answer to "Have you done this before?". Search for "starting a practice" and "starting this practice", because the page has curly apostrophes. Then delete the rule about "I help" in `tools/check_website.py`. |
 | **A price** | Follow the steps under ["Change a price"](#change-a-price). |
-| **You register for GST** | Change every price to its total with GST, with the same steps. The totals are in the notes on the price sheet. |
+| **You register for GST** | Follow the steps under ["If you register for GST"](#if-you-register-for-gst). |
 | **The session terms** | Change the contract, then run the command in step 7 above. The main page repeats the refund, the credit, changing or cancelling, recording, where data is stored and the tax line. If one of these changed, ask Claude to change it in every document that has it, and near the top of `tools/check_website.py`. Run the check. |
 | **The look** | The colours, the fonts and the buttons of all three pages are in `site.css`. The brand colour is dark yellow, `#DDB300`. It marks where a person decides or acts, and nothing else. Use it as a filled area with dark text on it, never for text on white, where it is too pale to read. What only one page needs is at the top of that page. The rules for the colour are in [`content/brand-colour.md`](../content/brand-colour.md). |
 | **What a step includes** | Change the page in `sales/` first, then this page to match. |
@@ -74,11 +74,25 @@ Any web host that serves a folder of files will do. This is often called static 
 
 A price stands in many files. Give Claude the new amount and ask it to follow steps 1 to 5. Step 6 is yours.
 
-1. **The price sheet.** Start with [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md). Every other price is copied from it.
+1. **The price sheet.** Start with [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md), because every other price is copied from it. Change the price in the table, under "Payment" and in the notes. The notes also give its total with GST.
 2. **The website.** Change every place in `index.html` that shows the price, and the fee at the top of `session-terms/index.html`.
-3. **The settings.** Put the month when the new prices start in `pricesValidFrom`. If the session's fee changes, put the new start date of the terms in `sessionTermsFrom`.
-4. **Every other file,** except `reports/` and the US notes in `research_notes/`, which are a record. Look in `sales/`, `contracts/`, the rest of `launch_kit/`, the Australian research note, the main `README.md` and `CLAUDE.md`. Search for the number without the dollar sign, because the statement of work writes `$[3,900]`, and for its total with GST. Then work out again what comes from the price, such as the card fees and the hourly rates.
-5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The check compares only the website, the price sheet and the session terms, so it does not see an old price anywhere else.
-6. **What is online.** Upload the website again. If the session's fee changes, change your booking page on the same day, because nothing in this folder does. Only you can set the price it charges, and the amounts in its text change too (steps 5 and 3 of [`sales/booking-setup.md`](../sales/booking-setup.md)).
+3. **The settings.** Put the month when the new prices start in `pricesValidFrom`. If the session's fee changes and `sessionTermsFrom` has a date, put the new start date of the terms there. If it is empty, leave it empty. The terms page then says that it is a draft, which is true until a lawyer has reviewed the terms.
+4. **Every other file,** except `reports/` and the US notes in `research_notes/`, which are a record.
+   - Look in `sales/`, `contracts/`, the rest of `launch_kit/`, the Australian research note, the main `README.md` and `CLAUDE.md`.
+   - Search for the number without the dollar sign, because the statement of work puts a bracket between the two. Search for its total with GST as well.
+   - Read each place before you change it. The same number can be another seller's price, a fine or part of a colour code, and a sentence about the first five firms needs new words.
+   - Work out again what comes from the price, such as the card fees and the hourly rates.
+5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The check compares only the website, the session terms and the price sheet without its notes, so it does not see an old price anywhere else.
+6. **What is outside this folder.** Upload the website again. If you saved a PDF of a page for firms, make it again, because the old one keeps the old price. If the session's fee changes, change your booking page on the same day, because nothing in this folder does. Only you can set the price it charges, and the amounts in its text change too (steps 5 and 3 of [`sales/booking-setup.md`](../sales/booking-setup.md)).
 
 A firm that already has your quote keeps its price. A firm's credit is always the amount that it paid for its own session.
+
+### If you register for GST
+
+Every price becomes its total with GST. The totals are in the notes on the price sheet. Follow the six steps above, and take care of these as well:
+
+- **The line beside your prices.** Put "Prices include GST." in `gstLine` and on your booking page. In the pages for firms, put it in place of `[GST line]`, or of the line that says you are not registered. The services agreement has its own words for this, in its notes.
+- **What stays the same.** Leave the hourly rates and the comparison in the Australian research note as they are. You do not keep the GST, and most of the other sellers' prices are shown without it.
+- **`CLAUDE.md`.** Write there that the prices include GST, so that nobody adds it a second time.
+- **Your invoices.** Call them tax invoices from the day your registration starts.
+- **Work that is already agreed.** Section 2.5 of the services agreement says what happens to its fee.

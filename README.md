@@ -150,5 +150,6 @@ Start a new session on this repository and ask for what you need. For example:
 - "Adapt the outreach messages for a virtual CFO I know."
 - "Here are my notes from today's conversation, with nothing in them that points to a person or a firm. Plan a working session from them."
 - "Change the session price to $[amount]. The steps are under 'Change a price' in `website/README.md`."
+- "I am now registered for GST. The steps are under 'If you register for GST' in `website/README.md`."
 
 `CLAUDE.md` gives each new session the background, so you do not have to explain the business again. Keep real names and client material out of this folder while it is public.

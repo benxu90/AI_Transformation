@@ -43,7 +43,7 @@ Stripe asks for a separate account for each business that runs independently of 
 | Not registered for GST | 300 | "I am not registered for GST, so no GST is added." |
 | Registered for GST | 330 | "Prices include GST." |
 
-If you are registered, every $300 a firm sees becomes $330, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too.
+If you are registered, every $300 a firm sees becomes $330, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
 
 **Invoices.** Use the words "tax invoice" only if you are registered. A firm then needs one from you before it can claim the GST back. Stripe's receipt may not count as one, so ask your accountant, or send a tax invoice yourself after each payment. If you are not registered, call it an "invoice".
 
