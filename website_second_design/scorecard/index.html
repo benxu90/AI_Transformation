@@ -93,7 +93,7 @@
 }
 
 @media (min-width: 62rem) {
-  .progress { position: sticky; top: 2rem; max-width: 19rem; }
+  .progress { position: sticky; top: 2rem; max-width: min(19rem, 100% - 2rem); }  /* the room on the right is for the question numbers */
   .progress-now { display: grid; gap: 0.125rem; margin-bottom: 1.25rem; }
 
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
