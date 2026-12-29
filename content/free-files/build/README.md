@@ -50,16 +50,16 @@ npm install -g docx
 python3 -m pip install pypdf pdfplumber Pillow
 ```
 
-Tested on Linux on December 27, 2026. Not tested on a Mac or on Windows.
+Tested on Linux on 29 December 2026. Not tested on a Mac or on Windows.
 
 ## What each script does
 
 | File | What it does |
 |---|---|
 | `final.sh` | Runs everything in order. Start here. |
-| `build_policy.js` | Reads the policy text from the source and writes the Word file. The design values (fonts, sizes, colors, margins) are at the top. |
+| `build_policy.js` | Reads the policy text from the source and writes the Word file. The design values (fonts, sizes, colours, margins) are at the top. |
 | `verify.py` | Checks both files against the source: one page each, the same words, the table intact, the placeholders highlighted. |
 
-If you change the margins or colors in `build_policy.js`, change the matching values at the top of `verify.py` too.
+If you change the margins or colours in `build_policy.js`, change the matching values at the top of `verify.py` too.
 
 The checks open the Word file with LibreOffice, not with Microsoft Word. Open the `.docx` in Word once before you publish it.

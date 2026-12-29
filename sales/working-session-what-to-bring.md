@@ -1,55 +1,50 @@
 # Your working session: what to bring
 
-A short note for the firm. It takes about 30 minutes to prepare.
+This takes about 30 minutes to prepare, or longer if client details have to come out of your examples.
 
 ## Who should attend
 
-- **The person who does the work today.** They will operate Claude from their own seat while I guide.
+- **The person who does the work today.** They operate Claude from their own seat while I guide.
 - **The owner or a manager,** if they would like to watch. This is optional.
+- **Recording.** I record only if you ask for it and everyone on the call has said yes.
 
 ## One piece of recurring work
 
-Pick something that:
+Pick work that one person does at least once a week, across all your clients. One example should take about 15 minutes or less by hand, because we time one in the session. It starts from files you can export today, or a list your team keeps, and ends in a draft or list that someone checks. If it uses a tax or GST rule, your registered agent writes the rule down first.
 
-- happens at least weekly, counting all your clients, and is done by one person;
-- starts from files you can export today, such as a bank statement, a ledger export or a list of open requests; and
-- ends in a draft or a list that someone checks.
+Good choices are reminder emails for missing client documents, an explanation of what is left after the bank reconciliation, commentary for a monthly report, or a weekly report for the owner.
 
-Good choices are reminder emails for missing client documents, reconciliation exceptions, commentary for a monthly report, or a weekly report for the owner.
+## Three past examples
 
-## Three past examples, with client details removed
+Choose three past examples where you already know the right result. For each one, have ready the result and the files you started from: a list your team keeps, or exports from Xero, MYOB, the bank or your practice software. You do not send me your files. They stay in your own Claude account, and I see them on your shared screen.
 
-Bring three past instances where you already know the right result.
+Use sample data, records that nobody could link to a client, or records of a client who has agreed in writing that your firm may use AI tools on their information and that I may see it. For a record that nobody could link to a client, take out at least names, ABNs, ACNs, trading names, addresses, phone numbers, email addresses and account numbers, in the file name and the header rows too. Keep the dates and the amounts. If in doubt, treat it as that client's record.
 
-Before the session, in each file:
-
-- Replace client names with "Client A", "Client B" and so on.
-- Remove Social Security numbers and other government identifiers.
-- Remove bank account and card numbers.
-- Remove home addresses, phone numbers and personal email addresses.
-- Keep the dates and the amounts.
-- Check the file name and the header rows as well as the contents.
-
-If removing names and contact details is not practical, use records from one client who has agreed in writing. Everything listed under "What to leave out" still stays out.
+Name each file by its example, not by the client: "example-1-bank", "example-1-ledger", "example-1-result".
 
 ## Your Claude account
 
-- Have the person who will operate it signed in, on the computer they will use.
-- If you are on a personal plan, turn off model training in the settings first, and bring only examples with client details removed.
-- Install the small file I send beforehand. It is a ZIP file. Upload it in Claude, switch it on, and run it once on the sample file I send with it. Tell me if anything fails.
-- If skills are switched off for your organization, an Owner can turn them on in Organization settings.
+- Your firm's own Team workspace is best. On a personal plan, use only sample data or records that nobody could link to a client. Turn off model training in its settings first.
+- On a Team plan, ask the workspace Owner to go through the short list of settings I send.
+- Sign in on the computer you will use. Close your email, your ledger and any other files before you share your screen.
+- Upload the small starter file (a ZIP) that I send you, switch it on, and run it once on the sample that comes with it. Tell me if anything fails.
 
 ## If you have no Claude account, or cannot share examples
 
-We can still run the session. I share my screen and we build on sample data. You receive the same files and can run them later in your own account.
+We can still run the session. I share my screen, we build on sample data, and you get the same files to run later in your own account.
 
 ## What to leave out
 
-Please do not bring or show tax-return information, Social Security numbers or other government identifiers, full bank account or card numbers, payroll records with personal identifiers, health information or passwords.
+Please do not bring or show any of these, even if the client has agreed:
 
-## Recording
-
-I can record the session so that you have it afterwards. Tell me if you would prefer that I did not.
+- Tax file numbers
+- Identity documents and their numbers, such as Medicare, passport, driver licence and director ID numbers
+- Tax returns, notices of assessment and other ATO records
+- Full bank account and card numbers
+- Payroll files with personal details
+- Health information
+- Passwords, one-time codes, and myID or ATO logins
+- Anything about a suspicious matter report
 
 *[Your firm] is independent and is not affiliated with or endorsed by Anthropic.*
 
@@ -59,3 +54,6 @@ I can record the session so that you have it afterwards. Tell me if you would pr
 
 - Replace `[Your firm]` with your own name until you have a business name.
 - Check the upload steps in `launch_kit/product-facts.md`, and try them in your own account, before you send this.
+- The settings list is in [`working-session-runsheet.md`](working-session-runsheet.md). Send it only to a firm on a Team plan.
+- Taking the names out may not be enough, and the Tax Practitioners Board does not say that it is (read as a search excerpt on 29 December 2026). If someone could still work out who the client is, treat the file as client information.
+- Keep the Word copy to one page.

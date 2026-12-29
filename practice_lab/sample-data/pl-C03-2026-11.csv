@@ -1,21 +1,22 @@
 line,category,oct_actual,nov_actual,nov_budget
-Repair labor,revenue,38412.50,37655.00,38000.00
+Repair labour,revenue,38412.50,37655.00,38000.00
 Parts sales,revenue,21306.80,20481.35,21000.00
-Tire sales,revenue,6148.00,14820.00,9000.00
+Tyre sales,revenue,6148.00,14820.00,9000.00
 Inspection fees,revenue,1820.00,1645.00,1800.00
 Parts purchases,cost of sales,13422.10,12961.75,13200.00
-Tire purchases,cost of sales,4488.00,10670.40,6500.00
-Technician wages,cost of sales,17900.00,18350.00,18000.00
+Tyre purchases,cost of sales,4488.00,10670.40,6500.00
+Mechanic wages,cost of sales,17900.00,18350.00,18000.00
 Subcontracted work,cost of sales,820.00,3940.00,900.00
-Shop supplies,cost of sales,1152.30,1238.60,1200.00
-Rent,overhead,4200.00,4200.00,4200.00
-Utilities,overhead,1041.20,1188.75,1150.00
+Workshop supplies,cost of sales,1152.30,1238.60,1200.00
+Rent,overhead,4900.00,4900.00,4900.00
+Electricity and water,overhead,1041.20,1188.75,1150.00
 Office wages,overhead,5600.00,5600.00,5600.00
+Superannuation,overhead,2820.00,2874.00,2832.00
 Insurance,overhead,1480.00,1480.00,1480.00
 Equipment lease,overhead,0.00,2400.00,1200.00
 Software subscriptions,overhead,385.00,385.00,400.00
 Marketing,overhead,600.00,640.00,750.00
-Card processing fees,overhead,1512.45,1744.90,1600.00
+Merchant fees,overhead,812.45,1044.90,900.00
 Waste disposal,overhead,40.00,185.00,60.00
 Office supplies,overhead,211.60,244.15,225.00
 Depreciation,overhead,1250.00,1250.00,1250.00

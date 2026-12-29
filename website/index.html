@@ -1,756 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<title>AI workflows for bookkeeping and accounting firms</title>
-<meta name="claude:search" content="The public page of a new one-person practice that puts Claude to work in bookkeeping and accounting firms of 10 to 50 people. A firm owner reads each step in order, from a free scorecard to a working session, an audit, a rollout and a care plan, with who does what, the length, the fee and what the firm keeps. An annotated sample draft shows what a workflow prepares and what a person checks, and the page leads to booking a session. It looks like a calm ruled ledger sheet in green and ochre, with light and dark themes.">
+<title>AI workflows for Australian bookkeeping and accounting firms</title>
+<meta name="claude:search" content="The public page of a new one-person practice that puts Claude to work in Australian bookkeeping and accounting firms of 5 to 50 people. A firm owner reads each step in order, from a free scorecard to a working session, an audit, a rollout and a care plan, with who does what, the length, the fee and what the firm keeps. A sample draft email with six checks to tick shows what a workflow prepares and what a person approves. The page says what data stays out and that clients agree first, and it leads to booking a session. It looks like an old account book: bottle-green cover, ruled white sheets, Clarendon headings, and yellow wherever a person decides. It has light and dark themes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="I’m starting a practice that helps bookkeeping and accounting firms put Claude to work. See each step, who does what, how long it takes and what it costs.">
-<meta property="og:title" content="AI workflows for bookkeeping and accounting firms">
-<meta property="og:description" content="I’m starting a practice that helps bookkeeping and accounting firms put Claude to work. See each step, who does what, how long it takes and what it costs.">
+<meta name="description" content="I’m starting a practice that helps Australian bookkeeping and accounting firms put Claude to work. See each step, who does what, how long it takes and what it costs.">
+<meta property="og:title" content="AI workflows for Australian bookkeeping and accounting firms">
+<meta property="og:description" content="I’m starting a practice that helps Australian bookkeeping and accounting firms put Claude to work. See each step, who does what, how long it takes and what it costs.">
 <meta property="og:type" content="website">
-<!-- A ledger sheet: the column rule, one figure and the double rule under a total -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F6B55'/%3E%3Cpath d='M11 6v20M15 11h11M15 20h11M15 24h11' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<!-- An account book: the column rule, one figure and the double rule under a total -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312382D'/%3E%3Cpath d='M10 5v22' stroke='%236F9385' stroke-width='2'/%3E%3Cpath d='M14 11h13' stroke='%23F3F7F2' stroke-width='3'/%3E%3Cpath d='M14 19h13M14 23h13' stroke='%23F3CF5C' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
 <style>
-/* ==========================================================================
-   1. Tokens
-   Copied from the scorecard page, unchanged and comments included, so the two
-   pages stay one family. If a value changes there, copy the blocks again.
-   ========================================================================== */
-:root {
-  /* Plan: one ledger sheet. Side heads sit in a margin column, hairlines rule
-     the rows, and the four area scores foot to a double-ruled total. */
-  --paper: #F5F7F4;         /* the page */
-  --surface: #FFFFFF;       /* answer rows and inputs */
-  --ink: #15211D;           /* text and strong rules */
-  --rule: #D3DAD4;          /* hairlines */
-  --accent: #1F6B55;        /* ledger green: bars, buttons, links */
-  --flag: #6F4A00;          /* ochre: marks the one area to start with */
+/* The colours, the fonts and the parts that all three pages share are in site.css.
+   This block holds only what the home page adds. */
 
-  /* Steps of the six colors above */
-  --ink-soft: #52605A;      /* secondary text */
-  --control: #738279;       /* outlines of radios, inputs and quiet buttons */
-  --accent-strong: #174F3F; /* hover */
-  --on-accent: #FFFFFF;     /* text on the accent */
-  --tint: #D9E7DF;          /* bar tracks and the chosen answer */
-  --flag-tint: #F7E9C8;
-  --error: #A3271B;
-  --error-tint: #FBEAE7;
-
-  --font-display: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --side: 13.5rem;          /* margin column, on wide screens */
-  --main-pad: 3rem;         /* space between the column rule and the content */
-
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0F1A18;
-    --surface: #16231F;
-    --ink: #E6EEE9;
-    --rule: #2A3B36;
-    --accent: #7FC8AE;
-    --flag: #EEC56F;
-    --ink-soft: #A5B5AD;
-    --control: #7E9289;
-    --accent-strong: #A0DAC5;
-    --on-accent: #0C1815;
-    --tint: #1F3A32;
-    --flag-tint: #3A2F13;
-    --error: #F3A79C;
-    --error-tint: #3A1D19;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: #0F1A18;
-  --surface: #16231F;
-  --ink: #E6EEE9;
-  --rule: #2A3B36;
-  --accent: #7FC8AE;
-  --flag: #EEC56F;
-  --ink-soft: #A5B5AD;
-  --control: #7E9289;
-  --accent-strong: #A0DAC5;
-  --on-accent: #0C1815;
-  --tint: #1F3A32;
-  --flag-tint: #3A2F13;
-  --error: #F3A79C;
-  --error-tint: #3A1D19;
-  color-scheme: dark;
-}
-
-/* ==========================================================================
-   2. Base
-   ========================================================================== */
-*, *::before, *::after { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.55;
-  overflow-wrap: break-word;  /* a long email address breaks before it widens the page */
-}
-
-[hidden] { display: none !important; }
-
-h1, h2, h3, p, dl, dd, ul { margin: 0; }
-ul { padding: 0; list-style: none; }
-h1, h2, h3 { text-wrap: balance; }
-p, dt, dd, li, th, td { text-wrap: pretty; }
-
-h1, h2 { font-family: var(--font-display); font-weight: 400; }
-h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); line-height: 1.12; letter-spacing: -0.01em; }
+h1 { font-size: min(clamp(min(2.375rem, 11.75vw), 1.15rem + 4.7vw, 4.25rem), 13vw); line-height: 1.06; }
 h1 span { display: block; }  /* one sentence to a line */
-h2 { font-size: 1.5rem; line-height: 1.2; }
-h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
-
-a { color: var(--accent); text-underline-offset: 0.16em; }
-a:hover { color: var(--accent-strong); }
-
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-[tabindex="-1"]:focus { outline: none; }
-[id], a { scroll-margin-block: 1rem; }  /* jumps and Tab stop a little inside the window */
-
-/* Running text stops near 65 characters */
-.lede { max-width: 35rem; font-size: 1.125rem; line-height: 1.5; }
-.text { max-width: 35rem; }
-.lede + .text { margin-top: 0.75rem; }
-.fine { font-size: 0.875rem; color: var(--ink-soft); }
-
-.whole { display: inline-block; }  /* words that stay on one line, unless the line is too short for them */
-
-/* Links that stand alone are at least 24px tall */
-.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.links a, .alone { display: inline-block; padding-block: 0.125rem; }
-
-/* Shown only when the keyboard reaches it */
-.skip {
-  position: absolute;
-  top: 0.5rem;
-  left: -100rem;
-  z-index: 1;
-  padding: 0.625rem 1rem;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-.skip:focus { left: 0.5rem; color: var(--on-accent); }
+.label { font: 650 0.9375rem/1.4 var(--font-body); }
+.tag { display: inline-block; margin-right: 0.375rem; padding: 0.125rem 0.4375rem; border: 1.5px solid currentColor; border-radius: 2px; font-size: 0.875rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
 
 /* ==========================================================================
-   3. Preview bar
-   A note to the founder. The script shows it while a setting is missing and
-   removes it once nothing is.
+   1. Blocks inside a row
+   They lay themselves out by the width of the main column, not of the window,
+   because the margin column comes and goes.
    ========================================================================== */
-.preview {
-  padding: 0.625rem var(--gutter);
-  border-bottom: 1px dashed var(--flag);
-  background: var(--flag-tint);
-  font-size: 0.875rem;
-  line-height: 1.45;
+.row-main { container: main / inline-size; }
+.example + .row, .on-sheet + .row, .row.on-sheet { border-top: 0; }
+.on-sheet { background: var(--surface); }  /* the first paid step, as in the table above it */
+
+@media (min-width: 62rem) {
+  .stay { position: sticky; top: 0; align-self: start; }  /* the fee stays beside the reader for the whole step */
 }
-.preview p { max-width: 70.5rem; margin-inline: auto; }
+
+.stack > * + * { margin-top: 0.875rem; }
+.part { margin-top: 2.5rem; }
+.part > h3 { margin-bottom: 0.875rem; }
+.after { margin-top: 1.75rem; }
+.foot, .back { margin-top: 0.875rem; }
+.back a { display: inline-block; padding-block: 0.1875rem; }
+.free .links { margin-top: 0.625rem; }
+.free [data-youtube] { margin-top: 0.625rem; }
+
+/* Short facts, ruled into columns that come and go with the width */
+.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 0 2rem; }
+.wide { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0 3rem; }
+.cells > * { padding: 0.875rem 0 1.25rem; border-top: 1px solid var(--rule); }
+ul.cells > li { padding-bottom: 1rem; }
+.cells h3, .cells h4, .cells dt { margin-bottom: 0.375rem; }
+.cells .label { margin-bottom: 0.25rem; }
+.cells dt { font: 500 1.1875rem/1.3 var(--font-display); }
+.cells p + p { margin-top: 0.625rem; }
+
+/* If you stop here, if you go on */
+.next { margin-top: 2.25rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.next.cells { row-gap: 1rem; }
+.next.cells > * { padding: 0; border: 0; }
 
 /* ==========================================================================
-   4. The sheet: masthead, ruled rows, colophon
+   2. The cover
    ========================================================================== */
-.page {
-  max-width: calc(var(--side) + var(--main-pad) + 54rem + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.125rem 1.5rem;
-  align-items: baseline;
-  padding-block: 1rem 0.75rem;
-  border-bottom: 2px solid var(--ink);
-}
-.brand { font-weight: 700; }
-.masthead nav { grid-column: 1 / -1; }
-.masthead ul { display: flex; flex-wrap: wrap; gap: 0 1.125rem; }
-.masthead a { display: inline-block; padding-block: 0.125rem; font-size: 0.9375rem; }
-.masthead nav a { color: var(--ink-soft); text-decoration-color: var(--rule); }
+.masthead ul { display: flex; flex-wrap: wrap; gap: 0 1.375rem; }
+.masthead li a, .masthead-book a { font-size: 0.9375rem; }
+.masthead nav a { color: var(--ink-soft); text-decoration-color: transparent; }
 .masthead nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.masthead-book { grid-column: 2; grid-row: 1; font-weight: 600; }
+.masthead-book { margin-left: auto; font-weight: 650; }
 
-.row { padding-block: 1.75rem; border-top: 1px solid var(--rule); }
-.row-side + .row-main { margin-top: 0.875rem; }
-
-/* The blocks in the main column lay themselves out by the width of that column,
-   not of the window, because the margin column comes and goes */
-.row-main { container: main / inline-size; min-width: 0; }
-
-/* Side heads that label a table or a note, and do not open a part of the page */
-.quiet { font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.55; }
-
-.colophon {
-  display: grid;
-  gap: 0.375rem;
-  padding-block: 1.25rem 2.5rem;
-  border-top: 1px solid var(--ink);
-  font-size: 0.875rem;
-  color: var(--ink-soft);
+.opening { row-gap: 3rem; }
+.opening h1 span + span { color: var(--mark); }
+@media (min-width: 62rem) {
+  .opening { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .opening h1 { font-size: clamp(3rem, 0.3rem + 4.85vw, 4.25rem); }  /* two lines to a sentence beside the sheet */
 }
 
-/* Wide screens and paper: side heads move into a margin column */
-@media print, (min-width: 56rem) {
-  h2 { font-size: 1.625rem; }
-
-  .masthead { grid-template-columns: var(--side) minmax(0, 1fr) auto; column-gap: 0; }
-  .masthead nav { grid-column: 2; padding-left: var(--main-pad); }
-  .masthead-book { grid-column: 3; padding-left: 1.5rem; }
-
-  .row { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); padding-block: 0; }
-  /* The column rule runs the full height of every row */
-  .row::before { content: ""; grid-column: 1; grid-row: 1; border-right: 1px solid var(--rule); }
-  .row-side { grid-column: 1; grid-row: 1; padding: 2.25rem 1.75rem 2.25rem 0; }
-  .row-main, .row-side + .row-main { grid-column: 2; grid-row: 1; margin-top: 0; padding: 2.25rem 0 2.25rem var(--main-pad); }
-
-  .colophon { padding-left: calc(var(--side) + var(--main-pad)); }
+.terms-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0 2rem; padding-block: 0.5rem 1.25rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
+.terms-strip > div { padding-block: 0.5rem; }
+@media (max-width: 39.99rem) {
+  .terms-strip { grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 0.375rem 1.25rem; padding-block: 1rem 1.25rem; }
+  .terms-strip > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; padding: 0; }
 }
+.terms-strip dt { color: var(--ink-soft); }
+/* A phone with its text enlarged */
+@media (max-width: 19.99rem) { .terms-strip { grid-template-columns: minmax(0, 1fr); } .terms-strip > div { display: block; } }
+@media (max-width: 14.99rem) { :root { --gutter: 0.75rem; } .sheet { --inset: 0.75rem; } .folds summary { font-size: 1rem; } }
 
 /* ==========================================================================
-   5. Buttons, actions and the ochre label, as on the scorecard
+   3. A draft, as a sheet of paper with two more under it
    ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0.625rem 1.25rem;
-  border: 1px solid var(--control);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-.btn:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
-
-.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: var(--on-accent); }
-
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
-.actions span { flex-basis: 100%; overflow-wrap: anywhere; } /* the line about booking, under the buttons */
-
-.flag {
-  display: inline-block;
-  padding: 0.2rem 0.45rem;
-  border-radius: 3px;
-  background: var(--flag-tint);
-  color: var(--flag);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   6. The double rule
-   In a ledger, a double rule closes an account. Here it always means that
-   something is complete: a fee, a step you can stop after, or the total of the
-   worked example. Do not use one as decoration.
-   ========================================================================== */
-.ruled-off { border-bottom: 3px double var(--ink); }  /* under a figure */
-.step { border-bottom: 6px double var(--ink); }       /* across the sheet */
-.step + .row { border-top: 0; }
-
-/* ==========================================================================
-   7. The opening, and accounts
-   An account is a short list of terms with the particulars at the right. One
-   stands in the margin of the opening and one beside every step, where the
-   payments foot to the fee.
-   ========================================================================== */
-.opening { border-top: 0; }
-.opening .lede { margin-top: 0.875rem; }
-.opening .actions { margin-top: 1.25rem; }
-.opening .actions ~ *, .opening noscript p { margin-top: 0.875rem; }
-
-.account { max-width: 26rem; font-size: 0.9375rem; }
-.account > div {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 1rem;
-  padding-block: 0.4375rem;
-  border-top: 1px solid var(--rule);
-}
-.account > div:first-child { border-top: 0; }
-.account dt { color: var(--ink-soft); }
-.account dd { text-align: right; }
-/* The figure keeps to one line. A long label wraps beside it, or above it if there is no room */
-.account .ruled-off, .account .account-less { display: flex; flex-wrap: wrap; align-items: baseline; }
-.account .ruled-off { border-top-color: var(--ink); }
-.account .ruled-off + * { border-top: 0; }
-.account .ruled-off dt, .account-less dt { flex: 1 1 5rem; }
-.account .ruled-off dt { color: var(--ink); }
-.account .ruled-off dd, .account-less dd { margin-left: auto; font-variant-numeric: tabular-nums; }
-.account .ruled-off dd { font-weight: 600; white-space: nowrap; }
-
-.step-no { font-size: 0.875rem; color: var(--ink-soft); }
-.step h2 { margin-top: 0.125rem; }
-.step .account { margin-top: 0.75rem; }
-.account-foot { margin-top: 0.625rem; font-size: 0.875rem; }
-
-@media (max-width: 55.99rem) {
-  .opening .account { margin-top: 1.25rem; }
-}
-
-/* Tablets: the step's name on the left, its account on the right */
-@media screen and (min-width: 40rem) and (max-width: 55.99rem) {
-  .step .row-side { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; grid-template-rows: auto auto 1fr; column-gap: 2rem; }
-  .step .row-side > * { grid-column: 1; }
-  .step .row-side .account { grid-area: 1 / 2 / span 3; margin-top: 0; }
-  .step .row-side + .row-main { margin-top: 1.5rem; }
-}
-
-@media print, (min-width: 56rem) {
-  .opening .row-main { padding-block: 2rem 1.5rem; }
-  .opening .row-side { padding-block: 2.125rem 1.5rem; }
-
-  /* A long answer takes a line of its own under its term */
-  .account .account-long { display: block; }
-  .account-long dd { text-align: left; }
-  .account .ruled-off dd { font-size: 1.125rem; text-align: right; }
-}
-
-/* The margin stays beside the reader for the whole step, if the window is tall
-   enough to hold the longest one */
-@media (min-width: 56rem) and (min-height: 37rem) {
-  .step .row-side { position: sticky; top: 0; align-self: start; }
-}
-
-/* ==========================================================================
-   8. The path at a glance
-   Two layouts. Below 48rem each row is a small grid with the name and the fee on
-   one line, and the role attributes in the HTML keep it a table for screen
-   readers. From 48rem it is a table with four columns, and from 56rem its first
-   column is the margin column.
-   ========================================================================== */
-#path { position: relative; border-top: 1px solid var(--rule); }
-.path-title { padding-block: 1.25rem 0.5rem; }
-
-.path { width: 100%; border-spacing: 0; }
-.path th, .path td { padding: 0; text-align: left; vertical-align: top; font-weight: 400; }
-
-/* The step's number hangs to the left of its name */
-.path-name {
-  display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr);
-  align-items: baseline;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.25;
-}
-.path-name a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
-.path-name a:hover { color: var(--accent-strong); }
-.path-name > :not(.path-num) { grid-column: 2; }
-.path-name .flag, .path-tag { justify-self: start; margin-top: 0.25rem; }
-.path-num { font-family: var(--font-body); font-size: 1rem; color: var(--ink-soft); }
-.path-tag { font-family: var(--font-body); font-size: 0.8125rem; color: var(--ink-soft); }
-
-.path-what, .path-length { font-size: 0.9375rem; line-height: 1.5; }
-.path-more { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
-.path-more + .path-more { margin-top: 0.125rem; }
-.path-more b { font-weight: 600; color: var(--ink); }
-
-.path .path-fee { text-align: right; }
-.path .ruled-off { display: block; padding-bottom: 0.125rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.path-foot { font-size: 0.9375rem; }
-.path small { display: block; max-width: 9rem; margin: 0.25rem 0 0 auto; font-size: 0.8125rem; line-height: 1.35; color: var(--ink-soft); }
-
-@media screen and (max-width: 47.99rem) {
-  .path, .path tbody { display: block; }
-  .path thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .path tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.25rem 1rem;
-    padding-block: 0.875rem;
-    border-top: 1px solid var(--rule);
-  }
-  .path-what, .path-length { grid-column: 1 / -1; margin-left: 1.5rem; }
-  .path .path-length { grid-row: 2; font-weight: 600; }
-  .path .path-fee { grid-area: 1 / 2; }
-  .path .ruled-off { width: fit-content; margin-left: auto; } /* as wide as the figure, not the note under it */
-}
-
-/* A phone with its text set very large: the fee goes on a line of its own */
-@media (max-width: 19.99rem) {
-  .path tr { grid-template-columns: minmax(0, 1fr); }
-  .path .path-fee { grid-area: auto; }
-}
-
-@media print, (min-width: 48rem) {
-  .path { table-layout: fixed; }
-  .path th, .path td { padding-block: 0.75rem; border-top: 1px solid var(--rule); }
-  .path thead th { padding-block: 0 0.375rem; border-top: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); }
-  .path th:first-child { width: 10.75rem; padding-right: 0.5rem; }
-  .path .path-what { padding-inline: 0.75rem 1.5rem; }
-  .path .path-length { width: clamp(7.75rem, 14.5vw, 11.5rem); padding-right: 0.75rem; }
-  .path .path-fee { width: clamp(9.25rem, 16.5vw, 10.5rem); }
-  .path .ruled-off { font-size: 1rem; }
-}
-
-@media print, (min-width: 56rem) {
-  /* The heading stands at the left end of the row of column heads */
-  .path-title { position: absolute; top: 0; left: 0; }
-  .path thead th { padding-top: 1.25rem; vertical-align: bottom; }
-  .path thead span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-  .path th:first-child { width: var(--side); border-right: 1px solid var(--rule); }
-  .path .path-what { padding-left: var(--main-pad); }
-  .path .ruled-off { font-size: 1.125rem; }
-  .path-foot .row-main { padding-block: 1.25rem 1.5rem; }
-}
-
-/* ==========================================================================
-   9. The worked example
-   A draft email set as a sheet of paper on a green desk, and the page's one bold
-   moment. Each note is written inside the band of lines it explains. On narrow
-   screens it stays there. On wide screens it hangs in the margin column from an
-   ochre line that is level with the first line of its band.
-   ========================================================================== */
-/* The green runs to both edges of the window: a shadow never makes a page scroll */
-.example { --rule: var(--control); border-top: 0; background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
-.example + .row { border-top: 0; }
-@supports (color: color-mix(in srgb, red, blue)) {
-  .example { --rule: color-mix(in srgb, var(--control) 45%, transparent); }
-}
-
-.sample .flag { margin-right: 0.25rem; }
-
-.spread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 2.5rem; margin-top: 1.75rem; }
-.spread h3 { margin-bottom: 0.625rem; }
-
 .sheet {
-  --line: 1.5rem;       /* one line of the draft: the notes align to it */
-  --pad: 1rem;
+  --line: 1.5rem;
+  --inset: 1.125rem;
+  position: relative;
+  margin-right: 12px;
   border: 1px solid var(--control);
   background: var(--surface);
-  font-family: var(--font-display);
+  color: var(--sheet-ink, var(--ink));
+  font-size: 1rem;
   line-height: var(--line);
-  /* Two more drafts lie under this one */
-  box-shadow: 5px 5px 0 -1px var(--surface), 5px 5px 0 0 var(--control), 10px 10px 0 -1px var(--surface), 10px 10px 0 0 var(--control);
-  margin-right: 10px;
+  box-shadow: 6px 6px 0 -1px var(--surface), 6px 6px 0 0 var(--control), 12px 12px 0 -1px var(--surface), 12px 12px 0 0 var(--control);
 }
-.sheet-status {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1rem;
-  padding: 0.5rem var(--pad);
-  background: var(--flag-tint);
-  color: var(--flag);
-}
-.sheet-head { padding: 0.75rem var(--pad); border-bottom: 1px solid var(--rule); }
-.sheet-body { padding: 0.875rem var(--pad) 1.5rem; }
-.sheet-body > * + * { margin-top: 0.875rem; }
+.sheet-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.625rem var(--inset); background: var(--mark); color: var(--on-mark); }
+.sheet-head { padding: 0.875rem var(--inset); border-bottom: 1px solid var(--rule); }
 .sheet-head span { color: var(--ink-soft); }
+.sheet-body { padding: 1rem var(--inset) 1.5rem; }
+.sheet-body > * + * { margin-top: 0.875rem; }
 .sheet li { position: relative; padding-left: 1.125rem; }
 .sheet li + li { margin-top: 0.375rem; }
-.sheet li::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--line) / 2 - 2px);
-  left: 0.125rem;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-}
-.sheet mark { margin-inline: -0.125rem; padding-inline: 0.125rem; background: var(--flag-tint); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sheet li::before { content: ""; position: absolute; top: calc(var(--line) / 2 - 2px); left: 0.125rem; border: 2px solid currentColor; border-radius: 50%; }
+.sheet mark { margin-inline: -0.125rem; padding-inline: 0.125rem; background: var(--mark-soft); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
+/* Who did what: the box at the foot of every workpaper */
+.signoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5.75rem, 100%), 1fr)); overflow: hidden; border-top: 1px solid var(--control); font-size: 0.9375rem; line-height: 1.4; }
+.signoff > div { margin: -1px 0 0 -1px; padding: 0.8125rem 0.5rem 0.875rem 0.9375rem; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.signoff > :first-child { padding-left: calc(var(--inset) + 1px); }
+.signoff dt { color: var(--ink-soft); font-size: 0.875rem; }
+.signoff dd { font-weight: 650; }
+.signoff dd small { display: block; font-size: 0.875rem; font-weight: 400; }
+.signoff .open { background: var(--mark-soft); }
+
+/* On the cover the sheet is white paper in both themes */
+.cover .sheet { --ink: #13211C; --ink-soft: #4B5A53; --rule: #CDD7CF; --control: #8FA79C; --surface: #FFFFFF; --mark-soft: #FAEBB6; --sheet-ink: #13211C; box-shadow: 9px 9px 0 0 #D5E2D9, 18px 18px 0 0 #A9C2B5; margin-right: 18px; border: 0; }
+.opening figcaption { margin-top: 2.25rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.opening figcaption a { padding-block: 0.125rem; }
+
+/* ==========================================================================
+   4. The path at a glance
+   A table with four columns. On phones each row becomes a small card, and the
+   role attributes in the HTML keep it a table for screen readers.
+   ========================================================================== */
+.path-part { padding: 2.25rem var(--edge) 2.5rem; }
+.path-intro { display: grid; gap: 0.75rem; padding-bottom: 1.75rem; }
+.path { width: 100%; border-spacing: 0; }
+.path th, .path td { padding: 0; text-align: left; vertical-align: top; font-weight: 400; }
+.path-name { font: 500 min(1.375rem, 12.5vw)/1.25 var(--font-display); }
+.path-name a { color: var(--ink); text-decoration-color: var(--accent); }
+.path-name:has(.path-num) { position: relative; padding-left: 1.75rem; }
+.path-num { position: absolute; left: 0; color: var(--ink-soft); }
+.path-name .flag, .path-tag { display: table; margin: 0.5rem 0 0; }
+.path-tag { font: 400 0.9375rem/1.4 var(--font-body); color: var(--ink-soft); }
+.path-more { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.path-more b { color: var(--ink); }
+.path .closed { font-size: 1.3125rem; font-weight: 650; line-height: 1.25; }
+.path small { display: block; margin-top: 0.4375rem; font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
+
+@media (max-width: 47.99rem) {
+  .path, .path tbody { display: block; }
+  .path thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .path tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+  .path tr.start { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--surface); border-block: 2px solid var(--ink); }
+  .path tr.start + tr { border-top: 0; }
+  .path-what, .path-length { grid-column: 1 / -1; }
+  .path .path-length { grid-row: 2; font-weight: 650; }
+  .path .path-fee { grid-area: 1 / 2; text-align: right; }
+  .path small { max-width: 7.5rem; margin-left: auto; }
+}
+@media (max-width: 21.99rem) {
+  .path tr { grid-template-columns: minmax(0, 1fr); }
+  .path .path-fee { grid-area: auto; text-align: left; }
+  .path small { margin-left: 0; }
+}
+@media (min-width: 48rem) {
+  .path { table-layout: fixed; }
+  .path th, .path td { padding-block: 1rem 1.0625rem; border-top: 1px solid var(--rule); }
+  .path thead th { padding-block: 0 0.5rem; border-top: 0; font-size: 0.9375rem; color: var(--ink-soft); }
+  .path th:first-child { width: 12.5rem; padding-right: 1rem; }
+  .path .path-what { padding-inline: 1.25rem 1.5rem; }
+  .path .path-length { width: 9rem; padding-right: 1rem; }
+  .path .path-fee { width: 11rem; text-align: right; }
+  /* The first paid step is a white sheet laid over the page, as its own part is below */
+  .path .start { position: relative; z-index: 0; }
+  .path .start > *, .path .start + tr > * { border-top: 0; }
+  .path .start > :first-child::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.25rem; border-block: 2px solid var(--ink); background: var(--surface); }
+}
+@media (min-width: 62rem) {
+  .path-part { padding-block: 3.5rem 3.25rem; }
+  .path-intro { grid-template-columns: var(--side) minmax(0, 1fr); gap: 0; align-items: end; padding-bottom: 2rem; }
+  .path-intro p { padding-left: var(--main-pad); }
+  .path th:first-child { width: var(--side); }
+  .path .path-what { padding-left: var(--main-pad); }
+  .path .path-length { width: 10rem; }
+  .path .path-fee { width: 13rem; }
+}
+
+/* Notes to the fees */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.25rem 3rem; font-size: 0.9375rem; line-height: 1.55; }
+.notes h3 { margin-bottom: 0.25rem; }
+@media (min-width: 62rem) { .path-part > .notes { margin-left: calc(var(--side) + var(--main-pad)); } }
+.path-part > .notes { margin-top: 1.75rem; }
+
+/* ==========================================================================
+   5. The worked example
+   Each note is written inside the band of lines it explains. On wide screens it
+   hangs in the margin column, on a line level with the first line of its band.
+   ========================================================================== */
+.example { --rule: color-mix(in srgb, var(--control) 45%, transparent); background: var(--tint); }
+.example .sheet { --rule: #CDD7CF; }
+.spread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem 3rem; margin-top: 2.25rem; }
+.spread h3 { margin-bottom: 1rem; }
 .band { position: relative; }
-.note {
-  margin-top: 0.625rem;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--flag);
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-.note b { font-weight: 600; color: var(--ink); }
+.note { margin-top: 0.75rem; padding: 0.625rem 0 0; border-top: 1px solid var(--ink); font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+.note b { color: var(--ink); }
 
-.checks li {
-  position: relative;
-  padding: 0.5625rem 0 0.5625rem 1.625rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-/* An empty box, as on a printed form. It is not a control. */
-.checks li::before {
-  content: "";
-  position: absolute;
-  top: 0.8125rem;
-  left: 0;
-  width: 0.875rem;
-  height: 0.875rem;
-  border: 1.5px solid var(--flag);
-}
+/* Real tick boxes: a reader can do what Dana would do */
+.checks { margin: 0; padding: 0; border: 0; }
+.checks label { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: 0.875rem; padding-block: 0.8125rem; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.45; cursor: pointer; }
+.checks input { appearance: none; -webkit-appearance: none; width: 1.375rem; height: 1.375rem; margin: 0; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--mark); cursor: pointer; }
+.checks input:checked { background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4.5 8.5-10' fill='none' stroke='%231B6650' stroke-width='3'/%3E%3C/svg%3E") center / 1.125rem no-repeat; }
+.checks label:hover input { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 18%, transparent); }
+.verdict { margin-top: 0.75rem; padding: 0.875rem 1rem; border: 1.5px solid var(--ink); background: var(--surface); font-size: 1rem; line-height: 1.45; }
 
-@container main (min-width: 36rem) {
-  .sheet { --pad: 2rem; }
-}
-@container main (min-width: 36rem) and (max-width: 51.99rem) {
-  .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
-}
-@container main (min-width: 52rem) {
-  .spread { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); }
-}
-
-@media print, (min-width: 56rem) {
+@container main (min-width: 36rem) { .sheet { --inset: 2rem; } .signoff > div + div { padding-left: 1.125rem; } }
+@container main (min-width: 52rem) { .spread { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); } }
+/* Room for the longest words, so that no box moves while a reader ticks them */
+@container main (max-width: 35.99rem) { .spread .signoff dd { min-height: 2lh; } }
+@container main (max-width: 24.99rem) { .spread .sheet-status { min-height: calc(2lh + 1.25rem); } }
+@media (min-width: 62rem) {
   .note {
-    --reach: calc(var(--main-pad) + 1px + var(--pad));  /* from the column rule to the text */
+    --reach: calc(var(--main-pad) + 1px + var(--inset));
     position: absolute;
     top: calc(var(--line) / 2);
     left: calc(-1 * (var(--side) + var(--reach)));
-    width: calc(var(--side) - 1.75rem);
+    width: calc(var(--side) - 2rem);
     margin: 0;
-    padding: 0.5rem 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--flag);
   }
-  /* The rest of the line, across the column rule and into the sheet */
-  .note::after {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 100%;
-    width: calc(1.75rem + var(--reach) - 0.875rem);
-    border-top: 1px solid var(--flag);
-  }
-  .note::before {
-    content: "";
-    position: absolute;
-    top: -4px;
-    left: calc(100% + 1.75rem + var(--reach) - 1rem);
-    border: 3.5px solid var(--flag);
-    border-radius: 50%;
-  }
+  .note::after { content: ""; position: absolute; top: -1px; left: 100%; width: calc(2rem + var(--reach) - 0.875rem); border-top: 1px solid var(--ink); }
+  .note::before { content: ""; position: absolute; top: -4px; left: calc(100% + 2rem + var(--reach) - 1rem); border: 3.5px solid var(--ink); border-radius: 50%; }
 }
 
-/* Where the draft came from: one ledger, in three groups of columns. On phones
-   each client's name takes a line of its own and the four other columns stay. */
-.source { margin-top: 2.75rem; }
-.source h3 { margin-bottom: 0.75rem; }
-.source .fine { margin-top: 0.75rem; }
-.relay { width: 100%; border-spacing: 0; font-size: 0.9375rem; line-height: 1.45; }
+/* Where the draft came from: one ledger in three groups of columns */
+.relay { width: 100%; border-spacing: 0; font-size: 1rem; line-height: 1.45; }
 .relay th, .relay td { padding: 0; text-align: left; vertical-align: top; font-weight: 400; }
-.relay b, .relay tbody th { font-weight: 600; }
-.relay tfoot b { font-size: 1.125rem; }
-.relay-heads th { font-size: 0.8125rem; line-height: 1.35; color: var(--ink-soft); }
-/* Every figure ends at the right of a box of one width, so 14 foots under 5, 4 and 5 */
-.fig { display: inline-block; min-width: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; }
-.relay tfoot td:nth-child(2) { white-space: nowrap; }  /* the cell beside it is empty */
-
+.relay tbody th { font-weight: 650; }
+.relay tfoot b { font-size: 1.3125rem; }
+.relay-heads th { font-size: 0.875rem; line-height: 1.35; color: var(--ink-soft); }
+.fig { display: inline-block; min-width: 1.625rem; text-align: right; font-variant-numeric: tabular-nums; }
+.relay tfoot td:nth-child(2) { white-space: nowrap; }
 @container main (max-width: 39.99rem) {
   .relay, .relay thead, .relay tbody, .relay tfoot, .relay-who, .relay-who th { display: block; }
-  .relay-who th { padding-block: 0.4375rem; border-top: 1px solid var(--rule); }
-  .relay tr:not(.relay-who) { display: grid; grid-template-columns: 20% 23% 24% minmax(0, 1fr); column-gap: 0.5rem; padding-block: 0.625rem; border-top: 1px solid var(--rule); }
+  .relay-who th { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+  .relay tr:not(.relay-who) { display: grid; grid-template-columns: 20% 23% 24% minmax(0, 1fr); column-gap: 0.5rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
   .relay tr > :first-child { grid-column: 1 / -1; }
   .relay tr.relay-heads, .relay tfoot tr { border-top-color: var(--ink); }
   .relay-heads th { align-self: end; }
-  .relay tfoot tr { padding-block: 0.4375rem; border-bottom: 3px double var(--ink); }
+  .relay tfoot tr { padding-block: 0.5rem; border-bottom: 4px double var(--ink); }
   .relay tfoot b { display: block; width: fit-content; }
+}
+/* On a very small phone, or with the text enlarged, two columns are what fits */
+@container main (max-width: 18.49rem) {
+  .relay tr:not(.relay-who) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.375rem; }
 }
 @container main (min-width: 40rem) {
   .relay { table-layout: fixed; }
-  .relay th, .relay td { padding: 0.5625rem 1rem 0.5625rem 0; }
-  .relay-who th { padding-block: 0 0.75rem; }
+  .relay th, .relay td { padding: 0.75rem 1rem 0.75rem 0; }
+  .relay-who th { padding-block: 0 1rem; }
   .relay-heads th { vertical-align: bottom; border-top: 1px solid var(--ink); }
   .relay tbody th, .relay tbody td { border-top: 1px solid var(--rule); }
-  .relay tfoot td { padding: 0.4375rem 0.25rem 0.375rem 0; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+  .relay tfoot td { padding: 0.5625rem 0.25rem 0.4375rem 0; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); }
 }
 
-/* ==========================================================================
-   10. Ruled entries: a key on the left, the particulars on the right
-   ========================================================================== */
-.block { margin-top: 2.25rem; }
-.block > h3 { margin-bottom: 0.75rem; }
-
-.entry { padding-block: 0.75rem; border-top: 1px solid var(--rule); }
-.entry:first-child { padding-top: 0; border-top: 0; }
-.entry dt { font-weight: 600; }
-.entry dd > * + * { margin-top: 0.625rem; }
-@container main (min-width: 36rem) {
-  .entry { display: grid; grid-template-columns: clamp(8.5rem, 20cqi, 11rem) minmax(0, 35rem); column-gap: 2rem; }
-}
-
-/* Short items, ruled across in two columns where there is room */
-.two-up li { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
-.two-up li:first-child { padding-top: 0; border-top: 0; }
-@container main (min-width: 36rem) {
-  .two-up { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
-  .two-up li:nth-child(2) { padding-top: 0; border-top: 0; }
-}
-
+/* Four good first choices: Claude's part, then the person's */
 .choices { width: 100%; table-layout: fixed; border-spacing: 0; }
-.choices th, .choices td { padding: 0.5rem 1.5rem 0.5rem 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
-.choices tr > :last-child { width: 36%; padding-right: 0; }
-.choices thead th { padding-block: 0 0.375rem; border-top: 0; font-size: 0.875rem; color: var(--ink-soft); }
-.choices tbody tr:last-child td { padding-bottom: 0; }
+.choices th, .choices td { padding: 0.8125rem 2rem 0.8125rem 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
+.choices thead th { padding-top: 0; border-top: 0; font-size: 0.9375rem; color: var(--ink-soft); }
+.choices tr > :last-child { width: 38%; padding: 0.8125rem 0 0.8125rem 2.25rem; position: relative; }
+.choices thead tr > :last-child { padding-top: 0; }
+@container main (max-width: 19.99rem) {
+  .choices, .choices thead, .choices tbody, .choices tr, .choices th, .choices td { display: block; width: auto; }
+  .choices tr > :last-child { width: auto; padding-top: 0; }
+  .choices td:last-child { border-top: 0; }
+  .choices td:last-child::before { margin-top: -0.8125rem; }
+}
+.choices td:last-child::before { content: ""; position: absolute; top: 1.0625rem; left: 0; width: 1.0625rem; height: 1.0625rem; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--mark); }
 
 /* ==========================================================================
-   11. Schedules: the row rules carry the time
-   The rule above each row stands for the whole session, or the whole audit.
-   Its green part runs from --from to --to on a scale of --span. The numbers
-   are in the HTML: change them there and the line follows. The green part is a
-   border, because Windows contrast themes keep borders and drop backgrounds.
+   6. What stays out
    ========================================================================== */
-.sched, .sched tbody { display: block; }
-.sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.sched tr {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1rem;
-  align-items: baseline;
-  padding-block: 0.6875rem;
-  border-top: 1px solid var(--rule);
-}
-.sched tr:last-child { padding-bottom: 0; }
-.sched tbody tr::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: calc(var(--from) / var(--span) * 100%);
-  width: calc((var(--to) - var(--from)) / var(--span) * 100%);
-  border-top: 3px solid var(--accent);
-}
-.sched th, .sched td { padding: 0; text-align: left; font-weight: 400; }
-.sched th { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.sched b { font-weight: 600; }
-.sched-what { grid-column: 1 / -1; grid-row: 2; }
-.sched-what p { margin-top: 0.375rem; }
-.sched-side { grid-column: 2; grid-row: 1; font-size: 0.875rem; color: var(--ink-soft); }
-.sched-side b { color: var(--ink); }
-@container main (min-width: 36rem) {
-  .sched tr { grid-template-columns: clamp(8.5rem, 20cqi, 11rem) minmax(0, 1fr) 7.5rem; column-gap: 2rem; }
-  .sched-what { grid-column: 2; grid-row: 1; }
-  .sched td.sched-side { grid-column: 3; text-align: right; }
-  .sched-side b { display: block; }
-}
+.never { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 3rem; margin-bottom: 1.75rem; }
+.never li { position: relative; padding: 0.75rem 0 0.8125rem 2.25rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; line-height: 1.45; }
+.never li::before, .never li::after { content: ""; position: absolute; top: 1.5rem; left: 0; width: 1.125rem; border-top: 2.5px solid var(--on-cloth); transform: rotate(45deg); }
+.never li::after { transform: rotate(-45deg); }
 
 /* ==========================================================================
-   12. What I need and what you receive, set as a T account
+   7. A step: its account stands in the margin
    ========================================================================== */
-.tac h3 { padding-bottom: 0.4375rem; border-bottom: 1px solid var(--ink); }
-.tac li { padding-block: 0.5625rem; border-top: 1px solid var(--rule); }
+.step-no { font-size: 0.9375rem; color: var(--ink-soft); }
+.step-no + h2 { margin-top: 0.25rem; }
+.step .account { margin-top: 1.25rem; }
+@media screen and (min-width: 40rem) and (max-width: 61.99rem) {
+  .step > .row-side { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 0 3rem; }
+  .step > .row-side > * { grid-column: 1; }
+  .step > .row-side > .account { grid-area: 1 / 2 / span 4; margin-top: 0; }
+}
+
+/* The 90 minutes, drawn to scale */
+.scale { display: grid; grid-template-columns: 5fr 15fr 15fr 30fr 15fr 10fr; gap: 2px; margin-bottom: 1.25rem; }
+.scale span { display: grid; place-items: center; min-width: 0; height: 2.5rem; background: var(--accent); color: var(--paper); font-weight: 650; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.slots { counter-reset: slot; }
+.slots h4 { display: flex; gap: 0.625rem; }
+.slots.numbered h4::before { counter-increment: slot; content: counter(slot); color: var(--accent); }
+.when { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.75rem; min-height: 1.75rem; font-size: 0.9375rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.slots p + h4, .slots .when + h4 { margin-top: 0.125rem; }
+.timed { font-weight: 650; color: var(--ink); }
+.weeks { grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); gap: 0 1.5rem; }
+.weeks > * { border-top: 5px solid var(--accent); }
+.weeks > :last-child { border-top: 5px dotted var(--accent); }
+.weeks .flag { margin-top: 0.75rem; }
+.weeks .pay { margin-top: 0.75rem; font-size: 0.9375rem; }
+
+/* What I need and what you receive, set as a T account */
+.tac h3 { padding-bottom: 0.625rem; border-bottom: 2px solid var(--ink); margin: 0; }
+.tac li { padding-block: 0.6875rem; border-top: 1px solid var(--rule); }
 .tac li:first-child { border-top: 0; }
-.tac small { display: block; margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
-.tac + .entries .entry:first-child { padding-top: 0.75rem; border-top: 1px solid var(--rule); }
-.tac-side + .tac-side { margin-top: 1.5rem; }
-@container main (min-width: 36rem) {
+.tac small { display: block; margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+.tac-side + .tac-side { margin-top: 2rem; }
+@container main (min-width: 38rem) {
   .tac { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tac-side { display: contents; }
-  .tac-side > * { grid-column: 1; padding-right: 1.5rem; }
-  .tac h3 { grid-row: 1; margin-bottom: 0; }
+  .tac-side > * { grid-column: 1; padding-right: 1.75rem; }
+  .tac h3 { grid-row: 1; }
   .tac ul { grid-row: 2; }
-  .tac-side + .tac-side > * { grid-column: 2; padding-left: 1.5rem; padding-right: 0; }
-  /* The stem of the T */
-  .tac-side + .tac-side > ul { padding-left: calc(1.5rem - 1px); border-left: 1px solid var(--ink); }
+  .tac-side + .tac-side > * { grid-column: 2; padding: 0 0 0 1.75rem; }
+  .tac-side + .tac-side > h3 { padding: 0 0 0.625rem calc(1.75rem + 2px); }  /* in line with the list, which has the rule beside it */
+  .tac-side + .tac-side > ul { border-left: 2px solid var(--ink); }
+}
+
+/* The refund: the one promise set on a sheet of its own */
+.promise { margin-top: 2.5rem; padding: 1.375rem clamp(1.125rem, 4cqi, 2rem) 1.5rem; border: 1.5px solid var(--ink); background: var(--paper); }
+.promise .cells { gap: 0 3rem; }
+.promise .cells > * { padding: 0; border: 0; }
+.promise .cells > * + * { margin-top: 0; }
+@container main (max-width: 46.99rem) { .promise .cells > * + * { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); } }
+
+/* ==========================================================================
+   8. Later steps, side by side
+   ========================================================================== */
+.later { display: grid; grid-template-columns: minmax(0, 1fr); padding-inline: var(--edge); border-top: 1px solid var(--rule); }
+.later > section { padding-block: 2.25rem; }
+.later > section + section { border-top: 1px solid var(--rule); }
+.later li { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+@media (min-width: 62rem) {
+  .later { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .later > section { padding: 3.25rem 2.25rem 3.5rem; }
+  .later > section:first-child { padding-left: 0; }
+  .later > section:last-child { padding-right: 0; }
+  .later > section + section { border-top: 0; border-left: 1px solid var(--rule); }
+}
+
+.later .account { margin-top: 1.5rem; }
+.later .lead { margin-top: 0.875rem; font-size: 1.125rem; line-height: 1.45; }
+.later .label { margin-top: 1.5rem; }
+.later ul { margin-top: 0.5rem; }
+.later .gets { margin-top: 1.5rem; }
+.later .gets .label { margin-top: 0; }
+.later p + .label { margin-top: 1.25rem; }
+
+/* Folded parts: a line to open, as in an index. The script opens them all for printing.
+   On phones it also folds each part marked data-fold, so a step fits on a few screens. */
+.folds details { border-top: 1px solid var(--rule); }
+.folds details:last-of-type { border-bottom: 1px solid var(--rule); }
+.fold { margin-top: 0; border-top: 1px solid var(--rule); }
+.fold > summary + * { margin-top: 0.25rem; }
+.fold > :last-child { margin-bottom: 1.25rem; }
+.fold > summary { margin-bottom: 0; }
+:not(.fold) + .fold { margin-top: 1.5rem; }
+/* A run of folded parts is one list, whatever holds each of them */
+.fold + .tac, .fold + .folds, .tac + .folds.after, .folds.after + .fold { margin-top: 0; }
+.fold + .folds.after > details:last-of-type, .tac:has(> .fold) + .folds.after > details:last-of-type { border-bottom: 0; }
+.tac:has(> .fold) > .fold:first-child { margin-top: 0; }
+.tac + .folds.after { margin-top: 1.25rem; }
+.tac:has(> .fold) + .folds.after { margin-top: 0; }
+.folds summary, .fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: 0.625rem; font: 500 1.0625rem/1.35 var(--font-display); overflow-wrap: anywhere; cursor: pointer; list-style: none; }
+.folds summary::-webkit-details-marker, .fold > summary::-webkit-details-marker { display: none; }
+.folds summary::after, .fold > summary::after { content: ""; flex: none; width: 0.875rem; height: 0.875rem; margin-right: 0.25rem; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; color: var(--accent); }
+.folds details[open] > summary::after, .fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.folds summary:hover, .fold > summary:hover { color: var(--accent-strong); }
+.folds details p { max-width: 40rem; }
+.folds details p + p { margin-top: 0.625rem; }
+.folds details > :last-child { padding-bottom: 1.125rem; }
+@container main (min-width: 46rem) {
+  .asks { columns: 2; column-gap: 3rem; }
+  .asks details { break-inside: avoid; }
+  .asks details:last-of-type { border-bottom: 0; }
+}
+
+@media (min-width: 62rem) and (min-height: 40rem) {
+  .stay-wide { position: sticky; top: 1.5rem; align-self: start; }
 }
 
 /* ==========================================================================
-   13. The reader's side of the conversation, in the display face: stop or go
-   on at the end of each step, and the questions
+   9. Contrast themes and paper
    ========================================================================== */
-.close h3, .asks h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; line-height: 1.3; }
-
-.close { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
-.close h3 { margin-bottom: 0.25rem; }
-.close > div + div { margin-top: 1rem; }
-@container main (min-width: 36rem) {
-  .close { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
-  .close > div + div { margin-top: 0; }
-}
-
-.asks > div { padding-block: 1rem; border-top: 1px solid var(--rule); }
-.asks > div:first-child { padding-top: 0; border-top: 0; }
-.asks h3 { margin-bottom: 0.25rem; }
-.asks p { max-width: 35rem; }
-@container main (min-width: 36rem) {
-  .asks > div { display: grid; grid-template-columns: clamp(11rem, 32cqi, 16rem) minmax(0, 35rem); column-gap: 2rem; }
-  .asks h3 { margin-bottom: 0; }
-}
-
-/* ==========================================================================
-   14. Motion, contrast themes and paper
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }  /* the only thing on the page that moves */
-}
-
-/* Windows contrast themes drop backgrounds, so what a tint marks gets a line */
+/* Windows contrast themes drop backgrounds, so what a colour marks gets a line */
 @media (forced-colors: active) {
-  .flag { outline: 1px solid; }
+  .sheet mark { outline: 1px solid; }
   .sheet-status { border-bottom: 1px solid; }
+  .scale span { border: 1px solid; }
+  .checks input { appearance: auto; -webkit-appearance: auto; }
 }
 
+/* On paper: no shadows, no buttons that only work on a screen, and no block cut in two */
 @media print {
-  /* Paper is white and ink is dark, whatever theme is on screen */
-  :root:root:root {
-    --paper: #FFFFFF;
-    --surface: #FFFFFF;
-    --ink: #15211D;
-    --rule: #C9D1CB;
-    --accent: #1F6B55;
-    --flag: #6F4A00;
-    --ink-soft: #46534D;
-    --control: #738279;
-    --accent-strong: #174F3F;
-    --on-accent: #FFFFFF;
-    --tint: #D9E7DF;
-    --flag-tint: #F7E9C8;
-    --side: 11.5rem;
-    --main-pad: 1.5rem;
-    color-scheme: light;
-  }
-  @page { margin: 16mm; }
+  :root:root:root { font-size: 75%; }
+  .masthead nav, .back, .verdict { display: none; }
+  .masthead { border-bottom: 0; }
+  .opening { padding-block: 0.75rem 1rem; }
+  .opening h1 { font-size: 2.25rem; }
+  .opening h1 span + span { color: var(--ink); }
+  .opening .actions { margin-top: 1rem; }
+  .sheet, .cover .sheet { margin-right: 0; border: 1px solid var(--control); box-shadow: none; break-inside: avoid; }
+  .sheet-status { border-bottom: 1px solid var(--control); }
+  .opening figcaption { margin-top: 0.75rem; }
 
-  /* Everything is sized in rem, so this one line scales the sheet for paper */
-  html { font-size: 80%; }
-  .page { max-width: none; padding: 0; }
-  .skip, .preview, .masthead nav, .masthead-book, .account-foot { display: none; }
+  .path-part { padding-block: 1.5rem; }
+  .path tr, .relay tr, .choices tr { break-inside: avoid; }
+  .path th:first-child { width: 11.5rem; }
+  .path .path-what { padding-left: 1.5rem; }
+  .path .start > :first-child::before { display: none; }
+  .path .start > *, .path .start + tr > * { border-top: 2px solid var(--ink); }
 
-  /* On paper a button is a line of text, and a link to another site shows its address */
-  .btn, .btn-primary { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: inherit; }
-  a { color: inherit; }
-  a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
-  .path .path-fee { width: 9.75rem; }
-  .path .ruled-off { font-size: 1rem; }
+  .part { margin-top: 1.625rem; }
+  .cells > * { padding-block: 0.625rem 0.75rem; }
+  .never { margin-bottom: 1rem; }
+  .never li { padding-block: 0.5rem 0.5625rem; }
+  .never li::before, .never li::after { top: 1.1875rem; }
+  .cells > *, .never li, .checks label, .tac, .promise, .folds details, .account { break-inside: avoid; }
+  .row:not(.step, .example, #questions), #scorecard, .spread > div { break-inside: avoid; }
+  dt, .step-no { break-after: avoid; }
+  #working-session, #audit { break-before: page; }  /* each of these steps can be handed over by itself */
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale span { height: 1.5rem; border: 1px solid var(--ink); background: none; color: var(--ink); }
 
-  /* Rows and short blocks stay whole, and a heading stays with what follows it */
-  .row-side, .path tr, .path-foot, .entry, .sched tr, .two-up, .actions, .tac, .close, .spread > div, .source, .asks > div, .colophon { break-inside: avoid; }
-  h2, .step-no, .block > h3 { break-after: avoid; }
-  p, li, dd { orphans: 3; widows: 3; }
+  .later { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.375rem; break-inside: avoid; }
+  .later > section, .later > section:first-child, .later > section:last-child { padding: 0 1.25rem; }
+  .later > section:first-child { padding-left: 0; }
+  .later > section:last-child { padding-right: 0; }
+  .later > section + section { border-top: 0; border-left: 1px solid var(--rule); }
 
-  .example { background: none; box-shadow: none; clip-path: none; }
-  .sheet { margin-right: 0; box-shadow: none; }
-  .row-side { align-self: start; padding: 1.375rem 1.25rem 1.375rem 0; }
-  .row-main, .row-side + .row-main { padding-block: 1.375rem; }
-  .block, .close, .source { margin-top: 1.625rem; }
-  .sched tbody tr::before { top: -1px; }
-  .flag, .sheet, .sheet-status, .sheet mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* The script opens the folded parts, so their signs to open them are not needed */
+  .folds summary { min-height: 0; }
+  .folds summary::after { display: none; }
 }
 </style>
 </head>
@@ -762,9 +451,9 @@ a:hover { color: var(--accent-strong); }
   <p><strong>Preview. This note is for you and is not part of the site.</strong> <span id="preview-text"></span></p>
 </aside>
 
-<div class="page">
-
-  <header class="masthead">
+<!-- ================= The cover ================= -->
+<header class="cover cloth">
+  <div class="masthead">
     <p class="brand" data-site="firmName">[Your firm]</p>
     <nav aria-label="On this page">
       <ul role="list">
@@ -777,582 +466,603 @@ a:hover { color: var(--accent-strong); }
     </nav>
     <!-- The script puts the booking action here once bookingUrl or email is set -->
     <p class="masthead-book" data-book-top hidden></p>
-  </header>
+  </div>
+</header>
 
-  <main id="main" tabindex="-1">
-
-    <!-- ================= Opening ================= -->
-    <div class="row opening">
-      <div class="row-main">
-        <h1><span>Claude prepares the work.</span> <span>Your people approve it.</span></h1>
-        <p class="lede">I’m starting a practice that helps bookkeeping and accounting firms of 10 to 50 people put Claude to work on their own processes. I get one of your recurring processes working in Claude, measured, with your team trained to run it.</p>
-        <p class="text">In practice, a workflow might draft your reminder emails for missing client documents. <a href="#example">See an example draft</a></p>
-        <div class="actions">
-          <!-- MAIN ACTION. The script turns it into a link once bookingUrl or email is set. -->
-          <strong data-book>Book a working session</strong>
-          <a class="btn" href="scorecard/index.html">Take the free scorecard</a>
-        </div>
-        <noscript><p class="fine">My name and my booking link need JavaScript. Turn it on in your browser to see them.</p></noscript>
-        <p class="fine">Claude is an AI assistant made by Anthropic. I am independent of Anthropic.</p>
+<main id="main" tabindex="-1">
+<div class="cover cloth">
+  <div class="opening">
+    <div>
+      <h1><span>Claude prepares the work.</span> <span>Your people approve it.</span></h1>
+      <p class="lede">I’m starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes. I start with one workflow, built around your own procedure and run by your own team.</p>
+      <div class="actions">
+        <!-- MAIN ACTION. The script turns it into a link once bookingUrl or email is set. -->
+        <strong data-book>Book a working session</strong>
+        <a class="btn" href="scorecard/index.html">Take the free scorecard</a>
       </div>
-      <!-- In the margin on wide screens, like the head of a statement. Below the actions elsewhere. -->
-      <dl class="row-side account">
-        <div class="account-long"><dt>From</dt><dd><span data-site="yourName">[Your name]</span>, <span class="whole">a one-person practice</span></dd></div>
-        <div class="account-long"><dt>For</dt><dd>Firm owners and operations leads</dd></div>
-        <div class="account-long"><dt>Prices valid from</dt><dd data-site="pricesValidFrom">[month year]</dd></div>
-      </dl>
+      <noscript><p class="fine">My name and my booking link need JavaScript. Turn it on in your browser to see them.</p></noscript>
+      <p class="fine">Claude is an AI assistant made by Anthropic. I am independent of Anthropic.</p>
     </div>
 
-    <!-- ================= The path at a glance ================= -->
-    <section id="path" aria-labelledby="path-title">
-      <h2 class="quiet path-title" id="path-title">The path at a glance</h2>
-      <table class="path" role="table" aria-labelledby="path-title">
-        <thead role="rowgroup">
-          <tr role="row">
-            <th role="columnheader" scope="col"><span>Step</span></th>
-            <th role="columnheader" scope="col" class="path-what">What happens</th>
-            <th role="columnheader" scope="col" class="path-length">Length</th>
-            <th role="columnheader" scope="col" class="path-fee">Fee</th>
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
-          <tr role="row">
-            <th role="rowheader" scope="row"><div class="path-name"><span class="path-num"></span><a href="#scorecard">Readiness scorecard</a></div></th>
-            <td role="cell" class="path-what">
-              <p>Twelve questions, a score out of 36 and the one area to start with.</p>
-              <p class="path-more"><b>If you stop here,</b> you keep your score and a <span class="whole">one-page</span> AI policy template.</p>
-            </td>
-            <td role="cell" class="path-length">About five minutes</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">Free</span></td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">1</span><a href="#working-session">Working session</a><span class="flag">Start here</span></div></th>
-            <td role="cell" class="path-what">
-              <p>We build one workflow live on your own work, by video call. The person who does the work today operates Claude while I guide.</p>
-              <p class="path-more"><b>Your time:</b> that person’s 90 minutes, plus about 30 minutes to prepare.</p>
-              <p class="path-more"><b>If you stop here,</b> you keep the workflow file and a <span class="whole">one-page</span> summary.</p>
-            </td>
-            <td role="cell" class="path-length">90 minutes</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">$200</span> <small>credited toward the audit</small></td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
-            <td role="cell" class="path-what">
-              <p>Your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a <span class="whole">one-page</span> AI policy and a written roadmap.</p>
-              <p class="path-more"><b>Your time:</b> about five hours from the owner or operations lead, an hour or two from each person I interview, a team training of 60 to 90 minutes, and time to prepare past examples.</p>
-              <p class="path-more"><b>If you stop here,</b> you keep the workflow, the policy and the roadmap.</p>
-            </td>
-            <td role="cell" class="path-length">Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">$2,500</span> <small>fixed</small></td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">3</span><a href="#rollout">Rollout</a></div></th>
-            <td role="cell" class="path-what">
-              <p>I set up Claude for 5 to 30 people, with 5 to 15 workflows and team training.</p>
-              <p class="path-more"><b>If you stop here,</b> you keep everything I built, in your own accounts.</p>
-            </td>
-            <td role="cell" class="path-length">4 to 6 weeks</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">$7,500 to $15,000</span> <small>fixed and quoted after the audit</small></td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">4</span><a href="#care-plan">Care plan</a></div></th>
-            <td role="cell" class="path-what">
-              <p>Each month I review usage, build or revise one workflow and brief you on product changes.</p>
-              <p class="path-more"><b>If you stop here,</b> you keep what I built. Cancel with 30 days’ notice.</p>
-            </td>
-            <td role="cell" class="path-length">Monthly</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">$1,500 to $3,000</span> <small>a month</small></td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><div class="path-name"><span class="path-num"></span><a href="#workshop">Team workshop</a><span class="path-tag">At any point</span></div></th>
-            <td role="cell" class="path-what"><p>Hands-on training for up to 20 people on your own workflows.</p></td>
-            <td role="cell" class="path-length">Half or full day</td>
-            <td role="cell" class="path-fee"><span class="ruled-off">$2,500 or $4,500</span> <small>half day or full day</small></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="row path-foot">
-        <p class="row-main">Start with a working session, or go straight to the audit if you already know what you want. Each step stands on its own. Claude seats are extra, and your firm buys them itself. In every step, <a href="#stays-out">sensitive data stays out</a>.</p>
+    <figure>
+      <div class="sheet">
+        <p class="sheet-status"><b>Draft, not sent</b> <span>Sample data</span></p>
+        <div class="sheet-head">
+          <p><span>To:</span> desmond.pipewort@example.com</p>
+          <p><span>Subject:</span> <b>Action needed by Wednesday 9 December: your November books are on hold</b></p>
+        </div>
+        <div class="sheet-body">
+          <p>Hi Desmond,</p>
+          <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday 3 November.</p>
+        </div>
+        <dl class="signoff">
+          <div><dt>Prepared by</dt><dd>Claude</dd></div>
+          <div class="open"><dt>Checked by</dt><dd>Waiting for Dana</dd></div>
+          <div class="open"><dt>Sent by</dt><dd>Nobody yet</dd></div>
+        </dl>
       </div>
-    </section>
+      <figcaption>In practice, a workflow might draft your reminder emails for missing client documents. <a class="whole" href="#example">See the whole draft</a></figcaption>
+    </figure>
+  </div>
 
-    <!-- ================= What the firm pays Anthropic ================= -->
-    <section class="row" id="claude-seats" aria-labelledby="claude-seats-title">
-      <h2 class="row-side quiet" id="claude-seats-title">What you pay Anthropic directly</h2>
-      <div class="row-main">
-        <p class="text">The list price of a Claude Team plan on <span data-site="seatPriceCheckedOn">December 27, 2026</span> was $20 per standard seat a month billed annually, or $25 billed monthly, with a <span class="whole">two-seat</span> minimum. I do not resell or mark up Claude. <a class="whole" href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan">Check Anthropic’s current price</a></p>
+  <dl class="terms-strip">
+    <div><dt>From</dt><dd><span data-site="yourName">[Your name]</span>, <span class="whole">a one-person practice</span></dd></div>
+    <div><dt>For</dt><dd>Firm owners, partners and practice managers</dd></div>
+    <div><dt>Prices valid from</dt><dd data-site="pricesValidFrom">[month year]</dd></div>
+  </dl>
+</div>
+
+  <!-- ================= The path at a glance ================= -->
+  <section class="path-part" id="path" aria-labelledby="path-title">
+    <div class="path-intro">
+      <h2 id="path-title">The path at a glance</h2>
+      <p class="text">Start with a working session, or go straight to the audit if you already know what you want. You can stop after any step and keep what I built.</p>
+    </div>
+    <table class="path" role="table" aria-labelledby="path-title">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Step</th>
+          <th role="columnheader" scope="col" class="path-what">What happens</th>
+          <th role="columnheader" scope="col" class="path-length">Length</th>
+          <th role="columnheader" scope="col" class="path-fee">Fee</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row"><div class="path-name"><a href="#scorecard">Readiness scorecard</a></div></th>
+          <td role="cell" class="path-what">
+            <p>Twelve questions, a score out of 36 and the one area to start with.</p>
+          </td>
+          <td role="cell" class="path-length">About five minutes</td>
+          <td role="cell" class="path-fee"><span class="closed">Free</span></td>
+        </tr>
+        <tr role="row" class="start">
+          <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">1</span><a href="#working-session">Working session</a> <span class="flag">Start here</span></div></th>
+          <td role="cell" class="path-what">
+            <p>We build one workflow live on your own work, by video call. The person who does the work today operates Claude while I guide.</p>
+            <p class="path-more"><b>Your time:</b> that person’s 90 minutes, plus about 30 minutes to prepare, or longer if client details have to come out of your examples.</p>
+          </td>
+          <td role="cell" class="path-length">90 minutes</td>
+          <td role="cell" class="path-fee"><span class="closed">$200</span> <small>credited towards the audit</small></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
+          <td role="cell" class="path-what">
+            <p>Your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a <span class="whole">one-page</span> AI policy and a written roadmap.</p>
+            <p class="path-more"><b>Your time:</b> about five hours from the owner or practice manager, about ten from the person who will run the workflow, an hour or two from each person I interview, and a team training of 60 to 90 minutes.</p>
+          </td>
+          <td role="cell" class="path-length">Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</td>
+          <td role="cell" class="path-fee"><span class="closed">$2,500</span> <small>fixed</small></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">3</span><a href="#rollout">Rollout</a></div></th>
+          <td role="cell" class="path-what">
+            <p>I set up Claude for 5 to 30 people, with 5 to 15 workflows and team training.</p>
+          </td>
+          <td role="cell" class="path-length">4 to 6 weeks</td>
+          <td role="cell" class="path-fee"><span class="closed">$7,500 to $15,000</span> <small>fixed and quoted after the audit</small></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">4</span><a href="#care-plan">Care plan</a></div></th>
+          <td role="cell" class="path-what">
+            <p>Each month I review usage, build or revise one workflow and brief you on product changes. Cancel with 30 days’ notice.</p>
+          </td>
+          <td role="cell" class="path-length">Monthly</td>
+          <td role="cell" class="path-fee"><span class="closed">$1,500 to $3,000</span> <small>a month</small></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><div class="path-name"><a href="#workshop">Team workshop</a><span class="path-tag">At any point</span></div></th>
+          <td role="cell" class="path-what"><p>Hands-on training for up to 20 people on your own workflows.</p></td>
+          <td role="cell" class="path-length">Half or full day</td>
+          <td role="cell" class="path-fee"><span class="closed">$2,500 or $4,500</span> <small>half day or full day</small></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <p>Prices are in Australian dollars. <span data-site="gstLine">[GST line]</span> Claude seats are extra, and your firm buys them itself. In every step, <a href="#clients-agree">your clients agree first</a> and <a href="#stays-out">sensitive data stays out</a>.</p>
+      <!-- What the firm pays Anthropic -->
+      <div id="claude-seats">
+        <h3 class="label">What you pay Anthropic directly</h3>
+        <p>You buy your own Claude Team seats from Anthropic. On <span data-site="seatPriceCheckedOn">29 December 2026</span> Anthropic’s help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude. <a class="whole" href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan">Check Anthropic’s current price</a></p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ================= Worked example =================
-         The email is copied word for word from the test. Do not edit its text. -->
-    <section class="row example" id="example" aria-labelledby="example-title">
-      <h2 class="row-side" id="example-title">What a workflow looks like</h2>
-      <div class="row-main">
+  <!-- ================= Worked example =================
+       The email is copied word for word from the test. Do not edit its text. -->
+  <section class="row example" id="example" aria-labelledby="example-title">
+    <div class="row-side">
+      <h2 id="example-title">What a workflow looks like</h2>
+    </div>
+    <div class="row-main">
+      <div class="stack">
         <p class="lede">A workflow is your own procedure, written down so that Claude can follow it, with a checklist for the person who approves the result. This one drafts reminder emails for missing client documents, one of <a href="#first-choices">four good first choices</a>.</p>
-        <p class="text sample"><span class="flag">Sample data</span> The firm, its clients and its staff are invented. The drafts were produced in a test on December 27, 2026, as if it were Monday, December 7. This is not a client result.</p>
+        <p class="text"><span class="tag">Sample data</span> The firm, its clients and its staff are invented. The drafts were produced in a test on 29 December 2026, as if it were Monday 7 December. This is not a client result.</p>
+      </div>
 
-        <div class="spread">
-          <div>
-            <h3>One of the three drafts</h3>
-            <div class="sheet">
-              <p class="sheet-status"><b>Draft, not sent</b> <span>Pipewort Plumbing and Heating</span></p>
-              <div class="sheet-head">
-                <p><span>To:</span> desmond.pipewort@example.com</p>
-                <div class="band">
-                  <p><span>From:</span> <mark>Dana</mark></p>
-                  <p><span>Subject:</span> <b>Action needed by Wednesday, December 9: your November books are on hold</b></p>
-                  <p class="note"><b>The tone follows the reminder count.</b> One request had already had four reminders, so the tone is “firm” and Dana, the partner, signs.</p>
-                </div>
-              </div>
-              <div class="sheet-body">
-                <p>Hi Desmond,</p>
-                <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday, November 3.</p>
-                <div class="band">
-                  <ul role="list">
-                    <li>October credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday, November 3.</li>
-                    <li>Supplier invoice for the boiler parts order of November 12. Holds up: reviewing your bills. First asked for: Tuesday, November 17.</li>
-                    <li>Receipts for three fuel purchases in November. Holds up: reviewing your bills. First asked for: Tuesday, November 24.</li>
-                    <li>November credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday, December 1.</li>
-                    <li>November statement for the savings account. Holds up: reconciling your bank account. First asked for: Tuesday, December 1.</li>
-                  </ul>
-                  <p class="note"><b>One email for each client.</b> It covers all five open requests, oldest first.</p>
-                </div>
-                <div class="band">
-                  <p>We need them by <mark>Wednesday, December 9</mark>. Your reports are due on <mark>Tuesday, December 8</mark> and will be late.</p>
-                  <p class="note"><b>Flagged for the partner.</b> The date asked for falls the day after the reports are due. Dana decides whether to keep it.</p>
-                </div>
-                <p>We can go through the list with you on a ten-minute call on Tuesday, December 8.</p>
-                <p>Reply to this email with the files attached, or upload them to the client portal. Please do not type account or card numbers into an email.</p>
-                <div class="band">
-                  <p>Dana, Maplewick Bookkeeping</p>
-                  <p class="note"><b>A person sends it.</b> The workflow writes the draft and stops here.</p>
-                </div>
+      <div class="spread">
+        <div>
+          <h3>One of the three drafts</h3>
+          <div class="sheet">
+            <p class="sheet-status"><b data-draft-status>Draft, not sent</b> <span>Pipewort Plumbing and Gas</span></p>
+            <div class="sheet-head">
+              <p><span>To:</span> desmond.pipewort@example.com</p>
+              <div class="band">
+                <p><span>From:</span> <mark>Dana</mark></p>
+                <p><span>Subject:</span> <b>Action needed by Wednesday 9 December: your November books are on hold</b></p>
+                <p class="note"><b>The tone follows the reminder count.</b> One request had already had four reminders, so the tone is “firm” and Dana, the partner, signs.</p>
               </div>
             </div>
-          </div>
-
-          <div>
-            <h3>What a person checks</h3>
-            <ul class="checks" role="list">
-              <li>Each item is still outstanding today. The exported list may be hours or days old.</li>
-              <li>The contact and email address are the right ones for this request.</li>
-              <li>The last reminder date. Hold the draft if the client was contacted in the last day or two.</li>
-              <li>The tone suits the relationship. The partner reads every email with the “firm” tone before it goes.</li>
-              <li>The ask-by date and the call day are not public holidays, and the close due date is right.</li>
-              <li>Nothing sensitive is in the email, and the client is not asked to send sensitive details by email.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Every figure comes from the sample list of open document requests -->
-        <div class="source">
-          <h3 id="source-title">Where the draft came from</h3>
-          <table class="relay" role="table" aria-labelledby="source-title">
-            <colgroup><col style="width: 28%"><col style="width: 14%"></colgroup>
-            <colgroup><col style="width: 19%"><col style="width: 15%"></colgroup>
-            <colgroup><col style="width: 24%"></colgroup>
-            <thead role="rowgroup">
-              <tr role="row" class="relay-who">
-                <th role="columnheader" scope="colgroup" colspan="2"><b>Your team</b> exports three lists: open requests, clients and the close checklist.</th>
-                <th role="columnheader" scope="colgroup" colspan="2"><b>Claude</b> writes one draft for each client. The highest number of reminders already sent sets the tone.</th>
-                <th role="columnheader" scope="colgroup"><b>Your team</b> checks, edits and sends each one.</th>
-              </tr>
-              <tr role="row" class="relay-heads">
-                <th role="columnheader" scope="col">Client</th>
-                <th role="columnheader" scope="col">Open requests</th>
-                <th role="columnheader" scope="col">Highest number of reminders</th>
-                <th role="columnheader" scope="col">Tone</th>
-                <th role="columnheader" scope="col">Signed by</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              <tr role="row"><th role="rowheader" scope="row">Pipewort Plumbing and Heating</th><td role="cell"><span class="fig">5</span></td><td role="cell"><span class="fig">4</span></td><td role="cell">“firm”</td><td role="cell">Dana, the partner</td></tr>
-              <tr role="row"><th role="rowheader" scope="row">Ladlewick Catering</th><td role="cell"><span class="fig">4</span></td><td role="cell"><span class="fig">2</span></td><td role="cell">“direct”</td><td role="cell">Marcus</td></tr>
-              <tr role="row"><th role="rowheader" scope="row">Wrenfield Architects</th><td role="cell"><span class="fig">5</span></td><td role="cell"><span class="fig">1</span></td><td role="cell">“friendly”</td><td role="cell">Elena</td></tr>
-            </tbody>
-            <tfoot role="rowgroup">
-              <tr role="row"><td role="cell"></td><td role="cell"><b class="fig">14</b> requests in</td><td role="cell"></td><td role="cell"><b>3</b> drafts out</td><td role="cell"><b>0</b> sent by Claude</td></tr>
-            </tfoot>
-          </table>
-          <p class="fine">Up to one reminder is “friendly”, two is “direct”, and three or more is “firm” and signed by the partner.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Rules that hold in every step ================= -->
-    <section class="row" id="rules" aria-labelledby="rules-title">
-      <h2 class="row-side" id="rules-title">In every step</h2>
-      <div class="row-main">
-        <dl>
-          <div class="entry"><dt>Fixed fees</dt><dd>Every price is agreed before work starts. The audit and the rollout start with a signed statement of work.</dd></div>
-          <div class="entry"><dt>Your accounts, your files</dt><dd>The Claude workspace and the data are yours. Your own staff operate Claude while I guide, and I never use another person’s login. You own what I build for you, and you keep a permanent right to use the templates it is built on. Everything is handed over in writing.</dd></div>
-          <div class="entry"><dt>Your firm stays private</dt><dd>I never use your data for another client. I publish nothing about your firm without your written approval.</dd></div>
-          <div class="entry"><dt>A person approves</dt><dd>Nothing I set up sends money, emails a client or changes your books without someone at your firm approving it.</dd></div>
-          <div class="entry"><dt>Measured, not promised</dt><dd>I measure each process before and after and report what changed. A working session is too short for that and gives you three timings. I do not guarantee savings or revenue.</dd></div>
-          <div class="entry" id="stays-out"><dt>Sensitive data stays out</dt>
-            <dd>
-              <ul class="two-up" role="list">
-                <li>Tax-return information</li>
-                <li>Social Security numbers and other government identifiers</li>
-                <li>Full bank account and card numbers</li>
-                <li>Payroll records with personal identifiers</li>
-                <li>Health information</li>
-                <li>Passwords</li>
-              </ul>
-              <p>Only a signed statement of work can change that list. Health information stays out in every case on a Team plan. I never put identifiable client data into my own AI accounts.</p>
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ================= Free step: scorecard ================= -->
-    <section class="row step" id="scorecard" aria-labelledby="scorecard-title">
-      <div class="row-side">
-        <p class="step-no">Free step</p>
-        <h2 id="scorecard-title">Readiness scorecard</h2>
-        <dl class="account">
-          <div class="account-long"><dt>Length</dt><dd>About five minutes</dd></div>
-          <div class="ruled-off"><dt>Fee</dt><dd>Free</dd></div>
-        </dl>
-        <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
-      </div>
-      <div class="row-main">
-        <p class="lede">Twelve questions about your firm’s foundations, process, people and governance show the one area to start with.</p>
-        <p class="actions"><a class="btn" href="scorecard/index.html">Take the free scorecard</a></p>
-        <dl class="block">
-          <div class="entry" id="free-material"><dt>Also free</dt>
-            <dd>
-              <p>A one-page AI acceptable-use policy template, a draft for your firm’s attorney or compliance adviser to review. Like the scorecard, it asks for no email address.</p>
-              <p class="links"><a href="files/ai-acceptable-use-policy-template.docx">Policy template for Word</a> <a href="files/ai-acceptable-use-policy-template.pdf">Policy template as a PDF</a></p>
-            </dd>
-          </div>
-          <!-- Shown only when youtubeUrl is set -->
-          <div class="entry" data-youtube hidden><dt>Videos</dt><dd>I publish what I learn on <a href="#scorecard" data-youtube-link>my YouTube channel</a>.</dd></div>
-        </dl>
-        <div class="close">
-          <div><h3>If you stop here</h3><p>You keep your score and the policy template.</p></div>
-          <div><h3>If you go on</h3><p>The <a href="#working-session">working session</a> comes next: 90&nbsp;minutes for $200.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Step 1: working session ================= -->
-    <section class="row step" id="working-session" aria-labelledby="working-session-title">
-      <div class="row-side">
-        <p class="step-no">Step 1 of 4</p>
-        <h2 id="working-session-title">Working session</h2>
-        <dl class="account">
-          <div><dt>Length</dt><dd>90 minutes</dd></div>
-          <div><dt>Paid</dt><dd>at booking</dd></div>
-          <div class="ruled-off"><dt>Fee</dt><dd>$200</dd></div>
-        </dl>
-        <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
-      </div>
-      <div class="row-main">
-        <p class="lede">We build one workflow live on your own work, by video call. The person who does the work today operates Claude from their own account and shares their screen while I guide. The owner or a manager may watch.</p>
-
-        <div class="block">
-          <h3>Which work to bring</h3>
-          <dl>
-            <div class="entry"><dt>Fits</dt><dd>Work that one person does at least weekly, counting all your clients. It starts from files you can export today, such as a bank statement or a ledger export from QuickBooks or Xero, and ends in a draft or a list that someone checks.</dd></div>
-            <div class="entry"><dt>Left out</dt><dd>Payroll, live connections to the ledger, anything involving <span class="whole">tax-return</span> information, and anything that sends, pays, posts or files.</dd></div>
-            <div class="entry" id="first-choices"><dt>Four good first choices</dt>
-              <dd>
-                <table class="choices" aria-label="Four good first choices">
-                  <thead><tr><th scope="col">What Claude prepares</th><th scope="col">What a person approves</th></tr></thead>
-                  <tbody>
-                    <tr><td>Reminder emails for missing client documents</td><td>Each email</td></tr>
-                    <tr><td>Reconciliation exceptions and a <span class="whole">close-status</span> summary, from exported files</td><td>Every adjustment</td></tr>
-                    <tr><td>Draft commentary for a monthly client report, from the profit and loss</td><td>The final text</td></tr>
-                    <tr><td>A weekly report for the firm owner, from the close checklist, open document requests and timesheets</td><td>Any action it suggests. Nothing is sent.</td></tr>
-                  </tbody>
-                </table>
-              </dd>
+            <div class="sheet-body">
+              <p>Hi Desmond,</p>
+              <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday 3 November.</p>
+              <div class="band">
+                <ul role="list">
+                  <li>October credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday 3 November.</li>
+                  <li>Tax invoice for the hot water system ordered on 12 November. Holds up: reviewing your bills. First asked for: Tuesday 17 November.</li>
+                  <li>Tax invoices for three fuel purchases in November. Holds up: reviewing your bills. First asked for: Tuesday 24 November.</li>
+                  <li>November credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday 1 December.</li>
+                  <li>November statement for the savings account. Holds up: reconciling your bank account. First asked for: Tuesday 1 December.</li>
+                </ul>
+                <p class="note"><b>One email for each client.</b> It covers all five open requests, oldest first.</p>
+              </div>
+              <div class="band">
+                <p>Your reports are due on <mark>Tuesday 8 December</mark> and will be late. To finish them, we need these items by <mark>Wednesday 9 December</mark>.</p>
+                <p class="note"><b>Flagged for the partner.</b> The date asked for falls the day after the reports are due. Dana decides whether to keep it.</p>
+              </div>
+              <p>Would you like a ten-minute call on Tuesday 8 December to go through the list?</p>
+              <p>Upload the files to the client portal, or reply to this email with them attached. Please do not type account or card numbers into an email.</p>
+              <div class="band">
+                <p>Dana, Maplewick Bookkeeping</p>
+                <p class="note"><b>A person sends it.</b> The workflow writes the draft and stops here.</p>
+              </div>
             </div>
-          </dl>
-        </div>
-
-        <div class="block">
-          <h3 id="ninety-title">The 90 minutes</h3>
-          <table class="sched" role="table" aria-labelledby="ninety-title" style="--span: 90">
-            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Minutes</th><th role="columnheader" scope="col">What happens</th><th role="columnheader" scope="col">Timing</th></tr></thead>
-            <tbody role="rowgroup">
-              <tr role="row" style="--from: 0; --to: 5"><th role="rowheader" scope="row">0 to 5</th><td role="cell" class="sched-what"><b>Set up.</b> We agree on the goal, the data rules and whether to record.</td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 5; --to: 20"><th role="rowheader" scope="row">5 to 20</th><td role="cell" class="sched-what"><b>Watch.</b> Your team member does the task once, the way they do it today, on the first of your three examples. I time it and write down each step.</td><td role="cell" class="sched-side">Timed by hand</td></tr>
-              <tr role="row" style="--from: 20; --to: 35"><th role="rowheader" scope="row">20 to 35</th><td role="cell" class="sched-what"><b>Write the procedure.</b> We write the steps down in order and agree on what a person must check every time.</td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 35; --to: 65"><th role="rowheader" scope="row">35 to 65</th><td role="cell" class="sched-what"><b>Build.</b> We put your procedure into a starter workflow, run it on the first example and fix what fails.</td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 65; --to: 80"><th role="rowheader" scope="row">65 to 80</th><td role="cell" class="sched-what"><b>Test.</b> Your team member runs the workflow as it stands on the other two examples and compares each with the result you know is right. I time each run, review included, and note every failure.</td><td role="cell" class="sched-side">Timed twice</td></tr>
-              <tr role="row" style="--from: 80; --to: 90"><th role="rowheader" scope="row">80 to 90</th><td role="cell" class="sched-what"><b>Wrap up.</b> I show how to run it tomorrow and what it cannot do. We agree on one next step.</td><td role="cell" class="sched-side"></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="tac block">
-          <div class="tac-side">
-            <h3>What I need from you</h3>
-            <ul role="list">
-              <li>The person who does the work today, for the 90 minutes</li>
-              <li>One piece of recurring work, with three past examples where you already know the right result</li>
-              <li>About 30 minutes to prepare the examples and upload to Claude the starter workflow file I send you</li>
-            </ul>
-          </div>
-          <div class="tac-side">
-            <h3>What you receive, within two business days</h3>
-            <ul role="list">
-              <li>The finished workflow file</li>
-              <li>A one-page summary: what was built and how to run it, the reviewer’s checklist, each failure seen and what was changed, and the timings <small>One timing is by hand and two are with the workflow. One timing against two is not a measurement.</small></li>
-              <li>The recording, if you want one. I record only if you agree.</li>
-            </ul>
+            <dl class="signoff">
+              <div><dt>Prepared by</dt><dd>Claude</dd></div>
+              <div class="open" data-draft-cell><dt>Checked by</dt><dd data-draft-checked>Waiting for Dana</dd></div>
+              <div class="open"><dt>Sent by</dt><dd>Nobody yet</dd></div>
+            </dl>
           </div>
         </div>
-        <dl class="entries">
-          <div class="entry"><dt>Before you share examples</dt><dd>Replace client names with Client A, Client B and so on. Remove Social Security numbers and other government identifiers, bank account and card numbers, home addresses, phone numbers and personal email addresses. Keep the dates and the amounts. If removing names and contact details is not practical, use records from one client who has agreed in writing, still without the <a href="#stays-out">sensitive data</a>.</dd></div>
-          <div class="entry"><dt>Which Claude plan</dt><dd>Your firm’s own Team workspace is best. On a personal plan, every example must have client details removed.</dd></div>
-          <div class="entry"><dt>No Claude account, or nothing to share</dt><dd>We can still run the session. I share my screen and we build on sample data. You receive the same files and can run them later in your own account.</dd></div>
-          <div class="entry" id="refund"><dt>The refund</dt><dd>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200.</dd></div>
-        </dl>
-        <div class="actions"><strong data-book>Book a working session</strong></div>
 
-        <div class="close">
-          <div><h3>If you stop here</h3><p>You keep the files, and there is nothing more to pay me.</p></div>
-          <div><h3>If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $2,500. The $200 you paid comes off that.</p></div>
+        <div class="stay-wide">
+          <h3 id="checks-title">What a person checks</h3>
+          <div class="checks" role="group" aria-labelledby="checks-title" data-checks>
+            <label><input type="checkbox"> <span>Each item is still outstanding today. The exported list may be hours or days old.</span></label>
+            <label><input type="checkbox"> <span>The contact and email address are the right ones for this request.</span></label>
+            <label><input type="checkbox"> <span>The last reminder date. Is it too soon to write again?</span></label>
+            <label><input type="checkbox"> <span>The tone suits the relationship. The partner reads every email with the “firm” tone before it goes.</span></label>
+            <label><input type="checkbox"> <span>The ask-by date and the call day are not public holidays, and the due date for the reports is right.</span></label>
+            <label><input type="checkbox"> <span>Nothing sensitive is in the email, and the client is not asked to type sensitive details into a reply.</span></label>
+          </div>
+          <!-- The script fills this in. It only changes words on the page: nothing is sent. -->
+          <p class="verdict" role="status" data-verdict hidden></p>
         </div>
       </div>
-    </section>
 
-    <!-- ================= Step 2: audit ================= -->
-    <section class="row step" id="audit" aria-labelledby="audit-title">
-      <div class="row-side">
-        <p class="step-no">Step 2 of 4</p>
-        <h2 id="audit-title">Audit plus first workflow</h2>
-        <dl class="account">
-          <div class="account-long"><dt>Length</dt><dd>Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</dd></div>
-          <div><dt>At the start</dt><dd>half</dd></div>
-          <div><dt>At the readout</dt><dd>half</dd></div>
-          <div class="ruled-off"><dt>Fixed fee</dt><dd>$2,500</dd></div>
-          <div class="account-less"><dt>After a working session</dt><dd>$200 off the first half</dd></div>
-        </dl>
-        <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
+      <!-- Every figure comes from the sample list of open document requests -->
+      <div class="part" data-fold>
+        <h3 id="source-title">Where the draft came from</h3>
+        <table class="relay" role="table" aria-labelledby="source-title">
+          <colgroup><col style="width: 28%"><col style="width: 14%"></colgroup>
+          <colgroup><col style="width: 19%"><col style="width: 15%"></colgroup>
+          <colgroup><col style="width: 24%"></colgroup>
+          <thead role="rowgroup">
+            <tr role="row" class="relay-who">
+              <th role="columnheader" scope="colgroup" colspan="2"><b>Your team</b> supplies three lists: open requests, clients and the <span class="whole">month-end</span> checklist. Spreadsheets are enough.</th>
+              <th role="columnheader" scope="colgroup" colspan="2"><b>Claude</b> writes one draft for each client. The highest number of reminders already sent sets the tone.</th>
+              <th role="columnheader" scope="colgroup"><b>Your team</b> checks, edits and sends each one.</th>
+            </tr>
+            <tr role="row" class="relay-heads">
+              <th role="columnheader" scope="col">Client</th>
+              <th role="columnheader" scope="col">Open requests</th>
+              <th role="columnheader" scope="col">Highest number of reminders</th>
+              <th role="columnheader" scope="col">Tone</th>
+              <th role="columnheader" scope="col">Signed by</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">Pipewort Plumbing and Gas</th><td role="cell"><span class="fig">5</span></td><td role="cell"><span class="fig">4</span></td><td role="cell">“firm”</td><td role="cell">Dana, the partner</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Ladlewick Catering</th><td role="cell"><span class="fig">4</span></td><td role="cell"><span class="fig">2</span></td><td role="cell">“direct”</td><td role="cell">Marcus</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Wrenfield Architects</th><td role="cell"><span class="fig">5</span></td><td role="cell"><span class="fig">1</span></td><td role="cell">“friendly”</td><td role="cell">Elena</td></tr>
+          </tbody>
+          <tfoot role="rowgroup">
+            <tr role="row"><td role="cell"></td><td role="cell"><b class="fig">14</b> requests in</td><td role="cell"></td><td role="cell"><b>3</b> drafts out</td><td role="cell"><b>0</b> sent by Claude</td></tr>
+          </tfoot>
+        </table>
+        <p class="fine foot">Up to one reminder is “friendly”, two is “direct”, and three or more is “firm” and signed by the partner.</p>
       </div>
-      <div class="row-main">
-        <p class="lede">I look at how your firm’s recurring work runs today, measure it, and build one workflow in Claude that your team runs on live work. All meetings are by video call.</p>
+    </div>
+  </section>
 
-        <div class="block">
-          <h3 id="weeks-title">Week by week</h3>
-          <!-- The scale is in days: three weeks, then about 30 days -->
-          <table class="sched" role="table" aria-labelledby="weeks-title" style="--span: 52">
-            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Week</th><th role="columnheader" scope="col">What happens</th><th role="columnheader" scope="col">Payment</th></tr></thead>
-            <tbody role="rowgroup">
-              <tr role="row" style="--from: 0; --to: 7"><th role="rowheader" scope="row">Week 1</th><td role="cell" class="sched-what"><b>Measure.</b> Kickoff, interviews with the owner and up to three staff, and timing of the three to five processes we might choose from. <p><span class="flag">Owner needed</span> for the kickoff and one interview</p></td><td role="cell" class="sched-side"><b>Half the fee</b> at the start</td></tr>
-              <tr role="row" style="--from: 7; --to: 14"><th role="rowheader" scope="row">Week 2</th><td role="cell" class="sched-what"><b>Choose and build.</b> We agree on one workflow, I build it around your own procedure, and we test it on past work. <p><span class="flag">Owner needed</span> to draft the AI policy with me</p></td><td role="cell" class="sched-side"></td></tr>
-              <tr role="row" style="--from: 14; --to: 21"><th role="rowheader" scope="row">Week 3</th><td role="cell" class="sched-what"><b>Run and hand over.</b> Team training, the first live run, the readout (a call where I present the results) and the handover. <p><span class="flag">Owner needed</span> for the readout</p></td><td role="cell" class="sched-side"><b>Half the fee</b> at the readout</td></tr>
-              <tr role="row" style="--from: 51; --to: 52"><th role="rowheader" scope="row">About 30 days later</th><td role="cell" class="sched-what"><b>Measure again.</b> I measure the workflow once more, if you can supply the figures.</td><td role="cell" class="sched-side"><b>No charge</b></td></tr>
-            </tbody>
-          </table>
+  <!-- ================= Rules that hold in every step ================= -->
+  <section class="row" id="rules" aria-labelledby="rules-title">
+    <div class="row-side"><h2 id="rules-title">In every step</h2></div>
+    <div class="row-main">
+      <dl class="cells">
+        <div><dt>Fixed fees</dt><dd>Every price is agreed before work starts. The audit and the rollout start with a signed services agreement and statement of work.</dd></div>
+        <div><dt>A person approves</dt><dd>Nothing I set up sends, pays, posts, lodges or deletes without a person at your firm approving.</dd></div>
+        <div id="clients-agree"><dt>Your clients agree first</dt><dd>A client’s records go into an AI tool, or in front of me, only after that client has agreed. Until then we work on sample data, or on records that nobody could link to a client. <a class="whole" href="#allowed">What the regulator says</a></dd></div>
+        <div><dt>Your accounts, your files</dt><dd>The Claude workspace and the data are yours. In your workspace your own staff operate Claude while I guide, and I never use another person’s login. You own what I build for you once it is paid for, and you keep a permanent right to use the templates it is built on. Everything is handed over in writing.</dd></div>
+        <div><dt>Your firm stays private</dt><dd>I never use your data for another client. I publish nothing about your firm without your written approval.</dd></div>
+        <div><dt>Measured, not promised</dt><dd>In the audit I time the chosen process before and after, and report what changed. A working session gives you three timings, too few to measure anything by. I do not guarantee savings or revenue.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= What stays out, in every step ================= -->
+  <section class="row cloth" id="stays-out" aria-labelledby="stays-out-title">
+    <div class="row-side"><h2 id="stays-out-title">Sensitive data stays out</h2></div>
+    <div class="row-main">
+      <ul class="never" role="list">
+        <li>Tax file numbers</li>
+        <li>Identity documents and their numbers, such as Medicare, passport, driver licence and director ID numbers</li>
+        <li>Tax returns, notices of assessment and other ATO records</li>
+        <li>Full bank account and card numbers</li>
+        <li>Payroll files with personal details</li>
+        <li>Health information</li>
+        <li>Passwords, one-time codes, and myID or ATO logins</li>
+        <li>Anything about a suspicious matter report</li>
+      </ul>
+      <p class="text">Nothing we sign changes that list, and I never put identifiable client data into my own AI accounts. The list covers the work I do with you. The <a href="#free-material">policy template</a> is for your firm’s own use of AI and is less strict on one point: a partner may approve a tax return once its tax file numbers are out.</p>
+    </div>
+  </section>
+
+  <!-- ================= Free step: scorecard ================= -->
+  <section class="row step" id="scorecard" aria-labelledby="scorecard-title">
+    <div class="row-side">
+      <p class="step-no">Free step</p>
+      <h2 id="scorecard-title">Readiness scorecard</h2>
+      <dl class="account">
+        <div><dt>Length</dt><dd>About five minutes</dd></div>
+        <div class="total"><dt>Fee</dt><dd class="closed">Free</dd></div>
+      </dl>
+    </div>
+    <div class="row-main">
+      <p class="lede">Twelve questions about your firm’s foundations, process, people and governance show the one area to start with.</p>
+      <p class="actions after"><a class="btn" href="scorecard/index.html">Take the free scorecard</a></p>
+      <div class="part free" id="free-material">
+        <h3>Also free</h3>
+        <p class="text">A one-page AI acceptable-use policy template, a draft for your firm’s lawyer or compliance adviser to review. Like the scorecard, it asks for no email address.</p>
+        <p class="links"><a href="files/ai-acceptable-use-policy-template.docx">Policy template for Word</a> <a href="files/ai-acceptable-use-policy-template.pdf">Policy template as a PDF</a></p>
+        <!-- Shown only when youtubeUrl is set -->
+        <p data-youtube hidden>I publish what I learn on <a href="#scorecard" data-youtube-link>my YouTube channel</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Step 1: working session ================= -->
+  <section class="row step on-sheet" id="working-session" aria-labelledby="working-session-title">
+    <div class="row-side stay">
+      <p class="step-no">Step 1 of 4</p>
+      <h2 id="working-session-title">Working session</h2>
+      <dl class="account">
+        <div><dt>Length</dt><dd>90 minutes</dd></div>
+        <!-- Shown only when sessionTimes is set -->
+        <div data-times hidden><dt>Times</dt><dd data-site="sessionTimes"></dd></div>
+        <div><dt>Paid</dt><dd>at booking</dd></div>
+        <div class="total"><dt>Fee</dt><dd class="closed">$200</dd></div>
+      </dl>
+      <p class="fine back"><a href="#path">All steps</a></p>
+    </div>
+    <div class="row-main">
+      <p class="lede">We build one workflow live on your own work, by video call. The person who does the work today operates Claude and shares their screen while I guide. The owner or a manager may watch.</p>
+
+      <div class="part">
+        <h3>Which work to bring</h3>
+        <div class="cells wide">
+          <div><h4>Fits</h4><p>Work that one person does at least once a week, across all your clients. One example takes about 15 minutes or less by hand, because we time one in the session. It starts from files you can export today, such as a bank statement or a ledger export from Xero or MYOB, and ends in a draft or a list that someone checks. If it uses a tax or GST rule, your registered agent writes the rule down first.</p></div>
+          <div><h4>Left out</h4><p>Payroll and super, BAS figures, choosing GST or tax codes, tax returns and ATO records, live connections to the ledger, and anything that sends, pays, posts or lodges.</p></div>
         </div>
+      </div>
 
-        <div class="tac block">
-          <div class="tac-side">
-            <h3>What I need from you</h3>
-            <ul role="list">
-              <li>About five hours of the owner’s or operations lead’s time over the three weeks</li>
-              <li>An hour or two from each person I interview</li>
-              <li>One person named as your AI lead, who can make decisions and operates Claude while I guide</li>
-              <li>Your own Claude Team workspace</li>
-              <li>A list of the systems you use</li>
-              <li>Three to five past examples of each process we time, with client details removed or from a client who has agreed</li>
-              <li>If you prepare tax returns, a yes or no on whether your written information security plan covers AI tools</li>
-            </ul>
-          </div>
-          <div class="tac-side">
-            <h3>What you receive</h3>
-            <ul role="list">
-              <li>A list of your recurring processes, with how long each takes today</li>
-              <li>One workflow built around your own procedure, tested on past work and run by your team on live work, with a reviewer’s checklist</li>
-              <li>A one-page AI acceptable-use policy, drafted for your adviser to review and your team to sign</li>
-              <li>A training session for the team, recorded if you want it</li>
-              <li>Before-and-after measurements for that workflow</li>
-              <li>A written roadmap of what to do next, with a fixed price if you want my help</li>
-              <li>A handover file, so that you can run everything without me</li>
-            </ul>
-          </div>
-        </div>
+      <div class="part" id="first-choices" data-fold>
+        <h3>Four good first choices</h3>
+        <table class="choices" role="table" aria-label="Four good first choices">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What Claude prepares</th><th role="columnheader" scope="col">What a person approves</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell">Reminder emails for records that clients still owe, before the month end or BAS quarter</td><td role="cell">Each email</td></tr>
+            <tr role="row"><td role="cell">An explanation of what is left after the bank reconciliation, with a proposed action for each line, from exported files</td><td role="cell">Every adjustment</td></tr>
+            <tr role="row"><td role="cell">Draft commentary for a monthly client report, from the profit and loss</td><td role="cell">The final text</td></tr>
+            <tr role="row"><td role="cell">A weekly report for the firm owner, from the <span class="whole">month-end</span> checklist, open document requests and timesheets</td><td role="cell">Any action it suggests. Nothing is sent.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-        <div class="block">
-          <h3>Its limits</h3>
-          <ul class="two-up" role="list">
-            <li>It covers one workflow and one team. More than that is the rollout.</li>
-            <li>It has no custom integrations, only the connections Claude already offers.</li>
-            <li>It is not accounting, tax or legal advice.</li>
-            <li>I do not promise hours or money saved. I measure, and you see the numbers.</li>
+      <div class="part" data-fold>
+        <h3>The 90 minutes</h3>
+        <!-- The bar is to scale: the widths are the minutes of each part -->
+        <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <ol class="cells slots numbered" role="list">
+          <li><h4>Set up</h4><p class="when">Minutes 0 to 5</p><p>We agree on the goal, the data rules and whether to record.</p></li>
+          <li><h4>Watch</h4><p class="when">5 to 20 <span class="timed">Timed by hand</span></p><p>Your team member does the task once, the way they do it today, on the first of your three examples. I time it and write down each step.</p></li>
+          <li><h4>Write the procedure</h4><p class="when">20 to 35</p><p>We write the steps down in order and agree on what a person must check every time.</p></li>
+          <li><h4>Build</h4><p class="when">35 to 65</p><p>We put your procedure into a starter workflow, run it on the first example and fix what fails.</p></li>
+          <li><h4>Test</h4><p class="when">65 to 80 <span class="timed">Timed twice</span></p><p>Your team member runs the workflow as it stands on the other two examples and compares each with the result you know is right. I time each run, review included, and note every failure.</p></li>
+          <li><h4>Wrap up</h4><p class="when">80 to 90</p><p>I show how to run it tomorrow and what it cannot do. We agree on one next step.</p></li>
+        </ol>
+      </div>
+
+      <div class="tac part">
+        <div class="tac-side" data-fold>
+          <h3>What I need from you</h3>
+          <ul role="list">
+            <li>The person who does the work today, for the 90 minutes</li>
+            <li>One piece of recurring work, with three past examples where you already know the right result</li>
+            <li>About 30 minutes to prepare the examples and upload to Claude the starter workflow file I send you, or longer if client details have to come out first</li>
           </ul>
         </div>
-
-        <div class="close">
-          <div><h3>If you stop here</h3><p>What I built is stored in your accounts, and you remove any access you gave me. The <span class="whole">follow-up</span> measurement is still included.</p></div>
-          <div><h3>If you go on</h3><p>The <a href="#rollout">rollout</a> comes next, at a fixed price I quote after the audit.</p></div>
+        <div class="tac-side" data-fold data-open>
+          <h3>What you receive, within two business days</h3>
+          <ul role="list">
+            <li>The finished workflow file</li>
+            <li>A one-page summary: what was built and how to run it, the reviewer’s checklist with a short record for the client’s file, each failure seen and what was changed, and the timings <small>One timing is by hand and two are with the workflow.</small></li>
+            <li>The recording, if you asked for one. I record only if you ask for it and everyone on the call has said yes.</li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <!-- ================= Step 3: rollout ================= -->
-    <section class="row step" id="rollout" aria-labelledby="rollout-title">
-      <div class="row-side">
-        <p class="step-no">Step 3 of 4</p>
-        <h2 id="rollout-title">Rollout</h2>
-        <dl class="account">
-          <div><dt>Length</dt><dd>4 to 6 weeks</dd></div>
-          <div><dt>At the start</dt><dd>40%</dd></div>
-          <div><dt>At the midpoint</dt><dd>40%</dd></div>
-          <div><dt>At handover</dt><dd>20%</dd></div>
-          <div class="account-long ruled-off"><dt>Fee, fixed and quoted after the audit</dt><dd>$7,500 to $15,000</dd></div>
-        </dl>
-        <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
+      <div class="part folds">
+        <h3>Before the session</h3>
+        <details><summary>Before you share examples</summary>
+          <p>You do not send me your files. They stay in your own Claude account, and I see them on your shared screen. Use sample data, records that nobody could link to a client, or records of a client who has agreed in writing that your firm may use AI tools on their information and that I may see it. The <a href="#stays-out">sensitive data</a> stays out in every case.</p>
+          <p>For a record that nobody could link to a client, take out at least names, ABNs, ACNs, trading names, addresses, phone numbers, email addresses and account numbers, in the file name and the header rows too. Keep the dates and the amounts. If in doubt, treat it as that client’s record.</p>
+          <p>Close your email, your ledger and any other files before you share your screen.</p></details>
+        <details><summary>Which Claude plan</summary>
+          <p>Your firm’s own Team workspace is best. On a personal plan, use only sample data or records that nobody could link to a client.</p></details>
+        <details><summary>No Claude account, or nothing to share</summary>
+          <p>We can still run the session. I share my screen and we build on sample data. You receive the same files and can run them later in your own account.</p></details>
       </div>
-      <div class="row-main">
-        <p class="lede">I set up Claude for 5 to 30 people at your firm.</p>
-        <div class="block">
+
+      <div class="promise">
+        <div class="cells wide">
+          <div id="refund"><h3>The refund</h3><p>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. This is in addition to your rights under the Australian Consumer Law.</p></div>
+          <div id="changes"><h3>If your plans change</h3><p>You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. If you cancel later or do not attend, I will move the session once to a new time at no charge. I do not refund a change of mind after that point, because I will have prepared for your session and held the time. <a class="whole" href="session-terms/index.html">Read the session terms</a></p></div>
+        </div>
+      </div>
+
+      <div class="actions after"><strong data-book>Book a working session</strong></div>
+
+      <div class="cells wide next">
+        <div><h3 class="label">If you stop here</h3><p>You keep the files, and there is nothing more to pay me.</p></div>
+        <div><h3 class="label">If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $2,500. The $200 you paid comes off that price.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Step 2: audit ================= -->
+  <section class="row step" id="audit" aria-labelledby="audit-title">
+    <div class="row-side stay">
+      <p class="step-no">Step 2 of 4</p>
+      <h2 id="audit-title">Audit plus first workflow</h2>
+      <dl class="account">
+        <div class="long"><dt>Length</dt><dd>Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</dd></div>
+        <div><dt>At the start</dt><dd>half</dd></div>
+        <div><dt>At the results call</dt><dd>half</dd></div>
+        <div class="total"><dt>Fixed fee</dt><dd class="closed">$2,500</dd></div>
+        <div><dt>After a working session</dt><dd>$200 off the first half</dd></div>
+      </dl>
+      <p class="fine back"><a href="#path">All steps</a></p>
+    </div>
+    <div class="row-main">
+      <p class="lede">I look at how your firm’s recurring work runs today, measure it, and build one workflow in Claude that your team runs on live work. All meetings are by video call.</p>
+
+      <div class="part" data-fold>
+        <h3>Week by week</h3>
+        <ol class="cells weeks" role="list">
+          <li><p class="when">Week 1</p><h4>Measure</h4><p>A kick-off call, interviews with the owner, the practice manager and up to three staff, and your team’s own timing of the three to five processes we might choose from.</p><p><span class="flag">Owner needed</span> for the kick-off and one interview</p><p class="pay"><b>Half the fee</b> at the start</p></li>
+          <li><p class="when">Week 2</p><h4>Choose and build</h4><p>We agree on one workflow, I build it around your own procedure, and we test it on past work.</p><p><span class="flag">Owner needed</span> to draft the AI policy with me</p></li>
+          <li><p class="when">Week 3</p><h4>Run and hand over</h4><p>Team training, the first live run and the handover. On the results call I present the measurements, the policy and the roadmap.</p><p><span class="flag">Owner needed</span> for the results call</p><p class="pay"><b>Half the fee</b> at the results call</p></li>
+          <li><p class="when">About 30 days later</p><h4>Measure again</h4><p>I measure the workflow once more, if you can supply the figures.</p><p class="pay"><b>No charge</b></p></li>
+        </ol>
+      </div>
+
+      <div class="tac part">
+        <div class="tac-side" data-fold>
+          <h3>What I need from you</h3>
+          <ul role="list">
+            <li>Before week 1, a yes or no: do your signed engagement letters let you put client information into AI tools, and let me see it?</li>
+            <li>About five hours of the owner’s or practice manager’s time over the three weeks</li>
+            <li>One person named as your AI lead, who can make decisions and operates Claude while I guide: about ten hours</li>
+            <li>An hour or two from each person I interview</li>
+            <li>Your own Claude Team workspace, with a seat for each person who will run the workflow</li>
+            <li>A list of the systems you use</li>
+            <li>Three to five past examples of the process we choose, either ones that nobody could link to a client or from a client who has agreed</li>
+          </ul>
+        </div>
+        <div class="tac-side" data-fold data-open>
           <h3>What you receive</h3>
-          <ul class="two-up" role="list">
-            <li>Workspace and data rules</li>
-            <li>Connections to your systems</li>
-            <li>5 to 15 workflows built around your procedures</li>
-            <li>Team training</li>
-            <li>Usage reporting</li>
-            <li>A handover file</li>
+          <ul role="list">
+            <li>A list of your recurring processes, with how long each takes today</li>
+            <li>One workflow built around your own procedure, tested on past work and run by your team on live work, with a reviewer’s checklist and a short record for the client’s file</li>
+            <li>A one-page AI acceptable-use policy, drafted for your lawyer or adviser to review and your team to sign</li>
+            <li>A training session for the team, recorded only if you ask and everyone on the call agrees</li>
+            <li>Before-and-after measurements for that workflow</li>
+            <li>A written roadmap of what to do next, with a fixed price if you want my help</li>
+            <li>A handover file, so that you can run everything without me</li>
           </ul>
         </div>
-        <div class="close">
-          <div><h3>If you stop here</h3><p>Everything I built is stored in your accounts. The handover file lists what was built, where it is and who has access.</p></div>
-          <div><h3>If you go on</h3><p>The <a href="#care-plan">care plan</a> comes next, at $1,500 to $3,000 a month.</p></div>
-        </div>
       </div>
-    </section>
 
-    <!-- ================= Step 4: care plan ================= -->
-    <section class="row step" id="care-plan" aria-labelledby="care-plan-title">
-      <div class="row-side">
-        <p class="step-no">Step 4 of 4</p>
-        <h2 id="care-plan-title">Care plan</h2>
-        <dl class="account">
-          <div><dt>Length</dt><dd>Monthly</dd></div>
-          <div><dt>Billed</dt><dd>in advance</dd></div>
-          <div class="account-long ruled-off"><dt>Monthly fee</dt><dd>$1,500 to $3,000</dd></div>
-        </dl>
-        <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
+      <div class="folds after">
+        <details><summary>If your letters do not cover it yet</summary>
+          <p>We can still start, on sample data or on records that nobody could link to a client. The first live run waits until one client has agreed, and the week 3 dates move with it. Your adviser or your professional body supplies the words, not me, and one signed letter can cover both the tool and me.</p></details>
       </div>
-      <div class="row-main">
-        <p class="lede">I review your setup every month as the tools change.</p>
-        <div class="block">
-          <h3>What you receive</h3>
-          <ul class="two-up" role="list">
-            <li>A monthly usage review</li>
-            <li>One new or revised workflow</li>
-            <li>Onboarding for new staff</li>
-            <li>A briefing on product changes</li>
-            <li>A policy check</li>
-            <li>A quarterly roadmap</li>
-          </ul>
-        </div>
-        <div class="close">
-          <div><h3>If you stop here</h3><p>Cancel with 30 days’ notice. You own what I built for you.</p></div>
-          <div><h3>If you go on</h3><p>The care plan continues month by month.</p></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ================= Workshop: not a step in the sequence ================= -->
-    <section class="row step" id="workshop" aria-labelledby="workshop-title">
-      <div class="row-side">
-        <p class="step-no">At any point</p>
-        <h2 id="workshop-title">Team workshop</h2>
-        <dl class="account">
-          <div class="ruled-off"><dt>Half day</dt><dd>$2,500</dd></div>
-          <div class="ruled-off"><dt>Full day</dt><dd>$4,500</dd></div>
-        </dl>
-        <p class="account-foot"><a class="alone" href="#path">All steps</a></p>
-      </div>
-      <div class="row-main">
-        <p class="lede">Hands-on training on your team’s own workflows, tools and policy, for up to 20 people.</p>
-        <p class="text">Workshops are invoiced separately as employee training.</p>
-      </div>
-    </section>
-
-    <!-- ================= Questions ================= -->
-    <section class="row" id="questions" aria-labelledby="questions-title">
-      <h2 class="row-side" id="questions-title">Questions you may have</h2>
-      <div class="row-main asks">
-        <div><h3>“Have you done this before?”</h3><p>Not for a paying firm yet. You would be among my first, which is why the first paid step is $200 and carries <a href="#refund">a refund promise</a>. What I have built and tested is under <a href="#about">About</a>.</p></div>
-        <div><h3>“Is our client data safe in Claude?”</h3><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">December 26, 2026</span>). You control who has a seat, and a <span class="whole">one-page</span> policy tells your team which <a href="#stays-out">sensitive data</a> to keep out. I am not your compliance adviser, and your written security plan should cover whichever AI tool you choose.</p></div>
-        <div><h3>“How much time will it save?”</h3><p>I don’t know yet, and I would distrust anyone who told you before measuring. In the audit we time the work before and after, and you see the number.</p></div>
-        <div><h3>“We tried it and the output was wrong.”</h3><p>I would ask to see the example. Claude will be wrong sometimes, which is why every workflow I build has a review step.</p></div>
-        <div><h3>“Will this replace my staff?”</h3><p>That is not what I set up. Everything I build prepares work for a person to approve. What you do with any time it frees up is your decision.</p></div>
-        <div><h3>“Can’t my team do this themselves?”</h3><p>Yes, they can. It takes time, and one person who owns it. The <a href="#free-material">policy template and the scorecard</a> are yours either way.</p></div>
-        <div><h3>“We already use ChatGPT or Copilot.”</h3><p>Good. I would ask what you use it for, and on which accounts. Policy, measurement and consistency across the team matter with any tool. I have chosen to specialize in Claude.</p></div>
-        <!-- Shown only when takenAnthropicCourse is true -->
-        <div data-course hidden><h3>“Anthropic gives away training. Why would we pay you?”</h3><p>Use it. Its free AI Fluency for Small Business course and its Small Business plugin are good starting points. What I offer is the step after: your procedures, your data rules, measured on your own work.</p></div>
-      </div>
-    </section>
-
-    <!-- ================= Not the right fit ================= -->
-    <section class="row" id="not-a-fit" aria-labelledby="not-a-fit-title">
-      <h2 class="row-side" id="not-a-fit-title">When I am not the right fit</h2>
-      <div class="row-main">
-        <ul class="two-up" role="list">
-          <li>The work depends on protected health information.</li>
-          <li>You want tax-return information in AI tools before your security plan covers it.</li>
-          <li>You want something that sends payments or client emails without anyone approving.</li>
-          <li>Nobody with authority will take part.</li>
+      <div class="part" data-fold>
+        <h3>Its limits</h3>
+        <ul class="cells" role="list">
+          <li>It covers one workflow and one team. More than that is the rollout.</li>
+          <li>It has no custom integrations, only the connections Claude already offers.</li>
+          <li>It leaves out payroll, super, BAS figures and any choice of a GST or tax code.</li>
         </ul>
       </div>
+
+      <div class="cells wide next">
+        <div><h3 class="label">If you stop here</h3><p>What I built is stored in your accounts, and you remove any access you gave me. The <span class="whole">follow-up</span> measurement is still included.</p></div>
+        <div><h3 class="label">If you go on</h3><p>The <a href="#rollout">rollout</a> comes next, at a fixed price I quote after the audit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Later steps, side by side ================= -->
+  <div class="later">
+    <section id="rollout" aria-labelledby="rollout-title">
+      <p class="step-no">Step 3 of 4</p>
+      <h2 id="rollout-title">Rollout</h2>
+      <p class="lead">I set up Claude for 5 to 30 people at your firm. The quote says how much of your team’s time it takes.</p>
+      <dl class="account">
+        <div><dt>Length</dt><dd>4 to 6 weeks</dd></div>
+        <div><dt>At the start</dt><dd>40%</dd></div>
+        <div><dt>At the midpoint</dt><dd>40%</dd></div>
+        <div><dt>At handover</dt><dd>20%</dd></div>
+        <div class="total long"><dt>Fee, fixed and quoted after the audit</dt><dd class="closed">$7,500 to $15,000</dd></div>
+      </dl>
+      <div class="gets" data-fold>
+        <h3 class="label">What you receive</h3>
+        <ul role="list">
+          <li>Workspace and data rules</li>
+          <li>The connections Claude already offers. Through Xero’s and MYOB’s own, Claude can read your books but not change them</li>
+          <li>5 to 15 workflows built around your procedures</li>
+          <li>Team training</li>
+          <li>Usage reporting</li>
+          <li>A handover file</li>
+        </ul>
+      </div>
+      <h3 class="label">If you stop here</h3>
+      <p>Everything I built is stored in your accounts. The handover file lists what was built, where it is and who has access.</p>
     </section>
 
-    <!-- ================= About ================= -->
-    <section class="row" id="about" aria-labelledby="about-title">
-      <h2 class="row-side" id="about-title">About</h2>
-      <div class="row-main">
-        <p class="lede">I’m <span data-site="yourName">[Your name]</span>. I’m starting this practice on my own, for bookkeeping and accounting firms of 10 to 50 people.</p>
+    <section id="care-plan" aria-labelledby="care-plan-title">
+      <p class="step-no">Step 4 of 4</p>
+      <h2 id="care-plan-title">Care plan</h2>
+      <p class="lead">I review your setup every month as the tools change.</p>
+      <dl class="account">
+        <div><dt>Length</dt><dd>Monthly</dd></div>
+        <div><dt>Billed</dt><dd>in advance</dd></div>
+        <div class="total long"><dt>Monthly fee</dt><dd class="closed">$1,500 to $3,000</dd></div>
+      </dl>
+      <div class="gets" data-fold>
+        <h3 class="label">What you receive</h3>
+        <ul role="list">
+          <li>A monthly usage review</li>
+          <li>One new or revised workflow</li>
+          <li>Onboarding for new staff</li>
+          <li>A briefing on product changes</li>
+          <li>A policy check</li>
+          <li>A quarterly roadmap</li>
+        </ul>
+      </div>
+      <h3 class="label">If you stop here</h3>
+      <p>Cancel with 30 days’ notice. You own what I built for you.</p>
+    </section>
+
+    <!-- Not a step in the sequence -->
+    <section id="workshop" aria-labelledby="workshop-title">
+      <p class="step-no">At any point</p>
+      <h2 id="workshop-title">Team workshop</h2>
+      <p class="lead">Hands-on training on your team’s own workflows, tools and policy, for up to 20 people. By video call, or at your office with travel quoted first.</p>
+      <dl class="account">
+        <div class="total"><dt>Half day</dt><dd class="closed">$2,500</dd></div>
+        <div class="total"><dt>Full day</dt><dd class="closed">$4,500</dd></div>
+      </dl>
+      <h3 class="label">Training hours</h3>
+      <p>The workshop is structured training, so it may count towards your CPD or CPE. You decide, under your own body’s rules. I give everyone an attendance record. The Tax Practitioners Board and the professional associations have not accredited or approved it.</p>
+    </section>
+  </div>
+
+  <!-- ================= Questions ================= -->
+  <section class="row" id="questions" aria-labelledby="questions-title">
+    <div class="row-side stay"><h2 id="questions-title">Questions you may have</h2></div>
+    <div class="row-main"><div class="folds asks">
+      <details open><summary>“Have you done this before?”</summary><p>Not for a paying firm yet. You would be among my first, which is why the first paid step is $200 and carries <a href="#refund">a refund promise</a>. What I have built and tested is under <a href="#about">About</a>.</p></details>
+      <details open><summary>“Is our client data safe in Claude?”</summary><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>). Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On <span data-site="trainingFactCheckedOn">29 December 2026</span> I found no setting that keeps it in Australia. You control who has a seat, and a <span class="whole">one-page</span> policy tells your team what to keep out. I am not your compliance adviser: ask yours before client information goes in.</p></details>
+      <details id="allowed"><summary>“Are we allowed to use AI on client work?”</summary><p>With your clients’ permission first. The Tax Practitioners Board’s guidance of 22 July 2026 says tax practitioners must get each client’s permission before they pass client information to a third party, which can include entering it into an AI tool. It says a signed engagement letter can give that permission. The Board does not approve or endorse any AI provider, so each firm decides for itself, with its own adviser. <a class="whole" href="https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct">Read the Board’s guidance</a></p></details>
+      <details><summary>“Xero or MYOB already matches our transactions.”</summary><p>Good, keep that. This starts where it stops: explaining the lines that are left, chasing the records that are missing and drafting the commentary, each for a person to approve. A working session uses files you export, so nothing changes in your ledger. Xero and MYOB each make a connection that lets Claude read a ledger but not change it, and MYOB’s is still a beta (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>).</p></details>
+      <details><summary>“How much time will it save?”</summary><p>I don’t know yet, and I would distrust anyone who told you before measuring. In the audit we time the process we choose before and after, and I report what changed.</p></details>
+      <details><summary>“We tried it and the output was wrong.”</summary><p>Tell me what you asked for and what came back, but please do not send a client’s file. Claude will be wrong sometimes, which is why every workflow I build has a review step.</p></details>
+      <details><summary>“Will this replace my staff?”</summary><p>That is not what I set up. Everything I build prepares work for a person to approve. What you do with any time it frees up is your decision.</p></details>
+      <details><summary>“Can’t my team do this themselves?”</summary><p>Yes, they can. It takes time, and one person who owns it. The <a href="#free-material">policy template and the scorecard</a> are yours either way.</p></details>
+      <details><summary>“We already use ChatGPT or Copilot.”</summary><p>Good. I would ask what you use it for, and on which accounts. Policy, measurement and consistency across the team matter with any tool. I have chosen to specialise in Claude.</p></details>
+      <!-- Shown only when takenAnthropicCourse is true -->
+      <details data-course hidden><summary>“Anthropic gives away training. Why would we pay you?”</summary><p>Use it. Its free AI Fluency for Small Business course is a good starting point, and so is its Small Business plugin, which comes with every paid Claude plan. What I offer is the step after: your procedures, your data rules, measured on your own work.</p></details>
+    </div></div>
+  </section>
+
+  <!-- ================= Not the right fit ================= -->
+  <section class="row" id="not-a-fit" aria-labelledby="not-a-fit-title">
+    <div class="row-side"><h2 id="not-a-fit-title">When I am not the right fit</h2></div>
+    <div class="row-main">
+      <ul class="cells" role="list">
+        <li>The work depends on health information.</li>
+        <li>You want tax file numbers or tax returns in AI tools.</li>
+        <li>Your data must be stored in Australia.</li>
+        <li>You want something that sends payments or client emails without anyone approving.</li>
+        <li>Nobody with authority will take part.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= About ================= -->
+  <section class="row" id="about" aria-labelledby="about-title">
+    <div class="row-side"><h2 id="about-title">About</h2></div>
+    <div class="row-main">
+      <div class="stack">
+        <p class="lede">I’m <span data-site="yourName">[Your name]</span>. I’m starting this practice on my own.</p>
         <p class="text" data-site="background">[Two true sentences: your background, and what you have built and tested.]</p>
-        <div class="block">
-          <h3>What I am not</h3>
-          <ul class="two-up" role="list">
-            <li>Not part of Anthropic.</li>
-            <li>Not a reseller. Your firm buys its own seats.</li>
-            <li>Not an accounting, tax or legal adviser. Your firm’s professionals review everything.</li>
-            <li>Not a seller of automation that runs unattended.</li>
-          </ul>
-        </div>
       </div>
-    </section>
-
-    <!-- ================= Next step ================= -->
-    <section class="row" id="book" aria-labelledby="book-title">
-      <h2 class="row-side" id="book-title">The next step</h2>
-      <div class="row-main">
-        <dl>
-          <div class="entry"><dt>At booking</dt><dd>You pay the $200 and agree by email to the session terms, which cover cancellation. I send a short note on what to bring and the starter workflow file.</dd></div>
-          <div class="entry"><dt>On the day</dt><dd>We meet for 90 minutes, by video call.</dd></div>
-          <div class="entry"><dt>Within two business days</dt><dd>You have the finished workflow file, the summary and any recording.</dd></div>
-          <div class="entry"><dt>After that</dt><dd>It is up to you. You can stop there. If you go on to the <a href="#audit">audit</a>, the $200 comes off its price.</dd></div>
-        </dl>
-        <div class="actions">
-          <strong data-book>Book a working session</strong>
-          <a class="btn" href="scorecard/index.html">Take the free scorecard</a>
-        </div>
+      <div class="part">
+        <h3>What I am not</h3>
+        <ul class="cells wide" role="list">
+          <li>Not a registered tax agent or BAS agent, and not an accounting, tax or legal adviser. Your firm’s registered agent decides every tax and GST rule and checks the work.</li>
+          <li>Not a reseller of Claude, and not part of Anthropic. Your firm buys its own seats.</li>
+        </ul>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="colophon">
-    <p><span data-site="firmName">[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic.</p>
-    <p>Claude is a trademark of Anthropic, PBC.</p>
-    <p>Nothing on this page is accounting, tax or legal advice.</p>
-    <p>Prices in US dollars, valid from <span data-site="pricesValidFrom">[month year]</span>.</p>
-  </footer>
+  <!-- ================= Next step ================= -->
+  <section class="row cloth" id="book" aria-labelledby="book-title">
+    <div class="row-side"><h2 id="book-title">The next step</h2></div>
+    <div class="row-main">
+      <ol class="cells wide" role="list">
+        <li><h3>At booking</h3><p>You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="session-terms/index.html">session terms</a> and pay the $200. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p></li>
+        <li><h3>After the session</h3><p>You can stop there. If you go on to the <a href="#audit">audit</a>, the $200 comes off its price.</p></li>
+      </ol>
+      <div class="actions after">
+        <strong data-book>Book a working session</strong>
+        <a class="btn" href="scorecard/index.html">Take the free scorecard</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-</div>
+<footer class="colophon">
+  <p><span data-site="firmName">[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC.</p>
+  <p>Nothing on this page is accounting, tax or legal advice.</p>
+  <p>Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span></p>
+  <p><span data-abn hidden>ABN <span data-site="abn"></span>. </span><a href="session-terms/index.html">Session terms</a></p>
+</footer>
 
 <!-- Your name, links and dates are in this file, which the scorecard reads too. -->
 <script src="site-settings.js"></script>
@@ -1371,10 +1081,11 @@ a:hover { color: var(--accent-strong); }
   // Until the business has a name, your own name stands in its place.
   if (!filled("firmName") && filled("yourName")) SITE.firmName = SITE.yourName;
 
-  // A web address typed without https:// still works as a link.
+  // A web address typed without https:// still works as a link. Anything that is
+  // not a web address counts as missing, so no button ever leads nowhere.
   function address(name) {
-    const value = SITE[name].trim();
-    return /^https?:\/\//i.test(value) ? value : "https://" + value;
+    const value = filled(name) ? SITE[name].trim().replace(/^https?:\/\//i, "") : "";
+    return /^[^\s@\/]+\.[^\s@\/]+(\/\S*)?$/.test(value) ? "https://" + value : "";
   }
 
   function all(selector, action) {
@@ -1400,7 +1111,7 @@ a:hover { color: var(--accent-strong); }
   const typed = filled("email") ? SITE.email.trim().replace(/^mailto:/i, "") : "";
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed) ? typed : "";
   const mail = "mailto:" + email + "?subject=" + encodeURIComponent("Working session");
-  const booking = filled("bookingUrl") ? address("bookingUrl") : "";
+  const booking = address("bookingUrl");
 
   all("[data-book]", function (text) {
     const line = document.createElement("span");
@@ -1424,20 +1135,27 @@ a:hover { color: var(--accent-strong); }
   });
 
   // 3. Lines that stay hidden until they are true.
-  if (filled("youtubeUrl")) {
+  if (address("youtubeUrl")) {
     all("[data-youtube-link]", function (a) { a.href = address("youtubeUrl"); });
     all("[data-youtube]", function (node) { node.hidden = false; });
   }
-  if (SITE.takenAnthropicCourse === true) {
+  if (filled("sessionTimes")) all("[data-times]", function (node) { node.hidden = false; });
+  if (filled("abn")) all("[data-abn]", function (node) { node.hidden = false; });
+  if (String(SITE.takenAnthropicCourse).trim().toLowerCase() === "true") {
     all("[data-course]", function (node) { node.hidden = false; });
   }
 
   // 4. The preview bar lists what is still missing, and goes when nothing is.
   const missing = [];
   if (!filled("yourName")) missing.push("your name");
-  if (!booking && !email) missing.push("a booking link or an email address");
+  if (!booking && !email) missing.push("a booking link");
+  if (!email) missing.push("an email address");
   if (!filled("background")) missing.push("two sentences about your background");
   if (!filled("pricesValidFrom")) missing.push("the month your prices apply from");
+  if (!filled("gstLine")) missing.push("a line saying whether GST is added");
+  if ((booking || email) && ["abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); })) {
+    missing.push("the details that the session terms need");
+  }
 
   const say = [];
   if (!window.SITE_SETTINGS) {
@@ -1446,7 +1164,11 @@ a:hover { color: var(--accent-strong); }
     const last = missing.pop();
     say.push("Still missing from site-settings.js: " + (missing.length ? missing.join(", ") + " and " + last : last) + ".");
   }
+  ["bookingUrl", "youtubeUrl"].forEach(function (name) {
+    if (filled(name) && !address(name)) say.push(name + " in site-settings.js is not a web address, so the page leaves it out: " + SITE[name]);
+  });
   if (typed && !email) say.push("The email address in site-settings.js does not look right, so the page leaves it out: " + typed);
+  if (/^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(booking)) say.push("The booking buttons still open a stand-in address: " + booking);
 
   const note = document.getElementById("preview-note");
   if (say.length) {
@@ -1455,6 +1177,73 @@ a:hover { color: var(--accent-strong); }
   } else {
     note.remove();
   }
+
+  // 5. The six checks beside the example. Ticking them changes the words on the
+  //    page and nothing else: nothing on this page can send anything.
+  const checks = document.querySelector("[data-checks]");
+  const verdict = document.querySelector("[data-verdict]");
+  if (checks && verdict) {
+    const boxes = Array.from(checks.querySelectorAll("input"));
+    const status = document.querySelector("[data-draft-status]");
+    const checkedBy = document.querySelector("[data-draft-checked]");
+    const cell = document.querySelector("[data-draft-cell]");
+    const show = function () {
+      const left = boxes.filter(function (box) { return !box.checked; }).length;
+      const done = left === 0;
+      status.textContent = done ? "Checked, not sent" : "Draft, not sent";
+      checkedBy.textContent = done ? "You, as Dana" : "Waiting for Dana";
+      cell.classList.toggle("open", !done);
+      verdict.textContent = done
+        ? "All six are checked. Dana can now send it, or hold it. Claude has stopped at the draft."
+        : left === boxes.length
+          ? "Try it: tick what Dana would check. Nothing is sent."
+          : left + (left === 1 ? " check" : " checks") + " to go. The draft stays unsent.";
+    };
+    checks.addEventListener("change", show);
+    verdict.hidden = false;
+    show();
+  }
+
+  // 6. On phones, a long part folds under its own heading, and a part marked
+  //    data-open starts open. Wide screens and browsers without JavaScript show
+  //    every part open.
+  if (window.matchMedia("(max-width: 47.99rem)").matches) {
+    all("[data-fold]", function (part) {
+      const heading = part.querySelector("h3");
+      const fold = document.createElement("details");
+      const line = document.createElement("summary");
+      line.append(...heading.childNodes);
+      heading.id && (line.id = heading.id);
+      heading.remove();
+      fold.className = "fold";
+      fold.open = part.hasAttribute("data-open");
+      if (part.id) { fold.id = part.id; part.removeAttribute("id"); }
+      fold.append(line, ...part.childNodes);
+      part.replaceWith(fold);
+    });
+  }
+  // A link to a folded part opens it, also when the reader has closed that part again.
+  function unfold(hash) {
+    const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    const fold = target && target.closest("details");
+    if (fold && !fold.open) { fold.open = true; target.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", function () { unfold(location.hash); });
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) unfold(link.hash);
+  });
+  unfold(location.hash);
+
+  // 7. Paper shows every folded part.
+  let folded = [];
+  window.addEventListener("beforeprint", function () {
+    folded = Array.from(document.querySelectorAll("details:not([open])"));
+    folded.forEach(function (part) { part.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    folded.forEach(function (part) { part.open = false; });
+  });
 })();
 </script>
 </body>

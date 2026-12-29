@@ -1,63 +1,67 @@
 date,ref,description,amount
 2026-11-01,CARD-001,Scheduling software subscription,-79.00
-2026-11-02,DEP-001,Customer payment - invoice 5101,1400.41
+2026-11-02,DEP-001,Customer payment - invoice 5101,431.80
 2026-11-02,EFT-001,Yard and storage lease - November,-1850.00
-2026-11-02,CARD-002,Fuel - crew trucks,-84.78
-2026-11-03,DEP-002,Customer payment - invoice 5098,4439.65
+2026-11-02,CARD-002,Fuel - crew utes,-137.56
+2026-11-03,DEP-002,Customer payment - invoice 5098,4765.79
 2026-11-03,EFT-002,Business insurance premium,-596.00
-2026-11-03,CARD-003,Nailkeg Hardware - hand tools,-66.38
-2026-11-04,DEP-003,Customer payment - invoice 5103,1649.37
-2026-11-04,EFT-003,Mossgate Nursery - plants and shrubs,-1802.97
+2026-11-03,CARD-003,Nailkeg Hardware - hand tools,-107.06
+2026-11-04,DEP-003,Customer payment - invoice 5103,1433.41
+2026-11-04,EFT-003,Mossgate Nursery - plants and shrubs,-1057.83
 2026-11-05,DEP-004,Customer payment - invoice 5104,1250.00
-2026-11-05,CARD-004,Fuel - crew trucks,-116.27
-2026-11-05,CHK-3105,Cobblewick Stone Supply - stone and mulch,-918.03
-2026-11-05,EFT-004,Truck loan payment,-842.17
-2026-11-06,DEP-005,Customer payment - invoice 5099,2189.84
-2026-11-06,PAY-001,Payroll - net pay,-9555.27
-2026-11-06,EFT-005,Puddlejump Irrigation Supply - parts,-414.92
-2026-11-06,CARD-005,Green waste tipping fee,-111.55
-2026-11-09,DEP-006,Customer payment - invoice 5106,2259.26
-2026-11-09,CARD-006,Fuel - crew trucks,-70.55
-2026-11-09,EFT-006,Skid steer rental - two days,-540.00
+2026-11-05,CARD-004,Fuel - crew utes,-88.63
+2026-11-05,EFT-004,Cobblewick Stone Supplies - stone and mulch,-897.54
+2026-11-05,EFT-005,Ute loan repayment,-842.17
+2026-11-06,DEP-005,Customer payment - invoice 5099,1673.82
+2026-11-06,PAY-001,Wages - net pay,-9734.92
+2026-11-06,EFT-006,Puddlejump Irrigation Supplies - parts,-230.30
+2026-11-06,CARD-005,Green waste tipping fee,-60.67
+2026-11-09,DEP-006,Customer payment - invoice 5106,1294.91
+2026-11-09,EFT-007,Superannuation - clearing house,-1407.46
+2026-11-09,CARD-006,Fuel - crew utes,-93.99
+2026-11-09,EFT-008,Mini excavator hire - two days,-540.00
 2026-11-10,DEP-007,Customer payment - invoice 5107,3465.00
-2026-11-10,CHK-3106,Pullcord Small Engine Repair - mower service,-243.96
-2026-11-11,CARD-007,Tolls and parking,-13.04
-2026-11-12,DEP-008,Customer payment - invoice 5102,3547.33
-2026-11-12,CARD-008,Fuel - crew trucks,-138.80
-2026-11-12,EFT-007,Mossgate Nursery - plants and shrubs,-1745.61
-2026-11-12,CHK-3107,Tallpine Tree Care - subcontract tree work,-1200.00
-2026-11-12,EFT-008,Maplewick Bookkeeping - monthly fee,-650.00
-2026-11-13,DEP-009,Customer payment - invoice 5109,2225.34
-2026-11-13,CARD-009,Green waste tipping fee,-76.66
-2026-11-13,TRF-001,Owner draw,-3000.00
-2026-11-14,CARD-010,Nailkeg Hardware - trimmer line,-37.75
-2026-11-16,DEP-010,Customer payment - invoice 5110,765.42
-2026-11-16,CARD-011,Fuel - crew trucks,-101.85
-2026-11-16,CHK-3108,Cobblewick Stone Supply - stone and mulch,-538.38
-2026-11-16,EFT-009,Mobile phones - crew plan,-129.98
-2026-11-17,DEP-011,Customer payment - invoice 5111,2185.96
-2026-11-17,EFT-010,Puddlejump Irrigation Supply - parts,-354.36
+2026-11-10,EFT-009,Pullcord Small Engine Repairs - mower service,-376.70
+2026-11-11,CARD-007,Tolls and parking,-18.92
+2026-11-12,DEP-008,Customer payment - invoice 5102,3144.70
+2026-11-12,CARD-008,Fuel - crew utes,-96.10
+2026-11-12,EFT-010,Mossgate Nursery - plants and shrubs,-1034.22
+2026-11-12,CHQ-3105,Tallpine Tree Care - subcontract tree work,-1200.00
+2026-11-12,EFT-011,Maplewick Bookkeeping - monthly fee,-650.00
+2026-11-13,DEP-009,Customer payment - invoice 5109,1252.97
+2026-11-13,CARD-009,Green waste tipping fee,-117.27
+2026-11-13,TRF-001,Owner's drawings,-3000.00
+2026-11-14,CARD-010,Nailkeg Hardware - whipper snipper line,-51.42
+2026-11-16,DEP-010,Customer payment - invoice 5110,1195.61
+2026-11-16,CARD-011,Fuel - crew utes,-124.55
+2026-11-16,EFT-012,Cobblewick Stone Supplies - stone and mulch,-613.04
+2026-11-16,EFT-013,Mobile phones - crew plan,-129.98
+2026-11-17,DEP-011,Customer payment - invoice 5111,811.63
+2026-11-17,EFT-014,Puddlejump Irrigation Supplies - parts,-603.81
 2026-11-18,DEP-012,Customer payment - invoice 5105,8450.00
-2026-11-18,EFT-011,Mossgate Nursery - plants and shrubs,-1361.63
-2026-11-18,CARD-012,Yard signs and door hangers,-246.83
+2026-11-18,EFT-015,Mossgate Nursery - plants and shrubs,-1103.49
+2026-11-18,CARD-012,Site signs and letterbox flyers,-224.20
 2026-11-19,DEP-013,Customer payment - invoice 5113,1250.00
-2026-11-19,CARD-013,Fuel - crew trucks,-109.36
-2026-11-19,CHK-3109,Pullcord Small Engine Repair - trimmer repair,-252.40
-2026-11-20,DEP-014,Customer payment - invoice 5112,3515.16
-2026-11-20,PAY-002,Payroll - net pay,-10097.24
-2026-11-20,CARD-014,Green waste tipping fee,-81.85
-2026-11-20,CARD-015,Crew lunch - job completion,-68.31
-2026-11-21,CARD-016,Work gloves and safety glasses,-74.93
-2026-11-23,DEP-015,Customer payment - invoice 5115,2013.04
-2026-11-24,DEP-016,Customer payment - invoice 5117,483.19
-2026-11-24,CARD-017,Fuel - crew trucks,-97.52
-2026-11-24,EFT-012,Puddlejump Irrigation Supply - parts,-345.06
-2026-11-25,DEP-017,Customer payment - invoice 5114,1585.03
-2026-11-25,EFT-013,Mossgate Nursery - plants and shrubs,-1151.06
-2026-11-25,CARD-018,Tolls and parking,-18.52
-2026-11-27,DEP-018,Customer payment - invoice 5118,979.25
-2026-11-27,CHK-3110,Cobblewick Stone Supply - stone and mulch,-742.15
-2026-11-27,TRF-002,Owner draw,-3000.00
-2026-11-28,CARD-019,Fuel - crew trucks,-88.14
-2026-11-30,DEP-019,Customer payment - invoice 5119,2553.68
-2026-11-30,CHK-3111,Tallpine Tree Care - subcontract tree work,-1985.00
+2026-11-19,CARD-013,Fuel - crew utes,-89.66
+2026-11-19,EFT-016,Pullcord Small Engine Repairs - brushcutter repair,-174.43
+2026-11-20,DEP-014,Customer payment - invoice 5112,2751.06
+2026-11-20,PAY-002,Wages - net pay,-9874.36
+2026-11-20,CARD-014,Green waste tipping fee,-86.77
+2026-11-20,CARD-015,Crew lunch - job completion,-109.70
+2026-11-21,CARD-016,Work gloves and safety glasses,-103.56
+2026-11-23,DEP-015,Customer payment - invoice 5115,1726.36
+2026-11-23,EFT-017,Superannuation - clearing house,-1427.62
+2026-11-23,EFT-018,ATO - October PAYG withholding,-4032.00
+2026-11-24,DEP-016,Customer payment - invoice 5117,1226.07
+2026-11-24,CARD-017,Fuel - crew utes,-74.38
+2026-11-24,EFT-019,Puddlejump Irrigation Supplies - parts,-470.47
+2026-11-25,DEP-017,Customer payment - invoice 5114,466.77
+2026-11-25,EFT-020,ATO - September quarter BAS,-6118.00
+2026-11-25,EFT-021,Mossgate Nursery - plants and shrubs,-1291.93
+2026-11-25,CARD-018,Tolls and parking,-26.27
+2026-11-27,DEP-018,Customer payment - invoice 5118,2356.49
+2026-11-27,EFT-022,Cobblewick Stone Supplies - stone and mulch,-742.15
+2026-11-27,TRF-002,Owner's drawings,-3000.00
+2026-11-28,CARD-019,Fuel - crew utes,-99.49
+2026-11-30,DEP-019,Customer payment - invoice 5119,4295.23
+2026-11-30,CHQ-3106,Tallpine Tree Care - subcontract tree work,-1985.00

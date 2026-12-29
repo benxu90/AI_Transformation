@@ -1,3 +1,5 @@
+> Note, 29 December 2026: this is the original research for US firms. The first firms are now Australian. See [research_notes/Australian market and rules.md](../Australian%20market%20and%20rules.md) for what changed.
+
 # AI services business model: how SMB-focused AI consultancies, AI automation agencies and fractional Chief AI Officers design, price, sell and deliver (2025-2026)
 
 Research date: 26 December 2026. Scope: supply side only (firms serving businesses of roughly 5-500 employees), US first.

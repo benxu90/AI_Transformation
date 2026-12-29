@@ -1,3 +1,5 @@
+> Note, 29 December 2026: this is the original research for US firms. The first firms are now Australian. See [research_notes/Australian market and rules.md](../Australian%20market%20and%20rules.md) for what changed.
+
 # Creator, educator and training landscape for Claude / AI education aimed at SMBs (as of 26 Dec 2026)
 
 Reliability note for the report writer (not a finding): only Anthropic's own pages (anthropic.com, claude.com) could be opened directly from this research environment; these are marked **[fetched]**. Skool, Maven, TechCrunch, OpenAI, Goldman Sachs, review sites and channel-statistics sites were blocked, so every other figure below comes from the search engine's extract of the linked page and was not checked against the full page. Member counts and prices are snapshots that change weekly. All revenue figures are self-reported or third-party estimates unless stated. YouTube subscriber counts are from third-party trackers, not YouTube.

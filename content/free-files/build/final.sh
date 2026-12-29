@@ -113,7 +113,7 @@ pdf = sorted(glob.glob(sys.argv[1] + '/pdf-page-*.png'))
 print('pictures: Word file', len(word), '| PDF', len(pdf))
 assert len(word) == 1 and len(pdf) == 1, 'expected exactly one page picture per file'
 a, b = Image.open(word[0]).convert('RGB'), Image.open(pdf[0]).convert('RGB')
-print('picture size', a.size, b.size, '(150 dots per inch; 8.5 x 11 in = 1275 x 1650)')
+print('picture size', a.size, b.size, '(150 dots per inch; A4 = 1240 x 1754)')
 print('difference between the two pictures:', ImageChops.difference(a, b).getbbox() or 'none')
 for name, im in (('Word file', a), ('PDF', b)):
     white = Image.new('RGB', im.size, (255, 255, 255))
@@ -121,7 +121,7 @@ for name, im in (('Word file', a), ('PDF', b)):
     w, h = im.size
     print(f'{name}: content starts {left / 150:.2f} in from the left, {(w - right) / 150:.2f} in from the right, '
           f'{top / 150:.2f} in from the top, {(h - bottom) / 150:.2f} in from the bottom')
-    assert left / 150 >= 0.78 and (w - right) / 150 >= 0.78 and top / 150 >= 0.78 and (h - bottom) / 150 >= 0.30, \
+    assert left / 150 >= 0.76 and (w - right) / 150 >= 0.76 and top / 150 >= 0.76 and (h - bottom) / 150 >= 0.30, \
         'content is too close to the page edge'
 print('nothing is drawn outside the margins (the footer sits in the bottom margin by design)')
 EOF

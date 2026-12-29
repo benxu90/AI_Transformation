@@ -1,25 +1,34 @@
 # Sales
 
-Everything needed to get from a list of names to a first paid working session.
+Everything needed to get from a list of names to a first paid working session. The files are in the order you will use them.
 
 | File | Use it for |
 |---|---|
-| [`outreach-messages.md`](outreach-messages.md) | The messages you send, in the order to use them |
-| [`conversation-guide.md`](conversation-guide.md) | The 20-minute conversation with a firm owner, and honest answers to the questions you will hear |
-| [`working-session-runsheet.md`](working-session-runsheet.md) | Booking and running the $200 working session, minute by minute |
-| [`working-session-what-to-bring.md`](working-session-what-to-bring.md) | The note a firm gets before its session: who attends, what to prepare, what to leave out |
-| [`audit-one-page.md`](audit-one-page.md) | The audit described on one page, to send to a firm that asks |
-| [`three-inquiries.md`](three-inquiries.md) | Emails to send in week one: an attorney, an insurance broker and Anthropic |
+| [`three-inquiries.md`](three-inquiries.md) | Four emails to send first: a lawyer, an insurance broker, Anthropic and your own accountant |
+| [`booking-setup.md`](booking-setup.md) | Setting up the page where a firm books a working session and pays for it |
 | [`pipeline-template.csv`](pipeline-template.csv) | The column layout for your list of contacts |
+| [`outreach-messages.md`](outreach-messages.md) | Who you may write to, and the messages you send, in the order to use them |
+| [`conversation-guide.md`](conversation-guide.md) | The 20-minute conversation with a firm owner, and honest answers to the questions you will hear |
+| [`working-session-what-to-bring.md`](working-session-what-to-bring.md) | The note a firm gets before its session: who attends, what to prepare, what to leave out |
+| [`working-session-runsheet.md`](working-session-runsheet.md) | Running the $200 working session, from the booking to the follow-up |
+| [`audit-one-page.md`](audit-one-page.md) | The audit described on one page, to send to a firm that asks |
 | [`word/`](word/) | Word copies of the pages you send to a firm: the price sheet, the audit on one page and the "what to bring" note |
 
 The Word copies have the "Notes for you" sections removed. Fill in the brackets before you send one. If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches.
 
 ## Your pipeline sheet
 
-**Keep your real list outside this repository.** This repository was public on GitHub when these files were written, so anything saved here can be read by anyone. Copy `pipeline-template.csv` into a private spreadsheet and keep names, firms and conversation notes there.
+**Keep your real list outside this repository.** This repository was public on GitHub when these files were written, so anything saved here can be read by anyone. Copy `pipeline-template.csv` into a private spreadsheet and keep names, firms and conversation notes there. Leave the names of a firm's own clients out of it.
 
 Put every person you might contact in the sheet before you write to any of them. Aim for 60 names on day one.
+
+**Record why you may write to someone before you do.** Australia's Spam Act expects you to be able to show it. Fill in one of these columns:
+
+- `how_i_know_them`, for someone you already know
+- `introduced_by`, for someone who has said yes to hearing from you
+- `where_address_was_published`, for a work address that the firm itself has published for that role, with the date you saw it
+
+If all three are blank, do not write. When someone asks you to stop, put the date in `asked_me_to_stop`, change the status to "not now" and write nothing more. The rules are at the top of [`outreach-messages.md`](outreach-messages.md).
 
 Use one of these values in the `status` column so the list can be counted:
 
@@ -35,7 +44,7 @@ Use one of these values in the `status` column so the list can be counted:
 | session delivered | Working session done |
 | audit proposed | Scope and price sent |
 | audit sold | Signed, first payment received |
-| not now | They declined or went quiet after the follow-up |
+| not now | They declined, went quiet after the follow-up or asked you to stop |
 
 ## The four numbers to read every Friday
 

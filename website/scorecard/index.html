@@ -1,230 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <title>AI readiness scorecard</title>
-<meta name="claude:search" content="An AI readiness scorecard for bookkeeping and accounting firms. A person answers twelve multiple-choice questions in four areas (foundations, process, people, governance) and gets a score out of 36, a result band, a bar for each area and one note on the area to start with. It is a calm, ledger-style, step-by-step form with light and dark themes. Also known as a self-assessment quiz, maturity assessment or readiness check.">
+<meta name="claude:search" content="An AI readiness scorecard for Australian bookkeeping and accounting firms. A person answers twelve multiple-choice questions in four areas (foundations, process, people, governance) and gets a score out of 36, a result band, a bar for each area and one note on the area to start with. It is a calm, ledger-style, step-by-step form with light and dark themes. Also known as a self-assessment quiz, maturity assessment or readiness check.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Twelve questions, about five minutes. See where a bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
+<meta name="description" content="Twelve questions, about five minutes. See where an Australian bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
 <meta property="og:title" content="AI readiness scorecard">
-<meta property="og:description" content="Twelve questions, about five minutes. See where a bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
+<meta property="og:description" content="Twelve questions, about five minutes. See where an Australian bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F6B55'/%3E%3Cpath d='M11 6v20M15 11h11M15 20h11M15 24h11' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312382D'/%3E%3Cpath d='M10 5v22' stroke='%236F9385' stroke-width='2'/%3E%3Cpath d='M14 11h13' stroke='%23F3F7F2' stroke-width='3'/%3E%3Cpath d='M14 19h13M14 23h13' stroke='%23F3CF5C' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
 <style>
-/* ==========================================================================
-   1. Tokens
-   ========================================================================== */
-:root {
-  /* Plan: one ledger sheet. Side heads sit in a margin column, hairlines rule
-     the rows, and the four area scores foot to a double-ruled total. */
-  --paper: #F5F7F4;         /* the page */
-  --surface: #FFFFFF;       /* answer rows and inputs */
-  --ink: #15211D;           /* text and strong rules */
-  --rule: #D3DAD4;          /* hairlines */
-  --accent: #1F6B55;        /* ledger green: bars, buttons, links */
-  --flag: #6F4A00;          /* ochre: marks the one area to start with */
-
-  /* Steps of the six colors above */
-  --ink-soft: #52605A;      /* secondary text */
-  --control: #738279;       /* outlines of radios, inputs and quiet buttons */
-  --accent-strong: #174F3F; /* hover */
-  --on-accent: #FFFFFF;     /* text on the accent */
-  --tint: #D9E7DF;          /* bar tracks and the chosen answer */
-  --flag-tint: #F7E9C8;
-  --error: #A3271B;
-  --error-tint: #FBEAE7;
-
-  --font-display: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --side: 13.5rem;          /* margin column, on wide screens */
-  --main-pad: 3rem;         /* space between the column rule and the content */
-
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0F1A18;
-    --surface: #16231F;
-    --ink: #E6EEE9;
-    --rule: #2A3B36;
-    --accent: #7FC8AE;
-    --flag: #EEC56F;
-    --ink-soft: #A5B5AD;
-    --control: #7E9289;
-    --accent-strong: #A0DAC5;
-    --on-accent: #0C1815;
-    --tint: #1F3A32;
-    --flag-tint: #3A2F13;
-    --error: #F3A79C;
-    --error-tint: #3A1D19;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: #0F1A18;
-  --surface: #16231F;
-  --ink: #E6EEE9;
-  --rule: #2A3B36;
-  --accent: #7FC8AE;
-  --flag: #EEC56F;
-  --ink-soft: #A5B5AD;
-  --control: #7E9289;
-  --accent-strong: #A0DAC5;
-  --on-accent: #0C1815;
-  --tint: #1F3A32;
-  --flag-tint: #3A2F13;
-  --error: #F3A79C;
-  --error-tint: #3A1D19;
-  color-scheme: dark;
-}
+/* The colours, the fonts and the parts that all three pages share are in site.css,
+   one folder up. This block holds only what the scorecard adds. Yellow keeps its
+   meaning here: the answer a person chose, and the area to start with. */
 
 /* ==========================================================================
-   2. Base
+   1. The sheet
    ========================================================================== */
-*, *::before, *::after { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-[hidden] { display: none !important; }
-
-h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
-ol, ul { padding: 0; list-style: none; }
-h1, h2, h3 { text-wrap: balance; }
-p, dd, li { text-wrap: pretty; }
-
-h1 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 1.45rem + 2.4vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-}
-
-a { color: var(--accent); text-underline-offset: 0.16em; }
-a:hover { color: var(--accent-strong); }
-
-button, input, textarea { font: inherit; color: inherit; }
-
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-[tabindex="-1"]:focus { outline: none; }
-
-.fine { font-size: 0.875rem; color: var(--ink-soft); }
-.lede { font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
-
-/* ==========================================================================
-   3. The sheet: masthead, ruled rows, colophon
-   ========================================================================== */
-.page {
-  max-width: calc(var(--side) + var(--main-pad) + 40rem + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.masthead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.125rem 1rem;
-  padding-block: 1.125rem 0.875rem;
-  border-bottom: 2px solid var(--ink);
-}
-.brand { font-weight: 700; }
-.brand a { color: inherit; text-decoration: none; }
-.brand a:hover { text-decoration: underline; }
-.doc-name { font-size: 0.9375rem; color: var(--ink-soft); }
-
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 0.875rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid var(--rule);
-}
-.view > .row:first-child { border-top: 0; }
-
-.side-head { font-size: 1rem; font-weight: 600; line-height: 1.35; }
-
-.colophon {
-  display: grid;
-  gap: 0.375rem;
-  padding-block: 1.25rem 2.5rem;
-  border-top: 1px solid var(--ink);
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-.notice {
-  margin-block: 1.5rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--control);
-  border-radius: 6px;
-}
-
-/* Wide screens and paper: side heads move into a margin column */
-@media print, (min-width: 56rem) {
-  .masthead {
-    display: grid;
-    grid-template-columns: var(--side) minmax(0, 1fr);
-    gap: 0;
-  }
-  .doc-name { padding-left: var(--main-pad); }
-
-  .row {
-    grid-template-columns: var(--side) minmax(0, 1fr);
-    row-gap: 0;
-    padding-block: 0;
-  }
-  /* The column rule runs the full height of every row */
-  .row::before {
-    content: "";
-    grid-column: 1;
-    grid-row: 1;
-    border-right: 1px solid var(--rule);
-  }
-  .row-side { grid-column: 1; grid-row: 1; padding: 2.25rem 2rem 2.25rem 0; }
-  .row-main { grid-column: 2; grid-row: 1; padding: 2.25rem 0 2.25rem var(--main-pad); }
-
-  .colophon { padding-left: calc(var(--side) + var(--main-pad)); }
-}
-
-/* ==========================================================================
-   4. Buttons
-   ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0.625rem 1.25rem;
-  border: 1px solid var(--control);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-.btn:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
-
-.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: var(--on-accent); }
+.row-main > * { max-width: 44rem; }  /* a question reads best at the width of a page */
+.side-head { font-size: 1.375rem; line-height: 1.25; }
+.doc-name { color: var(--ink-soft); font-size: 0.9375rem; }
+.intro-privacy { max-width: 34rem; }
+.notice { margin: 1.5rem var(--edge); padding: 1rem 1.25rem; border: 1.5px solid var(--ink); background: var(--surface); }
 
 .link-btn {
   min-height: 1.5rem;
@@ -232,50 +31,36 @@ button, input, textarea { font: inherit; color: inherit; }
   border: 0;
   background: none;
   color: var(--accent);
+  font: inherit;
   text-align: left;
   text-decoration: underline;
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.18em;
   cursor: pointer;
 }
 .link-btn:hover { color: var(--accent-strong); }
 
 /* ==========================================================================
-   5. Intro
+   2. Intro
    ========================================================================== */
-.intro-title { margin-bottom: 1rem; }
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); /* three, or fewer when the text is set very large */
-  margin-block: 1.75rem;
-  border-block: 1px solid var(--rule);
-}
-.facts > div { padding: 0.75rem 0.75rem 0.75rem 0; }
-.facts > div + div { padding-left: 0.875rem; border-left: 1px solid var(--rule); }
-.facts dt { font-size: 0.8125rem; color: var(--ink-soft); }
-.facts dd { font-weight: 600; line-height: 1.3; }
-
-.intro-privacy { margin-top: 1rem; max-width: 33rem; }
-
 .covers li {
   display: grid;
   grid-template-columns: 1.75rem minmax(0, 1fr);
-  padding-block: 0.75rem;
+  padding-block: 0.875rem;
   border-top: 1px solid var(--rule);
 }
 .covers li:first-child { padding-top: 0; border-top: 0; }
 .covers-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.covers-name { font-weight: 600; }
-.covers-about { grid-column: 2; color: var(--ink-soft); }
-.covers-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.covers-name { font: 500 1.125rem/1.35 var(--font-display); }
+.covers-about { grid-column: 2; }
+.covers-note { padding-top: 1rem; border-top: 1px solid var(--rule); }
 
 @media (min-width: 40rem) {
-  .covers li { grid-template-columns: 1.75rem 8.5rem minmax(0, 1fr); }
+  .covers li { grid-template-columns: 1.75rem 9rem minmax(0, 1fr); align-items: baseline; }
   .covers-about { grid-column: 3; }
 }
 
 /* ==========================================================================
-   6. Progress
+   3. Progress
    ========================================================================== */
 .progress-now {
   display: flex;
@@ -283,32 +68,30 @@ button, input, textarea { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: 0 1rem;
   margin-bottom: 0.625rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
-.progress-now strong { color: var(--ink); font-weight: 600; }
+.progress-now strong { color: var(--ink); }
 
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-
-.step-bar { display: block; height: 4px; background: var(--rule); }
-.step-bar-fill { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease-out; }
+.step-bar { display: block; height: 5px; background: var(--rule); }
+.step-bar-fill { display: block; height: 100%; width: 0; background: var(--accent); }
 .step-item.is-current .step-bar { background: var(--control); }
 
 /* On narrow screens the step names are read out but not shown */
-@media (max-width: 55.99rem) {
+@media (max-width: 61.99rem) {
   .step-text {
     position: absolute;
     width: 1px;
     height: 1px;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
     clip-path: inset(50%);
     white-space: nowrap;
   }
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 62rem) {
   .progress { position: sticky; top: 1.5rem; }
   .progress-now { display: grid; gap: 0.125rem; margin-bottom: 1.25rem; }
 
@@ -322,47 +105,45 @@ button, input, textarea { font: inherit; color: inherit; }
     margin-bottom: 0.625rem;
   }
   .step-num { font-variant-numeric: tabular-nums; }
-  .step-status { font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step-status { font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .step-bar { height: 2px; }
   .step-item.is-current { color: var(--ink); }
-  .step-item.is-current .step-name { font-weight: 600; }
+  .step-item.is-current .step-name { font-weight: 650; }
 }
 
 /* ==========================================================================
-   7. Questions
+   4. Questions
    ========================================================================== */
-.step-about { margin-top: 0.5rem; color: var(--ink-soft); max-width: 33rem; }
+.step-about { margin-top: 0.75rem; color: var(--ink-soft); }
 
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; }
 
-.q { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.q { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 
 .q legend,
 .q-label {
   display: block;
   position: relative;
   width: 100%;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font: 500 1.25rem/1.35 var(--font-display);
 }
-.q-num { color: var(--ink-soft); font-weight: 400; font-variant-numeric: tabular-nums; }
-.optional { font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+.q-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.optional { font: 400 0.875rem/1.35 var(--font-body); color: var(--ink-soft); white-space: nowrap; }
 .q-hint { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--ink-soft); }
-.q-error { margin-top: 0.5rem; font-weight: 600; color: var(--error); }
+.q-error { margin-top: 0.5rem; font-weight: 650; color: var(--error); }
 
 .opts {
   display: grid;
-  margin-top: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1rem;
   overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+  border: 1px solid var(--control);
   background: var(--surface);
 }
 .q.has-error .opts { border-color: var(--error); }
 
-/* Each row draws its own top and left hairline; the outer ones are clipped by the box */
+/* Each answer draws its own top and left hairline; the outer ones are clipped by the box */
 .opt {
   position: relative;
   margin: -1px 0 0 -1px;
@@ -372,10 +153,10 @@ legend { padding: 0; }
 
 .opt input {
   position: absolute;
-  top: 0.9rem;
+  top: 0.8125rem;
   left: 1rem;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.375rem;
+  height: 1.375rem;
   margin: 0;
   -webkit-appearance: none;
   appearance: none;
@@ -385,56 +166,51 @@ legend { padding: 0; }
   cursor: pointer;
 }
 .opt input:checked {
-  border-color: var(--accent);
-  background-image: radial-gradient(circle, var(--accent) 0 0.28rem, transparent 0.33rem);
+  border-color: var(--ink);
+  background: radial-gradient(circle, var(--on-mark) 0 0.28rem, var(--mark) 0.33rem);
 }
 .opt input:focus-visible { outline: none; }
 
 .opt label {
   display: block;
   min-height: 3rem;
-  padding: 0.75rem 1rem 0.75rem 3rem;
+  padding: 0.75rem 1rem 0.75rem 3.25rem;
   cursor: pointer;
-  transition: background-color 0.15s;
 }
 .opt label:hover { background: var(--paper); }
-.opt input:checked + label { background: var(--tint); box-shadow: inset 3px 0 0 var(--accent); }
+.opt input:checked + label { background: var(--mark-soft); }
 .opt input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: -3px; }
 
 .clear { margin-top: 0.625rem; font-size: 0.9375rem; }
 
-.input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin-top: 0.875rem; }
+.input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin-top: 1rem; }
 .text-input {
   width: 7rem;
   min-height: 3rem;
   padding: 0.5rem 0.75rem;
   border: 1.5px solid var(--control);
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--surface);
+  color: inherit;
+  font: inherit;
   font-variant-numeric: tabular-nums;
 }
 .q.has-error .text-input { border-color: var(--error); }
 .input-suffix { color: var(--ink-soft); }
 
-.error-summary {
-  margin-bottom: 1.75rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--error);
-  border-left-width: 4px;
-  border-radius: 6px;
-  background: var(--error-tint);
-}
-.error-title { font-weight: 600; }
+.error-summary { margin-bottom: 1.75rem; padding: 1rem 1.25rem; border: 1.5px solid var(--error); background: var(--error-tint); }
+.error-title { font-weight: 650; }
 .error-summary ul { display: grid; gap: 0.25rem; margin-top: 0.5rem; }
-.error-summary .link-btn { color: var(--error); font-weight: 600; }
+.error-summary .link-btn { color: var(--error); font-weight: 650; }
 
 .step-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
 }
 
 @media (min-width: 40rem) {
@@ -443,23 +219,23 @@ legend { padding: 0; }
   .opts-cols .opt label { height: 100%; }
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 62rem) {
   /* Question numbers hang in the margin, like line references */
   .q-num { position: absolute; top: 0; right: 100%; margin-right: 0.5rem; }
 }
 
 /* ==========================================================================
-   8. Results
+   5. Results
    ========================================================================== */
-.hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.625rem; margin-top: 0.25rem; }
-.hero-num { font-size: clamp(3.75rem, 3rem + 3.6vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
-.hero-of { font-size: 1.0625rem; color: var(--ink-soft); }
+.hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; margin-top: 0.25rem; }
+.hero-num { font-size: clamp(3.75rem, 3rem + 3.6vw, 5rem); font-weight: 650; line-height: 1; letter-spacing: -0.02em; }
+.hero-of { font-size: 1.125rem; color: var(--ink-soft); }
 .result-date { margin-top: 0.75rem; }
 .nowrap { white-space: nowrap; }
 
-.band-message { margin-top: 0.875rem; }
+.band-message { margin-top: 1rem; }
 .band-link { margin-top: 0.375rem; }
-.band-range { margin-top: 0.75rem; }
+.band-range { margin-top: 0.875rem; }
 
 /* Score by area: a short schedule that foots to the total */
 .sched-row {
@@ -472,34 +248,17 @@ legend { padding: 0; }
 }
 .sched-row:first-child { padding-top: 0; border-top: 0; }
 .sched-label { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; }
-.sched-name { font-weight: 600; }
-
-.flag {
-  padding: 0.2rem 0.45rem;
-  border-radius: 3px;
-  background: var(--flag-tint);
-  color: var(--flag);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
+.sched-name { font-weight: 650; }
 
 .meter {
   grid-column: 1 / -1;
   grid-row: 2;
   display: block;
-  height: 10px;
-  border-left: 1px solid var(--control);
-  border-radius: 0 4px 4px 0;
+  height: 12px;
+  border-left: 1px solid var(--ink);
   background: var(--tint);
 }
-.meter-fill {
-  display: block;
-  height: 100%;
-  border-radius: 0 4px 4px 0;
-  background: var(--accent);
-}
+.meter-fill { display: block; height: 100%; background: var(--accent); }
 
 .sched-pts {
   grid-column: 2;
@@ -510,16 +269,21 @@ legend { padding: 0; }
   align-items: baseline;
   font-variant-numeric: tabular-nums;
 }
-.sched-pts b { font-weight: 600; text-align: right; }
-.sched-pts .of { font-size: 0.875rem; color: var(--ink-soft); white-space: nowrap; }
+.sched-pts b { text-align: right; }
+.sched-pts .of { font-size: 0.9375rem; color: var(--ink-soft); white-space: nowrap; }
 
 .sched-total { border-top: 0; padding-block: 0.25rem 0; }
 .sched-total .sched-pts {
   padding-block: 0.375rem 0.3rem;
   border-top: 1px solid var(--ink);
-  border-bottom: 3px double var(--ink);
+  border-bottom: 4px double var(--ink);
 }
 
+/* With the browser's text set very large on a phone, the points go under the name */
+@media (max-width: 15rem) {
+  .sched-pts { grid-column: 1; grid-row: 2; justify-self: start; }
+  .meter { grid-row: 3; }
+}
 @media (min-width: 40rem) {
   .sched-row { grid-template-columns: 12.5rem minmax(0, 1fr) auto; }
   .meter { grid-column: 2; grid-row: 1; }
@@ -527,18 +291,19 @@ legend { padding: 0; }
 }
 
 /* Where to start */
-.tip-area { font-family: var(--font-display); font-size: 1.625rem; font-weight: 400; line-height: 1.2; }
-.tip-note { margin-top: 0.375rem; font-size: 0.9375rem; color: var(--ink-soft); max-width: 33rem; }
-.tip { margin-top: 1rem; font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
-.cta { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.tip-area { font-size: 1.75rem; line-height: 1.2; }
+.tip-note { margin-top: 0.375rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.tip { margin-top: 1rem; font-size: 1.125rem; line-height: 1.5; }
+.cta { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .cta-lead { margin-bottom: 0.875rem; }
 .site-link { margin-top: 1.25rem; }
+.site-link a { display: inline-block; padding-block: 0.1875rem; }
 
 /* About your firm */
 .echo-row { display: grid; gap: 0.125rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
 .echo-row:first-child { padding-top: 0; border-top: 0; }
-.echo dt { font-size: 0.9375rem; color: var(--ink-soft); }
-.echo dd { font-weight: 600; }
+.echo dt { color: var(--ink-soft); }
+.echo dd { font-weight: 650; }
 .echo dd.is-empty { font-weight: 400; color: var(--ink-soft); }
 
 @media (min-width: 40rem) {
@@ -547,7 +312,7 @@ legend { padding: 0; }
 }
 
 /* Your answers */
-.answers-box summary { width: fit-content; padding-block: 0.25rem; font-weight: 600; cursor: pointer; }
+.answers-box summary { width: fit-content; padding-block: 0.25rem; font-weight: 650; cursor: pointer; }
 .answers { margin-top: 1rem; }
 .answers li {
   display: grid;
@@ -558,33 +323,31 @@ legend { padding: 0; }
 }
 .ans-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
 .ans-q { display: block; font-size: 0.9375rem; color: var(--ink-soft); }
-.ans-pts { padding-left: 0.75rem; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ans-pts { padding-left: 0.75rem; font-size: 0.9375rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Actions */
 .keep-note { margin-bottom: 0.875rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .action-status { min-height: 1.5rem; margin-top: 0.75rem; font-size: 0.9375rem; }
 .copy-fallback { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
 .copy-fallback textarea {
   width: 100%;
   padding: 0.75rem;
   border: 1.5px solid var(--control);
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--surface);
-  font-size: 0.875rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
   line-height: 1.45;
   resize: vertical;
 }
 
 /* ==========================================================================
-   9. Motion, forced colors, print
+   6. Motion, contrast themes and paper
    ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .opt label { transition: background-color 0.15s; }
+  .step-bar-fill { transition: width 0.25s ease-out; }
 }
 
 @media (forced-colors: active) {
@@ -596,80 +359,54 @@ legend { padding: 0; }
 }
 
 @media print {
-  /* Paper is white and ink is dark, whatever theme is on screen */
-  :root:root:root {
-    --paper: #FFFFFF;
-    --surface: #FFFFFF;
-    --ink: #15211D;
-    --rule: #C9D1CB;
-    --accent: #1F6B55;
-    --flag: #6F4A00;
-    --ink-soft: #46534D;
-    --control: #738279;
-    --accent-strong: #174F3F;
-    --on-accent: #FFFFFF;
-    --tint: #D9E7DF;
-    --flag-tint: #F7E9C8;
-    --error: #A3271B;
-    --error-tint: #FBEAE7;
-    --side: 11rem;
-    --main-pad: 1.5rem;
-    color-scheme: light;
-  }
-  @page { margin: 16mm; }
-
-  /* Everything is sized in rem, so this one line scales the sheet for paper */
-  html { font-size: 87.5%; }
-  .page { max-width: none; padding: 0; }
-  .no-print { display: none !important; }
-
-  /* The result fits on one page: the same two columns, with tighter rows */
+  /* The result fits on one page */
+  :root:root:root { --side: 13rem; font-size: 85%; }
   .row-side { padding: 1rem 1rem 1rem 0; }
-  .row-main { padding-block: 1rem; }
+  .row-main, .row-side + .row-main { padding-block: 1rem; }
   .sched-row { padding-block: 0.625rem; }
   .sched-total { padding-block: 0.25rem 0; }
   .echo-row { padding-block: 0.5rem; }
   .hero-num { font-size: 3.25rem; }
 
   /* The questions print without the progress column, a step to a page */
-  #view-quiz .row::before { content: none; }
-  #view-quiz .row-main { grid-column: 1 / -1; padding-left: 0; }
+  #view-quiz .row-main { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
   .q { margin-top: 1.25rem; padding-top: 1.25rem; }
   .opt label { min-height: 2.5rem; padding-block: 0.5rem; }
-  .opt input { top: 0.625rem; }
+  .opt input { top: 0.5rem; }
 
   /* The full list of answers prints on a page of its own. The script opens the
      list before printing; if it is still closed, the whole row is left out. */
   .firm-row { border-bottom: 1px solid var(--ink); }
-  .answers-row { break-before: page; border-top: 2px solid var(--ink); }
+  .answers-row { break-before: page; }
+  .row + .answers-row { border-top: 2px solid var(--ink); }
   .answers-row:has(details:not([open])) { display: none; }
   .answers-box summary { display: none; }
   .answers { margin-top: 0; }
   .answers li:first-child { padding-top: 0; border-top: 0; }
 
-  /* On paper a button is a line of text, and a real link shows its address */
   .cta { margin-top: 1.25rem; padding-top: 1rem; }
   .cta-lead { margin-bottom: 0.25rem; }
-  .cta .btn { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; }
-  a { color: inherit; }
-  a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
+  .cta .btn { text-decoration: underline; }
 
   .sched-row, .echo-row, .answers li, .q, .tip, .hero, .cta { break-inside: avoid; }
-  h1, h2, h3 { break-after: avoid; }
 
-  .meter, .meter-fill, .flag, .step-bar, .step-bar-fill, .opt label {
+  .meter, .meter-fill, .step-bar, .step-bar-fill, .opt label, .opt input {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 }
+/* The browser does not move the questions by itself: holdStill() in the script does it, in every browser */
+#view-quiz { overflow-anchor: none; }
+/* The link at the foot of the page is tall enough for a finger */
+.colophon a { display: inline-block; padding-block: 0.25rem; }
 </style>
 </head>
 <body>
-<div class="page">
-
-  <header class="masthead">
-    <p class="brand"><a href="../index.html" data-firm-name>[Your firm]</a></p>
-    <p class="doc-name">AI readiness scorecard</p>
+  <header class="cover cloth">
+    <div class="masthead">
+      <p class="brand"><a href="../index.html" data-firm-name>[Your firm]</a></p>
+      <p class="doc-name">AI readiness scorecard</p>
+    </div>
   </header>
 
   <main id="main">
@@ -679,18 +416,20 @@ legend { padding: 0; }
 
     <!-- ================= 1. Intro ================= -->
     <section class="view" id="view-intro" aria-labelledby="intro-title">
-      <div class="row">
-        <p class="row-side fine">For bookkeeping and accounting firms</p>
-        <div class="row-main">
-          <h1 class="intro-title" id="intro-title" tabindex="-1">AI readiness scorecard</h1>
-          <p class="lede">Twelve questions that take about five minutes. You will see where your firm stands with AI and which area to work on first.</p>
-          <dl class="facts">
+      <div class="cover cloth">
+        <div class="opening">
+          <div>
+            <h1 id="intro-title" tabindex="-1">AI readiness scorecard</h1>
+            <p class="lede">Twelve questions that take about five minutes. You will see where your firm stands with AI and which area to work on first.</p>
+            <p class="actions no-print"><button type="button" class="btn btn-primary" id="btn-start">Start the scorecard</button></p>
+            <p class="fine intro-privacy">Your answers stay on this page and are not sent to anyone. Closing or reloading the page clears them. You will not be asked for an email address.</p>
+          </div>
+          <dl class="account">
+            <div class="long"><dt>For</dt><dd>Australian bookkeeping and accounting firms</dd></div>
             <div><dt>Questions</dt><dd>12</dd></div>
             <div><dt>Time</dt><dd>About five minutes</dd></div>
-            <div><dt>Score</dt><dd>Out of 36</dd></div>
+            <div class="total"><dt>Score</dt><dd class="closed">Out of 36</dd></div>
           </dl>
-          <p class="no-print"><button type="button" class="btn btn-primary" id="btn-start">Start the scorecard</button></p>
-          <p class="fine intro-privacy">Your answers stay on this page and are not sent to anyone. Closing or reloading the page clears them. You will not be asked for an email address.</p>
         </div>
       </div>
       <div class="row">
@@ -729,10 +468,10 @@ legend { padding: 0; }
 
     <!-- ================= 3. Results ================= -->
     <section class="view" id="view-results" aria-labelledby="band-name" hidden>
-      <div class="row">
+      <div class="row cloth">
         <div class="row-side" id="result-top" tabindex="-1">
           <p class="fine">Your result</p>
-          <p class="hero"><span class="hero-num" id="score-total">0</span> <span class="hero-of">out of <span id="score-max">36</span></span></p>
+          <p class="hero"><span class="hero-num closed" id="score-total">0</span> <span class="hero-of">out of <span id="score-max">36</span></span></p>
           <p class="fine result-date" id="result-date"></p>
         </div>
         <div class="row-main">
@@ -765,7 +504,7 @@ legend { padding: 0; }
             <p class="cta-lead">Go through these results with me on a short call.</p>
             <!-- BOOKING LINK. The address comes from reviewCallUrl in site-settings.js.
                  While that is empty, this button and the line above it stay hidden. -->
-            <a class="btn btn-primary" id="book-link">Book a 15-minute review</a>
+            <a class="btn btn-primary" id="book-link">Book a free 15-minute review</a>
           </div>
           <p class="no-print site-link"><a id="site-link" href="../index.html#path">See how the process works and what each step costs</a></p>
         </div>
@@ -808,9 +547,8 @@ legend { padding: 0; }
   <footer class="colophon">
     <p><span data-firm-name>[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic.</p>
     <p>Your answers stay on this page and are not sent to anyone.</p>
+    <p class="no-print"><a href="../index.html">Main page</a></p>
   </footer>
-
-</div>
 
 <!-- Your name and links are in this file, which the main page reads too. -->
 <script src="../site-settings.js"></script>
@@ -846,14 +584,14 @@ legend { padding: 0; }
       id: "foundations",
       name: "Foundations",
       about: "Where books, documents and AI accounts live.",
-      tip: "AI works on what it can reach. Move books and documents into cloud systems before you connect them to AI. A first workflow can start from exported files.",
+      tip: "AI works on what it can reach. Move books and documents into cloud systems before you connect them to AI. A first workflow can start from exported files. Either way, get the client’s agreement first.",
       questions: [
         {
           text: "Where do your clients’ books live?",
           options: [
             "Desktop software or spreadsheets on our own machines",
             "A mix of desktop and cloud",
-            "Nearly all in a cloud ledger such as QuickBooks Online or Xero",
+            "Nearly all in a cloud ledger such as Xero or MYOB",
             "All in a cloud ledger, set up to a firm standard"
           ]
         },
@@ -869,8 +607,8 @@ legend { padding: 0; }
         {
           text: "Which AI accounts does the team use today?",
           options: [
-            "None, or I don’t know",
-            "Personal or free accounts",
+            "Personal or free accounts, or I don’t know",
+            "None",
             "A few individually paid accounts",
             "A firm-owned business plan with a seat for each person"
           ]
@@ -880,16 +618,16 @@ legend { padding: 0; }
     {
       id: "process",
       name: "Process",
-      about: "The month-end close, time tracking and review.",
-      tip: "A workflow that is not written down cannot be handed to AI or measured. Start with the close checklist.",
+      about: "The month end or BAS quarter, time tracking and review.",
+      tip: "A workflow that is not written down cannot be handed to AI or measured. Start with the checklist for the month end or BAS quarter.",
       questions: [
         {
-          text: "Is your month-end close written down?",
+          text: "Is your process for the month end or BAS quarter written down?",
           options: [
             "It lives in people’s heads",
             "Partly",
             "A written checklist exists",
-            "A checklist is tracked for every client, every month"
+            "A checklist is tracked for every client, every month or quarter"
           ]
         },
         {
@@ -950,8 +688,8 @@ legend { padding: 0; }
     {
       id: "governance",
       name: "Governance",
-      about: "AI policy, client data rules and what clients are told.",
-      tip: "Start with a one-page policy that says which data may go into AI tools.",
+      about: "AI policy, client data rules and what clients have agreed to.",
+      tip: "Check that your engagement letter covers AI tools and names the provider. If it does not, ask your adviser or professional body for the words. Then write a one-page policy that says which data may go into AI tools.",
       showTemplateLink: true,
       questions: [
         {
@@ -960,7 +698,7 @@ legend { padding: 0; }
             "No",
             "Unwritten rules",
             "Written",
-            "Written, signed by everyone and reviewed in the last six months"
+            "Written, and each AI tool we allow is listed"
           ]
         },
         {
@@ -969,16 +707,16 @@ legend { padding: 0; }
             "No rules",
             "Unwritten",
             "Written",
-            "Written, and AI tools are listed in our information security plan"
+            "Written, signed by everyone and reviewed in the last six months"
           ]
         },
         {
-          text: "Do clients know you use AI?",
+          text: "Have clients agreed that you may put their information into AI tools?",
           options: [
-            "We haven’t considered it",
-            "We would say so if asked",
-            "We mention it informally",
-            "It is in our engagement letters"
+            "No, or I don’t know",
+            "Some know, but we haven’t asked them to agree",
+            "Some have agreed, or our engagement letter covers it only in general terms",
+            "Yes, in a signed engagement letter or consent that names the AI provider"
           ]
         }
       ]
@@ -991,19 +729,19 @@ legend { padding: 0; }
       min: 0,
       max: 12,
       name: "Set the foundations",
-      message: "Fix the lowest-scoring area first. Anthropic’s free AI Fluency for Small Business course is a good place to start."
+      message: "Fix the lowest-scoring area first. Anthropic has a free online course, AI Fluency for Small Business."
     },
     {
       min: 13,
       max: 24,
       name: "Ready for a first workflow",
-      message: "The firm has enough in place to get one workflow working and measured."
+      message: "The firm has enough in place to get one workflow working and measured. Start on sample data, then go client by client as each one agrees."
     },
     {
       min: 25,
       max: 36,
       name: "Ready to roll out",
-      message: "The firm is past experimenting. The gap is consistency across the team."
+      message: "The firm is past experimenting. The gap is consistency across the team. Roll out client by client, as each one agrees."
     }
   ];
 
@@ -1019,13 +757,17 @@ legend { padding: 0; }
     {
       id: "role",
       text: "What is your role?",
-      options: ["Owner or partner", "Operations or firm administrator", "Staff"],
+      options: ["Owner or partner", "Practice or operations manager", "Staff"],
       columns: 3
     },
     {
       id: "sink",
       text: "Which takes the most time each month?",
-      options: ["Reconciliations", "Chasing clients for documents", "Writing reports", "Coding bills", "Payroll prep", "Client email"],
+      options: [
+        "Reconciliations", "Chasing clients for documents", "Writing reports",
+        "Coding bills", "BAS", "Payroll prep",
+        "Workpapers and tax returns", "Client email", "Something else"
+      ],
       columns: 3
     },
     {
@@ -1151,9 +893,8 @@ legend { padding: 0; }
   }
 
   function today() {
-    const language = /^en\b/i.test(navigator.language || "") ? navigator.language : "en-US";
     try {
-      return new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(new Date());
+      return new Intl.DateTimeFormat("en-AU", { dateStyle: "long" }).format(new Date());
     } catch (error) {
       return new Date().toDateString();
     }
@@ -1579,7 +1320,7 @@ legend { padding: 0; }
 
     if (realLink("book-link")) {
       lines.push("");
-      lines.push("Book a 15-minute review: " + realLink("book-link"));
+      lines.push("Book a free 15-minute review: " + realLink("book-link"));
     }
     return lines.join("\n");
   }
@@ -1728,13 +1469,21 @@ legend { padding: 0; }
      Events
      ======================================================================== */
 
+  // When a line about a missing answer goes away, everything below it moves up.
+  // The place that the reader has just touched stays where it was.
+  function holdStill(place, change) {
+    const top = place.getBoundingClientRect().top;
+    change();
+    window.scrollBy({ top: place.getBoundingClientRect().top - top, behavior: "instant" });
+  }
+
   function onAnswer(event) {
     const input = event.target;
     if (input.type !== "radio") return;
     const scored = /^q(\d+)$/.exec(input.name);
     if (scored) {
       state.answers[Number(scored[1]) - 1] = Number(input.value);
-      clearGroupError(input.name);
+      holdStill(input.closest(".opt"), function () { clearGroupError(input.name); });
     } else if (input.name.indexOf("firm-") === 0) {
       const id = input.name.slice(5);
       state.firm[id] = Number(input.value);
@@ -1748,7 +1497,7 @@ legend { padding: 0; }
     const input = event.target;
     if (input.type !== "text" || input.name.indexOf("firm-") !== 0) return;
     state.firm[input.name.slice(5)] = input.value.trim();
-    clearGroupError(input.name);
+    holdStill(input, function () { clearGroupError(input.name); });
     updateProgress();
     persist();
   }

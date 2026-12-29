@@ -25,29 +25,29 @@ if (!SRC || !OUT) {
 const C = Object.assign({
   bodyFont: 'Arial',
   titleFont: 'Cambria',
-  accent: '1F3A5F',        // the single accent color (deep navy)
-  accentTint: 'E3E9F0',    // pale tint of the same accent, table header fill
-  rule: 'BFC3C8',          // neutral gray hairlines
-  gray: '595959',          // neutral gray footer text
+  accent: '1D1E21',        // charcoal: the title, the headings and the first words of each rule
+  brand: 'DDB300',         // dark yellow, the brand colour: one thick line under the title
+  headFill: 'F4F4F5',      // light grey: the table's header row
+  rule: 'BFC3C8',          // neutral grey hairlines
+  gray: '595959',          // neutral grey footer text
   highlight: 'yellow',     // Word highlighter color for placeholders
-  bodySize: 10.5,          // pt
+  bodySize: 10,            // pt
   tableSize: 10,           // pt
   metaSize: 10,            // pt
-  titleSize: 22,           // pt
+  titleSize: 20,           // pt
   footerSize: 8,           // pt
-  line: 276,               // 240 = single
-  paraAfter: 120,          // twips (1440 twips = 1 inch)
-  // Page geometry. The margins, hanging indent and column widths below were chosen so that every
-  // line break has at least 3.5 pt of tolerance (measured from Arial's advance widths), so Word
-  // and other renderers wrap the text exactly as the PDF does.
-  marginTop: 1152, marginBottom: 1152, marginLeft: 1152, marginRight: 1152, // 0.80 in
+  line: 254,               // 240 = single
+  paraAfter: 84,           // twips (1440 twips = 1 inch)
+  // Page geometry. A4 leaves spare room at the foot of the page, so a line that wraps one word
+  // earlier in Word than in the PDF does not push the policy onto a second page.
+  marginTop: 1134, marginBottom: 1134, marginLeft: 1134, marginRight: 1134, // 20 mm
   footerDist: 475,         // 0.33 in
   hang: 324,               // hanging indent of the numbered rules, twips (0.225 in)
-  col: [1485, 0, 3022],    // table column widths; the middle one takes the remainder
-  cellPadV: 55, cellPadH: 90,
-  afterTable: 160,         // space between the table and the next rule, twips
-  signBefore: 220,         // space above the sign-off rule, twips
-  signGap: 460,            // space above the Name / Signature / Date row, twips
+  col: [1340, 0, 3380],    // table column widths; the middle one takes the remainder
+  cellPadV: 40, cellPadH: 90,
+  afterTable: 120,         // space between the table and the next rule, twips
+  signBefore: 160,         // space above the sign-off rule, twips
+  signGap: 400,            // space above the Name / Signature / Date row, twips
   underscores: [23, 24, 12],
   fieldGap: 4,             // spaces between the sign-off fields
   kern: null,              // null = leave unset (Word then applies no pair kerning)
@@ -56,7 +56,7 @@ const C = Object.assign({
   headerRule: false,       // no hairline under the shaded header row: the band's own edge does that job
 }, CFG ? JSON.parse(fs.readFileSync(CFG, 'utf8')) : {});
 
-const PAGE_W = 12240, PAGE_H = 15840;                 // US Letter
+const PAGE_W = 11906, PAGE_H = 16838;                 // A4
 const CONTENT_W = PAGE_W - C.marginLeft - C.marginRight;
 const TABLE_W = CONTENT_W - C.hang;
 const COLS = [C.col[0], TABLE_W - C.col[0] - C.col[2], C.col[2]];
@@ -122,7 +122,7 @@ const nil = { style: BorderStyle.NIL, size: 0, color: 'auto' };
 const accentLine = { style: BorderStyle.SINGLE, size: 6, color: C.accent };
 // Borders in the fill color between the shaded header cells: without them, PDF viewers
 // show hairline gaps between adjoining shaded cells at some zoom levels.
-const fillLine = { style: BorderStyle.SINGLE, size: C.fillLineSize, color: C.accentTint };
+const fillLine = { style: BorderStyle.SINGLE, size: C.fillLineSize, color: C.headFill };
 const cellMargins = { top: C.cellPadV, bottom: C.cellPadV, left: C.cellPadH, right: C.cellPadH };
 
 function cell(text, width, { header = false, firstData = false, bold = false, col = 0, cols = 1 } = {}) {
@@ -135,7 +135,7 @@ function cell(text, width, { header = false, firstData = false, bold = false, co
     width: { size: width, type: WidthType.DXA },
     margins: cellMargins,
     verticalAlign: VerticalAlign.TOP,
-    ...(header ? { shading: { type: ShadingType.CLEAR, color: 'auto', fill: C.accentTint }, borders: headerBorders } : {}),
+    ...(header ? { shading: { type: ShadingType.CLEAR, color: 'auto', fill: C.headFill }, borders: headerBorders } : {}),
     ...(firstData && !C.headerRule ? { borders: { top: nil } } : {}),
     children: [new Paragraph({
       style: header ? 'TableHeading' : 'TableText',
@@ -192,7 +192,7 @@ children.push(new Paragraph({
   })],
 }));
 
-const FOOTER_TEXT = 'Template provided by [Your firm]. Not legal advice: have your attorney or compliance adviser review before adopting. [Your firm] is not affiliated with or endorsed by Anthropic.';
+const FOOTER_TEXT = 'Template provided by [Your firm]. Not legal advice: have your lawyer or compliance adviser review it before you adopt it. [Your firm] is not affiliated with or endorsed by Anthropic.';
 // Optional: {"yourFirm": "Name"} in the config prints the business name instead of the [Your firm] placeholder.
 const FOOTER = C.yourFirm ? FOOTER_TEXT.split('[Your firm]').join(C.yourFirm) : FOOTER_TEXT;
 const footer = new Footer({ children: [new Paragraph({ style: 'Footer', children: runs(FOOTER) })] });
@@ -207,7 +207,7 @@ const doc = new Document({
   styles: {
     default: {
       document: {
-        run: { font: C.bodyFont, size: hp(C.bodySize), language: { value: 'en-US' }, ...kern },
+        run: { font: C.bodyFont, size: hp(C.bodySize), language: { value: 'en-AU' }, ...kern },
         paragraph: { spacing: { after: C.paraAfter, line: C.line, lineRule: LineRuleType.AUTO } },
       },
       title: {
@@ -229,7 +229,7 @@ const doc = new Document({
         run: { size: hp(C.metaSize) },
         paragraph: {
           spacing: { before: 0, after: 180, line: 240, lineRule: LineRuleType.AUTO },
-          border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: C.accent, space: 7 } },
+          border: { bottom: { style: BorderStyle.SINGLE, size: 18, color: C.brand, space: 7 } },
         },
       },
       {

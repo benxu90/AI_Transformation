@@ -1,3 +1,5 @@
+> Note, 29 December 2026: this is the original research for US firms. The first firms are now Australian. See [research_notes/Australian market and rules.md](../Australian%20market%20and%20rules.md) for what changed.
+
 # Nate Herk's YouTube-led AI education business model (teardown for a Claude-focused SMB education arm)
 
 Research date: December 26, 2026. Method limits that the report writer must know:

@@ -5,11 +5,11 @@
 
 It changes nothing and needs nothing installed. It reports two things:
 
-  Problems      wording, prices, links or files that do not match the sources
+  Problems      wording, prices, links, files or settings that are not right
   Still to fill what a visitor would see as a placeholder
 
-Run it after you change a price, a repeated sentence or the policy template, and
-again before you publish the site.
+Run it after you change a price, a repeated sentence, the session terms or the
+policy template, and again before you put the site online.
 """
 import filecmp
 import re
@@ -18,6 +18,9 @@ import zipfile
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # leave no __pycache__ folder behind
+from make_terms_page import CONTRACT, with_terms
 
 REPO = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "website"
@@ -31,12 +34,24 @@ SAME_EVERYWHERE = {
     "how long the audit takes": "hree weeks, plus a follow-up measurement about 30 days later",
     "the refund": "If the workflow has not run on at least one example by the end of the session, tell me within "
                   "seven days and I will refund the $",
+    "the refund and the consumer law": "This is in addition to your rights under the Australian Consumer Law.",
+    "changing or cancelling a session": "You can move or cancel the session up to 24 hours before it starts, and a "
+                                        "cancellation in that time is refunded in full.",
+    "recording": "I record only if you ask for it and everyone on the call has said yes.",
+    "clients agreeing first": "A client's records go into an AI tool, or in front of me, only after that client has agreed.",
+    "what the regulator says": "The Tax Practitioners Board's guidance of 22 July 2026 says tax practitioners must get each "
+                               "client's permission before they pass client information to a third party, which can include "
+                               "entering it into an AI tool.",
+    "where Claude keeps data": "Anthropic stores data from its Claude apps in the United States. It may process the data in "
+                               "other countries too.",
+    "tax and GST": "Your firm's registered agent decides every tax and GST rule and checks the work.",
     "independence": "is independent and is not affiliated with or endorsed by Anthropic.",
 }
 
-# Every kind of data that stays out of a project. See rule 4 in CLAUDE.md.
-OFF_LIMITS = ["tax-return information", "Social Security numbers", "government identifiers", "bank account",
-              "payroll records with personal identifiers", "health information", "passwords"]
+# Every kind of information that stays out of a project. See rule 4 in CLAUDE.md.
+OFF_LIMITS = ["Tax file numbers", "Identity documents and their numbers", "Tax returns, notices of assessment and other ATO records",
+              "Full bank account and card numbers", "Payroll files with personal details", "Health information",
+              "Passwords, one-time codes, and myID or ATO logins", "Anything about a suspicious matter report"]
 
 # Wording the business never uses about itself, or that the writing style rules out.
 NOT_ALLOWED = {
@@ -46,26 +61,57 @@ NOT_ALLOWED = {
     "a claim of status": r"re:(?i)\b(certified|official|officially|trusted by|Anthropic partner)\b",
     "'in daily use'": "in daily use",
     "'I help' before the first client": r"re:\bI help\b",
+    "wording that could deny a firm its consumer rights": r"re:(?i)\bno refunds?\b|\bnon-?refundable\b",
+    "a word from the American version": r"re:\b(?i:attorneys?|Social Security|HIPAA|QuickBooks|sales tax|CPA firms?)\b|\bIRS\b",
+    "an American spelling": r"re:(?i)\b(?:organiz|specializ|summariz|recogniz|analyz|customiz|prioritiz)\w*|"
+                            r"\b(?:center|behavior|color|labor|toward|canceled|fulfill|enroll|judgment)\b",
+    "a date with the month first": r"re:\b(?:January|February|March|April|May|June|July|August|September|October|"
+                                   r"November|December) \d{1,2}\b",
 }
 
 SETTINGS_A_VISITOR_SEES = {
     "yourName": "your name",
     "background": "two sentences about your background",
     "pricesValidFrom": "the month your prices apply from",
+    "gstLine": "a line saying whether GST is added",
+    "email": "an email address, which a firm needs to ask a question or claim the refund",
+}
+
+# Needed once a firm can book, online or by email, because it agrees to the terms when it books.
+SETTINGS_IN_THE_TERMS = {
+    "abnName": "the name on your ABN record",
+    "abn": "your ABN",
+    "homeState": "the state or territory whose law applies",
+    "sessionTermsFrom": "the day the session terms start, once a lawyer has read them",
+}
+
+# What some settings must look like. The rest are text, and follow the wording rules above.
+A_WEB_ADDRESS = (r"(?i)(https?://)?[^\s@/]+\.[^\s@/]+(/\S*)?", "a web address")
+SHAPES = {
+    "bookingUrl": A_WEB_ADDRESS,
+    "reviewCallUrl": A_WEB_ADDRESS,
+    "youtubeUrl": A_WEB_ADDRESS,
+    "email": (r"(mailto:)?[^\s@]+@[^\s@]+\.[^\s@]+", "an email address"),
+    "abn": (r"(\d ?){10}\d", "the 11 digits of an ABN"),
+    "gstLine": (r"I am not registered for GST, so no GST is added\.|Prices include GST\.", "one of the two lines in the file"),
 }
 
 
 class Page(HTMLParser):
-    """Collects the visible text, the ids and the addresses in one page."""
+    """Collects the visible text, the ids, the addresses and the language of one page."""
 
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
-        self.path, self.parts, self.ids, self.links, self.loads, self.skip = path, [], set(), [], [], 0
-        self.feed(path.read_text(encoding="utf-8"))
+        self.path, self.parts, self.ids, self.links, self.loads, self.skip, self.lang = path, [], set(), [], [], 0, ""
+        self.source = path.read_text(encoding="utf-8")
+        self.feed(self.source)
         self.text = re.sub(r"\s+", " ", "".join(self.parts)).strip()
+        self.plain = self.text.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "html":
+            self.lang = attrs.get("lang", "")
         if tag in ("script", "style"):
             self.skip += 1
         elif tag not in ("a", "b", "strong", "em", "i", "span", "abbr", "sup", "code", "time"):
@@ -87,7 +133,8 @@ class Page(HTMLParser):
 
 
 def dollars(text):
-    return set(re.findall(r"\$\d{1,3}(?:,\d{3})+|\$\d+", text))
+    """Every amount. "US$25" and "$25" are two different amounts."""
+    return set(re.findall(r"(?:US)?\$(?:\d{1,3}(?:,\d{3})+|\d+)", text))
 
 
 def outside(address):
@@ -105,6 +152,45 @@ def check_links(page, pages, problems):
             problems.append(f"{where}: the link {address} leads nowhere")
         elif anchor and target in pages and anchor not in pages[target].ids:
             problems.append(f"{where}: the link {address} points at a part of the page that does not exist")
+
+
+def check_styles(problems):
+    """Fonts and pictures that a style names must be in this folder: the site loads nothing from other websites."""
+    for path in sorted([*SITE.rglob("*.css"), *SITE.rglob("*.html")]):
+        for address in re.findall(r"""url\(\s*["']?([^"')]+)""", path.read_text(encoding="utf-8")):
+            where = path.relative_to(SITE)
+            if outside(address):
+                problems.append(f"{where}: its styles load {address} from another website")
+            elif not address.startswith(("data:", "#")) and not (path.parent / address).is_file():
+                problems.append(f"{where}: its styles name {address}, which is not there")
+
+
+def is_abn(text):
+    """Every ABN passes this sum, so a mistyped one almost never does."""
+    digits = [int(digit) for digit in text if digit.isdigit()]
+    weights = (10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19)
+    return len(digits) == 11 and (sum(d * w for d, w in zip(digits, weights)) - 10) % 89 == 0
+
+
+def check_settings(settings, filled, sheet, problems):
+    """The founder types these by hand, so look for the slips that a visitor would see."""
+    for key, value in settings.items():
+        value = value.strip()
+        shape, what = SHAPES.get(key, ("", ""))
+        if not filled(key):
+            continue
+        if shape and not re.fullmatch(shape, value):
+            problems.append(f'site-settings.js: {key} is "{value}", which is not {what}')
+        elif shape and re.search(r"(?i)\bexample\.(com|net|org)\b", value):
+            problems.append(f'site-settings.js: {key} is still a stand-in, "{value}". Put the real one in, or leave it empty.')
+        elif key == "abn" and not is_abn(value):
+            problems.append(f'site-settings.js: {value} is not a number that an ABN can have. Check it against your ABN record.')
+        for name, pattern in NOT_ALLOWED.items():
+            if not shape and re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), value):
+                problems.append(f"site-settings.js: {name}, in {key}")
+    if settings.get("gstLine", "").strip() == "Prices include GST." and "$200" in sheet:
+        problems.append("site-settings.js: gstLine says that prices include GST, but the session is still $200 on the price "
+                        "sheet. With GST it is $220.")
 
 
 def first_slip(text):
@@ -130,10 +216,10 @@ def main():
     home, problems, missing = pages[home_path.resolve()], [], []
 
     for name, sentence in SAME_EVERYWHERE.items():
-        if sentence not in home.text:
+        if sentence not in home.plain:
             problems.append(f"index.html: the sentence for {name} is missing or worded differently")
     for item in OFF_LIMITS:
-        if item.lower() not in home.text.lower():
+        if item.lower() not in home.plain.lower():
             problems.append(f"index.html: the off-limits list does not mention {item}")
 
     price_sheet = PRICE_SHEET.read_text(encoding="utf-8").split("\n---\n")[0]
@@ -158,12 +244,27 @@ def main():
     if promise and promise.group() not in home.text:
         problems.append(f'index.html: the price sheet says "{promise.group()}", but the page does not')
     for where, text in (("index.html", home.text), ("launch_kit/2-price-sheet.md", price_sheet)):
-        if not promise and re.search(r"comes off|credited toward|off the first half|less the \$", text):
+        if not promise and re.search(r"comes off|credited towards?|off the first half|less the \$", text):
             problems.append(f'{where}: it takes the session fee off the audit price, but the price sheet does not have the '
                             'sentence "If you go on to the audit, the $[amount] comes off its price."')
 
+    # The session terms on the site are the contract's own words.
+    terms = pages.get((SITE / "session-terms" / "index.html").resolve())
+    if terms and CONTRACT.is_file():
+        rebuild = "Run: python3 tools/make_terms_page.py"
+        try:
+            if with_terms(terms.source, CONTRACT.read_text(encoding="utf-8")) != terms.source:
+                problems.append(f"session-terms/index.html: the terms are not the words in contracts/{CONTRACT.name}. {rebuild}")
+        except ValueError as slip:
+            problems.append(f"session-terms/index.html: {slip}, so the terms cannot be compared with the contract")
+
     for page in pages.values():
         where = page.path.relative_to(SITE)
+        if page.lang != "en-AU":
+            problems.append(f'{where}: the language of the page is "{page.lang}" and should be "en-AU"')
+        if page is not home:
+            for price in sorted(dollars(page.text) - sheet):
+                problems.append(f"{where}: the price {price} is not on the price sheet")
         for name, pattern in NOT_ALLOWED.items():
             found = re.search(pattern[3:], page.text) if pattern.startswith("re:") else None
             at = found.start() if found else (-1 if pattern.startswith("re:") else page.text.find(pattern))
@@ -173,25 +274,30 @@ def main():
             if outside(address):
                 problems.append(f"{where}: it loads {address} from another website")
         check_links(page, pages, problems)
+    check_styles(problems)
 
     for copy in sorted((SITE / "files").glob("*")):
         source = FREE_FILES / copy.name
         if source.is_file() and not filecmp.cmp(source, copy, shallow=False):
             problems.append(f"files/{copy.name}: older than the one in content/free-files/. Copy that one here.")
 
-    settings, missing = {}, []
+    settings, missing, slip = {}, [], 0
     filled = lambda key: settings.get(key, "").strip() and not re.search(r"[\[\]]", settings[key])
     settings_path = SITE / "site-settings.js"
     if settings_path.is_file():
         text = settings_path.read_text(encoding="utf-8-sig")
-        if first_slip(text):
-            problems.append(f"site-settings.js, line {first_slip(text)}: not written the way the site needs, and one slip can "
+        slip = first_slip(text)
+        if slip:
+            problems.append(f"site-settings.js, line {slip}: not written the way the site needs, and one slip can "
                             "make a browser skip the whole file. Put each value on one line, between straight double "
                             "quotation marks, with a comma after it.")
         settings = dict(re.findall(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)"', text, re.M))
+        check_settings(settings, filled, sheet, problems)
         missing = [f"{what} ({key})" for key, what in SETTINGS_A_VISITOR_SEES.items() if not filled(key)]
         if not filled("email") and not filled("bookingUrl"):
-            missing.append("an email address or a booking link (email, bookingUrl)")
+            missing.append("a booking link, unless firms book by email (bookingUrl)")
+        else:
+            missing += [f"{what} ({key})" for key, what in SETTINGS_IN_THE_TERMS.items() if not filled(key)]
 
     # final.sh takes the name at the bottom of the policy template from the settings.
     policy = SITE / "files" / "ai-acceptable-use-policy-template.docx"
@@ -211,11 +317,11 @@ def main():
     for problem in problems:
         print(f"  - {problem}")
     if settings_path.is_file():
-        print(f"\nStill to fill in: {len(missing) or 'nothing'}")
-        for item in missing:
+        print(f"\nStill to fill in: {'not known until site-settings.js is repaired' if slip else len(missing) or 'nothing'}")
+        for item in [] if slip else missing:
             print(f"  - {item}")
         print(f"\nThe facts about Claude were last read on {settings.get('seatPriceCheckedOn')} (seat price) and "
-              f"{settings.get('trainingFactCheckedOn')} (data training). Read both again before you publish.")
+              f"{settings.get('trainingFactCheckedOn')} (data training). Read both again before you put the site online.")
     return 1 if problems else 0
 
 

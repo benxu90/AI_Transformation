@@ -1,0 +1,320 @@
+/* ==========================================================================
+   The look of all three pages: an account book.
+
+   A bottle-green cover, ruled white sheets, Clarendon headings and Franklin
+   figures. One rule runs through the whole site:
+
+     YELLOW MARKS WHERE A PERSON DECIDES OR ACTS.
+
+   A check, a choice, the date a partner has to look at, the button that books.
+   Do not use yellow for anything else. The home page, the scorecard and the
+   session terms all load this file, so change a colour, a font or a button here
+   once. What only one page needs is in the <style> block of that page.
+
+   The fonts are Besley and Libre Franklin. Both are free to use on any site
+   under the SIL Open Font License, which is in fonts/OFL.txt. They are served
+   from this folder, so no visitor's address goes to a font company.
+   ========================================================================== */
+@font-face { font-family: "Besley"; src: url("fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* ==========================================================================
+   1. Colours, fonts and measures
+   ========================================================================== */
+:root {
+  --paper: #F4F6F1;         /* the page */
+  --surface: #FFFFFF;       /* a sheet on the page */
+  --ink: #13211C;           /* text and strong rules */
+  --ink-soft: #4B5A53;      /* secondary text */
+  --rule: #CDD7CF;          /* hairlines */
+  --control: #6C7C74;       /* outlines of boxes and inputs */
+  --accent: #1B6650;        /* links and bars */
+  --accent-strong: #114737; /* hover */
+  --tint: #DDE9E1;          /* the desk under the example, and bar tracks */
+
+  --cloth: #12382D;         /* the cover */
+  --on-cloth: #F3F7F2;
+  --on-cloth-soft: #BDD0C6;
+  --cloth-rule: #3B6456;
+
+  --mark: #F3CF5C;          /* a person decides or acts here */
+  --on-mark: #211B05;
+  --mark-soft: #FAEBB6;     /* the same yellow, behind running text */
+
+  --error: #A3271B;
+  --error-tint: #FBEAE7;
+
+  --font-display: "Besley", Rockwell, "Bookman Old Style", Georgia, serif;
+  --font-body: "Libre Franklin", "Franklin Gothic Book", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  --max: 76rem;             /* the widest a sheet gets */
+  --side: 17rem;            /* margin column, on wide screens */
+  --main-pad: 3rem;         /* from the column rule to the content */
+  --edge: max(var(--gutter), (100% - var(--max)) / 2);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1714;
+    --surface: #18231F;
+    --ink: #E8EFEA;
+    --ink-soft: #A9B8B0;
+    --rule: #2C3B35;
+    --control: #83958C;
+    --accent: #86CDB3;
+    --accent-strong: #AEE2CE;
+    --tint: #14251F;
+    --cloth: #153F33;
+    --on-cloth: #F0F5F1;
+    --on-cloth-soft: #B7CCC1;
+    --cloth-rule: #3F6B5C;
+    --mark: #EDCB63;
+    --on-mark: #1D1804;
+    --mark-soft: #493D14;
+    --error: #F3A79C;
+    --error-tint: #3A1D19;
+    color-scheme: dark;
+  }
+}
+
+/* The same dark colours, for a viewer that sets the theme itself */
+:root[data-theme="dark"] {
+  --paper: #0F1714;
+  --surface: #18231F;
+  --ink: #E8EFEA;
+  --ink-soft: #A9B8B0;
+  --rule: #2C3B35;
+  --control: #83958C;
+  --accent: #86CDB3;
+  --accent-strong: #AEE2CE;
+  --tint: #14251F;
+  --cloth: #153F33;
+  --on-cloth: #F0F5F1;
+  --on-cloth-soft: #B7CCC1;
+  --cloth-rule: #3F6B5C;
+  --mark: #EDCB63;
+  --on-mark: #1D1804;
+  --mark-soft: #493D14;
+  --error: #F3A79C;
+  --error-tint: #3A1D19;
+  color-scheme: dark;
+}
+
+/* The cover, the sheet of what stays out and the last page. Everything inside
+   takes its colours from the cloth. */
+.cloth {
+  --ink: var(--on-cloth);
+  --ink-soft: var(--on-cloth-soft);
+  --rule: var(--cloth-rule);
+  --control: var(--on-cloth-soft);
+  --accent: var(--on-cloth);
+  --accent-strong: var(--mark);
+  --paper: var(--cloth);
+  background: var(--cloth);
+  color: var(--on-cloth);
+}
+
+/* ==========================================================================
+   2. Text
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;  /* a long email address breaks before it widens the page */
+}
+
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4, p, dl, dd, ul, ol, figure, table { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+p, dt, dd, li, th, td { text-wrap: pretty; }
+h1 { font-size: min(clamp(min(2.125rem, 10.5vw), 1.45rem + 2.7vw, 3.25rem), 13vw); line-height: 1.08; letter-spacing: -0.015em; }
+h2 { font-size: min(clamp(1.625rem, 1.45rem + 0.8vw, 2.125rem), 13.5vw); line-height: 1.16; letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+h4 { font-size: 1.0625rem; line-height: 1.35; }
+b, strong { font-weight: 650; }
+
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+[id], a { scroll-margin-block: 1.5rem; }  /* jumps and Tab stop a little inside the window */
+
+/* Running text stops near 65 characters */
+.lede { max-width: 38rem; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.5; }
+.text { max-width: 38rem; }
+.fine { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.whole { display: inline-block; }  /* words that stay on one line, unless the line is too short for them */
+
+/* Links that stand alone are at least 24px tall */
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.links a { display: inline-block; padding-block: 0.1875rem; }
+
+/* Shown only when the keyboard reaches it */
+.skip { position: absolute; top: 0.5rem; left: -100rem; z-index: 2; padding: 0.75rem 1rem; background: var(--mark); color: var(--on-mark); font-weight: 650; }
+.skip:focus { left: 0.5rem; color: var(--on-mark); }
+
+/* A note to the founder. The script shows it only while a setting is missing. */
+.preview { padding: 0.625rem var(--edge); background: var(--mark-soft); font-size: 0.9375rem; line-height: 1.45; }
+
+/* ==========================================================================
+   3. Buttons, labels and the double rule
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.125rem;
+  padding: 0.6875rem 1.375rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-primary { border-color: var(--on-mark); background: var(--mark); color: var(--on-mark); }
+.btn-primary:hover { background: var(--on-mark); border-color: var(--mark); color: var(--mark); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.actions span { flex-basis: 100%; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.actions span a { display: inline-block; max-width: 100%; padding-block: 0.1875rem; }
+
+.flag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+  background: var(--mark);
+  color: var(--on-mark);
+  font: 650 0.8125rem/1.2 var(--font-body);
+  white-space: nowrap;
+}
+
+/* In an account book a double rule closes an account. Here it stands under a fee,
+   a score and the total of the worked example. Never as decoration. */
+.closed { display: inline-block; padding-bottom: 0.1875rem; border-bottom: 4px double currentColor; font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   4. The cover, the ruled rows with a margin column, and the colophon
+   ========================================================================== */
+.cover { padding-inline: var(--edge); }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-block: 1.125rem; border-bottom: 1px solid var(--rule); }
+.brand { font: 600 1.1875rem/1.3 var(--font-display); }
+.brand a { color: inherit; text-decoration: none; }
+.brand a:hover { text-decoration: underline; }
+.masthead a { display: inline-block; padding-block: 0.25rem; }
+
+/* The title of the page, and beside it the particulars or a sample */
+.opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem clamp(2.5rem, 5vw, 5rem); padding-block: 2rem 2.25rem; }
+.opening .lede { margin-top: 1.5rem; }
+.opening .actions { margin-top: 2rem; }
+.opening .fine { margin-top: 1.25rem; }
+@media print, (min-width: 62rem) {
+  .opening { grid-template-columns: minmax(0, 1fr) 22rem; align-items: center; padding-block: 3.25rem 3.5rem; }
+  .opening .lede { margin-top: 1.75rem; }
+}
+
+.row { padding: 2.25rem var(--edge) 2.5rem; }
+.row + .row { border-top: 1px solid var(--rule); }
+.row-side { min-width: 0; }
+.row-side + .row-main { margin-top: 1.25rem; }
+.row-main { min-width: 0; }
+.cloth + .row, .row.cloth { border-top: 0; }
+
+/* A short list of terms with the particulars at the right. The payments foot to the fee. */
+.account > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+.account dt { color: var(--ink-soft); }
+.account .total { padding-top: 0.75rem; border-top-color: var(--ink); align-items: baseline; }
+.account .total dt { color: var(--ink); }
+.account .total dd { margin-left: auto; font-size: 1.5rem; font-weight: 650; line-height: 1.2; }
+.account .long { display: block; }
+.account .long dd { margin: 0; }
+
+.colophon { padding: 1.75rem var(--edge) 2.75rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.6; color: var(--ink-soft); }
+.colophon p + p { margin-top: 0.25rem; }
+
+/* Wide screens and paper: side heads move into a margin column */
+@media print, (min-width: 62rem) {
+  .row { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); padding-block: 0; }
+  .row-side { grid-column: 1; padding: 3.25rem 2rem 3.25rem 0; }
+  .row-main, .row-side + .row-main { grid-column: 2; margin: 0; padding: 3.375rem 0 3.5rem var(--main-pad); border-left: 1px solid var(--rule); }
+}
+
+/* ==========================================================================
+   5. Motion, contrast themes and paper
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 0.15s, color 0.15s; }
+}
+
+/* Windows contrast themes drop backgrounds, so what a colour marks gets a line */
+@media (forced-colors: active) {
+  .flag { outline: 1px solid; }
+}
+
+@media print {
+  /* Paper is white and ink is dark, whatever theme is on screen. Everything is
+     sized in rem, so the one font size scales the whole sheet for paper. */
+  :root:root:root {
+    --paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #13211C;
+    --ink-soft: #46534D;
+    --rule: #C9D1CB;
+    --control: #6C7C74;
+    --accent: #1B6650;
+    --accent-strong: #114737;
+    --tint: #DDE9E1;
+    --cloth: #FFFFFF;
+    --on-cloth: #13211C;
+    --on-cloth-soft: #46534D;
+    --cloth-rule: #C9D1CB;
+    --mark: #F3CF5C;
+    --on-mark: #211B05;
+    --mark-soft: #FAEBB6;
+    --error: #A3271B;
+    --error-tint: #FBEAE7;
+    --side: 11.5rem;
+    --main-pad: 1.5rem;
+    --edge: 0rem;
+    color-scheme: light;
+    font-size: 80%;
+  }
+  @page { size: A4; margin: 16mm; }
+
+  .skip, .preview, .no-print { display: none !important; }
+  .masthead { padding-block: 0 0.625rem; }
+  .opening { padding-block: 1.375rem; }
+  .row-side { padding: 1.375rem 1.25rem 1.375rem 0; }
+  .row-main, .row-side + .row-main { padding-block: 1.375rem; }
+  .cloth + .row, .row.cloth { border-top: 1px solid var(--rule); }
+
+  /* On paper a button is a line of text, and a link to another site shows its address */
+  .btn, .btn-primary { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: inherit; }
+  a { color: inherit; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+  .row-side.row-side, .row-side > :last-child { break-after: auto; }  /* else a browser tries to keep every row with the next one */
+  p, li, dd { orphans: 3; widows: 3; }
+  .colophon { padding-block: 1rem 0; break-inside: avoid; }
+  .flag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

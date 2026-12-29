@@ -1,60 +1,71 @@
 # Your website
 
-This folder is a finished website: one page that explains how you work with a firm, step by step, and the free readiness scorecard. There is nothing to install or build. You fill in one file, then put the folder on a web host.
+This folder is a finished website: one page that explains how you work with a firm, step by step, the terms for a working session, and the free readiness scorecard. It is written for Australian firms. There is nothing to install or build. You fill in one file, then put the folder on a web host.
 
-You do not need the website to start conversations. Send your messages first.
+You do not need the website to start conversations. Talk to people first.
 
 ## Look at it
 
-- **On your computer:** download this folder and double-click `index.html`. It opens in your browser.
-- **In Claude:** a private copy is saved in your Claude account under the title "AI workflows for bookkeeping and accounting firms". Only you can open it. It does not change when you change this folder, so ask Claude to update it after you fill in the settings. The files to download do not open inside Claude, so try those links on your computer.
+- **On your computer:** on GitHub, choose Code, then Download ZIP. Unzip it, open the `website` folder and double-click `index.html`. It opens in your browser.
+- **In Claude:** a private copy is saved in your Claude account under the title "AI workflows for Australian bookkeeping and accounting firms". Only you can open it, so a firm cannot read your terms or your prices there. It does not change when you change this folder, so ask Claude to update it after you fill in the settings. The files to download do not open inside Claude, so try those links on your computer.
 
-A note at the top of the page lists what is still missing. The note disappears once the settings are filled in.
+A note at the top of the main page and the terms page lists what is still missing. The note disappears once the settings are filled in.
 
 ## Fill it in
 
-Everything about you is in one file, [`site-settings.js`](site-settings.js). Both pages read it. Edit it yourself, or give Claude the answers and ask it to fill them in.
+Everything about you is in one file, [`site-settings.js`](site-settings.js). All three pages read it. Give Claude the answers and ask it to fill them in, or edit it yourself. To edit it, open it with a plain text editor such as Notepad. Do not double-click it.
 
 | Setting | What to put in | Do you need it? |
 |---|---|---|
 | `yourName` | Your name | Yes |
-| `background` | Two true sentences: one on your background, one on what you have built and tested | Yes |
-| `bookingUrl` | The link where a firm books and pays for a working session | This or an email address |
-| `email` | The address firms can write to. It is shown on the page | This or a booking link. Best to fill in both: without an address, a firm with a question has no way to ask |
+| `background` | Two true sentences: one on your background, one on what you have built and tested yourself. Do the practice exercises before you write the second one. So far, Claude has built and tested the starter workflows | Yes |
+| `bookingUrl` | The link where a firm books and pays for a working session. [`sales/booking-setup.md`](../sales/booking-setup.md) shows how to make one | Yes, unless firms book by email. Without it, the button writes to your email address |
+| `email` | The address firms can write to. It is shown on the page and in the session terms | Yes. A firm needs it to ask a question or to claim the refund |
+| `sessionTimes` | When you hold sessions, for example "weekday mornings, Perth time". Say whose time it is, because the states differ | No |
 | `pricesValidFrom` | The month your prices apply from | Yes |
+| `gstLine` | The line about GST that stands beside your prices. Ask your accountant whether you are registered. The file gives the two lines to choose from | Yes |
+| `abnName` and `abn` | The name and the number on your ABN record. They are used in the session terms, and the ABN is also shown at the foot of the main page | Before a firm can book |
+| `homeState` | The state or territory whose law applies to the session terms | Before a firm can book |
+| `sessionTermsFrom` | The day the session terms start. Fill it in before `bookingUrl`, once a lawyer has reviewed the terms. Until then the terms page says that it is a draft, and no firm should pay under a draft | Before a firm can book |
 | `firmName` | Your business name, once you have chosen one. Until then the site uses your own name | No |
 | `reviewCallUrl` | The link where someone books a 15-minute call about a scorecard result | No |
 | `youtubeUrl` | Your YouTube channel | No |
-| `seatPriceCheckedOn` and `trainingFactCheckedOn` | The day you last read each fact on Anthropic's own pages | Update both before you go live |
+| `seatPriceCheckedOn` and `trainingFactCheckedOn` | The day you last read each fact on Anthropic's own pages. The second date also stands beside the sentence about where data is stored | Update both before you go live |
 | `takenAnthropicCourse` | `true` once you have taken Anthropic's free course and tried its plugin. The page then shows one more answer | No |
 
-What you put in this file is public once the site is online. It is also public now, for as long as this repository is public.
+What you put in this file is public once the site is online. While this repository is public, so is this file, beside your price notes and your sales scripts. Make the repository private first (step 1 in the [main README](../README.md)), or fill in a copy of the whole folder on your computer. The commands below work there too.
 
 ## Before it goes online
 
-1. **Fill in the settings.** The page tells a skeptical owner to read about your background, so do not go online without those two sentences.
-2. **Put your name in the policy template.** The Word file and the PDF in `files/` still say `[Your firm]` at the bottom. After you fill in the settings, ask Claude to run `bash content/free-files/build/final.sh`. It takes your name from the settings.
-3. **Decide on the refund and the credit.** The page promises to refund the $200 if the workflow has not run by the end of the session, and to take the $200 off the audit price if a firm goes on. Keep both promises, or take them out of every document that has them.
-4. **Read the two facts about Claude again.** They are the seat price and the statement about training on business data. The sources are in [`launch_kit/product-facts.md`](../launch_kit/product-facts.md). Then change the two dates in the settings.
-5. **Ask your attorney to read the data promises.** They are under "In every step", in the answer about client data, in the working session (recording, and what to remove from examples) and at the end of the audit and the rollout. They come from the price sheet, [`contracts/data-handling-statement.md`](../contracts/data-handling-statement.md), the "what to bring" note and the conversation guide. No lawyer has reviewed them. Ask for [`contracts/working-session-terms.md`](../contracts/working-session-terms.md) to be cleared too, because the page says a firm agrees to those terms at booking. If you hold a session before that review is back, take "and agree by email to the session terms, which cover cancellation" out of the page until it is.
-6. **Run the check.** `python3 tools/check_website.py` compares the page with your price sheet and the wording your documents share, tests the links between pages, and lists what is still to fill in. You can ask Claude to run it.
-7. **Click every link** once on a phone and once on a computer.
+1. **Fill in the settings.** The page tells a sceptical owner to read about your background, so do not go online without those two sentences.
+2. **Settle GST with your accountant.** If you are registered, a public page has to show the full price with GST included, because a sole practitioner or a partnership may read it. In that case change every price first, starting with [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md), and use the line "Prices include GST."
+3. **Put your name in the policy template.** The Word file and the PDF in `files/` still say `[Your firm]` at the bottom. After you fill in the settings, ask Claude to run `bash content/free-files/build/final.sh`. It takes your name from the settings.
+4. **Decide on the refund, the credit and the changes.** The page promises to refund the $200 if the workflow has not run by the end of the session, to take the $200 off the audit price if a firm goes on, and to refund a cancellation made at least 24 hours ahead. Keep each promise, or take it out of every document that has it.
+5. **Read the facts again.** They are the seat price, the statement about training on business data, the sentence about where Anthropic stores data, and the Tax Practitioners Board's guidance. The sources are in [`launch_kit/product-facts.md`](../launch_kit/product-facts.md) and [`launch_kit/australian-facts.md`](../launch_kit/australian-facts.md). Then change the two dates in the settings.
+6. **Ask a lawyer to read the terms and the data promises.** The terms are in [`contracts/working-session-terms.md`](../contracts/working-session-terms.md), and the page says that a firm agrees to them when it books. The data promises are under "In every step", in the answers about client data, in the working session and at the end of the audit and the rollout. They come from the price sheet, [`contracts/data-handling-statement.md`](../contracts/data-handling-statement.md), the "what to bring" note and the conversation guide. No lawyer has reviewed any of them.
+7. **Copy the final terms to the site.** Run `python3 tools/make_terms_page.py` after every change to the contract, or ask Claude to. It copies the clauses to `session-terms/index.html`, without the notes for the lawyer and for you.
+8. **Run the check.** `python3 tools/check_website.py` compares the page with your price sheet, the session terms and the wording your documents share, tests the links between pages, looks for American words and dates, looks for slips in your settings, and lists what is still to fill in. You can ask Claude to run it.
+9. **Click every link** once on a phone and once on a computer. On a phone the longer parts fold under their headings, so open each one.
 
 ## Put it online
 
-Any web host that serves a folder of files will do. This is often called static hosting. Upload `index.html`, `site-settings.js`, and the `scorecard/` and `files/` folders, arranged as they are here. Leave this README out. It holds notes for you, and anyone could open it.
+Any web host that serves a folder of files will do. This is often called static hosting. Upload `index.html`, `site.css`, `site-settings.js`, and the `fonts/`, `session-terms/`, `scorecard/` and `files/` folders, arranged as they are here. Leave this README out. It holds notes for you, and anyone could open it.
 
 - Choose a web address without "Claude" or "Anthropic" in it.
+- Ask Anthropic whether a plain mention of Claude on the site is fine. Its guidelines allow use "only in materials we approve beforehand". The question is ready in [`sales/three-inquiries.md`](../sales/three-inquiries.md).
 - No host has been tried yet. Tell Claude which one you want and ask for the steps.
-- The pages set no cookies, have no forms and no visitor tracking, and load nothing from other websites. Before you add a booking tool, an email list or visitor statistics, ask your attorney whether you need a privacy notice.
+- The pages set no cookies, have no forms and no visitor tracking, and load nothing from other websites. The terms page says which details the booking tools hold. Before you add an email list or visitor statistics, or change the booking tools, ask your lawyer whether you need a longer privacy notice.
 
 ## When something changes
 
 | What changes | What to do |
 |---|---|
 | **Your first client has paid** | Change what is no longer true in `index.html`: "I'm starting a practice that helps" (once in the opening, and twice in the descriptions at the top of the file, which search engines and link previews show), "I'm starting this practice on my own" under About, and the answer to "Have you done this before?". Then delete the rule about "I help" in `tools/check_website.py`. |
-| **A price** | Change [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md) first, then the page. Run the check. |
+| **A price** | Change [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md) first, then the page and the contract. The fee at the top of `session-terms/index.html` is outside the part that the script writes, so change that too. Run the check. |
+| **You register for GST** | Change every price to its total with GST, as in step 2 above. |
+| **The session terms** | Change the contract, then run the command in step 7 above. |
+| **The look** | The colours, the fonts and the buttons of all three pages are in `site.css`. Yellow marks where a person decides or acts, and nothing else. What only one page needs is at the top of that page. |
 | **What a step includes** | Change the page in `sales/` first, then this page to match. |
 | **An answer, a data promise or a scorecard question** | The site repeats answers from the [conversation guide](../sales/conversation-guide.md), promises from the [data-handling statement](../contracts/data-handling-statement.md) and the questions in the [scorecard file](../launch_kit/4-readiness-scorecard.md). If you change one of these, change the site to match. |
-| **The policy template** | Rebuild it with the command in step 2 above. The same command refreshes the copies in `files/`. |
-| **Your business name** | Fill in `firmName`, then run the command in step 2 above, so that the policy template shows it too. Nothing else on the site needs to change. |
+| **The policy template** | Rebuild it with the command in step 3 above. The same command refreshes the copies in `files/`. |
+| **Your business name** | Register it with ASIC first. Then fill in `firmName` and run the command in step 3 above, so that the policy template shows it too. Nothing else on the site needs to change. |

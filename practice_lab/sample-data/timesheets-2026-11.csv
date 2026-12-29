@@ -1,222 +1,213 @@
 week_start,staff_first_name,client_id,task_type,hours
-2026-11-02,Dana,C01,review,0.50
-2026-11-02,Dana,C02,review,0.50
-2026-11-02,Dana,C03,review,0.75
-2026-11-02,Dana,C04,review,0.50
-2026-11-02,Dana,C05,review,0.50
-2026-11-02,Dana,C06,client email,1.50
-2026-11-02,Dana,C07,review,0.50
-2026-11-02,Priya,C01,reconciliation,5.75
-2026-11-02,Priya,C01,payroll,2.25
-2026-11-02,Priya,C01,document chasing,2.00
-2026-11-02,Priya,C03,reconciliation,4.75
-2026-11-02,Priya,C03,payables,1.50
-2026-11-02,Priya,C06,reconciliation,5.50
-2026-11-02,Priya,C06,client email,2.00
-2026-11-02,Priya,C06,document chasing,4.25
-2026-11-02,Marcus,C02,reconciliation,5.75
-2026-11-02,Marcus,C02,payroll,2.25
-2026-11-02,Marcus,C02,document chasing,2.75
-2026-11-02,Marcus,C05,reconciliation,3.75
-2026-11-02,Marcus,C08,reconciliation,4.75
-2026-11-02,Marcus,C08,payables,1.50
-2026-11-02,Marcus,C08,client email,1.75
-2026-11-02,Marcus,C08,document chasing,3.50
-2026-11-02,Elena,C04,reconciliation,4.50
-2026-11-02,Elena,C04,payroll,1.50
-2026-11-02,Elena,C06,reconciliation,2.50
-2026-11-02,Elena,C06,document chasing,2.00
-2026-11-02,Elena,C07,reconciliation,5.25
-2026-11-02,Elena,C07,payables,1.75
-2026-11-02,Elena,C07,client email,1.50
-2026-11-02,Elena,C07,document chasing,4.25
-2026-11-02,Tomas,C01,payables,1.50
-2026-11-02,Tomas,C02,payables,2.00
-2026-11-02,Tomas,C02,document chasing,2.25
-2026-11-02,Tomas,C05,reconciliation,2.75
-2026-11-02,Tomas,C05,payables,1.50
-2026-11-02,Tomas,C06,client email,1.25
-2026-11-02,Tomas,C06,document chasing,3.75
-2026-11-02,Tomas,C07,document chasing,2.50
-2026-11-02,Tomas,C08,document chasing,3.00
-2026-11-09,Dana,C01,review,1.50
-2026-11-09,Dana,C02,review,1.75
-2026-11-09,Dana,C03,reporting,1.50
-2026-11-09,Dana,C03,review,2.50
-2026-11-09,Dana,C04,review,1.50
-2026-11-09,Dana,C05,review,1.75
-2026-11-09,Dana,C06,client email,1.75
-2026-11-09,Dana,C07,review,1.50
-2026-11-09,Priya,C01,reconciliation,4.00
-2026-11-09,Priya,C01,payroll,1.50
-2026-11-09,Priya,C01,reporting,2.50
-2026-11-09,Priya,C01,document chasing,1.75
-2026-11-09,Priya,C03,reconciliation,3.00
-2026-11-09,Priya,C03,payables,2.50
-2026-11-09,Priya,C03,reporting,2.75
-2026-11-09,Priya,C06,reconciliation,3.75
-2026-11-09,Priya,C06,client email,2.25
-2026-11-09,Priya,C06,document chasing,4.25
-2026-11-09,Marcus,C02,reconciliation,3.75
-2026-11-09,Marcus,C02,payroll,1.50
-2026-11-09,Marcus,C02,reporting,2.50
-2026-11-09,Marcus,C02,document chasing,2.25
-2026-11-09,Marcus,C05,reconciliation,3.00
-2026-11-09,Marcus,C05,reporting,2.00
-2026-11-09,Marcus,C08,reconciliation,3.50
-2026-11-09,Marcus,C08,payables,2.25
-2026-11-09,Marcus,C08,client email,2.25
-2026-11-09,Marcus,C08,document chasing,3.75
-2026-11-09,Elena,C04,reconciliation,3.25
-2026-11-09,Elena,C04,payroll,1.25
-2026-11-09,Elena,C04,reporting,2.25
-2026-11-09,Elena,C06,reconciliation,1.75
-2026-11-09,Elena,C06,document chasing,1.75
-2026-11-09,Elena,C07,reconciliation,3.25
-2026-11-09,Elena,C07,payables,2.75
-2026-11-09,Elena,C07,reporting,2.50
-2026-11-09,Elena,C07,client email,1.75
-2026-11-09,Elena,C07,document chasing,3.25
-2026-11-09,Tomas,C01,payables,2.25
-2026-11-09,Tomas,C02,payables,2.25
-2026-11-09,Tomas,C02,document chasing,1.50
-2026-11-09,Tomas,C05,reconciliation,1.75
-2026-11-09,Tomas,C05,payables,2.00
-2026-11-09,Tomas,C06,client email,1.50
-2026-11-09,Tomas,C06,document chasing,2.75
-2026-11-09,Tomas,C07,document chasing,2.25
-2026-11-09,Tomas,C08,document chasing,2.50
-2026-11-16,Dana,C01,review,1.25
-2026-11-16,Dana,C02,review,1.25
-2026-11-16,Dana,C03,reporting,1.00
-2026-11-16,Dana,C03,review,2.50
-2026-11-16,Dana,C04,review,1.25
-2026-11-16,Dana,C05,review,1.25
-2026-11-16,Dana,C06,client email,2.25
-2026-11-16,Dana,C07,review,1.50
-2026-11-16,Priya,C01,reconciliation,2.25
-2026-11-16,Priya,C01,payroll,2.25
-2026-11-16,Priya,C01,reporting,2.00
-2026-11-16,Priya,C01,document chasing,1.00
-2026-11-16,Priya,C03,reconciliation,1.75
-2026-11-16,Priya,C03,payables,3.25
-2026-11-16,Priya,C03,reporting,2.00
-2026-11-16,Priya,C06,reconciliation,1.75
-2026-11-16,Priya,C06,client email,2.25
-2026-11-16,Priya,C06,document chasing,2.75
-2026-11-16,Marcus,C02,reconciliation,2.00
-2026-11-16,Marcus,C02,payroll,2.25
-2026-11-16,Marcus,C02,reporting,2.00
-2026-11-16,Marcus,C02,document chasing,1.50
-2026-11-16,Marcus,C05,reconciliation,1.50
-2026-11-16,Marcus,C05,reporting,1.50
-2026-11-16,Marcus,C08,reconciliation,1.75
-2026-11-16,Marcus,C08,payables,3.25
-2026-11-16,Marcus,C08,client email,2.75
-2026-11-16,Marcus,C08,document chasing,2.75
-2026-11-16,Elena,C04,reconciliation,1.50
-2026-11-16,Elena,C04,payroll,1.75
-2026-11-16,Elena,C04,reporting,2.00
-2026-11-16,Elena,C06,reconciliation,0.75
-2026-11-16,Elena,C06,document chasing,1.25
-2026-11-16,Elena,C07,reconciliation,1.50
-2026-11-16,Elena,C07,payables,3.25
-2026-11-16,Elena,C07,reporting,2.00
-2026-11-16,Elena,C07,client email,2.00
-2026-11-16,Elena,C07,document chasing,2.25
-2026-11-16,Tomas,C01,payables,3.25
-2026-11-16,Tomas,C02,payables,2.75
-2026-11-16,Tomas,C02,document chasing,1.00
-2026-11-16,Tomas,C05,reconciliation,1.00
-2026-11-16,Tomas,C05,payables,2.25
-2026-11-16,Tomas,C06,client email,1.50
-2026-11-16,Tomas,C06,document chasing,2.00
-2026-11-16,Tomas,C07,document chasing,1.50
-2026-11-16,Tomas,C08,document chasing,1.75
-2026-11-23,Dana,C01,review,0.50
-2026-11-23,Dana,C02,review,0.50
-2026-11-23,Dana,C03,reporting,0.50
-2026-11-23,Dana,C03,review,0.75
-2026-11-23,Dana,C04,review,0.50
-2026-11-23,Dana,C05,review,0.50
-2026-11-23,Dana,C06,client email,1.25
-2026-11-23,Dana,C07,review,0.50
-2026-11-23,Priya,C01,reconciliation,2.00
-2026-11-23,Priya,C01,payroll,1.75
-2026-11-23,Priya,C01,reporting,0.75
-2026-11-23,Priya,C01,document chasing,1.25
-2026-11-23,Priya,C03,reconciliation,1.50
-2026-11-23,Priya,C03,payables,2.25
-2026-11-23,Priya,C03,reporting,0.75
-2026-11-23,Priya,C06,reconciliation,1.50
-2026-11-23,Priya,C06,client email,1.75
-2026-11-23,Priya,C06,document chasing,2.75
-2026-11-23,Marcus,C02,reconciliation,1.75
-2026-11-23,Marcus,C02,payroll,1.75
-2026-11-23,Marcus,C02,reporting,0.75
-2026-11-23,Marcus,C02,document chasing,1.75
-2026-11-23,Marcus,C05,reconciliation,1.25
-2026-11-23,Marcus,C05,reporting,0.50
-2026-11-23,Marcus,C08,reconciliation,1.50
-2026-11-23,Marcus,C08,payables,2.50
-2026-11-23,Marcus,C08,client email,1.75
-2026-11-23,Marcus,C08,document chasing,3.00
-2026-11-23,Elena,C04,reconciliation,1.25
-2026-11-23,Elena,C04,payroll,1.25
-2026-11-23,Elena,C04,reporting,0.75
-2026-11-23,Elena,C06,reconciliation,0.75
-2026-11-23,Elena,C06,document chasing,1.25
-2026-11-23,Elena,C07,reconciliation,1.50
-2026-11-23,Elena,C07,payables,2.50
-2026-11-23,Elena,C07,reporting,0.75
-2026-11-23,Elena,C07,client email,1.50
-2026-11-23,Elena,C07,document chasing,2.75
-2026-11-23,Tomas,C01,payables,2.25
-2026-11-23,Tomas,C02,payables,2.75
-2026-11-23,Tomas,C02,document chasing,1.25
-2026-11-23,Tomas,C05,reconciliation,0.75
-2026-11-23,Tomas,C05,payables,2.00
-2026-11-23,Tomas,C06,client email,1.00
-2026-11-23,Tomas,C06,document chasing,2.50
-2026-11-23,Tomas,C07,document chasing,1.75
-2026-11-23,Tomas,C08,document chasing,2.25
-2026-11-30,Dana,C01,review,0.50
-2026-11-30,Dana,C02,review,0.50
-2026-11-30,Dana,C03,review,1.00
-2026-11-30,Dana,C04,review,0.50
-2026-11-30,Dana,C05,review,0.50
-2026-11-30,Dana,C06,client email,1.75
-2026-11-30,Dana,C07,review,0.50
-2026-11-30,Priya,C01,reconciliation,6.25
-2026-11-30,Priya,C01,payroll,2.00
-2026-11-30,Priya,C01,document chasing,1.75
-2026-11-30,Priya,C03,reconciliation,4.75
-2026-11-30,Priya,C03,payables,1.75
-2026-11-30,Priya,C06,reconciliation,5.00
-2026-11-30,Priya,C06,client email,2.50
-2026-11-30,Priya,C06,document chasing,4.75
-2026-11-30,Marcus,C02,reconciliation,5.50
-2026-11-30,Marcus,C02,payroll,2.00
-2026-11-30,Marcus,C02,document chasing,2.25
-2026-11-30,Marcus,C05,reconciliation,4.25
-2026-11-30,Marcus,C08,reconciliation,4.50
-2026-11-30,Marcus,C08,payables,2.00
-2026-11-30,Marcus,C08,client email,2.50
-2026-11-30,Marcus,C08,document chasing,4.50
-2026-11-30,Elena,C04,reconciliation,4.25
-2026-11-30,Elena,C04,payroll,1.50
-2026-11-30,Elena,C06,reconciliation,2.50
-2026-11-30,Elena,C06,document chasing,2.00
-2026-11-30,Elena,C07,reconciliation,4.75
-2026-11-30,Elena,C07,payables,2.00
-2026-11-30,Elena,C07,client email,2.00
-2026-11-30,Elena,C07,document chasing,4.25
-2026-11-30,Tomas,C01,payables,2.00
-2026-11-30,Tomas,C02,payables,2.00
-2026-11-30,Tomas,C02,document chasing,1.75
-2026-11-30,Tomas,C05,reconciliation,2.25
-2026-11-30,Tomas,C05,payables,1.50
-2026-11-30,Tomas,C06,client email,1.25
-2026-11-30,Tomas,C06,document chasing,3.75
-2026-11-30,Tomas,C07,document chasing,2.50
-2026-11-30,Tomas,C08,document chasing,2.75
+2026-11-02,Dana,C06,client email,0.25
+2026-11-02,Priya,C01,reconciliation,1.00
+2026-11-02,Priya,C01,payroll,0.25
+2026-11-02,Priya,C01,document chasing,0.25
+2026-11-02,Priya,C03,reconciliation,0.50
+2026-11-02,Priya,C03,payables,0.25
+2026-11-02,Priya,C06,reconciliation,0.75
+2026-11-02,Priya,C06,client email,0.25
+2026-11-02,Priya,C06,document chasing,0.75
+2026-11-02,Marcus,C02,reconciliation,0.75
+2026-11-02,Marcus,C02,payroll,0.25
+2026-11-02,Marcus,C02,document chasing,0.50
+2026-11-02,Marcus,C05,reconciliation,0.50
+2026-11-02,Marcus,C08,reconciliation,0.75
+2026-11-02,Marcus,C08,payables,0.25
+2026-11-02,Marcus,C08,client email,0.25
+2026-11-02,Marcus,C08,document chasing,0.50
+2026-11-02,Elena,C04,reconciliation,0.75
+2026-11-02,Elena,C04,payroll,0.25
+2026-11-02,Elena,C06,reconciliation,0.25
+2026-11-02,Elena,C06,document chasing,0.25
+2026-11-02,Elena,C07,reconciliation,0.75
+2026-11-02,Elena,C07,payables,0.25
+2026-11-02,Elena,C07,client email,0.25
+2026-11-02,Elena,C07,document chasing,0.50
+2026-11-02,Tomas,C01,payables,0.25
+2026-11-02,Tomas,C02,payables,0.25
+2026-11-02,Tomas,C02,document chasing,0.25
+2026-11-02,Tomas,C05,reconciliation,0.50
+2026-11-02,Tomas,C05,payables,0.25
+2026-11-02,Tomas,C06,client email,0.25
+2026-11-02,Tomas,C06,document chasing,0.50
+2026-11-02,Tomas,C07,document chasing,0.50
+2026-11-02,Tomas,C08,document chasing,0.50
+2026-11-09,Dana,C01,review,0.25
+2026-11-09,Dana,C02,review,0.25
+2026-11-09,Dana,C03,reporting,0.25
+2026-11-09,Dana,C03,review,0.25
+2026-11-09,Dana,C04,review,0.25
+2026-11-09,Dana,C05,review,0.25
+2026-11-09,Dana,C06,client email,0.25
+2026-11-09,Dana,C07,review,0.25
+2026-11-09,Priya,C01,reconciliation,0.75
+2026-11-09,Priya,C01,payroll,0.25
+2026-11-09,Priya,C01,reporting,0.50
+2026-11-09,Priya,C01,document chasing,0.25
+2026-11-09,Priya,C03,reconciliation,0.50
+2026-11-09,Priya,C03,payables,0.25
+2026-11-09,Priya,C03,BAS preparation,0.25
+2026-11-09,Priya,C03,reporting,0.25
+2026-11-09,Priya,C06,reconciliation,0.50
+2026-11-09,Priya,C06,client email,0.25
+2026-11-09,Priya,C06,document chasing,0.50
+2026-11-09,Marcus,C02,reconciliation,0.50
+2026-11-09,Marcus,C02,payroll,0.25
+2026-11-09,Marcus,C02,BAS preparation,0.25
+2026-11-09,Marcus,C02,reporting,0.50
+2026-11-09,Marcus,C02,document chasing,0.25
+2026-11-09,Marcus,C05,reconciliation,0.50
+2026-11-09,Marcus,C05,reporting,0.25
+2026-11-09,Marcus,C08,reconciliation,0.50
+2026-11-09,Marcus,C08,payables,0.25
+2026-11-09,Marcus,C08,BAS preparation,0.25
+2026-11-09,Marcus,C08,client email,0.25
+2026-11-09,Marcus,C08,document chasing,0.50
+2026-11-09,Elena,C04,reconciliation,0.50
+2026-11-09,Elena,C04,payroll,0.25
+2026-11-09,Elena,C04,reporting,0.50
+2026-11-09,Elena,C06,reconciliation,0.25
+2026-11-09,Elena,C06,document chasing,0.25
+2026-11-09,Elena,C07,reconciliation,0.50
+2026-11-09,Elena,C07,payables,0.25
+2026-11-09,Elena,C07,BAS preparation,0.25
+2026-11-09,Elena,C07,reporting,0.50
+2026-11-09,Elena,C07,client email,0.25
+2026-11-09,Elena,C07,document chasing,0.50
+2026-11-09,Tomas,C01,payables,0.25
+2026-11-09,Tomas,C02,payables,0.50
+2026-11-09,Tomas,C02,document chasing,0.25
+2026-11-09,Tomas,C05,reconciliation,0.25
+2026-11-09,Tomas,C05,payables,0.25
+2026-11-09,Tomas,C06,client email,0.25
+2026-11-09,Tomas,C06,document chasing,0.50
+2026-11-09,Tomas,C07,document chasing,0.25
+2026-11-09,Tomas,C08,document chasing,0.25
+2026-11-16,Dana,C01,review,0.25
+2026-11-16,Dana,C02,review,0.25
+2026-11-16,Dana,C03,reporting,0.25
+2026-11-16,Dana,C03,review,0.25
+2026-11-16,Dana,C04,review,0.25
+2026-11-16,Dana,C05,review,0.25
+2026-11-16,Dana,C06,client email,0.25
+2026-11-16,Dana,C07,review,0.25
+2026-11-16,Priya,C01,reconciliation,0.25
+2026-11-16,Priya,C01,payroll,0.50
+2026-11-16,Priya,C01,reporting,0.25
+2026-11-16,Priya,C01,document chasing,0.25
+2026-11-16,Priya,C03,reconciliation,0.25
+2026-11-16,Priya,C03,payables,0.50
+2026-11-16,Priya,C03,BAS preparation,0.25
+2026-11-16,Priya,C03,reporting,0.25
+2026-11-16,Priya,C06,reconciliation,0.25
+2026-11-16,Priya,C06,client email,0.50
+2026-11-16,Priya,C06,document chasing,0.50
+2026-11-16,Marcus,C02,reconciliation,0.25
+2026-11-16,Marcus,C02,payroll,0.25
+2026-11-16,Marcus,C02,BAS preparation,0.50
+2026-11-16,Marcus,C02,reporting,0.25
+2026-11-16,Marcus,C02,document chasing,0.25
+2026-11-16,Marcus,C05,reconciliation,0.25
+2026-11-16,Marcus,C05,reporting,0.25
+2026-11-16,Marcus,C08,reconciliation,0.25
+2026-11-16,Marcus,C08,payables,0.50
+2026-11-16,Marcus,C08,BAS preparation,0.25
+2026-11-16,Marcus,C08,client email,0.50
+2026-11-16,Marcus,C08,document chasing,0.25
+2026-11-16,Elena,C04,reconciliation,0.25
+2026-11-16,Elena,C04,payroll,0.25
+2026-11-16,Elena,C04,reporting,0.25
+2026-11-16,Elena,C06,reconciliation,0.25
+2026-11-16,Elena,C06,document chasing,0.25
+2026-11-16,Elena,C07,reconciliation,0.25
+2026-11-16,Elena,C07,payables,0.50
+2026-11-16,Elena,C07,BAS preparation,0.25
+2026-11-16,Elena,C07,reporting,0.25
+2026-11-16,Elena,C07,client email,0.25
+2026-11-16,Elena,C07,document chasing,0.50
+2026-11-16,Tomas,C01,payables,0.50
+2026-11-16,Tomas,C02,payables,0.50
+2026-11-16,Tomas,C02,document chasing,0.25
+2026-11-16,Tomas,C05,reconciliation,0.25
+2026-11-16,Tomas,C05,payables,0.50
+2026-11-16,Tomas,C06,client email,0.25
+2026-11-16,Tomas,C06,document chasing,0.25
+2026-11-16,Tomas,C07,document chasing,0.25
+2026-11-16,Tomas,C08,document chasing,0.25
+2026-11-23,Dana,C06,client email,0.25
+2026-11-23,Priya,C01,reconciliation,0.25
+2026-11-23,Priya,C01,payroll,0.25
+2026-11-23,Priya,C01,document chasing,0.25
+2026-11-23,Priya,C03,reconciliation,0.25
+2026-11-23,Priya,C03,payables,0.50
+2026-11-23,Priya,C03,BAS preparation,0.25
+2026-11-23,Priya,C06,reconciliation,0.25
+2026-11-23,Priya,C06,client email,0.25
+2026-11-23,Priya,C06,document chasing,0.50
+2026-11-23,Marcus,C02,reconciliation,0.25
+2026-11-23,Marcus,C02,payroll,0.25
+2026-11-23,Marcus,C02,BAS preparation,0.50
+2026-11-23,Marcus,C02,document chasing,0.25
+2026-11-23,Marcus,C05,reconciliation,0.25
+2026-11-23,Marcus,C08,reconciliation,0.25
+2026-11-23,Marcus,C08,payables,0.50
+2026-11-23,Marcus,C08,BAS preparation,0.25
+2026-11-23,Marcus,C08,client email,0.25
+2026-11-23,Marcus,C08,document chasing,0.50
+2026-11-23,Elena,C04,reconciliation,0.25
+2026-11-23,Elena,C04,payroll,0.25
+2026-11-23,Elena,C04,reporting,0.25
+2026-11-23,Elena,C06,document chasing,0.25
+2026-11-23,Elena,C07,reconciliation,0.25
+2026-11-23,Elena,C07,payables,0.50
+2026-11-23,Elena,C07,BAS preparation,0.25
+2026-11-23,Elena,C07,client email,0.25
+2026-11-23,Elena,C07,document chasing,0.50
+2026-11-23,Tomas,C01,payables,0.25
+2026-11-23,Tomas,C02,payables,0.25
+2026-11-23,Tomas,C02,document chasing,0.25
+2026-11-23,Tomas,C05,payables,0.25
+2026-11-23,Tomas,C06,client email,0.25
+2026-11-23,Tomas,C06,document chasing,0.50
+2026-11-23,Tomas,C07,document chasing,0.25
+2026-11-23,Tomas,C08,document chasing,0.25
+2026-11-30,Dana,C03,review,0.25
+2026-11-30,Dana,C04,review,0.75
+2026-11-30,Dana,C05,review,0.75
+2026-11-30,Dana,C06,client email,0.25
+2026-11-30,Priya,C01,reconciliation,1.00
+2026-11-30,Priya,C01,payroll,0.25
+2026-11-30,Priya,C01,document chasing,0.25
+2026-11-30,Priya,C03,reconciliation,0.50
+2026-11-30,Priya,C03,payables,0.25
+2026-11-30,Priya,C06,reconciliation,0.75
+2026-11-30,Priya,C06,client email,0.25
+2026-11-30,Priya,C06,document chasing,0.75
+2026-11-30,Marcus,C02,reconciliation,0.75
+2026-11-30,Marcus,C02,payroll,0.25
+2026-11-30,Marcus,C02,document chasing,0.50
+2026-11-30,Marcus,C05,reconciliation,0.50
+2026-11-30,Marcus,C05,reporting,1.00
+2026-11-30,Marcus,C08,reconciliation,0.75
+2026-11-30,Marcus,C08,payables,0.25
+2026-11-30,Marcus,C08,client email,0.25
+2026-11-30,Marcus,C08,document chasing,0.50
+2026-11-30,Elena,C04,reconciliation,0.75
+2026-11-30,Elena,C04,payroll,0.25
+2026-11-30,Elena,C04,reporting,1.50
+2026-11-30,Elena,C06,reconciliation,0.50
+2026-11-30,Elena,C06,document chasing,0.25
+2026-11-30,Elena,C07,reconciliation,0.75
+2026-11-30,Elena,C07,payables,0.25
+2026-11-30,Elena,C07,client email,0.25
+2026-11-30,Elena,C07,document chasing,0.50
+2026-11-30,Tomas,C01,payables,0.25
+2026-11-30,Tomas,C02,payables,0.25
+2026-11-30,Tomas,C02,document chasing,0.25
+2026-11-30,Tomas,C05,reconciliation,0.25
+2026-11-30,Tomas,C05,payables,0.25
+2026-11-30,Tomas,C06,client email,0.25
+2026-11-30,Tomas,C06,document chasing,0.50
+2026-11-30,Tomas,C07,document chasing,0.50
+2026-11-30,Tomas,C08,document chasing,0.50

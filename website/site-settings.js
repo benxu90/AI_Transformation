@@ -1,6 +1,6 @@
 // Settings for the whole website. This is the only file you need to edit to put
-// in your name, your links and your dates. The main page and the scorecard both
-// read it.
+// in your name, your links and your dates. The main page, the session terms and
+// the scorecard all read it.
 //
 // Put each value between the quotation marks, all on one line, and keep the comma
 // after it. Do not put a quotation mark (") inside a text. Leave a value empty
@@ -16,16 +16,21 @@ window.SITE_SETTINGS = {
   firmName: "",
 
   // Two true sentences: one on your background, one on what you have built and
-  // tested.
+  // tested yourself. Do the practice exercises before you write the second one.
   background: "",
 
-  // The address firms can write to. It is shown on the page. Fill it in even if
-  // you have a booking link, so that a firm with a question can ask.
+  // The address firms can write to. It is shown on the page and in the session
+  // terms, because a firm needs it to ask a question or to claim the refund.
   email: "",
 
   // Where a firm books a working session: a scheduling page or a payment link.
   // While it is empty, the button turns into an email link.
   bookingUrl: "",
+
+  // Optional. When you hold working sessions, for example "weekday mornings, Perth
+  // time". Say whose time it is, because the states differ. The page leaves the
+  // times out while this is empty.
+  sessionTimes: "",
 
   // Optional. Where someone books a 15-minute call about a scorecard result.
   // The scorecard hides that button while this is empty.
@@ -37,10 +42,28 @@ window.SITE_SETTINGS = {
   // The month your prices apply from, for example "January 2027".
   pricesValidFrom: "",
 
+  // The line about GST that stands beside your prices. Ask your accountant first.
+  // Not registered for GST: "I am not registered for GST, so no GST is added."
+  // Registered: "Prices include GST." Change every price to its total with GST
+  // before you use that one, starting with launch_kit/2-price-sheet.md.
+  gstLine: "",
+
+  // For the session terms: the name and the number on your ABN record, and the
+  // state or territory whose law applies. The ABN is also shown at the foot of
+  // the main page.
+  abnName: "",
+  abn: "",
+  homeState: "",
+
+  // The day your session terms start, for example "1 February 2027". Fill it in
+  // before bookingUrl, once a lawyer has reviewed the terms. While it is empty,
+  // the terms page says that it is a draft, and no firm should pay under a draft.
+  sessionTermsFrom: "",
+
   // The day you last read each fact on Anthropic's own pages. Check them again
-  // before you publish. The sources are in launch_kit/product-facts.md.
-  seatPriceCheckedOn: "December 27, 2026",
-  trainingFactCheckedOn: "December 26, 2026",
+  // before you put the site online. The sources are in launch_kit/product-facts.md.
+  seatPriceCheckedOn: "29 December 2026",
+  trainingFactCheckedOn: "29 December 2026",
 
   // Change to true once you have taken Anthropic's free AI Fluency for Small
   // Business course and tried its Small Business plugin. The site then shows

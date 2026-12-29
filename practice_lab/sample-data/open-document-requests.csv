@@ -1,15 +1,15 @@
 client_id,document_requested,first_requested,reminders_sent,last_reminder,blocks_step
-C06,October credit card statement,2026-11-03,4,2026-12-01,credit card reconciliation
-C06,Supplier invoice for the boiler parts order of November 12,2026-11-17,3,2026-12-02,payables review
-C06,Receipts for three fuel purchases in November,2026-11-24,2,2026-12-03,payables review
-C06,November credit card statement,2026-12-01,1,2026-12-04,credit card reconciliation
-C06,November statement for the savings account,2026-12-01,1,2026-12-04,bank reconciliation
+C06,October credit card statement,2026-11-03,4,2026-12-03,credit card reconciliation
+C06,Tax invoice for the hot water system ordered on 12 November,2026-11-17,3,2026-12-03,payables review
+C06,Tax invoices for three fuel purchases in November,2026-11-24,2,2026-12-03,payables review
+C06,November credit card statement,2026-12-01,1,2026-12-03,credit card reconciliation
+C06,November statement for the savings account,2026-12-01,1,2026-12-03,bank reconciliation
 C07,November project hours by project for client billing,2026-12-01,1,2026-12-04,receivables review
 C07,November credit card statement,2026-12-02,0,,credit card reconciliation
 C07,Receipts for November travel on the company card,2026-12-02,0,,credit card reconciliation
 C07,November statement for the equipment loan,2026-12-02,0,,accruals and adjustments
-C07,List of work in progress at November 30,2026-12-03,0,,accruals and adjustments
-C08,November sales report from the booking system,2026-11-30,2,2026-12-04,receivables review
-C08,November payroll summary with totals only,2026-11-30,2,2026-12-04,payroll entries
-C08,List of customer deposits held for December events,2026-12-01,1,2026-12-03,receivables review
-C08,Month-end stock count for food and drink,2026-12-01,1,2026-12-04,accruals and adjustments
+C07,List of work in progress at 30 November,2026-12-03,0,,accruals and adjustments
+C08,November sales report from the booking system,2026-11-30,2,2026-12-03,receivables review
+C08,November payroll and super summary with totals only,2026-11-30,2,2026-12-03,payroll and super
+C08,List of unpaid customer deposits for December events,2026-12-01,1,2026-12-03,receivables review
+C08,Month-end stocktake for food and drink,2026-12-01,1,2026-12-03,accruals and adjustments

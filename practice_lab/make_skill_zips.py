@@ -8,7 +8,7 @@ Run from the repository folder:
 It reads every folder in .claude/skills/ and writes one ZIP per skill to
 practice_lab/skill-zips/. Each ZIP holds the skill folder at its root, with
 SKILL.md inside it, which is the layout Anthropic's help pages asked for when
-they were read on December 27, 2026.
+they were read on 27 December 2026.
 
 Run it again after you change a SKILL.md, so that the ZIP files stay in step.
 It needs Python 3 and nothing else.

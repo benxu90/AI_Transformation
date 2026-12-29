@@ -25,12 +25,12 @@ SRC, DOCX, PDF = sys.argv[1:4]
 CONFIG = json.load(open(sys.argv[4], encoding='utf8')) if len(sys.argv) > 4 else {}
 FIRM = CONFIG.get('yourFirm') or None
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
-FOOTER_TEMPLATE = ('Template provided by [Your firm]. Not legal advice: have your attorney or compliance adviser '
-                   'review before adopting. [Your firm] is not affiliated with or endorsed by Anthropic.')
+FOOTER_TEMPLATE = ('Template provided by [Your firm]. Not legal advice: have your lawyer or compliance adviser '
+                   'review it before you adopt it. [Your firm] is not affiliated with or endorsed by Anthropic.')
 FOOTER = FOOTER_TEMPLATE.replace('[Your firm]', FIRM) if FIRM else FOOTER_TEMPLATE
-MARGIN_PT = 57.6          # 0.80 in
-PAGE = (612.0, 792.0)     # US Letter
-COLORS = {'1F3A5F', 'E3E9F0', 'BFC3C8', '595959'}   # navy accent, its pale tint, two neutral grays
+MARGIN_PT = 56.7          # 20 mm
+PAGE = (595.3, 841.9)     # A4
+COLORS = {'1D1E21', 'DDB300', 'F4F4F5', 'BFC3C8', '595959'}   # charcoal, the dark yellow line, three greys
 
 fails = []
 
@@ -210,7 +210,7 @@ else:
 # page setup, fonts, sizes, colors, no images
 sect = body.find(W + 'sectPr')
 pg, mar = sect.find(W + 'pgSz'), sect.find(W + 'pgMar')
-check((pg.get(W + 'w'), pg.get(W + 'h')) == ('12240', '15840'), 'docx: US Letter page (8.5 x 11 in)')
+check((pg.get(W + 'w'), pg.get(W + 'h')) == ('11906', '16838'), 'docx: A4 page (210 x 297 mm)')
 margins = {k: int(mar.get(W + k)) / 1440 for k in ('top', 'bottom', 'left', 'right')}
 check(all(0.7 <= v <= 0.9 for v in margins.values()), 'docx: margins within 0.7 to 0.9 in', str(margins))
 rpr = styles.find(f'{W}docDefaults/{W}rPrDefault/{W}rPr')
@@ -249,7 +249,7 @@ for sid in used_styles | {'LeadIn', 'Normal'}:
         used_colors |= colors_in(st)
 used_colors.discard('AUTO')
 check(used_colors == COLORS,
-      'docx: one accent color (navy 1F3A5F and its pale tint E3E9F0) plus neutral grays', str(sorted(used_colors)))
+      'docx: charcoal, one dark yellow line (DDB300) and neutral greys', str(sorted(used_colors)))
 has_media = any(nm.startswith('word/media/') for nm in names)
 has_drawing = any(True for _ in doc.iter(W + 'drawing')) or any(True for _ in doc.iter(W + 'pict')) or any(True for _ in ftr.iter(W + 'drawing'))
 check(not has_media and not has_drawing, 'docx: no images or logos')
@@ -266,7 +266,7 @@ import pdfplumber  # noqa: E402
 reader = PdfReader(PDF)
 box = reader.pages[0].mediabox
 check(len(reader.pages) == 1, 'pdf: exactly one page', f'{len(reader.pages)} page(s)')
-check((round(float(box.width), 1), round(float(box.height), 1)) == PAGE, 'pdf: US Letter page', f'{float(box.width)} x {float(box.height)} pt')
+check(abs(float(box.width) - PAGE[0]) < 0.6 and abs(float(box.height) - PAGE[1]) < 0.6, 'pdf: A4 page', f'{float(box.width)} x {float(box.height)} pt')
 pdf_text = subprocess.run(['pdftotext', '-raw', PDF, '-'], capture_output=True, text=True).stdout.replace('\f', ' ')
 expected_pdf = norm(src_text + ' ' + FOOTER)
 check(norm(pdf_text) == expected_pdf, 'pdf: full text (body then footer) identical to the source wording, in order')

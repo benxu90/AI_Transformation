@@ -1,3 +1,5 @@
+> Note, 29 December 2026: this is the original research for US firms. The first firms are now Australian. See [research_notes/Australian market and rules.md](../Australian%20market%20and%20rules.md) for what changed.
+
 # Content and Funnel Playbook: starting a YouTube-led "Claude for SMBs" education brand from zero (research notes, compiled 26 Dec 2026)
 
 Research-method notes for the report writer (read first):
