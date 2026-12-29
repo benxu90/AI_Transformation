@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the website folder against the documents it repeats.
+"""Checks the website folder against the documents it repeats, and the prices in everything else that a firm reads.
 
     python3 tools/check_website.py
 
@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True  # leave no __pycache__ folder behind
 from make_terms_page import CONTRACT, read, with_terms
+from make_word_copies import COPIES, NOTES
 
 REPO = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "website"
@@ -66,6 +67,12 @@ PRICE_PLACES = {
     "Care plan": ("Monthly {0} to {1} a month", "Monthly fee {0} to {1}"),
     "Team workshop": ("{0} or {1} half day or full day", "Half day {0} Full day {1}"),
 }
+
+# Amounts in a contract or on a page that are not prices, such as a limit that a lawyer sets. Write them like this: {"$10,000"}
+OTHER_AMOUNTS = set()
+
+# In these files only the lines that start with ">" go to a firm. The rest are the founder's own notes.
+MESSAGES = ("sales/booking-setup.md", "sales/conversation-guide.md", "sales/outreach-messages.md", "sales/working-session-runsheet.md")
 
 # The shared sentences that the session terms repeat too.
 IN_THE_TERMS = ("the refund", "the refund and the consumer law", "changing or cancelling a session", "recording",
@@ -221,6 +228,35 @@ def is_abn(text):
     return len(digits) == 11 and (sum(d * w for d, w in zip(digits, weights)) - 10) % 89 == 0
 
 
+def check_firm_pages(prices, gst_line, problems):
+    """The prices and the GST line in the pages, contracts and messages for firms, and in the Word copies."""
+    amounts = lambda text: dollars(text.replace("$[", "$"))  # the statement of work writes $[3,900]
+    typed = lambda text: set(re.findall(SHAPES["gstLine"][0], " ".join(text.split())))
+    texts = {source: NOTES.sub("", read(REPO / source)) for source, _, _ in COPIES}
+    for source, copy, _ in COPIES:
+        rebuild = "Run: python3 tools/make_word_copies.py"
+        if not (REPO / copy).is_file():
+            problems.append(f"{copy} is not there. {rebuild}")
+            continue
+        with zipfile.ZipFile(REPO / copy) as word:
+            text = re.sub(r"</w:p>|<w:(?:br|tab)\b[^>]*>", "\n", word.read("word/document.xml").decode("utf-8"))
+        text = unescape(re.sub(r"<[^>]+>", "", text))
+        if amounts(text) != amounts(texts[source]) or typed(text) != typed(texts[source]):
+            problems.append(f"{copy}: its prices or its GST line are not the ones in {source}. {rebuild}")
+    for name in (*MESSAGES, "CLAUDE.md"):
+        text = read(REPO / name)
+        quoted = [line for line in text.splitlines() if line.startswith(">")]
+        # The refund and the credit hold the session's fee. They also stand in answers to say aloud, and in CLAUDE.md.
+        texts[name] = "\n".join(quoted + re.findall(r"(?:refund the|on to the audit, the) \$[\d,]*\d", text))
+    for name, text in texts.items():
+        other = (". If it is not one of your prices, such as a limit that a lawyer set, add it to OTHER_AMOUNTS near the top of "
+                 "tools/check_website.py" if name.startswith("contracts/") else "")
+        for price in sorted(amounts(text) - prices):
+            problems.append(f"{name}: the price {price} is not in the table on the price sheet{other}")
+        for line in sorted(typed(text) - {gst_line}) if gst_line else ():
+            problems.append(f'{name}: it says "{line}", but gstLine in site-settings.js says "{gst_line}"')
+
+
 def check_settings(settings, filled, sheet, problems):
     """The founder types these by hand, so look for the slips that a visitor would see."""
     for key, value in settings.items():
@@ -247,8 +283,8 @@ def check_settings(settings, filled, sheet, problems):
     line = settings.get("gstLine", "").strip()
     if line == "Prices include GST." and left:
         problems.append(f"site-settings.js: gstLine says that prices include GST, but the price sheet still has {left}. Change every "
-                        "price there to its total with GST: $300 becomes $330. A price that already includes GST can stay, such as "
-                        "a total that you rounded yourself.")
+                        "price there to its total with GST, which is 10% more: $100 becomes $110. A price that already includes "
+                        "GST can stay, such as a total that you rounded yourself.")
     elif line.startswith("I am not registered") and prices and not left:
         problems.append("site-settings.js: gstLine says that no GST is added, but every price on the price sheet looks like a total "
                         'with GST. If you are registered, change gstLine to "Prices include GST."')
@@ -284,14 +320,12 @@ def main():
             problems.append(f"index.html: the off-limits list does not mention {item}")
 
     price_sheet = read(PRICE_SHEET).split("\n---\n")[0]
-    listed, _, payment = price_sheet.partition("\n## Payment")  # Payment only repeats prices from the table above it
-    sheet = dollars(listed)
-    for price in sorted(dollars(home.text) - sheet):
+    sheet = dollars(price_sheet.partition("\n## Payment")[0])  # Payment only repeats prices from the table above it
+    prices = sheet | OTHER_AMOUNTS
+    for price in sorted(dollars(home.text) - prices):
         problems.append(f"index.html: the price {price} is not on the price sheet")
     for price in sorted(sheet - dollars(home.text)):
         problems.append(f"index.html: the price {price} is on the price sheet but not on the page")
-    for price in sorted(dollars(payment) - sheet):
-        problems.append(f"launch_kit/2-price-sheet.md: {price} under Payment is not one of the prices above it")
 
     # A half-day workshop can cost the same as the audit, so the two lists above can miss an old price. Look at each place.
     for offer, places in PRICE_PLACES.items():
@@ -335,7 +369,7 @@ def main():
                 problems.append(f"{where}: the sentence for independence is missing or worded differently")
             copied = (f". If it stands in a clause, change contracts/{CONTRACT.name}, then run: python3 tools/make_terms_page.py"
                       if page is terms else "")
-            for price in sorted(dollars(page.text) - sheet):
+            for price in sorted(dollars(page.text) - prices):
                 problems.append(f"{where}: the price {price} is not on the price sheet{copied}")
         filled_in = re.findall(r'data-(?:site|firm-name)[^>]*>(\[[^<]*\])<', page.source)
         for gap in sorted(set(re.findall(r"\[[^\]]+\]", page.text)) - set(filled_in)):
@@ -385,6 +419,8 @@ def main():
             missing.append("a booking link, unless firms book by email (bookingUrl)")
         else:
             missing += [f"{what} ({key})" for key, what in SETTINGS_IN_THE_TERMS.items() if not filled(key)]
+
+    check_firm_pages(prices, settings["gstLine"].strip() if filled("gstLine") else "", problems)
 
     # final.sh takes the name at the bottom of the policy template from the settings.
     policy = SITE / "files" / "ai-acceptable-use-policy-template.docx"

@@ -44,7 +44,7 @@ What you put in this file is public once the site is online. While this reposito
 5. **Read the facts again.** They are the seat price, the statement about training on business data, the sentence about where Anthropic stores data, the sentence about the Xero and MYOB connections, and the Tax Practitioners Board's guidance. The sources are in [`launch_kit/product-facts.md`](../launch_kit/product-facts.md) and [`launch_kit/australian-facts.md`](../launch_kit/australian-facts.md). Then change the two dates in the settings.
 6. **Ask a lawyer to read the terms and the data promises.** The terms are in [`contracts/working-session-terms.md`](../contracts/working-session-terms.md), and the page says that a firm agrees to them when it books. The data promises are under "In every step" and "Sensitive data stays out", in the answers about client data, in the working session and at the end of the audit and the rollout. They come from the price sheet, [`contracts/data-handling-statement.md`](../contracts/data-handling-statement.md), the "what to bring" note and the conversation guide. "Your booking details", at the end of the terms page, is a promise too. It is not in the contract, so send the lawyer that text as well. No lawyer has reviewed any of them.
 7. **Copy the final terms to the site.** Run `python3 tools/make_terms_page.py` after every change to the contract, or ask Claude to. It copies the clauses to `session-terms/index.html`, without the notes for the lawyer and for you.
-8. **Run the check.** `python3 tools/check_website.py` compares the page with your price sheet, the session terms and the wording your documents share, tests the links between pages, looks for American words and dates, looks for slips in your settings, and lists what is still to fill in. You can ask Claude to run it.
+8. **Run the check.** `python3 tools/check_website.py` compares the page with your price sheet, the session terms and the wording your documents share, tests the links between pages, looks for American words and dates, looks for slips in your settings, and lists what is still to fill in. It also compares the prices in your pages, contracts and messages for firms with the price sheet. You can ask Claude to run it.
 9. **Click every link** once on a phone and once on a computer. On a phone the longer parts fold under their headings, so open each one.
 
 ## Put it online
@@ -72,27 +72,27 @@ Any web host that serves a folder of files will do. This is often called static 
 
 ## Change a price
 
-A price stands in many files. Give Claude the new amount and ask it to follow steps 1 to 5. Step 6 is yours.
+A price stands in many files. Give Claude the new amount and the day it starts, and ask it to follow steps 1 to 5. Step 6 is yours.
 
-1. **The price sheet.** Start with [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md), because every other price is copied from it. Change the price in the table, under "Payment" and in the notes. The notes also give its total with GST.
-2. **The website.** Change every place in `index.html` that shows the price, and the fee at the top of `session-terms/index.html`.
+1. **The price sheet.** Start with [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md), because every other price is copied from it. Change the price in the table, under "Payment" and in the notes, which also give its total with GST. Change the month at the top too, if you have filled it in.
+2. **The website.** Change every place in `index.html` that shows the price, and the fee at the top of `session-terms/index.html`. The answer to "Have you done this before?" gives a reason for the session's price, so check that it is still true.
 3. **The settings.** Put the month when the new prices start in `pricesValidFrom`. If the session's fee changes and `sessionTermsFrom` has a date, put the new start date of the terms there. If it is empty, leave it empty. The terms page then says that it is a draft, which is true until a lawyer has reviewed the terms.
 4. **Every other file,** except `reports/` and the US notes in `research_notes/`, which are a record.
    - Look in `sales/`, `contracts/`, the rest of `launch_kit/`, the Australian research note, the main `README.md` and `CLAUDE.md`.
-   - Search for the number without the dollar sign, because the statement of work puts a bracket between the two. Search for its total with GST as well.
+   - Search for the old price with GST and without it. Leave out the dollar sign, because the statement of work puts a bracket after it.
    - Read each place before you change it. The same number can be another seller's price, a fine or part of a colour code, and a sentence about the first five firms needs new words.
-   - Work out again what comes from the price, such as the card fees and the hourly rates.
-5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The check compares only the website, the session terms and the price sheet without its notes, so it does not see an old price anywhere else.
-6. **What is outside this folder.** Upload the website again. If you saved a PDF of a page for firms, make it again, because the old one keeps the old price. If the session's fee changes, change your booking page on the same day, because nothing in this folder does. Only you can set the price it charges, and the amounts in its text change too (steps 5 and 3 of [`sales/booking-setup.md`](../sales/booking-setup.md)).
+   - Work out again what comes from the price: the card fees from the full price, and the hourly rates from the price without GST.
+5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The check looks for old prices on the website and in the pages, contracts and messages for firms. It does not read your own notes.
+6. **What is outside this folder.** Upload the website again. If you saved a PDF of a page for firms, or a payment link, make it again, because the old one keeps the old price. If the session's fee changes, change your booking page on the same day, because nothing in this folder does. Only you can set the price it charges, and the amounts in its text change too (steps 5 and 3 of [`sales/booking-setup.md`](../sales/booking-setup.md)).
 
 A firm that already has your quote keeps its price. A firm's credit is always the amount that it paid for its own session.
 
 ### If you register for GST
 
-Every price becomes its total with GST. The totals are in the notes on the price sheet. Follow the six steps above, and take care of these as well:
+From the day your registration starts, every price is its total with GST, which is the price plus 10%. The totals are in the notes on the price sheet. Follow the six steps above, and do these as well:
 
-- **The line beside your prices.** Put "Prices include GST." in `gstLine` and on your booking page. In the pages for firms, put it in place of `[GST line]`, or of the line that says you are not registered. The services agreement has its own words for this, in its notes.
-- **What stays the same.** Leave the hourly rates and the comparison in the Australian research note as they are. You do not keep the GST, and most of the other sellers' prices are shown without it.
+- **The GST line.** Put "Prices include GST." in `gstLine` and on your booking page. Then search for `[GST line]` and for "not registered for GST", and put the new line in every page, contract and message for firms. The services agreement has its own words for it, in its notes.
+- **What stays the same.** Leave every hourly rate as it is, and the comparison in the Australian research note too. You do not keep the GST, and most of the other sellers' prices are shown without it.
 - **`CLAUDE.md`.** Write there that the prices include GST, so that nobody adds it a second time.
-- **Your invoices.** Call them tax invoices from the day your registration starts.
-- **Work that is already agreed.** Section 2.5 of the services agreement says what happens to its fee.
+- **Your invoices.** Call them tax invoices from that day.
+- **Work that is already agreed.** Section 2.5 of the agreement that the firm signed says what happens to its fee.
