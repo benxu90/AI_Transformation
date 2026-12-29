@@ -138,7 +138,7 @@ Thank them, send what you promised and move on. Say it plainly:
 Use one rule everywhere:
 
 - **Anyone who asks what you offer** hears about the working session, if their work passes the fit test in the run-sheet.
-- **The audit** is offered after a working session that went well, or when a firm asks for it directly.
+- **The audit** is offered after a working session that went well, or when a firm asks for it directly (message 12 in `outreach-messages.md`).
 - **A firm that is not ready** gets the free policy template and a pointer to Anthropic's free course or a public program.
 
 ## After every five conversations

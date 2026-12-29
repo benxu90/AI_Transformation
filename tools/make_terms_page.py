@@ -32,6 +32,17 @@ SETTINGS = {
 }
 
 
+def read(path):
+    """The text of a file. A slip that you can mend gets a sentence, not a Python error."""
+    try:
+        return path.read_text(encoding="utf-8-sig")
+    except FileNotFoundError:
+        sys.exit(f"{path} is not there. Run this in a copy of the whole repository, with that file in its place.")
+    except UnicodeDecodeError:
+        sys.exit(f"{path} is not saved as UTF-8. Save it again with the encoding UTF-8 (in Notepad: File, Save as, "
+                 "Encoding), then run this again.")
+
+
 def paragraphs(contract):
     """The terms themselves: no heading, no notes for the lawyer, nothing below the line."""
     body = re.split(r"\n---\s*\n+## Notes for you", contract)[0]
@@ -39,10 +50,11 @@ def paragraphs(contract):
     body = body.replace("*[Optional]* ", "")
     body = re.sub(r"\[(\d+)\]", r"\1", body)  # a number the lawyer may change
     # The page can show a clause title in bold, and no other Markdown: a visitor would read the marks themselves.
-    rest = re.sub(r"(?m)\A# .*|^\*Draft.*|^\*\*\d+\. [^*]+\*\*", "", body)
-    other = re.search(r"(?m)(?:^\s*(?:[-+] |#+ |\d+\. |---)|.{0,30}(?:[*`]|\]\()).{0,40}", rest)
+    rest = re.sub(r"(?m)\A\s*# .*|^\*Draft.*|^\*\*\d+\. [^*]+\*\*", "", body)
+    other = re.search(r"(?m)(?:^\s*(?:[-+] |#+ |\d+\. |---|[>|])|.{0,30}(?:[*`]|\]\(|~~|<[\w/!]|(?<!\w)_{1,3}[^\s_])).{0,40}", rest)
     if other:
-        raise ValueError(f'the page cannot show bold words, lists, links, lines or headings inside a clause. Look at "{other.group().strip()}"')
+        raise ValueError("the page cannot show bold words, italics, lists, tables, links, lines or headings inside a clause. "
+                         f'Look at "{other.group().strip()}"')
     found = [" ".join(part.split()) for part in body.split("\n\n")]
     return [part for part in found if part and not part.startswith(("#", "*Draft"))]
 
@@ -91,7 +103,7 @@ def with_terms(page, contract):
 
 
 def main():
-    page, contract = PAGE.read_text(encoding="utf-8"), CONTRACT.read_text(encoding="utf-8")
+    page, contract = read(PAGE), read(CONTRACT)
     try:
         new = with_terms(page, contract)
     except ValueError as problem:

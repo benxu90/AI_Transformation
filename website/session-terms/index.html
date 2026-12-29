@@ -184,7 +184,7 @@
   // not a web address counts as missing, so no button ever leads nowhere.
   function address(name) {
     const value = filled(name) ? SITE[name].trim().replace(/^https?:\/\//i, "") : "";
-    return /^[^\s@\/]+\.[^\s@\/]+(\/\S*)?$/.test(value) ? "https://" + value : "";
+    return /^[^\s@\/:]+\.[^\s@\/]+(\/\S*)?$/.test(value) ? "https://" + value : "";
   }
 
   function all(selector, action) {

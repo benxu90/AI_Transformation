@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # leave no __pycache__ folder behind
-from make_terms_page import CONTRACT, with_terms
+from make_terms_page import CONTRACT, read, with_terms
 
 REPO = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "website"
@@ -90,7 +90,7 @@ NOT_ALLOWED = {
     "an American spelling": r"re:(?i)\b(?:organiz|specializ|summariz|recogniz|analyz|customiz|prioritiz)\w*|"
                             r"\b(?!(?:cap|down|mid|out|over|re)?siz|priz|seiz)\w+(?:iz|yz)(?:e[drs]?|ing|ations?)\b|"
                             r"\b(?:center|behavior|color|labor|toward|canceled|fulfill|enroll|judgment)\b",
-    "a date with the month first": r"re:\b(?:January|February|March|April|May|June|July|August|September|October|"
+    "a date that is not written like 29 December 2026": r"re:(?<!\d\s)\b(?:January|February|March|April|May|June|July|August|September|October|"
                                    r"November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.? \d{1,2}\b|"
                                    r"\b\d{1,2}/\d{1,2}/\d{2,4}\b",
 }
@@ -112,7 +112,7 @@ SETTINGS_IN_THE_TERMS = {
 }
 
 # What some settings must look like. The rest are text, and follow the wording rules above.
-A_WEB_ADDRESS = (r"(?i)(https?://)?[^\s@/]+\.[^\s@/]+(/\S*)?(?<![.,;:])", "a web address")
+A_WEB_ADDRESS = (r"(?i)(https?://)?[^\s@/:]+\.[^\s@/]+(/\S*)?(?<![.,;:])", "a web address")
 A_DATE = (r"(\d{1,2} )?(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}",
           'a date such as "1 February 2027" or "January 2027"')
 SHAPES = {
@@ -125,6 +125,7 @@ SHAPES = {
     "seatPriceCheckedOn": A_DATE,
     "trainingFactCheckedOn": A_DATE,
     "abn": (r"(\d ?){10}\d", "the 11 digits of an ABN"),
+    "takenAnthropicCourse": (r"(?i)true|false", "true or false"),
     "gstLine": (r"I am not registered for GST, so no GST is added\.|Prices include GST\.", "one of the two lines in the file"),
 }
 
@@ -135,7 +136,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.path, self.parts, self.ids, self.links, self.loads, self.skip, self.lang = path, [], set(), [], [], 0, ""
-        self.source = path.read_text(encoding="utf-8")
+        self.source = read(path)
         self.feed(self.source)
         self.text = re.sub(r"\s+", " ", "".join(self.parts)).strip()
         self.plain = self.text.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
@@ -155,7 +156,7 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
-        elif tag != "a" and (attrs.get("src") or attrs.get("href")):
+        elif tag != "a" and attrs.get("rel") not in ("canonical", "me") and (attrs.get("src") or attrs.get("href")):
             self.loads.append(attrs.get("src") or attrs["href"])
 
     def handle_endtag(self, tag):
@@ -178,21 +179,22 @@ def outside(address):
 
 def check_links(page, pages, problems):
     for address in page.links + page.loads:
-        if outside(address) or address.startswith(("mailto:", "data:")):
+        if outside(address) or address.startswith(("mailto:", "tel:", "sms:", "data:")):
             continue
         name, _, anchor = address.partition("#")
+        name = name.partition("?")[0]  # "?v=2" after a name still asks for the same file
         target = (page.path.parent / name).resolve() if name else page.path
         where = page.path.relative_to(SITE)
         if not target.is_file():
             problems.append(f"{where}: the link {address} leads nowhere")
-        elif anchor and target in pages and anchor not in pages[target].ids:
+        elif anchor not in ("", "top") and target in pages and anchor not in pages[target].ids:
             problems.append(f"{where}: the link {address} points at a part of the page that does not exist")
 
 
 def check_styles(problems):
     """Fonts and pictures that a style names must be in this folder: the site loads nothing from other websites."""
     for path in sorted([*SITE.rglob("*.css"), *SITE.rglob("*.html")]):
-        for address in re.findall(r"""url\(\s*["']?([^"')]+)""", path.read_text(encoding="utf-8")):
+        for address in re.findall(r"""url\(\s*["']?([^"')]+)""", read(path)):
             where = path.relative_to(SITE)
             if outside(address):
                 problems.append(f"{where}: its styles load {address} from another website")
@@ -206,7 +208,10 @@ def check_scripts(page, problems):
     for script in re.findall(r"<script>(.*?)</script>", page.source, re.S) if node else []:
         test = subprocess.run([node, "--check", "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         if test.returncode:
-            problems.append(f"{page.path.relative_to(SITE)}: a slip in its script stops the page, near: {test.stderr.splitlines()[1].strip()[:90]}")
+            number, near = re.search(r":(\d+)\n(.*)", test.stderr).groups()
+            line = page.source[:page.source.index(script)].count("\n") + int(number)
+            problems.append(f"{page.path.relative_to(SITE)}: a slip in its script stops the page. Look at line {line} and the "
+                            f"lines just above it: {near.strip()[:90] or 'the script ends too early'}")
 
 
 def is_abn(text):
@@ -219,7 +224,7 @@ def is_abn(text):
 def check_settings(settings, filled, sheet, problems):
     """The founder types these by hand, so look for the slips that a visitor would see."""
     for key, value in settings.items():
-        value = value.strip()
+        value = " ".join(value.split())  # a browser shows several spaces as one, too
         shape, what = SHAPES.get(key, ("", ""))
         if not filled(key):
             if value:
@@ -232,8 +237,9 @@ def check_settings(settings, filled, sheet, problems):
         elif key == "abn" and not is_abn(value):
             problems.append(f'site-settings.js: {value} is not a number that an ABN can have. Check it against your ABN record.')
         for name, pattern in NOT_ALLOWED.items():
-            if not shape and re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), value):
-                problems.append(f"site-settings.js: {name}, in {key}")
+            found = not shape and re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), value)
+            if found and not (name == "an American spelling" and key.endswith("Name")):  # a person or a firm can be called that
+                problems.append(f'site-settings.js: {name}, "{found.group()}", in {key}')
     if settings.get("gstLine", "").strip() == "Prices include GST." and "$200" in sheet:
         problems.append("site-settings.js: gstLine says that prices include GST, but the session is still $200 on the price "
                         "sheet. With GST it is $220.")
@@ -268,7 +274,7 @@ def main():
         if f"<li>{item}".lower() not in home.source.lower():
             problems.append(f"index.html: the off-limits list does not mention {item}")
 
-    price_sheet = PRICE_SHEET.read_text(encoding="utf-8").split("\n---\n")[0]
+    price_sheet = read(PRICE_SHEET).split("\n---\n")[0]
     listed, _, payment = price_sheet.partition("\n## Payment")  # Payment only repeats prices from the table above it
     sheet = dollars(listed)
     for price in sorted(dollars(home.text) - sheet):
@@ -301,7 +307,7 @@ def main():
     if terms and CONTRACT.is_file():
         rebuild = "Run: python3 tools/make_terms_page.py"
         try:
-            if with_terms(terms.source, CONTRACT.read_text(encoding="utf-8")) != terms.source:
+            if with_terms(terms.source, read(CONTRACT)) != terms.source:
                 problems.append(f"session-terms/index.html: the terms are not the words in contracts/{CONTRACT.name}. {rebuild}")
         except ValueError as slip:
             problems.append(f"session-terms/index.html: {slip}, so the terms cannot be compared with the contract")
@@ -320,6 +326,9 @@ def main():
                 problems.append(f"{where}: the sentence for independence is missing or worded differently")
             for price in sorted(dollars(page.text) - sheet):
                 problems.append(f"{where}: the price {price} is not on the price sheet")
+        filled_in = re.findall(r'data-(?:site|firm-name)[^>]*>(\[[^<]*\])<', page.source)
+        for gap in sorted(set(re.findall(r"\[[^\]]+\]", page.text)) - set(filled_in)):
+            problems.append(f"{where}: a visitor reads {gap}, and no setting fills it in")
         for name, pattern in NOT_ALLOWED.items():
             for text in (page.text, page.quoted):
                 found = re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), text)
@@ -353,10 +362,10 @@ def main():
                             "quotation marks, with a comma after it.")
         settings = dict(re.findall(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)"', text, re.M))
         for key in settings:
-            if not any(re.search(rf"\b{key}\b", page.source) for page in pages.values()):
+            if not any(re.search(rf'SITE\.{key}\b|"{key}"', page.source) for page in pages.values()):
                 problems.append(f"site-settings.js: no page uses a setting called {key}. Is it misspelt?")
         check_settings(settings, filled, sheet, problems)
-        draft = CONTRACT.is_file() and re.search(r"(?m)^\*Draft|\[LAWYER", CONTRACT.read_text(encoding="utf-8").split("## Notes for you")[0])
+        draft = CONTRACT.is_file() and re.search(r"(?m)^\*Draft|\[LAWYER", read(CONTRACT).split("## Notes for you")[0])
         if filled("sessionTermsFrom") and draft:
             problems.append(f"site-settings.js: sessionTermsFrom hides the word Draft on the terms page, but contracts/{CONTRACT.name} still "
                             "has its Draft line or a [LAWYER] note")

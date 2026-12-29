@@ -747,7 +747,7 @@ legend { padding: 0; }
       min: 25,
       max: 36,
       name: "Ready to roll out",
-      message: "The firm is past experimenting. Roll out client by client, as each one agrees."
+      message: "Most of the groundwork is done. Roll out client by client, as each one agrees."
     }
   ];
 
@@ -1624,7 +1624,7 @@ legend { padding: 0; }
     // Until the review link is a web address, the button stays hidden. Once it is, it
     // also prints with the results. An address typed without https:// still works.
     const review = isFilled(SITE.reviewCallUrl) ? SITE.reviewCallUrl.trim().replace(/^https?:\/\//i, "") : "";
-    if (/^[^\s@\/]+\.[^\s@\/]+(\/\S*)?$/.test(review)) $("book-link").setAttribute("href", "https://" + review);
+    if (/^[^\s@\/:]+\.[^\s@\/]+(\/\S*)?$/.test(review)) $("book-link").setAttribute("href", "https://" + review);
     if (realLink("book-link")) $("book-link").closest(".cta").classList.remove("no-print");
     else $("book-link").closest(".cta").hidden = true;
 

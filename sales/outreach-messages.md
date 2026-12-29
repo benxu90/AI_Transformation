@@ -242,9 +242,30 @@ Send this only if the session went well.
 - Attach the Word copy of [`audit-one-page.md`](audit-one-page.md).
 - Name a start date that leaves three clear weeks. An audit that starts after about 25 January runs into the February BAS weeks, so 3 March is a better offer.
 
+### 12. When a firm writes to you about the audit
+
+The website has a button for this, and a firm can ask without a session first. Reply within one working day.
+
+> Thanks for writing, [Name]. A page about the audit is attached: what you receive, what I need from you and what it costs.
+>
+> Yours would be among my first audits, so let's talk before either of us decides. Would a 20-minute video call on [day] or [day] suit you? Two questions to think about before then:
+>
+> 1. Which piece of recurring work would you look at first?
+> 2. Do your signed engagement letters let you put client information into AI tools, and let me see it? If the answer is no, we can still start: the attached page says how.
+>
+> If you would rather see how I work first, a 90-minute working session costs $200. [GST line] If you go on to the audit, the $200 comes off its price.
+>
+> [Your name]
+>
+> [Footer]
+
+- Attach the Word copy of [`audit-one-page.md`](audit-one-page.md).
+- On the call, check that the firm is a fit: see "When the firm is not a fit" in [`conversation-guide.md`](conversation-guide.md). Then name a start date as in message 11.
+- Send the services agreement and the statement of work only after a lawyer has reviewed them, with no "Draft" line and no `[LAWYER]` note left.
+
 ## After an audit
 
-### 12. Asking for a case study
+### 13. Asking for a case study
 
 Ask at the results call, then confirm in writing.
 

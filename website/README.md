@@ -20,7 +20,7 @@ Everything about you is in one file, [`site-settings.js`](site-settings.js). All
 | `yourName` | Your name | Yes |
 | `background` | Two true sentences: one on your background, one on what you have built and tested yourself. Do the practice exercises before you write the second one. So far, Claude has built and tested the starter workflows | Yes |
 | `bookingUrl` | The link where a firm books and pays for a working session. [`sales/booking-setup.md`](../sales/booking-setup.md) shows how to make one | Yes, unless firms book by email. Without it, the button writes to your email address |
-| `email` | The address firms can write to. It is shown on the page and in the session terms, and it is how a firm asks for the audit | Yes. A firm needs it to ask a question or to claim the refund |
+| `email` | The address firms can write to. It is shown on the page and in the session terms, and it is how a firm asks for the audit. Message 12 in [`sales/outreach-messages.md`](../sales/outreach-messages.md) is the reply | Yes. A firm needs it to ask a question or to claim the refund |
 | `sessionTimes` | When you hold sessions, for example "weekday mornings, Perth time". Say whose time it is, because the states differ | No |
 | `pricesValidFrom` | The month your prices apply from | Yes |
 | `gstLine` | The line about GST that stands beside your prices. Ask your accountant whether you are registered. The file gives the two lines to choose from | Yes |
