@@ -3,443 +3,676 @@
 <head>
 <meta charset="utf-8">
 <title>AI workflows for Australian bookkeeping and accounting firms</title>
-<meta name="claude:search" content="The public page of a new one-person practice that puts Claude to work in Australian bookkeeping and accounting firms of 5 to 50 people. A firm owner reads each step in order, from a free scorecard to a working session, an audit, a rollout and a care plan, with who does what, the length, the fee and what the firm keeps. A sample draft email with six checks to tick shows what a workflow prepares and what a person approves. The page says what data stays out and that clients agree first, and it leads to booking a session. It looks like an old account book: bottle-green cover, ruled white sheets, Clarendon headings, and yellow wherever a person decides. It has light and dark themes.">
+<meta name="claude:search" content="The public page of a new one-person practice that puts Claude to work in Australian bookkeeping and accounting firms of 5 to 50 people. A firm owner reads each step in order, from a free scorecard to a working session, an audit, a rollout and a care plan, with who does what, the length, the fee and what the firm keeps. A sample draft email with six checks to tick shows what a workflow prepares and what a person approves. The page says what data stays out and that clients agree first, and it leads to booking a session. It looks like the report of an advisory firm: white pages on a twelve-column grid, charcoal fields, serif headings, a schedule of fees in four ruled columns, and solid dark yellow, the brand colour, wherever a person decides.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
 <meta name="description" content="I’m starting a practice that helps Australian bookkeeping and accounting firms put Claude to work. See each step, who does what, how long it takes and what it costs.">
 <meta property="og:title" content="AI workflows for Australian bookkeeping and accounting firms">
 <meta property="og:description" content="I’m starting a practice that helps Australian bookkeeping and accounting firms put Claude to work. See each step, who does what, how long it takes and what it costs.">
 <meta property="og:type" content="website">
-<!-- An account book: the column rule, one figure and the double rule under a total -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312382D'/%3E%3Cpath d='M10 5v22' stroke='%236F9385' stroke-width='2'/%3E%3Cpath d='M14 11h13' stroke='%23F3F7F2' stroke-width='3'/%3E%3Cpath d='M14 19h13M14 23h13' stroke='%23F3CF5C' stroke-width='2'/%3E%3C/svg%3E">
+<!-- A page on charcoal, with one line still to be signed -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
 <style>
 /* The colours, the fonts and the parts that all three pages share are in site.css.
-   This block holds only what the home page adds. */
+   This block holds only what the home page adds.
 
-h1 { font-size: min(clamp(min(2.375rem, 11.75vw), 1.15rem + 4.7vw, 4.25rem), 13vw); line-height: 1.06; }
-h1 span { display: block; }  /* one sentence to a line */
-.label { font: 650 0.9375rem/1.4 var(--font-body); }
-.tag { display: inline-block; margin-right: 0.375rem; padding: 0.125rem 0.4375rem; border: 1.5px solid currentColor; border-radius: 2px; font-size: 0.875rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
+   Everything stands on twelve columns. A title, or the heading of a part, takes
+   the first four and its content the other eight; two halves meet at column
+   seven; the schedule of fees and the facts of a step use four blocks of three. */
 
-/* ==========================================================================
-   1. Blocks inside a row
-   They lay themselves out by the width of the main column, not of the window,
-   because the margin column comes and goes.
-   ========================================================================== */
-.row-main { container: main / inline-size; }
-.example + .row, .on-sheet + .row, .row.on-sheet { border-top: 0; }
-.on-sheet { background: var(--surface); }  /* the first paid step, as in the table above it */
-
-@media (min-width: 62rem) {
-  .stay { position: sticky; top: 0; align-self: start; }  /* the fee stays beside the reader for the whole step */
-}
-
-.stack > * + * { margin-top: 0.875rem; }
-.part { margin-top: 2.5rem; }
-.part > h3 { margin-bottom: 0.875rem; }
+.label { font: 600 var(--t2)/1.4 var(--font-body); letter-spacing: 0; }
+.tag { display: inline-block; margin-right: 0.375rem; padding: 0 0.4375rem 0.0625rem; border: 1px solid var(--control); border-radius: 2px; font-size: var(--t1); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.stack > * + * { margin-top: 1rem; }
+.part { margin-top: var(--part); }
+.part > h3 { margin-bottom: 1.25rem; }
 .after { margin-top: 1.75rem; }
-.foot, .back { margin-top: 0.875rem; }
-.back a { display: inline-block; padding-block: 0.1875rem; }
-.free .links { margin-top: 0.625rem; }
-.free [data-youtube] { margin-top: 0.625rem; }
 
-/* Short facts, ruled into columns that come and go with the width */
-.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 0 2rem; }
-.wide { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 0 3rem; }
-.cells > * { padding: 0.875rem 0 1.25rem; border-top: 1px solid var(--rule); }
-ul.cells > li { padding-bottom: 1rem; }
-.cells h3, .cells h4, .cells dt { margin-bottom: 0.375rem; }
-.cells .label { margin-bottom: 0.25rem; }
-.cells dt { font: 500 1.1875rem/1.3 var(--font-display); }
-.cells p + p { margin-top: 0.625rem; }
+/* Short facts in even columns, each under a hairline */
+.cells { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem var(--gap); }
+.cells > * { padding-top: 1rem; border-top: 1px solid var(--rule); }
+.cells dt { font: 500 var(--t3)/1.3 var(--font-display); }
+.cells dt, .cells h3, .cells h4 { margin-bottom: 0.375rem; }
 
-/* If you stop here, if you go on */
-.next { margin-top: 2.25rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
-.next.cells { row-gap: 1rem; }
-.next.cells > * { padding: 0; border: 0; }
-
-/* ==========================================================================
-   2. The cover
-   ========================================================================== */
-.masthead ul { display: flex; flex-wrap: wrap; gap: 0 1.375rem; }
-.masthead li a, .masthead-book a { font-size: 0.9375rem; }
-.masthead nav a { color: var(--ink-soft); text-decoration-color: transparent; }
-.masthead nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.masthead-book { margin-left: auto; font-weight: 650; }
-
-.opening { row-gap: 3rem; }
-.opening h1 span + span { color: var(--mark); }
+@media (min-width: 48rem) {
+  .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 62rem) {
-  .opening { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
-  .opening h1 { font-size: clamp(3rem, 0.3rem + 4.85vw, 4.25rem); }  /* two lines to a sentence beside the sheet */
+  .thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.75rem; }
+
+  /* A part with its heading beside it */
+  .beside { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .beside > * { grid-column: 5 / -1; }
+  .beside > h3 { grid-column: 1 / span 4; margin: 0; }
+  .beside > .relay { grid-row: 1 / span 2; }
+  .beside > .foot { grid-area: 2 / 1 / auto / span 4; }
+  .beside:has(> .foot) { grid-template-rows: auto 1fr; }
+
+  /* Content of the full width under a title that has its text beside it */
+  .row > .across { grid-column: 1 / -1; margin-top: 3.25rem; }
+
+  /* A section whose title stands above content of the full width */
+  .row.full { display: block; }
+  .full > .row-side + .row-main { margin-top: 3rem; }
 }
 
-.terms-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0 2rem; padding-block: 0.5rem 1.25rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
-.terms-strip > div { padding-block: 0.5rem; }
-@media (max-width: 39.99rem) {
-  .terms-strip { grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 0.375rem 1.25rem; padding-block: 1rem 1.25rem; }
-  .terms-strip > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; padding: 0; }
-}
-.terms-strip dt { color: var(--ink-soft); }
-/* A phone with its text enlarged */
-@media (max-width: 19.99rem) { .terms-strip { grid-template-columns: minmax(0, 1fr); } .terms-strip > div { display: block; } }
-@media (max-width: 14.99rem) { :root { --gutter: 0.75rem; } .sheet { --inset: 0.75rem; } .folds summary { font-size: 1rem; } }
+@media (min-width: 62rem) { #path { scroll-margin-top: -1.5rem; } }
 
 /* ==========================================================================
-   3. A draft, as a sheet of paper with two more under it
+   1. The masthead, the charcoal opening, and a draft that lies over its lower edge
+   ========================================================================== */
+.masthead ul { display: flex; flex-wrap: wrap; gap: 0 1.625rem; }
+.masthead li a, .masthead-book a { font-size: var(--t1); }
+.masthead nav a { color: var(--ink-soft); text-decoration-color: transparent; }
+@media (hover: hover) { .masthead nav a:hover { color: var(--ink); text-decoration-color: var(--mark); } }
+.masthead-book { margin-left: auto; font-weight: 600; }
+@media (max-width: 61.99rem) {
+  .masthead { padding-block: 0.625rem 0.25rem; }
+  .masthead nav { order: 1; flex-basis: 100%; }
+  .masthead ul { gap: 0 1.25rem; }
+  .masthead nav a { padding-block: 0.5625rem; }
+}
+@media (min-width: 62rem) {
+  .masthead-book { align-self: center; }
+  .masthead-book a { padding: 0.6875rem 1.125rem 0.5rem; border-radius: 2px; background: var(--mark); color: var(--on-mark); line-height: 1.25; text-decoration: none; }
+  .masthead-book a:hover { background: var(--ink); color: var(--paper); }
+}
+/* On a window tall enough, the masthead stays in view, and so does the button in it */
+@media screen and (min-width: 62rem) and (min-height: 40rem) {
+  html { scroll-padding-top: 4.4375rem; }
+  header.cover { position: sticky; top: 0; z-index: 3; }
+}
+
+.with-draft { --over: 6.125rem; --hang: 11.5rem; padding-block: 2.25rem 0; row-gap: 2.5rem; }
+.with-draft h1 span { display: block; }  /* one sentence to a line */
+.with-draft .lede { margin-top: 0; max-width: 33rem; }
+.with-draft h1 + div { margin-top: -1rem; }
+.with-draft figure { margin-bottom: calc(-1 * var(--hang)); }
+.with-draft .sheet-head { padding-block: 1rem 0.875rem; }
+.with-draft .sheet-body { padding-block: 1rem; }
+.with-draft .sheet-body p + p { margin-top: 0.625rem; }
+.with-draft .actions .btn { min-width: min(13.875rem, 100%); }
+.with-draft .signoff { min-height: calc(var(--over) - 1px); }  /* it begins where the charcoal ends */
+.with-draft figcaption { min-height: calc(var(--hang) - var(--over)); padding-top: 1rem; background: #FFFFFF; font-size: var(--t1); color: #5A5B5F; }
+.with-draft .sheet-body a { display: inline-block; padding-block: 0.125rem; }
+.with-draft figure a:focus-visible { outline-color: #18191B; outline-offset: 0; }  /* the card is white on charcoal */
+
+.terms-strip { margin: 13rem var(--edge) 0; font-size: var(--t1); }
+.terms-strip > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding-block: 0.4375rem; border-top: 1px solid var(--rule); }
+.terms-strip dt { color: var(--ink-soft); }
+
+@media (min-width: 30rem) {
+  .with-draft { --over: 4.75rem; --hang: 9.25rem; }
+  .terms-strip { margin-top: 10.75rem; }
+}
+@media (min-width: 48rem) {
+  .with-draft { --over: 5.25rem; }
+}
+@media (min-width: 62rem) {
+  /* The draft starts beside the first line of the text, and its line for the
+     signatures begins where the charcoal ends */
+  .with-draft { --title: min(1rem + 4.4vw, 5.25rem, 9.25vh); --over: 6rem; --hang: 10.25rem; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; align-items: start; padding-block: clamp(2.25rem, 6.5vh, 4.5rem) 0; row-gap: clamp(1.5rem, 4vh, 2.5rem); }
+  .with-draft h1 { grid-area: 1 / 1 / auto / -1; font-size: var(--title); }
+  .with-draft h1 + div { grid-area: 2 / 1 / auto / span 6; margin: 0; padding: 0 2rem 3rem 0; }
+  .with-draft figure { grid-area: 1 / 7 / span 2 / -1; align-self: end; padding-top: calc(var(--title) * 2.14 + clamp(0.75rem, 2vh, 1.25rem)); }
+  .with-draft .sheet { --line: 1.625rem; }
+  .with-draft .sheet-status { padding-block: 0.9375rem; }
+  .with-draft .sheet-head { padding-block: 1.25rem; }
+  .with-draft .sheet-body { padding-block: 1.375rem 1.5rem; }
+  .with-draft .signoff > div { padding-block: 1.3125rem 1.4375rem; }
+  /* The particulars stand in the white beside the foot of the draft */
+  .terms-strip { width: calc((100% - 2 * var(--edge) - var(--gap)) / 2 - 2rem); margin-top: 2rem; }
+}
+
+@media (min-width: 62rem) and (max-width: 71.99rem) {
+  .with-draft .signoff > :not(:first-child) { padding-inline: 0.875rem 0.5rem; }  /* a name stays on one line */
+}
+
+@media (min-width: 62rem) and (max-height: 50rem) {
+  /* On a short window the whole draft still shows, with its line for the signature */
+  .with-draft { --over: 5.375rem; --hang: 9.625rem; padding-top: 2.25rem; row-gap: 1.5rem; }
+  .with-draft .sheet { --line: 1.5rem; }
+  .with-draft .sheet-status { padding-block: 0.75rem; }
+  .with-draft .sheet-head { padding-block: 1rem 0.875rem; }
+  .with-draft .sheet-body { padding-block: 1rem 1.125rem; }
+  .with-draft .signoff > div { padding-block: 1rem 1.125rem; }
+  .with-draft h1 + div { padding-bottom: 2.5rem; }
+}
+
+/* ==========================================================================
+   2. A draft, as the page of a review window
    ========================================================================== */
 .sheet {
+  --ink: #18191B; --ink-soft: #5A5B5F; --rule: #DADADA; --accent: #18191B;  /* its own white page, also on the charcoal field */
   --line: 1.5rem;
   --inset: 1.125rem;
-  position: relative;
-  margin-right: 12px;
-  border: 1px solid var(--control);
+  overflow: hidden;
+  border: 1px solid #B8B8BB;
+  border-radius: 3px;
   background: var(--surface);
-  color: var(--sheet-ink, var(--ink));
-  font-size: 1rem;
+  color: var(--ink);
   line-height: var(--line);
-  box-shadow: 6px 6px 0 -1px var(--surface), 6px 6px 0 0 var(--control), 12px 12px 0 -1px var(--surface), 12px 12px 0 0 var(--control);
+  box-shadow: 0 1px 3px rgb(29 30 33 / 0.14);
 }
-.sheet-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.625rem var(--inset); background: var(--mark); color: var(--on-mark); }
-.sheet-head { padding: 0.875rem var(--inset); border-bottom: 1px solid var(--rule); }
-.sheet-head span { color: var(--ink-soft); }
-.sheet-body { padding: 1rem var(--inset) 1.5rem; }
+.sheet-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.6875rem var(--inset); border-bottom: 1px solid var(--rule); background: #F4F4F5; }
+.sheet-status span { color: var(--ink-soft); }
+.sheet-head { margin-inline: var(--inset); padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+/* To, From and Subject in one column, and what follows them in another */
+.sheet-head p:not(.note) { display: grid; grid-template-columns: 4.125rem minmax(0, 1fr); justify-items: start; }
+.sheet-head p + p:not(.note), .sheet-head p + .band { margin-top: 0.25rem; }
+.sheet-head p:not(.note) > span { color: var(--ink-soft); }
+@media (max-width: 17rem) {
+  .sheet-head p:not(.note), .terms-strip > div { grid-template-columns: minmax(0, 1fr) !important; overflow-wrap: anywhere; }
+}
+.sheet-body { padding: 1.125rem var(--inset) 1.5rem; }
 .sheet-body > * + * { margin-top: 0.875rem; }
 .sheet li { position: relative; padding-left: 1.125rem; }
 .sheet li + li { margin-top: 0.375rem; }
 .sheet li::before { content: ""; position: absolute; top: calc(var(--line) / 2 - 2px); left: 0.125rem; border: 2px solid currentColor; border-radius: 50%; }
-.sheet mark { margin-inline: -0.125rem; padding-inline: 0.125rem; background: var(--mark-soft); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sheet mark { margin-inline: -0.1875rem; padding-inline: 0.1875rem; background: #E4E4E5; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
-/* Who did what: the box at the foot of every workpaper */
-.signoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5.75rem, 100%), 1fr)); overflow: hidden; border-top: 1px solid var(--control); font-size: 0.9375rem; line-height: 1.4; }
-.signoff > div { margin: -1px 0 0 -1px; padding: 0.8125rem 0.5rem 0.875rem 0.9375rem; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.signoff > :first-child { padding-left: calc(var(--inset) + 1px); }
-.signoff dt { color: var(--ink-soft); font-size: 0.875rem; }
-.signoff dd { font-weight: 650; }
-.signoff dd small { display: block; font-size: 0.875rem; font-weight: 400; }
-.signoff .open { background: var(--mark-soft); }
+/* Who did what: the box at the foot of every workpaper. Yellow is still to be signed. */
+.signoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); gap: 1px; border-top: 1px solid var(--rule); background: var(--rule); line-height: 1.35; }
+.signoff > div { padding: 0.875rem 0.625rem 1rem 0.875rem; background: var(--surface); }
+.signoff > :first-child { padding-left: var(--inset); }
+.signoff dt { font-size: var(--t1); color: var(--ink-soft); }
+.signoff dd { font-weight: 600; }
+.signoff .open { background: var(--mark); color: var(--on-mark); }
+.signoff .open dt { color: var(--on-mark); }
 
-/* On the cover the sheet is white paper in both themes */
-.cover .sheet { --ink: #13211C; --ink-soft: #4B5A53; --rule: #CDD7CF; --control: #8FA79C; --surface: #FFFFFF; --mark-soft: #FAEBB6; --sheet-ink: #13211C; box-shadow: 9px 9px 0 0 #D5E2D9, 18px 18px 0 0 #A9C2B5; margin-right: 18px; border: 0; }
-.opening figcaption { margin-top: 2.25rem; font-size: 0.9375rem; color: var(--ink-soft); }
-.opening figcaption a { padding-block: 0.125rem; }
+@media (min-width: 48rem) {
+  .sheet { --inset: 2rem; }
+  .signoff > div { padding: 1rem 1rem 1.125rem 1.25rem; }
+}
+.window { container: window / inline-size; }
+@container window (min-width: 34rem) { .with-draft .signoff dd { font-size: var(--t3); } }
 
 /* ==========================================================================
-   4. The path at a glance
-   A table with four columns. On phones each row becomes a small card, and the
-   role attributes in the HTML keep it a table for screen readers.
+   3. The schedule of fees
+   A table. The four steps stand side by side in four ruled columns, their fees
+   at one height; the scorecard and the workshop are quieter lines before and
+   after. The head of the first paid step is yellow: that is where a firm
+   decides. On phones it stacks. The role attributes in the HTML keep it a table
+   for screen readers, which also read the headings of its columns.
    ========================================================================== */
-.path-part { padding: 2.25rem var(--edge) 2.5rem; }
-.path-intro { display: grid; gap: 0.75rem; padding-bottom: 1.75rem; }
-.path { width: 100%; border-spacing: 0; }
-.path th, .path td { padding: 0; text-align: left; vertical-align: top; font-weight: 400; }
-.path-name { font: 500 min(1.375rem, 12.5vw)/1.25 var(--font-display); }
-.path-name a { color: var(--ink); text-decoration-color: var(--accent); }
-.path-name:has(.path-num) { position: relative; padding-left: 1.75rem; }
-.path-num { position: absolute; left: 0; color: var(--ink-soft); }
-.path-name .flag, .path-tag { display: table; margin: 0.5rem 0 0; }
-.path-tag { font: 400 0.9375rem/1.4 var(--font-body); color: var(--ink-soft); }
-.path-more { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.path-part { padding: var(--section) var(--edge); }
+.path-intro { display: grid; gap: 1rem var(--gap); margin-bottom: 2.25rem; }
+.path-intro p { font-size: var(--t3); line-height: 1.48; max-width: 42rem; }
+.path, .path tbody, .path tr, .path th, .path td { display: block; padding: 0; text-align: left; font-weight: 400; }
+.path thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.path small { display: block; font-size: var(--t1); line-height: 1.4; color: var(--ink-soft); }
+.path-name a { padding-block: 0.125rem; color: var(--ink); text-decoration-color: var(--control); }
+.path-name a:hover { text-decoration-color: var(--mark); }
+.path-num { color: var(--ink-soft); }
+.path-tag { display: block; font: 400 var(--t1)/1.4 var(--font-body); color: var(--ink-soft); }
+.path-more { margin-top: 0.75rem; font-size: var(--t1); color: var(--ink-soft); }
 .path-more b { color: var(--ink); }
-.path .closed { font-size: 1.3125rem; font-weight: 650; line-height: 1.25; }
-.path small { display: block; margin-top: 0.4375rem; font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
+.stage .path-name { display: grid; align-items: center; font: 500 var(--t3)/1.25 var(--font-display); }
+.stage .path-num { font: 400 var(--t2)/1.75rem var(--font-body); }
+.stage .closed { font-size: var(--t4); line-height: 1.2; }
+
+/* A click anywhere on the head of a step or a line opens its part of the page. The fees stay
+   outside that area, so that a reader can select and copy them. */
+.path th { position: relative; }
+.path-name a::after { content: ""; position: absolute; inset: 0; }
+.path .line { align-items: baseline; row-gap: 0.625rem; }
+
+/* The first paid step */
+.line + .stage { --ink-soft: var(--on-mark); }
+.line + .stage .path-more { --ink-soft: #5A5B5F; }
+.line + .stage .flag { background: var(--on-mark); color: #FFFFFF; }
+.line + .stage .path-name a:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 47.99rem) {
-  .path, .path tbody { display: block; }
-  .path thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .path tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
-  .path tr.start { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--surface); border-block: 2px solid var(--ink); }
-  .path tr.start + tr { border-top: 0; }
-  .path-what, .path-length { grid-column: 1 / -1; }
-  .path .path-length { grid-row: 2; font-weight: 650; }
-  .path .path-fee { grid-area: 1 / 2; text-align: right; }
-  .path small { max-width: 7.5rem; margin-left: auto; }
+  .path tr { display: grid; column-gap: 1rem; padding-block: 1.25rem 1.5rem; border-top: 1px solid var(--rule); }
+  .path .line + .stage { border-top-color: transparent; }
+  .path .stage + .line { border-top-color: var(--ink); }
+
+  /* The number and the name on one line, then the length at the left and the fee at the right */
+  .stage, .line { grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content); }
+  .stage th { grid-area: 1 / 1 / auto / -1; }
+  .stage .path-name { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.625rem; align-items: baseline; }
+  .stage .path-length { grid-area: 2 / 1; margin-top: 0.625rem; line-height: 1.4; }
+  .stage .path-fee { grid-area: 2 / 2; margin-top: 0.375rem; max-width: 11.5rem; text-align: right; }
+  .path .stage .path-what { grid-area: 3 / 1 / auto / -1; margin-top: 0.875rem; }
+
+  .line + .stage { padding-top: 0; }
+  .line + .stage th, .line + .stage .path-length, .line + .stage .path-fee { z-index: 1; }
+  .line + .stage th { z-index: 2; padding-top: 1.125rem; }
+  .path .line .path-tag { margin-bottom: 0.25rem; }
+  .line + .stage .path-length, .line + .stage .path-fee { padding-bottom: 1.125rem; }
+  .line + .stage::before { content: ""; grid-area: 1 / 1 / span 2 / -1; margin: -1px calc(-1 * var(--gutter)) 0; border-top: 1px solid var(--ink); background: var(--mark); }
+
+  .line .path-name, .line .closed { font-size: var(--t3); }
+  .line .path-name { font-family: var(--font-display); font-weight: 500; }
+  .line .path-fee { grid-area: 1 / 2; text-align: right; }
+  .line .path-length, .line .path-what { grid-column: 1 / -1; }
+  .path .line .path-what { grid-row: 2; margin-top: 0.375rem; }
+  .line .path-length { margin-top: 0.375rem; color: var(--ink-soft); }
 }
-@media (max-width: 21.99rem) {
-  .path tr { grid-template-columns: minmax(0, 1fr); }
-  .path .path-fee { grid-area: auto; text-align: left; }
-  .path small { margin-left: 0; }
+/* A phone with its text enlarged: one part under the other, and no word is cut */
+@media (max-width: 14.99rem) { :root { --gutter: 0.75rem; } .sheet { --inset: 0.75rem; } .folds summary { font-size: 1rem; } }
+@media (max-width: 19.99rem) {
+  .stage, .line { grid-template-columns: minmax(0, 1fr); }
+  .stage .path-name { grid-template-columns: auto minmax(0, 1fr); }
+  .stage .path-name .flag { grid-column: 2; justify-self: start; }
+  .stage .path-fee { grid-area: 3 / 1; max-width: none; text-align: left; }
+  .path .stage .path-what { grid-area: 4 / 1; }
+  .line + .stage .path-length { padding-bottom: 0; }
+  .line + .stage::before { grid-area: 1 / 1 / span 3 / -1; }
+  .line .path-fee { grid-area: 2 / 1; text-align: left; }
+  .path .line .path-what { grid-row: 3; }
 }
 @media (min-width: 48rem) {
-  .path { table-layout: fixed; }
-  .path th, .path td { padding-block: 1rem 1.0625rem; border-top: 1px solid var(--rule); }
-  .path thead th { padding-block: 0 0.5rem; border-top: 0; font-size: 0.9375rem; color: var(--ink-soft); }
-  .path th:first-child { width: 12.5rem; padding-right: 1rem; }
-  .path .path-what { padding-inline: 1.25rem 1.5rem; }
-  .path .path-length { width: 9rem; padding-right: 1rem; }
-  .path .path-fee { width: 11rem; text-align: right; }
-  /* The first paid step is a white sheet laid over the page, as its own part is below */
-  .path .start { position: relative; z-index: 0; }
-  .path .start > *, .path .start + tr > * { border-top: 0; }
-  .path .start > :first-child::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.25rem; border-block: 2px solid var(--ink); background: var(--surface); }
+  .path { --cols: 2; --in: 1.25rem; }
+  .path tbody { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  .path .line { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); padding-block: 1.125rem 1.25rem; border-top: 1px solid var(--rule); }
+  .line .path-name { font: 500 var(--t3)/1.3 var(--font-display); }
+  .line .closed { font-size: var(--t3); line-height: 1.3; }
+  .line .path-length { font-weight: 600; }
+  .path .line > * { padding-right: var(--in); }
+  .path .line > :not(th) { padding-left: var(--in); }
+  .path .stage + .line { border-top-color: var(--ink); }
+
+  .path .stage { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .path .stage > * { padding-inline: var(--in); }
+  .line + .stage::after { content: ""; position: absolute; top: 0; left: 0; width: calc(var(--cols) * 100%); border-top: 1px solid var(--ink); }
+  .stage:nth-child(odd)::before { content: ""; position: absolute; inset: 1px auto 0 0; border-left: 1px solid var(--rule); }
+  .stage .path-name { grid-template-columns: 1fr auto; gap: 0.5rem; }
+  .stage .path-num { min-height: 1.75rem; }
+  .stage .path-name a { grid-area: 2 / 1 / auto / -1; justify-self: start; }
+  .path .stage th { grid-row: 1; padding-top: 1.125rem; }
+  .path .stage .path-fee { grid-row: 2; padding-block: 1.125rem 1.25rem; }
+  .path .stage .path-length { grid-row: 3; padding-block: 1rem 0; border-top: 1px solid var(--rule); font-weight: 600; }
+  .path .stage .path-what { grid-row: 4; padding-block: 0.625rem 2.25rem; }
+  .stage .closed { white-space: nowrap; }
+  .line + .stage th, .line + .stage .path-fee { background: var(--mark); }
+}
+@media (min-width: 48rem) and (max-width: 61.99rem) {
+  .stage:nth-child(4), .stage:nth-child(5) { border-top: 1px solid var(--rule); }
+  /* Two columns: the name over what happens and how long it takes, and the fee beside them */
+  .path .line > .path-what { grid-area: 2 / 1; padding-left: 0; }
+  .line .path-fee { grid-area: 1 / 2; }
+  .path .line > .path-length { grid-area: 3 / 1; margin-top: 0.25rem; padding-left: 0; }
 }
 @media (min-width: 62rem) {
-  .path-part { padding-block: 3.5rem 3.25rem; }
-  .path-intro { grid-template-columns: var(--side) minmax(0, 1fr); gap: 0; align-items: end; padding-bottom: 2rem; }
-  .path-intro p { padding-left: var(--main-pad); }
-  .path th:first-child { width: var(--side); }
-  .path .path-what { padding-left: var(--main-pad); }
-  .path .path-length { width: 10rem; }
-  .path .path-fee { width: 13rem; }
+  .path-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-bottom: 3rem; }
+  .path-intro h2 { grid-column: 1 / span 4; }
+  .path-intro p { grid-column: 5 / -1; padding-top: 0.375rem; }
+  .path { --cols: 4; }
+  .path .line { grid-template-columns: 4fr 4fr 2.5fr 2.5fr; }
+  .path .line:has(+ .stage) { padding-bottom: 2.5rem; }
+  .path .line > :last-child { padding-right: 0; text-align: right; }
+  .stage + .stage::before { content: ""; position: absolute; inset: 1px auto 0 0; border-left: 1px solid var(--rule); }
 }
 
 /* Notes to the fees */
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.25rem 3rem; font-size: 0.9375rem; line-height: 1.55; }
-.notes h3 { margin-bottom: 0.25rem; }
-@media (min-width: 62rem) { .path-part > .notes { margin-left: calc(var(--side) + var(--main-pad)); } }
-.path-part > .notes { margin-top: 1.75rem; }
+.notes { display: grid; gap: 1.25rem var(--gap); padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: var(--t1); color: var(--ink-soft); }
+.notes h3 { margin-bottom: 0.125rem; font-size: var(--t1); color: var(--ink); }
+.notes > * { max-width: 46rem; }
+@media screen { .notes > * { max-width: 34rem; } }  /* paper takes the longer line, and saves a sheet */
+@media (min-width: 62rem) {
+  .notes { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .notes > p { grid-column: 1 / span 4; }
+  .notes > div { grid-column: 5 / -1; }
+}
 
 /* ==========================================================================
-   5. The worked example
-   Each note is written inside the band of lines it explains. On wide screens it
-   hangs in the margin column, on a line level with the first line of its band.
+   4. The worked example: one window with the draft, the comments on it, the
+   checks beside it, and under both of them the line for the signatures
    ========================================================================== */
-.example { --rule: color-mix(in srgb, var(--control) 45%, transparent); background: var(--tint); }
-.example .sheet { --rule: #CDD7CF; }
-.spread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem 3rem; margin-top: 2.25rem; }
-.spread h3 { margin-bottom: 1rem; }
+.example { background: var(--tint); --rule: #CFCFD0; }
+.example + .row::before { display: none; }
+.across { container: window / inline-size; margin-top: 2.5rem; }
+.spread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem var(--gap); }
+.spread h3 { margin-bottom: 1.25rem; }
 .band { position: relative; }
-.note { margin-top: 0.75rem; padding: 0.625rem 0 0; border-top: 1px solid var(--ink); font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+.sheet-body > .band + p { margin-top: 0.875rem; }
+.note { margin-block: 0.75rem 0.25rem; padding: 0.625rem 0.75rem; background: #F4F4F5; font-size: var(--t1); line-height: 1.4; color: var(--ink-soft); }
 .note b { color: var(--ink); }
 
 /* Real tick boxes: a reader can do what Dana would do */
 .checks { margin: 0; padding: 0; border: 0; }
-.checks label { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: 0.875rem; padding-block: 0.8125rem; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.45; cursor: pointer; }
-.checks input { appearance: none; -webkit-appearance: none; width: 1.375rem; height: 1.375rem; margin: 0; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--mark); cursor: pointer; }
-.checks input:checked { background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4.5 8.5-10' fill='none' stroke='%231B6650' stroke-width='3'/%3E%3C/svg%3E") center / 1.125rem no-repeat; }
-.checks label:hover input { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 18%, transparent); }
-.verdict { margin-top: 0.75rem; padding: 0.875rem 1rem; border: 1.5px solid var(--ink); background: var(--surface); font-size: 1rem; line-height: 1.45; }
+.checks label { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: 0.875rem; padding-block: 0.875rem; border-top: 1px solid var(--rule); line-height: 1.42; cursor: pointer; }
+.checks span { text-wrap: pretty; }
+.checks input { appearance: none; -webkit-appearance: none; width: 1.375rem; height: 1.375rem; margin: 0.0625rem 0 0; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--surface); cursor: pointer; }
+.checks input:checked { background: var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%2318191B' stroke-width='2.5'/%3E%3C/svg%3E") center / 1.125rem no-repeat; }
+@media (hover: hover) { .checks label:hover input { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 45%, transparent); } }
+.verdict { padding-top: 1rem; border-top: 1px solid var(--ink); font-weight: 600; line-height: 1.42; }
+/* Room for the longest message, so that no box moves while a reader ticks them */
+@media (max-width: 31.99rem) { .spread .signoff dd { min-height: 2lh; } }
+@media (max-width: 26.99rem) { .spread .sheet-status span { flex-basis: 100%; } }
 
-@container main (min-width: 36rem) { .sheet { --inset: 2rem; } .signoff > div + div { padding-left: 1.125rem; } }
-@container main (min-width: 52rem) { .spread { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); } }
-/* Room for the longest words, so that no box moves while a reader ticks them */
-@container main (max-width: 35.99rem) { .spread .signoff dd { min-height: 2lh; } }
-@container main (max-width: 24.99rem) { .spread .sheet-status { min-height: calc(2lh + 1.25rem); } }
 @media (min-width: 62rem) {
-  .note {
-    --reach: calc(var(--main-pad) + 1px + var(--inset));
-    position: absolute;
-    top: calc(var(--line) / 2);
-    left: calc(-1 * (var(--side) + var(--reach)));
-    width: calc(var(--side) - 2rem);
-    margin: 0;
-  }
-  .note::after { content: ""; position: absolute; top: -1px; left: 100%; width: calc(2rem + var(--reach) - 0.875rem); border-top: 1px solid var(--ink); }
-  .note::before { content: ""; position: absolute; top: -4px; left: calc(100% + 2rem + var(--reach) - 1rem); border: 3.5px solid var(--ink); border-radius: 50%; }
+  /* The checks take the last four of the twelve columns */
+  .spread { --checks: calc((100% - 11 * var(--gap)) / 3 + 3.5 * var(--gap)); --rule: #DADADA; gap: 0; grid-template-columns: minmax(0, 1fr) var(--checks); overflow: clip; border: 1px solid #B8B8BB; border-radius: 3px; background: var(--surface); box-shadow: 0 1px 3px rgb(29 30 33 / 0.14); }
+  .spread .window, .spread .sheet { container: none; display: contents; }
+  .spread .window > *, .spread .sheet > * { grid-column: 1; }
+  .spread h3 { margin: 0; padding: 1rem 2rem 1.0625rem; border-bottom: 1px solid var(--rule); font-size: var(--t3); font-weight: 500; line-height: 1.3; }
+  .spread .stay-wide { grid-area: 1 / 2 / span 3; display: flex; flex-direction: column; border-left: 1px solid var(--rule); }
+  .spread .stay-wide > * { padding-inline: calc(var(--gap) / 2) 1.5rem; }
+  .spread .checks { flex: 1; display: grid; grid-auto-rows: minmax(min-content, 1fr); padding: 0; }
+  .spread .checks label { align-content: center; padding: 1rem 1.5rem 1rem calc(var(--gap) / 2); }
+  .spread .checks label:first-child { border-top: 0; }
+  .spread .verdict { min-height: calc(4.26em + 2.3125rem + 1px); padding-block: 1.125rem 1.1875rem; background: var(--surface); }
+  .spread:has(.checks :checked) .verdict { position: sticky; bottom: 0; }  /* after the first tick, the result stays in view */
+  .checks input { scroll-margin-bottom: 12rem; }  /* a box reached with the Tab key stands clear of that result */
+  .spread .signoff { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)) calc(var(--checks) - 1px); }
+  .spread .signoff > div { padding-block: 1.125rem 1.25rem; }
+  .spread .signoff > :last-child { padding-left: calc(var(--gap) / 2); }
+  .spread .signoff dd { font-size: var(--t3); }
 }
 
-/* Where the draft came from: one ledger in three groups of columns */
-.relay { width: 100%; border-spacing: 0; font-size: 1rem; line-height: 1.45; }
+@media (min-width: 73.5rem) { .spread .verdict { min-height: calc(2.84em + 2.3125rem + 1px); } }
+
+/* Where the draft is wide enough, the comments stand in a margin beside it, level with their lines */
+@container window ((min-width: 43rem) and (max-width: 56.99rem)) or (min-width: 66rem) {
+  .spread .sheet { --comments: 15.5rem; }
+  .spread .sheet-head { margin-right: calc(var(--comments) + 1.5rem); }
+  .spread .sheet-body { padding-right: calc(var(--comments) + 1.5rem); padding-bottom: 2.75rem; }
+  .spread .pages { position: relative; }
+  .spread .pages::after { content: ""; position: absolute; inset: 0 var(--comments) 0 auto; border-left: 1px solid var(--rule); }
+  .spread .note { position: absolute; top: 0; left: calc(100% + 1.5rem + 1.25rem); width: calc(var(--comments) - 2.5rem); margin: 0; padding: 0; background: none; }
+  .spread .note::before { content: ""; position: absolute; top: calc(var(--line) / 2 - 1px); right: calc(100% + 0.5rem); width: 1.625rem; border-top: 1px solid var(--control); }
+}
+
+/* A title stays in view beside a long list */
+@media (min-width: 62rem) and (min-height: 44rem) {
+  .stay { position: sticky; top: 6.25rem; }
+}
+
+/* Where the draft came from: one ledger in three groups of columns. The last
+   column is the person's part, so it is yellow. */
+.relay { width: 100%; border-spacing: 0; line-height: 1.42; }
 .relay th, .relay td { padding: 0; text-align: left; vertical-align: top; font-weight: 400; }
-.relay tbody th { font-weight: 650; }
-.relay tfoot b { font-size: 1.3125rem; }
-.relay-heads th { font-size: 0.875rem; line-height: 1.35; color: var(--ink-soft); }
-.fig { display: inline-block; min-width: 1.625rem; text-align: right; font-variant-numeric: tabular-nums; }
-.relay tfoot td:nth-child(2) { white-space: nowrap; }
-@container main (max-width: 39.99rem) {
+.relay tbody th, .relay tfoot td { font-weight: 600; }
+.relay tfoot b { font-size: var(--t3); }
+.relay-who th { font-size: var(--t1); }
+.relay-heads th { font-size: var(--t1); color: var(--ink-soft); }
+.fig { display: inline-block; min-width: 1.375rem; }
+.foot { margin-top: 1rem; }
+.relay tr > :last-child { background: var(--mark); color: var(--on-mark); }
+@media (max-width: 47.99rem) {
   .relay, .relay thead, .relay tbody, .relay tfoot, .relay-who, .relay-who th { display: block; }
   .relay-who th { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
-  .relay tr:not(.relay-who) { display: grid; grid-template-columns: 20% 23% 24% minmax(0, 1fr); column-gap: 0.5rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
+  .relay-who > :last-child { margin-inline: -0.75rem; padding-inline: 0.75rem; }
+  .relay tr:not(.relay-who) { display: grid; grid-template-columns: 20% 23% 24% minmax(0, 1fr); gap: 0.125rem 0.5rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
   .relay tr > :first-child { grid-column: 1 / -1; }
   .relay tr.relay-heads, .relay tfoot tr { border-top-color: var(--ink); }
   .relay-heads th { align-self: end; }
-  .relay tfoot tr { padding-block: 0.5rem; border-bottom: 4px double var(--ink); }
-  .relay tfoot b { display: block; width: fit-content; }
+  .relay tfoot tr { border-bottom: 1px solid var(--ink); }
+  .relay tfoot b { display: block; }
+  .relay tfoot td:empty { display: none; }
+  .relay tfoot tr > :nth-child(2) { grid-column: 1 / span 2; }
+  .relay tr:not(.relay-who) > :last-child { background: none; }
+  .relay tbody tr > :last-child, .relay tfoot tr > :last-child { justify-self: start; padding: 0 0.375rem 0.125rem; background: var(--mark) !important; }
 }
-/* On a very small phone, or with the text enlarged, two columns are what fits */
-@container main (max-width: 18.49rem) {
-  .relay tr:not(.relay-who) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.375rem; }
+@media (max-width: 22.49rem) {  /* a small phone, or enlarged text: two columns */
+  .relay tr:not(.relay-who) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.25rem; }
+  .relay tfoot tr > :nth-child(2) { grid-column: auto; }
 }
-@container main (min-width: 40rem) {
+@media (min-width: 62rem) and (max-width: 71.99rem) { .relay tfoot td { font-size: var(--t1); } }
+@media (min-width: 48rem) {
   .relay { table-layout: fixed; }
-  .relay th, .relay td { padding: 0.75rem 1rem 0.75rem 0; }
-  .relay-who th { padding-block: 0 1rem; }
+  .relay th, .relay td { padding: 0.75rem 1.25rem 0.75rem 0; }
+  .relay-who th { padding-block: 0.875rem 1.25rem; }
   .relay-heads th { vertical-align: bottom; border-top: 1px solid var(--ink); }
   .relay tbody th, .relay tbody td { border-top: 1px solid var(--rule); }
-  .relay tfoot td { padding: 0.5625rem 0.25rem 0.4375rem 0; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); }
+  .relay tfoot td { padding-block: 0.625rem; border-block: 1px solid var(--ink); white-space: nowrap; }
+  .relay tr > :last-child { padding-left: 1.25rem; }
+  .relay tbody tr > :last-child { border-top-color: rgb(24 25 27 / 0.3); }
 }
 
-/* Four good first choices: Claude's part, then the person's */
-.choices { width: 100%; table-layout: fixed; border-spacing: 0; }
-.choices th, .choices td { padding: 0.8125rem 2rem 0.8125rem 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
-.choices thead th { padding-top: 0; border-top: 0; font-size: 0.9375rem; color: var(--ink-soft); }
-.choices tr > :last-child { width: 38%; padding: 0.8125rem 0 0.8125rem 2.25rem; position: relative; }
-.choices thead tr > :last-child { padding-top: 0; }
-@container main (max-width: 19.99rem) {
-  .choices, .choices thead, .choices tbody, .choices tr, .choices th, .choices td { display: block; width: auto; }
-  .choices tr > :last-child { width: auto; padding-top: 0; }
-  .choices td:last-child { border-top: 0; }
-  .choices td:last-child::before { margin-top: -0.8125rem; }
+/* ==========================================================================
+   5. What stays out
+   ========================================================================== */
+.never { display: grid; gap: 0 var(--gap); margin-bottom: 1.75rem; }
+.never li { padding: 0.875rem 0 0.9375rem; border-top: 1px solid var(--rule); font-size: var(--t2); }
+@media (min-width: 48rem) { .never { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) {
+  .stays-out { grid-template-rows: auto 1fr; }
+  .stays-out > .row-main { display: contents; }
+  .stays-out .never { grid-area: 1 / 5 / span 2 / -1; margin: 0; }
+  .stays-out .text { grid-area: 3 / 5 / auto / -1; margin-top: 1.5rem; }
 }
-.choices td:last-child::before { content: ""; position: absolute; top: 1.0625rem; left: 0; width: 1.0625rem; height: 1.0625rem; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--mark); }
+
+#stays-out-title { text-wrap: wrap; }  /* "Sensitive data", then "stays out" */
+
+/* A small cross before each thing that is ruled out */
+.crossed li { position: relative; padding-left: 2rem; }
+.crossed li::before, .crossed li::after { content: ""; position: absolute; top: 1.625rem; left: 0; width: 1rem; border-top: 1.5px solid currentColor; transform: rotate(45deg); }
+.crossed li::after { transform: rotate(-45deg); }
 
 /* ==========================================================================
-   6. What stays out
+   6. A step: its title and key facts in one band, then the details in columns
    ========================================================================== */
-.never { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 3rem; margin-bottom: 1.75rem; }
-.never li { position: relative; padding: 0.75rem 0 0.8125rem 2.25rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; line-height: 1.45; }
-.never li::before, .never li::after { content: ""; position: absolute; top: 1.5rem; left: 0; width: 1.125rem; border-top: 2.5px solid var(--on-cloth); transform: rotate(45deg); }
-.never li::after { transform: rotate(-45deg); }
-
-/* ==========================================================================
-   7. A step: its account stands in the margin
-   ========================================================================== */
-.step-no { font-size: 0.9375rem; color: var(--ink-soft); }
+.step-no { font-size: var(--t2); color: var(--ink-soft); }
 .step-no + h2 { margin-top: 0.25rem; }
-.step .account { margin-top: 1.25rem; }
-@media screen and (min-width: 40rem) and (max-width: 61.99rem) {
-  .step > .row-side { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 0 3rem; }
-  .step > .row-side > * { grid-column: 1; }
-  .step > .row-side > .account { grid-area: 1 / 2 / span 4; margin-top: 0; }
+.back { margin-top: 1rem; }
+.back a { display: inline-block; padding-block: 0.1875rem; }
+.step .account { margin-top: 1.5rem; }
+.facts .total dd { font-size: var(--t5); line-height: 1.1; }
+
+@media (min-width: 48rem) {
+  .facts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .facts > div, .facts > div + div { position: relative; display: block; grid-row: 1; grid-column: span 3; padding: 1rem 0 1.25rem; border: 0; }
+  .facts > div:not(:first-child)::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--gap) / -2); border-left: 1px solid var(--rule); }
+  .facts dt, .facts .total dt { font-size: var(--t1); color: var(--ink-soft); }
+  .facts dd, .facts .long dd { margin-top: 0.125rem; }
+  .facts > .total, .facts > div + .total { grid-column: 10 / -1; }
+  .facts.five > .long { grid-column: 1 / span 3; }
+  .facts.five > .total { grid-column: 4 / span 3; }
+  .facts.five > :nth-child(3) { grid-column: 7 / span 2; }
+  .facts.five > :nth-child(4) { grid-column: 9 / span 2; }
+  .facts.five > :nth-child(5) { grid-column: 11 / -1; }
 }
+@media (min-width: 62rem) {
+  .spread-step > .row-side { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .spread-step > .row-side > * { grid-column: 1 / -1; }
+  .spread-step > .row-side > h2 { grid-area: 2 / 1 / auto / 10; }
+  .spread-step > .row-side > .back { grid-area: 2 / 10 / auto / -1; align-self: last baseline; justify-self: end; margin: 0; }
+  .spread-step > .row-side > .account { margin-top: 1.75rem; }
+  .spread-step > .row-side + .row-main { margin-top: 2.5rem; }
+  .spread-step .lede { max-width: 48rem; }
+  .spread-step .part > h3 { margin-bottom: 1.5rem; }
+  .spread-step .beside > h3 { margin: 0; }
+
+  /* The free step is short: what it is, and beside it what else is free */
+  .free-step .row-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  .free-step .part { margin: 0; }
+  .free-step .row-main > :first-child { padding-right: 2rem; }
+}
+.spread-step .free h3 { margin-bottom: 0.5rem; }
+.free .links, .free [data-youtube] { margin-top: 0.75rem; }
+
+/* Two halves of a page */
+.half + .half { margin-top: var(--part); }
+.half h3 { margin-bottom: 1.25rem; }
+.fits > div + div { margin-top: 1.25rem; }
+.fits h4 { margin-bottom: 0.25rem; }
+@media (min-width: 62rem) {
+  .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .halves > .half { margin: 0; }
+  .halves > .half:first-child { padding-right: 2rem; }
+}
+
+/* Four good first choices: Claude's part, then the person's, marked with the brand colour */
+.choices { width: 100%; table-layout: fixed; border-spacing: 0; border-bottom: 1px solid var(--rule); line-height: 1.42; }
+.choices th, .choices td { padding: 0.875rem 1.5rem 0.9375rem 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; }
+.choices thead th { padding-block: 0.25rem 0.5rem; border-top: 0; font-size: var(--t1); color: var(--ink-soft); }
+.choices tbody tr:first-child td { border-top-color: var(--ink); }
+.choices tr > :last-child { position: relative; width: 38%; padding-inline: 1.875rem 0; }
+.choices td:last-child::before { content: ""; position: absolute; top: 1.25rem; left: 0; width: 0.75rem; height: 0.75rem; background: var(--mark); }
+@media (max-width: 21.99rem) {
+  .choices, .choices thead, .choices tbody, .choices tr, .choices th, .choices td { display: block; }
+  .choices tr > :last-child { width: auto; padding-top: 0; border-top: 0; }
+  .choices td:last-child::before { top: 0.375rem; }
+}
+
+/* One part of a long step stands on the grey ground, from edge to edge */
+.on-tint { padding-block: var(--part); background: var(--tint); --rule: #CFCFD0; box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
+.on-tint + .part { margin-top: var(--part); }
 
 /* The 90 minutes, drawn to scale */
-.scale { display: grid; grid-template-columns: 5fr 15fr 15fr 30fr 15fr 10fr; gap: 2px; margin-bottom: 1.25rem; }
-.scale span { display: grid; place-items: center; min-width: 0; height: 2.5rem; background: var(--accent); color: var(--paper); font-weight: 650; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.scale { display: grid; grid-template-columns: 5fr 15fr 15fr 30fr 15fr 10fr; gap: 2px; margin-bottom: 2rem; }
+.scale span { display: grid; place-items: center; min-width: 0; height: 2.25rem; background: var(--cloth); color: var(--on-cloth); font-size: var(--t1); font-weight: 600; }
 .slots { counter-reset: slot; }
-.slots h4 { display: flex; gap: 0.625rem; }
-.slots.numbered h4::before { counter-increment: slot; content: counter(slot); color: var(--accent); }
-.when { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.75rem; min-height: 1.75rem; font-size: 0.9375rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.slots p + h4, .slots .when + h4 { margin-top: 0.125rem; }
-.timed { font-weight: 650; color: var(--ink); }
-.weeks { grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); gap: 0 1.5rem; }
-.weeks > * { border-top: 5px solid var(--accent); }
-.weeks > :last-child { border-top: 5px dotted var(--accent); }
-.weeks .flag { margin-top: 0.75rem; }
-.weeks .pay { margin-top: 0.75rem; font-size: 0.9375rem; }
+.slots > * { padding: 0; border: 0; }
+.slots h4 { display: flex; gap: 0.625rem; margin: 0; }
+.slots h4::before { counter-increment: slot; content: counter(slot); color: var(--ink-soft); }
+.when { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; font-size: var(--t1); color: var(--ink-soft); }
+.slots .when { margin-bottom: 0.5rem; padding-block: 0.125rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.timed { font-weight: 600; color: var(--ink); }
 
-/* What I need and what you receive, set as a T account */
-.tac h3 { padding-bottom: 0.625rem; border-bottom: 2px solid var(--ink); margin: 0; }
-.tac li { padding-block: 0.6875rem; border-top: 1px solid var(--rule); }
-.tac li:first-child { border-top: 0; }
-.tac small { display: block; margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
-.tac-side + .tac-side { margin-top: 2rem; }
-@container main (min-width: 38rem) {
-  .tac { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tac-side { display: contents; }
-  .tac-side > * { grid-column: 1; padding-right: 1.75rem; }
-  .tac h3 { grid-row: 1; }
-  .tac ul { grid-row: 2; }
-  .tac-side + .tac-side > * { grid-column: 2; padding: 0 0 0 1.75rem; }
-  .tac-side + .tac-side > h3 { padding: 0 0 0.625rem calc(1.75rem + 2px); }  /* in line with the list, which has the rule beside it */
-  .tac-side + .tac-side > ul { border-left: 2px solid var(--ink); }
+/* Week by week: a line through three weeks, broken until the last measurement */
+.weeks { display: grid; }
+.weeks > li { position: relative; padding: 0 0 1.75rem 1.75rem; border-left: 2px solid var(--ink); }
+.weeks > li::before { content: ""; position: absolute; top: 0.3125rem; left: -7px; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--ink); }
+.weeks > :nth-child(3) { border-left-style: dashed; }
+.weeks > :last-child { padding-bottom: 0; border-left-color: transparent; }
+.weeks > :last-child::before { background: var(--paper); }
+.weeks h4 { margin-block: 0.125rem 0.375rem; }
+.weeks .due .flag { display: block; width: fit-content; margin: 0 0 0.375rem; }
+.weeks .due, .weeks .pay { margin-top: 0.75rem; }
+@media (min-width: 48rem) {
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+  .weeks > li, .weeks > :last-child { display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; align-content: start; padding: 1.25rem 0 0; border: 0; border-top: 2px solid transparent; }
+  .weeks > li::before { top: -7px; left: 0; }
+  .weeks > li::after { content: ""; position: absolute; top: -2px; left: 12px; right: calc(-1 * var(--gap)); border-top: 2px solid var(--ink); }
+  .weeks > :nth-child(3)::after { border-top-style: dashed; }
+  .weeks > :last-child::after { content: none; }
+  .weeks .due { grid-row: 4; }
+  .weeks .pay { grid-row: 5; }
 }
+@media (min-width: 48rem) and (max-width: 61.99rem) { .weeks > :nth-child(2)::after { right: 0; } }
+@media (min-width: 62rem) { .weeks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* The refund: the one promise set on a sheet of its own */
-.promise { margin-top: 2.5rem; padding: 1.375rem clamp(1.125rem, 4cqi, 2rem) 1.5rem; border: 1.5px solid var(--ink); background: var(--paper); }
-.promise .cells { gap: 0 3rem; }
-.promise .cells > * { padding: 0; border: 0; }
-.promise .cells > * + * { margin-top: 0; }
-@container main (max-width: 46.99rem) { .promise .cells > * + * { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); } }
-
-/* ==========================================================================
-   8. Later steps, side by side
-   ========================================================================== */
-.later { display: grid; grid-template-columns: minmax(0, 1fr); padding-inline: var(--edge); border-top: 1px solid var(--rule); }
-.later > section { padding-block: 2.25rem; }
-.later > section + section { border-top: 1px solid var(--rule); }
-.later li { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+/* What I need and what you receive */
+.tac ul { border-bottom: 1px solid var(--rule); }
+.tac li { padding-block: 0.75rem; border-top: 1px solid var(--rule); line-height: 1.45; }
+.tac li:first-child { border-top-color: var(--ink); }
+.tac small { display: block; margin-top: 0.25rem; font-size: var(--t1); color: var(--ink-soft); }
+.tac:has(+ .folds) ul { border-bottom: 0; }
+.tac + .folds { margin-top: 0.75rem; }
+.tac-side + .tac-side { margin-top: var(--part); }
 @media (min-width: 62rem) {
-  .later { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .later > section { padding: 3.25rem 2.25rem 3.5rem; }
-  .later > section:first-child { padding-left: 0; }
-  .later > section:last-child { padding-right: 0; }
-  .later > section + section { border-top: 0; border-left: 1px solid var(--rule); }
+  .tac { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .tac > .tac-side { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin: 0; }
+  .tac h3 { align-self: end; }
+  .tac ul { align-self: start; }
 }
+.tac h3 { margin-bottom: 1.25rem; }
 
-.later .account { margin-top: 1.5rem; }
-.later .lead { margin-top: 0.875rem; font-size: 1.125rem; line-height: 1.45; }
-.later .label { margin-top: 1.5rem; }
-.later ul { margin-top: 0.5rem; }
-.later .gets { margin-top: 1.5rem; }
-.later .gets .label { margin-top: 0; }
-.later p + .label { margin-top: 1.25rem; }
+/* The refund: the one promise, on a panel of its own */
+.promise { margin-top: var(--part); padding: clamp(1.25rem, 3.4vw, 2.5rem); border: 1px solid var(--ink); background: var(--tint); }
+.promise .cells > * { padding: 0; border: 0; }
+.promise .cells h3 { margin-bottom: 0.875rem; }
 
-/* Folded parts: a line to open, as in an index. The script opens them all for printing.
-   On phones it also folds each part marked data-fold, so a step fits on a few screens. */
-.folds details { border-top: 1px solid var(--rule); }
-.folds details:last-of-type { border-bottom: 1px solid var(--rule); }
-.fold { margin-top: 0; border-top: 1px solid var(--rule); }
-.fold > summary + * { margin-top: 0.25rem; }
-.fold > :last-child { margin-bottom: 1.25rem; }
-.fold > summary { margin-bottom: 0; }
-:not(.fold) + .fold { margin-top: 1.5rem; }
-/* A run of folded parts is one list, whatever holds each of them */
-.fold + .tac, .fold + .folds, .tac + .folds.after, .folds.after + .fold { margin-top: 0; }
-.fold + .folds.after > details:last-of-type, .tac:has(> .fold) + .folds.after > details:last-of-type { border-bottom: 0; }
-.tac:has(> .fold) > .fold:first-child { margin-top: 0; }
-.tac + .folds.after { margin-top: 1.25rem; }
-.tac:has(> .fold) + .folds.after { margin-top: 0; }
-.folds summary, .fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: 0.625rem; font: 500 1.0625rem/1.35 var(--font-display); overflow-wrap: anywhere; cursor: pointer; list-style: none; }
-.folds summary::-webkit-details-marker, .fold > summary::-webkit-details-marker { display: none; }
-.folds summary::after, .fold > summary::after { content: ""; flex: none; width: 0.875rem; height: 0.875rem; margin-right: 0.25rem; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; color: var(--accent); }
-.folds details[open] > summary::after, .fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
-.folds summary:hover, .fold > summary:hover { color: var(--accent-strong); }
-.folds details p { max-width: 40rem; }
-.folds details p + p { margin-top: 0.625rem; }
-.folds details > :last-child { padding-bottom: 1.125rem; }
-@container main (min-width: 46rem) {
-  .asks { columns: 2; column-gap: 3rem; }
-  .asks details { break-inside: avoid; }
-  .asks details:last-of-type { border-bottom: 0; }
-}
-
-@media (min-width: 62rem) and (min-height: 40rem) {
-  .stay-wide { position: sticky; top: 1.5rem; align-self: start; }
+/* The end of a step: what to do now */
+.close { margin-top: var(--part); }
+.next { display: grid; gap: 1.5rem var(--gap); margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--ink); }
+@media (min-width: 48rem) { .next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) {
+  .close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-top: 2rem; border-top: 1px solid var(--ink); align-items: start; }
+  .close > .actions { grid-column: 1 / span 4; }
+  .close > .next { grid-column: 5 / -1; margin: 0; padding: 0; border: 0; }
+  .close > .next:only-child { grid-column: 1 / -1; }
 }
 
 /* ==========================================================================
-   9. Contrast themes and paper
+   7. Later steps, side by side
    ========================================================================== */
-/* Windows contrast themes drop backgrounds, so what a colour marks gets a line */
+.later { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--section) var(--edge); background: var(--tint); --rule: #CFCFD0; }
+.later > section + section { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+.later .lead { margin-top: 0.75rem; }
+.later .account { display: flex; flex-direction: column; margin-top: 1.5rem; }
+.later .account > div { border-top: 1px solid var(--rule); }
+.later .account .total { order: -1; display: block; padding-block: 0.75rem; }
+.later .account .total:first-child, .later .account .total:last-child:not(.total + .total) { border-top: 0; }
+.later .account .total dt { font-size: var(--t1); color: var(--ink-soft); }
+.later .account .total dd { line-height: 1.25; }
+.later li { padding-block: 0.4375rem; border-top: 1px solid var(--rule); line-height: 1.42; }
+.later .gets { margin-top: 1.75rem; }
+.later .gets .label { margin-bottom: 0.5rem; }
+.later .stop { margin-top: 1.5rem; }
+@media (min-width: 62rem) {
+  .later { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--gap); }
+  .later > section, .later > section + section { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; align-items: start; margin: 0; padding: 0; border: 0; }
+  .later > section + section::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--gap) / -2); border-left: 1px solid var(--rule); }
+}
+
+/* ==========================================================================
+   8. Folded parts. Their look is in site.css. On phones the script also folds
+   each part marked data-fold, so a step fits on a few screens.
+   ========================================================================== */
+.folds details > p { max-width: 42rem; }
+@media screen { .folds details > p { max-width: 35rem; } }
+.folds details > p + p { margin-top: 0.75rem; }
+.folds details > :last-child { padding-bottom: 1.375rem; }
+
+/* A run of folded parts is one list, whatever holds each of them */
+.fold { margin: 0; }
+.fold > summary { font-size: var(--t3); }
+.fold > summary + * { margin-top: 0.375rem; }
+.fold > :last-child { margin-bottom: 1.5rem; }
+:not(.fold) + .fold { margin-top: 2.25rem; }
+.fold + .tac, .tac:has(> .fold) + .folds.after { margin-top: 0; }
+.tac > .fold:first-child { margin-top: 0; }
+.tac:has(> .fold) + .folds.after { border-bottom: 0; }
+.folds.after + .fold { margin-top: 0; }
+.halves:has(> .fold) { margin-bottom: 0; }
+.halves:has(> .fold) + .fold { margin-top: 0; }
+.account:has(+ .fold) { border-bottom: 0; }
+.account + .fold { margin-top: 0; }
+.fold .choices, .fold > ul { border-bottom: 0; }
+.later .fold { border-bottom: 1px solid var(--rule); }
+.later .fold > summary { font: 600 var(--t2)/1.4 var(--font-body); }
+
+/* ==========================================================================
+   9. The last sections and the foot of the page
+   ========================================================================== */
+.fit li { padding-block: 0.875rem 0.9375rem; border-top: 1px solid var(--rule); }
+.fit li:first-child { border-top-color: var(--ink); }
+.fit ul { border-bottom: 1px solid var(--rule); }
+@media (max-width: 61.99rem) { #questions .folds, .fit ul { border-bottom: 0; } }  /* the next section begins with a line */
+#about h3 { font-size: var(--t3); }
+.sun .actions .btn { min-width: min(13.875rem, 100%); }
+
+.book ol { display: grid; gap: 1.75rem var(--gap); }
+.book li { padding-top: 1rem; border-top: 1px solid var(--ink); }
+.book li h3 { margin-bottom: 0.5rem; font-size: var(--t3); font-weight: 500; }
+.book .actions { margin-top: 2.25rem; }
+@media (min-width: 48rem) { .book ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) {
+  .colophon { display: grid; grid: repeat(2, auto) / auto-flow minmax(0, 1fr); gap: 0.25rem var(--gap); }
+  .colophon p + p { margin: 0; }
+}
+
+/* ==========================================================================
+   10. Contrast themes and paper
+   ========================================================================== */
 @media (forced-colors: active) {
-  .sheet mark { outline: 1px solid; }
-  .sheet-status { border-bottom: 1px solid; }
-  .scale span { border: 1px solid; }
+  .sheet mark, .signoff .open, .line + .stage .path-fee, .relay tr > :last-child, .masthead-book a { outline: 1px solid; }
+  .scale span, .weeks > li::before { border: 1px solid; }
   .checks input { appearance: auto; -webkit-appearance: auto; }
 }
 
-/* On paper: no shadows, no buttons that only work on a screen, and no block cut in two */
 @media print {
-  :root:root:root { font-size: 75%; }
+  .row, .full > .row-side { display: block; }
+  .row-side + .row-main, .across { margin-top: 1rem; }
   .masthead nav, .back, .verdict { display: none; }
-  .masthead { border-bottom: 0; }
-  .opening { padding-block: 0.75rem 1rem; }
-  .opening h1 { font-size: 2.25rem; }
-  .opening h1 span + span { color: var(--ink); }
-  .opening .actions { margin-top: 1rem; }
-  .sheet, .cover .sheet { margin-right: 0; border: 1px solid var(--control); box-shadow: none; break-inside: avoid; }
-  .sheet-status { border-bottom: 1px solid var(--control); }
-  .opening figcaption { margin-top: 0.75rem; }
-
-  .path-part { padding-block: 1.5rem; }
-  .path tr, .relay tr, .choices tr { break-inside: avoid; }
-  .path th:first-child { width: 11.5rem; }
-  .path .path-what { padding-left: 1.5rem; }
-  .path .start > :first-child::before { display: none; }
-  .path .start > *, .path .start + tr > * { border-top: 2px solid var(--ink); }
-
-  .part { margin-top: 1.625rem; }
-  .cells > * { padding-block: 0.625rem 0.75rem; }
-  .never { margin-bottom: 1rem; }
-  .never li { padding-block: 0.5rem 0.5625rem; }
-  .never li::before, .never li::after { top: 1.1875rem; }
-  .cells > *, .never li, .checks label, .tac, .promise, .folds details, .account { break-inside: avoid; }
-  .row:not(.step, .example, #questions), #scorecard, .spread > div { break-inside: avoid; }
-  dt, .step-no { break-after: avoid; }
+  .with-draft { display: block; padding-block: 0.5rem 0; }
+  .with-draft h1 + div, .with-draft figure { margin: 1.25rem 0 0; }
+  .with-draft figcaption { min-height: 0; }
+  .terms-strip { width: auto; margin-top: 1.25rem; }
+  .sheet { box-shadow: none; }
+  .sheet, .path tr, .relay tr, .choices tr, .cells > *, .never li, .fit li, .checks label, .tac li, .promise, .folds details, .account, .weeks > li, .later > section { break-inside: avoid; }
+  .signoff .open, .scale span, .relay tr > :last-child, .line + .stage th, .line + .stage td, .line + .stage::before, .weeks > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .scale span { border: 1px solid var(--ink); background: none; color: var(--ink); }
+  dt, .step-no, .row-side.row-side, .row-side > :last-child { break-after: avoid; }  /* here a title stands above its text, not beside it */
   #working-session, #audit { break-before: page; }  /* each of these steps can be handed over by itself */
-  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scale span { height: 1.5rem; border: 1px solid var(--ink); background: none; color: var(--ink); }
-
-  .later { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.375rem; break-inside: avoid; }
-  .later > section, .later > section:first-child, .later > section:last-child { padding: 0 1.25rem; }
-  .later > section:first-child { padding-left: 0; }
-  .later > section:last-child { padding-right: 0; }
-  .later > section + section { border-top: 0; border-left: 1px solid var(--rule); }
-
-  /* The script opens the folded parts, so their signs to open them are not needed */
-  .folds summary { min-height: 0; }
-  .folds summary::after { display: none; }
+  .example, .later, .promise, .on-tint { background: none; box-shadow: none; }
+  .on-tint { padding-block: 0; clip-path: none; }
 }
 </style>
 </head>
@@ -451,8 +684,8 @@ ul.cells > li { padding-bottom: 1rem; }
   <p><strong>Preview. This note is for you and is not part of the site.</strong> <span id="preview-text"></span></p>
 </aside>
 
-<!-- ================= The cover ================= -->
-<header class="cover cloth">
+<!-- ================= The opening ================= -->
+<header class="cover">
   <div class="masthead">
     <p class="brand" data-site="firmName">[Your firm]</p>
     <nav aria-label="On this page">
@@ -471,9 +704,9 @@ ul.cells > li { padding-bottom: 1rem; }
 
 <main id="main" tabindex="-1">
 <div class="cover cloth">
-  <div class="opening">
-    <div>
+  <div class="opening with-draft">
       <h1><span>Claude prepares the work.</span> <span>Your people approve it.</span></h1>
+    <div>
       <p class="lede">I’m starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes. I start with one workflow, built around your own procedure and run by your own team.</p>
       <div class="actions">
         <!-- MAIN ACTION. The script turns it into a link once bookingUrl or email is set. -->
@@ -484,16 +717,17 @@ ul.cells > li { padding-bottom: 1rem; }
       <p class="fine">Claude is an AI assistant made by Anthropic. I am independent of Anthropic.</p>
     </div>
 
-    <figure>
+    <figure class="window">
       <div class="sheet">
         <p class="sheet-status"><b>Draft, not sent</b> <span>Sample data</span></p>
         <div class="sheet-head">
-          <p><span>To:</span> desmond.pipewort@example.com</p>
-          <p><span>Subject:</span> <b>Action needed by Wednesday 9 December: your November books are on hold</b></p>
+          <p><span>To:</span> desmond.pipewort@<wbr>example.com</p>
+          <p><span>Subject:</span> <b>Action needed by Wednesday 9 December: your November books are on hold</b></p>
         </div>
         <div class="sheet-body">
           <p>Hi Desmond,</p>
-          <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday 3 November.</p>
+          <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday 3 November.</p>
+          <p><a href="#example">See the whole draft</a></p>
         </div>
         <dl class="signoff">
           <div><dt>Prepared by</dt><dd>Claude</dd></div>
@@ -501,16 +735,16 @@ ul.cells > li { padding-bottom: 1rem; }
           <div class="open"><dt>Sent by</dt><dd>Nobody yet</dd></div>
         </dl>
       </div>
-      <figcaption>In practice, a workflow might draft your reminder emails for missing client documents. <a class="whole" href="#example">See the whole draft</a></figcaption>
+      <figcaption>In practice, a workflow might draft your reminder emails for missing client documents.</figcaption>
     </figure>
   </div>
+</div>
 
   <dl class="terms-strip">
     <div><dt>From</dt><dd><span data-site="yourName">[Your name]</span>, <span class="whole">a one-person practice</span></dd></div>
     <div><dt>For</dt><dd>Firm owners, partners and practice managers</dd></div>
     <div><dt>Prices valid from</dt><dd data-site="pricesValidFrom">[month year]</dd></div>
   </dl>
-</div>
 
   <!-- ================= The path at a glance ================= -->
   <section class="path-part" id="path" aria-labelledby="path-title">
@@ -528,7 +762,7 @@ ul.cells > li { padding-bottom: 1rem; }
         </tr>
       </thead>
       <tbody role="rowgroup">
-        <tr role="row">
+        <tr role="row" class="line">
           <th role="rowheader" scope="row"><div class="path-name"><a href="#scorecard">Readiness scorecard</a></div></th>
           <td role="cell" class="path-what">
             <p>Twelve questions, a score out of 36 and the one area to start with.</p>
@@ -536,7 +770,7 @@ ul.cells > li { padding-bottom: 1rem; }
           <td role="cell" class="path-length">About five minutes</td>
           <td role="cell" class="path-fee"><span class="closed">Free</span></td>
         </tr>
-        <tr role="row" class="start">
+        <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">1</span><a href="#working-session">Working session</a> <span class="flag">Start here</span></div></th>
           <td role="cell" class="path-what">
             <p>We build one workflow live on your own work, by video call. The person who does the work today operates Claude while I guide.</p>
@@ -545,7 +779,7 @@ ul.cells > li { padding-bottom: 1rem; }
           <td role="cell" class="path-length">90 minutes</td>
           <td role="cell" class="path-fee"><span class="closed">$200</span> <small>credited towards the audit</small></td>
         </tr>
-        <tr role="row">
+        <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
           <td role="cell" class="path-what">
             <p>Your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a <span class="whole">one-page</span> AI policy and a written roadmap.</p>
@@ -554,7 +788,7 @@ ul.cells > li { padding-bottom: 1rem; }
           <td role="cell" class="path-length">Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</td>
           <td role="cell" class="path-fee"><span class="closed">$2,500</span> <small>fixed</small></td>
         </tr>
-        <tr role="row">
+        <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">3</span><a href="#rollout">Rollout</a></div></th>
           <td role="cell" class="path-what">
             <p>I set up Claude for 5 to 30 people, with 5 to 15 workflows and team training.</p>
@@ -562,7 +796,7 @@ ul.cells > li { padding-bottom: 1rem; }
           <td role="cell" class="path-length">4 to 6 weeks</td>
           <td role="cell" class="path-fee"><span class="closed">$7,500 to $15,000</span> <small>fixed and quoted after the audit</small></td>
         </tr>
-        <tr role="row">
+        <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">4</span><a href="#care-plan">Care plan</a></div></th>
           <td role="cell" class="path-what">
             <p>Each month I review usage, build or revise one workflow and brief you on product changes. Cancel with 30 days’ notice.</p>
@@ -570,7 +804,7 @@ ul.cells > li { padding-bottom: 1rem; }
           <td role="cell" class="path-length">Monthly</td>
           <td role="cell" class="path-fee"><span class="closed">$1,500 to $3,000</span> <small>a month</small></td>
         </tr>
-        <tr role="row">
+        <tr role="row" class="line">
           <th role="rowheader" scope="row"><div class="path-name"><a href="#workshop">Team workshop</a><span class="path-tag">At any point</span></div></th>
           <td role="cell" class="path-what"><p>Hands-on training for up to 20 people on your own workflows.</p></td>
           <td role="cell" class="path-length">Half or full day</td>
@@ -583,7 +817,7 @@ ul.cells > li { padding-bottom: 1rem; }
       <!-- What the firm pays Anthropic -->
       <div id="claude-seats">
         <h3 class="label">What you pay Anthropic directly</h3>
-        <p>You buy your own Claude Team seats from Anthropic. On <span data-site="seatPriceCheckedOn">29 December 2026</span> Anthropic’s help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude. <a class="whole" href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan">Check Anthropic’s current price</a></p>
+        <p>You buy your own Claude Team seats from Anthropic. On <span data-site="seatPriceCheckedOn">29 December 2026</span> Anthropic’s help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude. <a class="whole" href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan">Check Anthropic’s current price</a></p>
       </div>
     </div>
   </section>
@@ -591,51 +825,53 @@ ul.cells > li { padding-bottom: 1rem; }
   <!-- ================= Worked example =================
        The email is copied word for word from the test. Do not edit its text. -->
   <section class="row example" id="example" aria-labelledby="example-title">
-    <div class="row-side">
-      <h2 id="example-title">What a workflow looks like</h2>
-    </div>
+    <div class="row-side"><h2 id="example-title">What a workflow looks like</h2></div>
     <div class="row-main">
       <div class="stack">
         <p class="lede">A workflow is your own procedure, written down so that Claude can follow it, with a checklist for the person who approves the result. This one drafts reminder emails for missing client documents, one of <a href="#first-choices">four good first choices</a>.</p>
-        <p class="text"><span class="tag">Sample data</span> The firm, its clients and its staff are invented. The drafts were produced in a test on 29 December 2026, as if it were Monday 7 December. This is not a client result.</p>
+        <p class="text"><span class="tag">Sample data</span> The firm, its clients and its staff are invented. The drafts were produced in a test on 29 December 2026, as if it were Monday 7 December. This is not a client result.</p>
       </div>
+    </div>
+    <div class="across">
 
       <div class="spread">
-        <div>
+        <div class="window">
           <h3>One of the three drafts</h3>
           <div class="sheet">
             <p class="sheet-status"><b data-draft-status>Draft, not sent</b> <span>Pipewort Plumbing and Gas</span></p>
+            <div class="pages">
             <div class="sheet-head">
-              <p><span>To:</span> desmond.pipewort@example.com</p>
+              <p><span>To:</span> desmond.pipewort@<wbr>example.com</p>
               <div class="band">
                 <p><span>From:</span> <mark>Dana</mark></p>
-                <p><span>Subject:</span> <b>Action needed by Wednesday 9 December: your November books are on hold</b></p>
+                <p><span>Subject:</span> <b>Action needed by Wednesday 9 December: your November books are on hold</b></p>
                 <p class="note"><b>The tone follows the reminder count.</b> One request had already had four reminders, so the tone is “firm” and Dana, the partner, signs.</p>
               </div>
             </div>
             <div class="sheet-body">
               <p>Hi Desmond,</p>
-              <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday 3 November.</p>
+              <p>Your November books are on hold. We still need the 5 items below. The oldest request dates from Tuesday 3 November.</p>
               <div class="band">
                 <ul role="list">
-                  <li>October credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday 3 November.</li>
-                  <li>Tax invoice for the hot water system ordered on 12 November. Holds up: reviewing your bills. First asked for: Tuesday 17 November.</li>
-                  <li>Tax invoices for three fuel purchases in November. Holds up: reviewing your bills. First asked for: Tuesday 24 November.</li>
-                  <li>November credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday 1 December.</li>
-                  <li>November statement for the savings account. Holds up: reconciling your bank account. First asked for: Tuesday 1 December.</li>
+                  <li>October credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday 3 November.</li>
+                  <li>Tax invoice for the hot water system ordered on 12 November. Holds up: reviewing your bills. First asked for: Tuesday 17 November.</li>
+                  <li>Tax invoices for three fuel purchases in November. Holds up: reviewing your bills. First asked for: Tuesday 24 November.</li>
+                  <li>November credit card statement. Holds up: reconciling your credit card. First asked for: Tuesday 1 December.</li>
+                  <li>November statement for the savings account. Holds up: reconciling your bank account. First asked for: Tuesday 1 December.</li>
                 </ul>
                 <p class="note"><b>One email for each client.</b> It covers all five open requests, oldest first.</p>
               </div>
               <div class="band">
-                <p>Your reports are due on <mark>Tuesday 8 December</mark> and will be late. To finish them, we need these items by <mark>Wednesday 9 December</mark>.</p>
+                <p>Your reports are due on <mark>Tuesday 8 December</mark> and will be late. To finish them, we need these items by <mark>Wednesday 9 December</mark>.</p>
                 <p class="note"><b>Flagged for the partner.</b> The date asked for falls the day after the reports are due. Dana decides whether to keep it.</p>
               </div>
-              <p>Would you like a ten-minute call on Tuesday 8 December to go through the list?</p>
+              <p>Would you like a ten-minute call on Tuesday 8 December to go through the list?</p>
               <p>Upload the files to the client portal, or reply to this email with them attached. Please do not type account or card numbers into an email.</p>
               <div class="band">
                 <p>Dana, Maplewick Bookkeeping</p>
                 <p class="note"><b>A person sends it.</b> The workflow writes the draft and stops here.</p>
               </div>
+            </div>
             </div>
             <dl class="signoff">
               <div><dt>Prepared by</dt><dd>Claude</dd></div>
@@ -661,7 +897,7 @@ ul.cells > li { padding-bottom: 1rem; }
       </div>
 
       <!-- Every figure comes from the sample list of open document requests -->
-      <div class="part" data-fold>
+      <div class="part beside" data-fold>
         <h3 id="source-title">Where the draft came from</h3>
         <table class="relay" role="table" aria-labelledby="source-title">
           <colgroup><col style="width: 28%"><col style="width: 14%"></colgroup>
@@ -696,10 +932,10 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 
   <!-- ================= Rules that hold in every step ================= -->
-  <section class="row" id="rules" aria-labelledby="rules-title">
+  <section class="row full" id="rules" aria-labelledby="rules-title">
     <div class="row-side"><h2 id="rules-title">In every step</h2></div>
     <div class="row-main">
-      <dl class="cells">
+      <dl class="cells thirds">
         <div><dt>Fixed fees</dt><dd>Every price is agreed before work starts. The audit and the rollout start with a signed services agreement and statement of work.</dd></div>
         <div><dt>A person approves</dt><dd>Nothing I set up sends, pays, posts, lodges or deletes without a person at your firm approving.</dd></div>
         <div id="clients-agree"><dt>Your clients agree first</dt><dd>A client’s records go into an AI tool, or in front of me, only after that client has agreed. Until then we work on sample data, or on records that nobody could link to a client. <a class="whole" href="#allowed">What the regulator says</a></dd></div>
@@ -711,10 +947,10 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 
   <!-- ================= What stays out, in every step ================= -->
-  <section class="row cloth" id="stays-out" aria-labelledby="stays-out-title">
-    <div class="row-side"><h2 id="stays-out-title">Sensitive data stays out</h2></div>
+  <section class="row cloth stays-out" id="stays-out" aria-labelledby="stays-out-title">
+    <div class="row-side"><h2 id="stays-out-title">Sensitive data <span class="whole">stays out</span></h2></div>
     <div class="row-main">
-      <ul class="never" role="list">
+      <ul class="never crossed" role="list">
         <li>Tax file numbers</li>
         <li>Identity documents and their numbers, such as Medicare, passport, driver licence and director ID numbers</li>
         <li>Tax returns, notices of assessment and other ATO records</li>
@@ -729,18 +965,20 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 
   <!-- ================= Free step: scorecard ================= -->
-  <section class="row step" id="scorecard" aria-labelledby="scorecard-title">
+  <section class="row full step spread-step free-step" id="scorecard" aria-labelledby="scorecard-title">
     <div class="row-side">
       <p class="step-no">Free step</p>
       <h2 id="scorecard-title">Readiness scorecard</h2>
-      <dl class="account">
+      <dl class="account facts">
         <div><dt>Length</dt><dd>About five minutes</dd></div>
         <div class="total"><dt>Fee</dt><dd class="closed">Free</dd></div>
       </dl>
     </div>
     <div class="row-main">
-      <p class="lede">Twelve questions about your firm’s foundations, process, people and governance show the one area to start with.</p>
-      <p class="actions after"><a class="btn" href="scorecard/index.html">Take the free scorecard</a></p>
+      <div>
+        <p class="lede">Twelve questions about your firm’s foundations, process, people and governance show the one area to start with.</p>
+        <p class="actions after"><a class="btn" href="scorecard/index.html">Take the free scorecard</a></p>
+      </div>
       <div class="part free" id="free-material">
         <h3>Also free</h3>
         <p class="text">A one-page AI acceptable-use policy template, a draft for your firm’s lawyer or compliance adviser to review. Like the scorecard, it asks for no email address.</p>
@@ -752,11 +990,11 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 
   <!-- ================= Step 1: working session ================= -->
-  <section class="row step on-sheet" id="working-session" aria-labelledby="working-session-title">
-    <div class="row-side stay">
+  <section class="row full step spread-step" id="working-session" aria-labelledby="working-session-title">
+    <div class="row-side">
       <p class="step-no">Step 1 of 4</p>
       <h2 id="working-session-title">Working session</h2>
-      <dl class="account">
+      <dl class="account facts">
         <div><dt>Length</dt><dd>90 minutes</dd></div>
         <!-- Shown only when sessionTimes is set -->
         <div data-times hidden><dt>Times</dt><dd data-site="sessionTimes"></dd></div>
@@ -768,15 +1006,16 @@ ul.cells > li { padding-bottom: 1rem; }
     <div class="row-main">
       <p class="lede">We build one workflow live on your own work, by video call. The person who does the work today operates Claude and shares their screen while I guide. The owner or a manager may watch.</p>
 
-      <div class="part">
+      <div class="halves part">
+      <div class="half">
         <h3>Which work to bring</h3>
-        <div class="cells wide">
+        <div class="fits">
           <div><h4>Fits</h4><p>Work that one person does at least once a week, across all your clients. One example takes about 15 minutes or less by hand, because we time one in the session. It starts from files you can export today, such as a bank statement or a ledger export from Xero or MYOB, and ends in a draft or a list that someone checks. If it uses a tax or GST rule, your registered agent writes the rule down first.</p></div>
           <div><h4>Left out</h4><p>Payroll and super, BAS figures, choosing GST or tax codes, tax returns and ATO records, live connections to the ledger, and anything that sends, pays, posts or lodges.</p></div>
         </div>
       </div>
 
-      <div class="part" id="first-choices" data-fold>
+      <div class="half" id="first-choices" data-fold>
         <h3>Four good first choices</h3>
         <table class="choices" role="table" aria-label="Four good first choices">
           <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What Claude prepares</th><th role="columnheader" scope="col">What a person approves</th></tr></thead>
@@ -788,12 +1027,13 @@ ul.cells > li { padding-bottom: 1rem; }
           </tbody>
         </table>
       </div>
+      </div>
 
-      <div class="part" data-fold>
+      <div class="part on-tint" data-fold>
         <h3>The 90 minutes</h3>
         <!-- The bar is to scale: the widths are the minutes of each part -->
         <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-        <ol class="cells slots numbered" role="list">
+        <ol class="cells thirds slots" role="list">
           <li><h4>Set up</h4><p class="when">Minutes 0 to 5</p><p>We agree on the goal, the data rules and whether to record.</p></li>
           <li><h4>Watch</h4><p class="when">5 to 20 <span class="timed">Timed by hand</span></p><p>Your team member does the task once, the way they do it today, on the first of your three examples. I time it and write down each step.</p></li>
           <li><h4>Write the procedure</h4><p class="when">20 to 35</p><p>We write the steps down in order and agree on what a person must check every time.</p></li>
@@ -822,8 +1062,9 @@ ul.cells > li { padding-bottom: 1rem; }
         </div>
       </div>
 
-      <div class="part folds">
+      <div class="part beside">
         <h3>Before the session</h3>
+        <div class="folds">
         <details><summary>Before you share examples</summary>
           <p>You do not send me your files. They stay in your own Claude account, and I see them on your shared screen. Use sample data, records that nobody could link to a client, or records of a client who has agreed in writing that your firm may use AI tools on their information and that I may see it. The <a href="#stays-out">sensitive data</a> stays out in every case.</p>
           <p>For a record that nobody could link to a client, take out at least names, ABNs, ACNs, trading names, addresses, phone numbers, email addresses and account numbers, in the file name and the header rows too. Keep the dates and the amounts. If in doubt, treat it as that client’s record.</p>
@@ -832,34 +1073,36 @@ ul.cells > li { padding-bottom: 1rem; }
           <p>Your firm’s own Team workspace is best. On a personal plan, use only sample data or records that nobody could link to a client.</p></details>
         <details><summary>No Claude account, or nothing to share</summary>
           <p>We can still run the session. I share my screen and we build on sample data. You receive the same files and can run them later in your own account.</p></details>
+        </div>
       </div>
 
       <div class="promise">
-        <div class="cells wide">
+        <div class="cells">
           <div id="refund"><h3>The refund</h3><p>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. This is in addition to your rights under the Australian Consumer Law.</p></div>
           <div id="changes"><h3>If your plans change</h3><p>You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. If you cancel later or do not attend, I will move the session once to a new time at no charge. I do not refund a change of mind after that point, because I will have prepared for your session and held the time. <a class="whole" href="session-terms/index.html">Read the session terms</a></p></div>
         </div>
       </div>
 
-      <div class="actions after"><strong data-book>Book a working session</strong></div>
-
-      <div class="cells wide next">
+      <div class="close">
+      <div class="actions"><strong data-book>Book a working session</strong></div>
+      <div class="next">
         <div><h3 class="label">If you stop here</h3><p>You keep the files, and there is nothing more to pay me.</p></div>
         <div><h3 class="label">If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $2,500. The $200 you paid comes off that price.</p></div>
+      </div>
       </div>
     </div>
   </section>
 
   <!-- ================= Step 2: audit ================= -->
-  <section class="row step" id="audit" aria-labelledby="audit-title">
-    <div class="row-side stay">
+  <section class="row full step spread-step" id="audit" aria-labelledby="audit-title">
+    <div class="row-side">
       <p class="step-no">Step 2 of 4</p>
       <h2 id="audit-title">Audit plus first workflow</h2>
-      <dl class="account">
+      <dl class="account facts five">
         <div class="long"><dt>Length</dt><dd>Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</dd></div>
+        <div class="total"><dt>Fixed fee</dt><dd class="closed">$2,500</dd></div>
         <div><dt>At the start</dt><dd>half</dd></div>
         <div><dt>At the results call</dt><dd>half</dd></div>
-        <div class="total"><dt>Fixed fee</dt><dd class="closed">$2,500</dd></div>
         <div><dt>After a working session</dt><dd>$200 off the first half</dd></div>
       </dl>
       <p class="fine back"><a href="#path">All steps</a></p>
@@ -869,10 +1112,10 @@ ul.cells > li { padding-bottom: 1rem; }
 
       <div class="part" data-fold>
         <h3>Week by week</h3>
-        <ol class="cells weeks" role="list">
-          <li><p class="when">Week 1</p><h4>Measure</h4><p>A kick-off call, interviews with the owner, the practice manager and up to three staff, and your team’s own timing of the three to five processes we might choose from.</p><p><span class="flag">Owner needed</span> for the kick-off and one interview</p><p class="pay"><b>Half the fee</b> at the start</p></li>
-          <li><p class="when">Week 2</p><h4>Choose and build</h4><p>We agree on one workflow, I build it around your own procedure, and we test it on past work.</p><p><span class="flag">Owner needed</span> to draft the AI policy with me</p></li>
-          <li><p class="when">Week 3</p><h4>Run and hand over</h4><p>Team training, the first live run and the handover. On the results call I present the measurements, the policy and the roadmap.</p><p><span class="flag">Owner needed</span> for the results call</p><p class="pay"><b>Half the fee</b> at the results call</p></li>
+        <ol class="weeks" role="list">
+          <li><p class="when">Week 1</p><h4>Measure</h4><p>A kick-off call, interviews with the owner, the practice manager and up to three staff, and your team’s own timing of the three to five processes we might choose from.</p><p class="due"><span class="flag">Owner needed</span> for the kick-off and one interview</p><p class="pay"><b>Half the fee</b> at the start</p></li>
+          <li><p class="when">Week 2</p><h4>Choose and build</h4><p>We agree on one workflow, I build it around your own procedure, and we test it on past work.</p><p class="due"><span class="flag">Owner needed</span> to draft the AI policy with me</p></li>
+          <li><p class="when">Week 3</p><h4>Run and hand over</h4><p>Team training, the first live run and the handover. On the results call I present the measurements, the policy and the roadmap.</p><p class="due"><span class="flag">Owner needed</span> for the results call</p><p class="pay"><b>Half the fee</b> at the results call</p></li>
           <li><p class="when">About 30 days later</p><h4>Measure again</h4><p>I measure the workflow once more, if you can supply the figures.</p><p class="pay"><b>No charge</b></p></li>
         </ol>
       </div>
@@ -909,18 +1152,20 @@ ul.cells > li { padding-bottom: 1rem; }
           <p>We can still start, on sample data or on records that nobody could link to a client. The first live run waits until one client has agreed, and the week 3 dates move with it. Your adviser or your professional body supplies the words, not me, and one signed letter can cover both the tool and me.</p></details>
       </div>
 
-      <div class="part" data-fold>
+      <div class="part beside" data-fold>
         <h3>Its limits</h3>
-        <ul class="cells" role="list">
+        <ul class="cells thirds" role="list">
           <li>It covers one workflow and one team. More than that is the rollout.</li>
           <li>It has no custom integrations, only the connections Claude already offers.</li>
           <li>It leaves out payroll, super, BAS figures and any choice of a GST or tax code.</li>
         </ul>
       </div>
 
-      <div class="cells wide next">
+      <div class="close">
+      <div class="next">
         <div><h3 class="label">If you stop here</h3><p>What I built is stored in your accounts, and you remove any access you gave me. The <span class="whole">follow-up</span> measurement is still included.</p></div>
         <div><h3 class="label">If you go on</h3><p>The <a href="#rollout">rollout</a> comes next, at a fixed price I quote after the audit.</p></div>
+      </div>
       </div>
     </div>
   </section>
@@ -949,8 +1194,10 @@ ul.cells > li { padding-bottom: 1rem; }
           <li>A handover file</li>
         </ul>
       </div>
-      <h3 class="label">If you stop here</h3>
-      <p>Everything I built is stored in your accounts. The handover file lists what was built, where it is and who has access.</p>
+      <div class="stop">
+        <h3 class="label">If you stop here</h3>
+        <p>Everything I built is stored in your accounts. The handover file lists what was built, where it is and who has access.</p>
+      </div>
     </section>
 
     <section id="care-plan" aria-labelledby="care-plan-title">
@@ -973,8 +1220,10 @@ ul.cells > li { padding-bottom: 1rem; }
           <li>A quarterly roadmap</li>
         </ul>
       </div>
-      <h3 class="label">If you stop here</h3>
-      <p>Cancel with 30 days’ notice. You own what I built for you.</p>
+      <div class="stop">
+        <h3 class="label">If you stop here</h3>
+        <p>Cancel with 30 days’ notice. You own what I built for you.</p>
+      </div>
     </section>
 
     <!-- Not a step in the sequence -->
@@ -986,8 +1235,10 @@ ul.cells > li { padding-bottom: 1rem; }
         <div class="total"><dt>Half day</dt><dd class="closed">$2,500</dd></div>
         <div class="total"><dt>Full day</dt><dd class="closed">$4,500</dd></div>
       </dl>
+      <div class="gets">
       <h3 class="label">Training hours</h3>
       <p>The workshop is structured training, so it may count towards your CPD or CPE. You decide, under your own body’s rules. I give everyone an attendance record. The Tax Practitioners Board and the professional associations have not accredited or approved it.</p>
+      </div>
     </section>
   </div>
 
@@ -996,9 +1247,9 @@ ul.cells > li { padding-bottom: 1rem; }
     <div class="row-side stay"><h2 id="questions-title">Questions you may have</h2></div>
     <div class="row-main"><div class="folds asks">
       <details open><summary>“Have you done this before?”</summary><p>Not for a paying firm yet. You would be among my first, which is why the first paid step is $200 and carries <a href="#refund">a refund promise</a>. What I have built and tested is under <a href="#about">About</a>.</p></details>
-      <details open><summary>“Is our client data safe in Claude?”</summary><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>). Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On <span data-site="trainingFactCheckedOn">29 December 2026</span> I found no setting that keeps it in Australia. You control who has a seat, and a <span class="whole">one-page</span> policy tells your team what to keep out. I am not your compliance adviser: ask yours before client information goes in.</p></details>
-      <details id="allowed"><summary>“Are we allowed to use AI on client work?”</summary><p>With your clients’ permission first. The Tax Practitioners Board’s guidance of 22 July 2026 says tax practitioners must get each client’s permission before they pass client information to a third party, which can include entering it into an AI tool. It says a signed engagement letter can give that permission. The Board does not approve or endorse any AI provider, so each firm decides for itself, with its own adviser. <a class="whole" href="https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct">Read the Board’s guidance</a></p></details>
-      <details><summary>“Xero or MYOB already matches our transactions.”</summary><p>Good, keep that. This starts where it stops: explaining the lines that are left, chasing the records that are missing and drafting the commentary, each for a person to approve. A working session uses files you export, so nothing changes in your ledger. Xero and MYOB each make a connection that lets Claude read a ledger but not change it, and MYOB’s is still a beta (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>).</p></details>
+      <details open><summary>“Is our client data safe in Claude?”</summary><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>). Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On <span data-site="trainingFactCheckedOn">29 December 2026</span> I found no setting that keeps it in Australia. You control who has a seat, and a <span class="whole">one-page</span> policy tells your team what to keep out. I am not your compliance adviser: ask yours before client information goes in.</p></details>
+      <details id="allowed"><summary>“Are we allowed to use AI on client work?”</summary><p>With your clients’ permission first. The Tax Practitioners Board’s guidance of 22 July 2026 says tax practitioners must get each client’s permission before they pass client information to a third party, which can include entering it into an AI tool. It says a signed engagement letter can give that permission. The Board does not approve or endorse any AI provider, so each firm decides for itself, with its own adviser. <a class="whole" href="https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct">Read the Board’s guidance</a></p></details>
+      <details><summary>“Xero or MYOB already matches our transactions.”</summary><p>Good, keep that. This starts where it stops: explaining the lines that are left, chasing the records that are missing and drafting the commentary, each for a person to approve. A working session uses files you export, so nothing changes in your ledger. Xero and MYOB each make a connection that lets Claude read a ledger but not change it, and MYOB’s is still a beta (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>).</p></details>
       <details><summary>“How much time will it save?”</summary><p>I don’t know yet, and I would distrust anyone who told you before measuring. In the audit we time the process we choose before and after, and I report what changed.</p></details>
       <details><summary>“We tried it and the output was wrong.”</summary><p>Tell me what you asked for and what came back, but please do not send a client’s file. Claude will be wrong sometimes, which is why every workflow I build has a review step.</p></details>
       <details><summary>“Will this replace my staff?”</summary><p>That is not what I set up. Everything I build prepares work for a person to approve. What you do with any time it frees up is your decision.</p></details>
@@ -1010,10 +1261,10 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 
   <!-- ================= Not the right fit ================= -->
-  <section class="row" id="not-a-fit" aria-labelledby="not-a-fit-title">
+  <section class="row fit" id="not-a-fit" aria-labelledby="not-a-fit-title">
     <div class="row-side"><h2 id="not-a-fit-title">When I am not the right fit</h2></div>
     <div class="row-main">
-      <ul class="cells" role="list">
+      <ul role="list">
         <li>The work depends on health information.</li>
         <li>You want tax file numbers or tax returns in AI tools.</li>
         <li>Your data must be stored in Australia.</li>
@@ -1033,7 +1284,7 @@ ul.cells > li { padding-bottom: 1rem; }
       </div>
       <div class="part">
         <h3>What I am not</h3>
-        <ul class="cells wide" role="list">
+        <ul class="cells" role="list">
           <li>Not a registered tax agent or BAS agent, and not an accounting, tax or legal adviser. Your firm’s registered agent decides every tax and GST rule and checks the work.</li>
           <li>Not a reseller of Claude, and not part of Anthropic. Your firm buys its own seats.</li>
         </ul>
@@ -1042,10 +1293,10 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 
   <!-- ================= Next step ================= -->
-  <section class="row cloth" id="book" aria-labelledby="book-title">
+  <section class="row sun book" id="book" aria-labelledby="book-title">
     <div class="row-side"><h2 id="book-title">The next step</h2></div>
     <div class="row-main">
-      <ol class="cells wide" role="list">
+      <ol role="list">
         <li><h3>At booking</h3><p>You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="session-terms/index.html">session terms</a> and pay the $200. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p></li>
         <li><h3>After the session</h3><p>You can stop there. If you go on to the <a href="#audit">audit</a>, the $200 comes off its price.</p></li>
       </ol>
@@ -1057,7 +1308,7 @@ ul.cells > li { padding-bottom: 1rem; }
   </section>
 </main>
 
-<footer class="colophon">
+<footer class="colophon cloth">
   <p><span data-site="firmName">[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC.</p>
   <p>Nothing on this page is accounting, tax or legal advice.</p>
   <p>Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span></p>

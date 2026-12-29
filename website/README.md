@@ -64,7 +64,7 @@ Any web host that serves a folder of files will do. This is often called static 
 | **A price** | Change [`launch_kit/2-price-sheet.md`](../launch_kit/2-price-sheet.md) first, then the page and the contract. The fee at the top of `session-terms/index.html` is outside the part that the script writes, so change that too. Run the check. |
 | **You register for GST** | Change every price to its total with GST, as in step 2 above. |
 | **The session terms** | Change the contract, then run the command in step 7 above. |
-| **The look** | The colours, the fonts and the buttons of all three pages are in `site.css`. Yellow marks where a person decides or acts, and nothing else. What only one page needs is at the top of that page. |
+| **The look** | The colours, the fonts and the buttons of all three pages are in `site.css`. The brand colour is dark yellow, `#DDB300`. It marks where a person decides or acts, and nothing else. Use it as a filled area with dark text on it, never for text on white, where it is too pale to read. What only one page needs is at the top of that page. The rules for the colour are in [`content/brand-colour.md`](../content/brand-colour.md). |
 | **What a step includes** | Change the page in `sales/` first, then this page to match. |
 | **An answer, a data promise or a scorecard question** | The site repeats answers from the [conversation guide](../sales/conversation-guide.md), promises from the [data-handling statement](../contracts/data-handling-statement.md) and the questions in the [scorecard file](../launch_kit/4-readiness-scorecard.md). If you change one of these, change the site to match. |
 | **The policy template** | Rebuild it with the command in step 3 above. The same command refreshes the copies in `files/`. |

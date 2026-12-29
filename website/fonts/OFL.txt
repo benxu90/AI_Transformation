@@ -1,10 +1,11 @@
-The two fonts in this folder, besley.woff2 and libre-franklin.woff2:
+The two fonts in this folder, source-serif-4.woff2 and source-sans-3.woff2:
 
-Besley: Copyright 2020 The Besley Project Authors
-(https://github.com/indestructible-type/Besley)
+Source Serif 4: Copyright 2014 The Source Serif 4 Project Authors
+(https://github.com/adobe-fonts/source-serif)
 
-Libre Franklin: Copyright 2020 The Libre Franklin Project Authors
-(https://github.com/googlefonts/Libre-Franklin)
+Source Sans 3: Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved
+Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the
+United States and/or other countries.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

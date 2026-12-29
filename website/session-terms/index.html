@@ -4,26 +4,31 @@
 <meta charset="utf-8">
 <title>Working session terms</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
 <meta name="description" content="What a firm and I agree to when it books a 90-minute working session: data, recording, the fee, changes, the refund and who owns the files.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312382D'/%3E%3Cpath d='M10 5v22' stroke='%236F9385' stroke-width='2'/%3E%3Cpath d='M14 11h13' stroke='%23F3F7F2' stroke-width='3'/%3E%3Cpath d='M14 19h13M14 23h13' stroke='%23F3CF5C' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../site.css">
 <style>
 /* The colours, the fonts and the parts that all three pages share are in site.css,
    one folder up. This block holds only what the terms add. */
-.masthead-back { font-size: 0.9375rem; }
+.masthead-back { font-size: var(--t1); }
+@media (max-width: 39.99rem) { .masthead { justify-content: space-between; column-gap: 1.25rem; } }
 @media (min-width: 40rem) { .masthead-back { margin-left: auto; } }
 .opening .draft { margin-top: 1.25rem; }
 .draft .flag { margin-right: 0.375rem; }
 
 /* A clause: its number and title in the margin, its words beside them */
-.quiet { font-size: 1.0625rem; line-height: 1.45; }
-.clause { padding-block: 1rem; }
+.quiet { font-size: var(--t3); line-height: 1.3; font-weight: 500; }
+.clause { padding-block: 1.125rem; }
+.cover + .clause { padding-top: 2.25rem; }
+@media (min-width: 62rem) { .clause { align-items: baseline; } }
 .clause .row-side + .row-main { margin-top: 0.25rem; }
 .text + .text, .text + .links { margin-top: 0.75rem; }
 .row .actions { margin-top: 1.25rem; }
 
 @media print, (min-width: 62rem) {
   .clause { padding-block: 0; }
+  .cover + .clause { padding-top: 2.5rem; }
   .clause .row-side { padding-block: 1.25rem; }
   .clause .row-main, .clause .row-side + .row-main { margin-top: 0; padding-block: 1.1875rem 1.25rem; }
 }
@@ -31,6 +36,7 @@
   .masthead-back { display: none; }
   :root:root:root { font-size: 75%; }  /* the terms fit on two sheets */
   .row { break-inside: avoid; }
+  .cover + .clause { padding-top: 0; }
   .clause .row-side, .clause .row-main, .clause .row-side + .row-main { padding-block: 0.5rem; }
   .text { max-width: none; }
   .text + .text { margin-top: 0.5rem; }
@@ -48,7 +54,7 @@
   <p><strong>Preview. This note is for you and is not part of the site.</strong> <span id="preview-text"></span></p>
 </aside>
 
-  <header class="cover cloth">
+  <header class="cover">
     <div class="masthead">
       <p class="brand"><a href="../index.html" data-site="firmName">[Your firm]</a></p>
       <p class="masthead-back"><a href="../index.html#working-session">Back to the working session</a></p>
@@ -134,7 +140,7 @@
     <!-- TERMS END -->
 
     <section class="row" id="your-details" aria-labelledby="your-details-title">
-      <h2 class="row-side quiet" id="your-details-title">Your booking details</h2>
+      <h2 class="row-side" id="your-details-title">Your booking details</h2>
       <div class="row-main">
         <p class="text">If you book online, Cal.com runs the booking page and the video call, Stripe takes the payment, and Google holds my calendar. Cal.com also carries what is said and shown on the call. Each of them keeps some of your details and may keep them outside Australia, for example in the United States. Their privacy policies say more.</p>
         <p class="text">I see your name, your email address, your firm and your answers, and not your full card number. I use them to prepare and run your session and to follow up, which may include an offer of the next step. Tell me if you do not want that. Write to me at <span data-site="email">[email]</span> to see, correct or delete what I hold, or to complain. I must keep payment records for at least five years.</p>
@@ -142,8 +148,8 @@
       </div>
     </section>
 
-    <section class="row cloth no-print" id="book" aria-labelledby="book-title">
-      <h2 class="row-side quiet" id="book-title">The next step</h2>
+    <section class="row sun no-print" id="book" aria-labelledby="book-title">
+      <h2 class="row-side" id="book-title">The next step</h2>
       <div class="row-main">
         <p class="text">The full description of the session, with what to bring and what you receive, is on the <a href="../index.html#working-session">main page</a>.</p>
         <div class="actions"><strong data-book>Book a working session</strong></div>
@@ -151,7 +157,7 @@
     </section>
   </main>
 
-  <footer class="colophon">
+  <footer class="colophon cloth">
     <p><span data-site="firmName">[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic.</p>
     <p>Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span></p>
   </footer>

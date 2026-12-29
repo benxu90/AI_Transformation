@@ -113,7 +113,6 @@ The first industry is settled: Australian bookkeeping and accounting firms. Two 
 | [`contracts/`](contracts/) | Drafts for a lawyer: services agreement, audit statement of work, session terms, data-handling statement |
 | [`content/`](content/) | Positioning, the [brand colour](content/brand-colour.md), the first video script, an outline for the second, LinkedIn copy, and the policy template as a Word document and a PDF |
 | [`website/`](website/) | The website: the page that explains how you work, the session terms, the readiness scorecard, and the files firms can download |
-| [`website_second_design/`](website_second_design/) | The same website in a second look, with charcoal, white and dark yellow. Choose one, and ask Claude to remove the other |
 | [`practice_lab/`](practice_lab/) | Fictional sample data, an answer key, four exercises and the starter skills as ZIP files |
 | [`.claude/skills/`](.claude/skills/) | Four starter skills for the exercises and for client sessions |
 | [`tools/`](tools/) | The scripts that write the Word copies and the web page of session terms, and check the website |
@@ -128,7 +127,7 @@ The first industry is settled: Australian bookkeeping and accounting firms. Two 
 **Tested here.**
 
 - The scorecard page: scores, result bands and the area to start with, for a set of test answers, in one browser (Chromium).
-- The website: its prices and shared wording against the price sheet and the other documents, the links between its pages, and its layout at ten screen widths from 320 to 1920 pixels, in one browser (Chromium).
+- The website: its prices and shared wording against the price sheet and the other documents, the links between its pages, and its layout at 19 screen widths from 280 to 2560 pixels, with the settings empty, partly filled in and complete, in one browser (Chromium).
 - The practice lab: the sample data is rebuilt identically on each run, a separate check found every planted exception, and separate Claude agents that had not seen the answer key matched it on all four exercises, in one run each. The results and their limits are in [`practice_lab/README.md`](practice_lab/README.md).
 - The policy template: the Word document and the PDF are one page each and match the source text.
 - The Word copies: each one-page document fits on one page when opened in LibreOffice.

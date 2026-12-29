@@ -21,7 +21,6 @@ This repository is the working folder for a new one-person business. The busines
 | `contracts/` | Drafts for a lawyer to review |
 | `content/` | Positioning, brand colour, video scripts, LinkedIn copy, free downloads |
 | `website/` | The public website: the page that explains the process and prices, the session terms, the readiness scorecard, and copies of the free downloads. Names, links and dates are in `website/site-settings.js` only, and the look is in `website/site.css` |
-| `website_second_design/` | The same three pages with the same words in a second look: charcoal, white and dark yellow. It waits for the founder's choice. See "Two looks for the website" |
 | `practice_lab/` | Fictional sample data, answer key, practice exercises and skill ZIP files |
 | `.claude/skills/` | Four starter skills used in the practice lab and in client sessions |
 | `tools/` | Scripts that write the Word copies in `sales/word/` and `contracts/word/`, `make_terms_page.py`, and `check_website.py` |
@@ -70,10 +69,6 @@ Plain English and short sentences. Be specific and avoid hype. Use Australian sp
 ## Brand colour
 
 Dark yellow, `#DDB300`, chosen by the founder on 29 December 2026. It goes with charcoal `#1D1E21`, ink `#18191B`, greys and white: no green, no blue, no gold effects. Use it as a solid block behind near-black text or as one thick line, never as text on white. On the website it marks only the places where a person decides or acts. The codes and the rules are in `content/brand-colour.md`.
-
-## Two looks for the website
-
-`website/` is the first design, green and yellow. `website_second_design/` is the second one, in the brand colour. Until the founder chooses, change words in both, and check the second one with `python3 tools/check_website.py website_second_design`. If the founder chooses the second one, copy its files over `website/`, keep the filled-in `site-settings.js` if there is one, delete `website_second_design/` and this section, and run the scripts and the check below.
 
 ## When a source file changes
 
