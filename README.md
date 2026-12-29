@@ -19,7 +19,7 @@ This plan was written on 29 December 2026, when most firms were closed. Many reo
 |---|---|
 | Get an ABN if you do not have one. It is free, and your messages, invoices and Stripe account need it. Try the Australian Business Register's own site now: only business.gov.au's registration service is listed as offline until 4 January 2027. A review can take 20 business days. | [business.gov.au](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) |
 | Send four emails. Ask your accountant about GST, sole trader or company, and any business name. Ask a lawyer to review the session terms and the policy template. Then write to an insurance broker and to Anthropic. Offices may be closed too, so ask each one for a date. | [`sales/three-inquiries.md`](sales/three-inquiries.md), [`contracts/word/`](contracts/word/) |
-| Settle your prices (see "Two things only you can decide" below). Then set up your Stripe account and your booking page, and test both with your own card. The GST answer decides the price you enter. | [`sales/booking-setup.md`](sales/booking-setup.md) |
+| Set up your Stripe account and your booking page, and test both with your own card. The GST answer decides the price you enter: $300, or $330 if you are registered. | [`sales/booking-setup.md`](sales/booking-setup.md) |
 | Read the Tax Practitioners Board's AI guidance in full. Every document here relies on it, and it has been read only as search excerpts. | [The guidance](https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct) |
 | Do the four practice exercises. | [`practice_lab/README.md`](practice_lab/README.md) |
 | Write down 60 people in a private spreadsheet. Beside each one, note why you may write to them. | [`sales/pipeline-template.csv`](sales/pipeline-template.csv), [`sales/README.md`](sales/README.md) |
@@ -96,12 +96,11 @@ Most files here are plain text with light formatting marks. You do not send them
 
 If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches. If you change the session terms, ask for `python3 tools/make_terms_page.py` too.
 
-## Two things only you can decide
+## One thing only you can decide
 
-The first industry is settled: Australian bookkeeping and accounting firms. Two things are still open.
+The first industry is settled: Australian bookkeeping and accounting firms. So are the launch prices. On 29 December 2026 you raised the session, the audit and the rollout after a look at [what Australian sellers ask](research_notes/Australian%20market%20and%20rules.md#prices). They are in [`launch_kit/2-price-sheet.md`](launch_kit/2-price-sheet.md), and no firm has paid them yet.
 
-1. **The price level.** The numbers were set for US firms and now stand in Australian dollars. Beside what Australian sellers ask, the session, the audit and the rollout [look low](research_notes/Australian%20market%20and%20rules.md#prices), and the care plan and the workshop fit. If you are unsure, keep them for the first five firms. If you want higher ones, change them before you set up the booking page, because that page, the first open offer and the contracts all state them.
-2. **Your business name.** Work under your own name for now. See [`content/name-and-positioning.md`](content/name-and-positioning.md).
+One thing is still open: **your business name.** Work under your own name for now. See [`content/name-and-positioning.md`](content/name-and-positioning.md).
 
 ## What is in each folder
 
@@ -150,6 +149,6 @@ Start a new session on this repository and ask for what you need. For example:
 
 - "Adapt the outreach messages for a virtual CFO I know."
 - "Here are my notes from today's conversation, with nothing in them that points to a person or a firm. Plan a working session from them."
-- "Change the session price to $[amount] in every file."
+- "Change the session price to $[amount]. The steps are under 'Change a price' in `website/README.md`."
 
 `CLAUDE.md` gives each new session the background, so you do not have to explain the business again. Keep real names and client material out of this folder while it is public.

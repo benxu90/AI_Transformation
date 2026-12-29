@@ -39,14 +39,14 @@ Finish at 20 minutes. If the conversation is going well, ask "Do you have ten mo
 
 ## If they ask what you do
 
-> I'm starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes. I start with one workflow, built around your own procedure and run by your own team. I'm independent of Anthropic, which makes Claude. The smallest step is a 90-minute session for $200 where we build one workflow on your own work. The next is a three-week audit for $2,500, which measures the work, builds one workflow your team runs on live work and leaves you a one-page AI policy. I can send you the details.
+> I'm starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes. I start with one workflow, built around your own procedure and run by your own team. I'm independent of Anthropic, which makes Claude. The smallest step is a 90-minute session for $300 where we build one workflow on your own work. The next is a three-week audit for $3,900, which measures the work, builds one workflow your team runs on live work and leaves you a one-page AI policy. I can send you the details.
 
 Then let them respond.
 
 ## Questions you will hear, and honest answers
 
 **"Have you done this before?"**
-Not for a paying firm yet. You would be among my first, which is why the first step is $200 and carries a refund promise. What I have done is [a true statement about your background and what you have built and tested].
+Not for a paying firm yet. You would be among my first, which is why the first step is $300 and carries a refund promise. What I have done is [a true statement about your background and what you have built and tested].
 
 **"Is it allowed?"**
 Your clients' permission comes first. The Tax Practitioners Board's guidance of 22 July 2026 says tax practitioners must get each client's permission before they pass client information to a third party, which can include entering it into an AI tool. A signed engagement letter or a separate signed consent can give that permission. A client's records go into an AI tool, or in front of me, only after that client has agreed. The Board does not approve or endorse any AI provider, so ask your own adviser or professional body. I can send you the [link](https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct).
@@ -76,7 +76,7 @@ I don't know yet, and I would distrust anyone who told you before measuring. In 
 Yes, they can. It takes time, and one person who owns it. The policy template and the scorecard are yours either way.
 
 **"What does it cost?"**
-$200 for a working session and $2,500 for the audit, in Australian dollars. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. This is in addition to your rights under the Australian Consumer Law. If you go on to the audit, the $200 comes off its price.
+$300 for a working session and $3,900 for the audit, in Australian dollars. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law. If you go on to the audit, the $300 comes off its price.
 
 **"And what does Claude cost?"**
 You buy your own Claude Team seats from Anthropic. On [date you checked] Anthropic's help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude.
@@ -102,7 +102,7 @@ Check these answers against `launch_kit/product-facts.md` (about Claude) and `la
 - **Privacy law:** never tell a firm that the Privacy Act does not cover it.
 - **The ledger:** Xero's own assistant matches the easy bank lines (excerpt).
 - **The Small Business plugin:** its tax command is for US forms, so it does not help with a BAS.
-- **Your prices:** if you are registered for GST, every price here becomes its total with GST, so $220 and $2,750.
+- **Your prices:** if you are registered for GST, every price here becomes its total with GST, so $330 and $4,290.
 - **Seat prices:** Australian guides give $43 a seat a month, or $34 on annual billing, GST included (excerpt, from other businesses). Do not quote them. Point the firm to claude.ai/upgrade.
 
 Public programs, as they stood on 29 December 2026:

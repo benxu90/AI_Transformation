@@ -114,9 +114,9 @@ I will measure the chosen process before and after the workflow goes live and wi
 
 ## 10. Fee and payment
 
-The fee is **$[2,500]** in Australian dollars, fixed. [GST line]
+The fee is **$[3,900]** in Australian dollars, fixed. [GST line]
 
-- 50% is due at the start, when we both sign. Work begins when I receive it. If you have paid for a working session, and that fee has not been refunded or already credited, $[200] comes off this half.
+- 50% is due at the start, when we both sign. Work begins when I receive it. If you have paid for a working session, and that fee has not been refunded or already credited, $[300] comes off this half.
 - 50% is due at the results call and handover.
 
 You pay your AI provider directly for your own subscriptions. `[LAWYER: check against section 2 of the services agreement]`
@@ -144,7 +144,7 @@ I record only if you ask for it and everyone on the call has said yes.
 ## Notes for you (delete before sending)
 
 - **The yes or no in section 5.** Ask for the answer before you agree the dates. A letter that covers it says that AI is used, names the provider, says where the data is stored and processed, and lets you see the records. One signed letter can do all of that. The firm's own adviser supplies the words, never you.
-- **GST.** Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the fee becomes $2,750 and the credit becomes $220.
+- **GST.** Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the fee becomes $4,290 and the credit becomes $330.
 - **Section 6.** Choose the first option until Anthropic has confirmed in writing that you may hold a seat in a firm's workspace. The question is in `sales/three-inquiries.md`.
 - **The AI lead's ten hours.** This is my estimate, not a measurement: the kick-off, the settings check, an interview, building and testing together, the training, the first live run and the results call. Correct it after your first audit.
 - **Keep it in step.** This page must match `sales/audit-one-page.md` and the prices in `launch_kit/2-price-sheet.md`. If you change one, change the others. `launch_kit/1-audit-outline.md` points to section 4 of this page, so change that too if the lawyer renumbers it.

@@ -19,7 +19,7 @@ These are the working documents for the first month, written for Australian book
 ## Before you use them
 
 - **Fill the placeholders.** Anything in [square brackets] is yours to replace. Put your own name in place of `[Your firm]` until you have a business name. Ask your accountant before you replace `[GST line]`.
-- **Treat the prices as a test.** They are the US report's launch prices, now in Australian dollars, and have not been tested with Australian firms. Month one is where you find out whether owners pay them.
+- **Treat the prices as a test.** You chose them on 29 December 2026, after a look at what Australian sellers ask, and no firm has paid them yet. Month one is where you find out whether owners do.
 - **Clients agree first.** "A client's records go into an AI tool, or in front of me, only after that client has agreed." The audit outline starts with this check.
 - **Get the legal pieces reviewed.** The policy template and the contract drafts in `contracts/` are starting points, not legal advice. A client firm's own lawyer or compliance adviser should review its policy, and an Australian lawyer should review your contracts.
 - **Keep the name independent.** Do not put "Claude" or "Anthropic" in the business, product or channel name, and have a trade marks attorney or lawyer check the name before it goes on anything.
@@ -39,7 +39,7 @@ Three answers decide most of what follows, so get them this month:
 
 1. A broker's written statement on whether a professional indemnity policy excludes AI work.
 2. Anthropic's reply on whether a one-person firm can register in the Partner Network and take the exams. The entry level asks for a commitment to 10 certified people.
-3. Whether three owners will pay $2,500 for the audit.
+3. Whether three owners will pay $3,900 for the audit.
 
 ## How the pieces fit
 

@@ -5,7 +5,7 @@ This repository is the working folder for a new one-person business. The busines
 ## The business in brief
 
 - **First industry:** Australian bookkeeping and accounting firms of 5 to 50 people. The founder chose Australia on 28 December 2026. The strategy report and the older research notes are about US firms and are kept as a record. If the founder names a different industry or country, change the examples and check the rules again.
-- **Launch offers, in Australian dollars:** working session $200, credited towards the audit; audit plus first workflow $2,500 (rising to $3,500 after five deliveries); rollout $7,500 to $15,000; care plan $1,500 to $3,000 a month; team workshop $2,500 or $4,500.
+- **Launch offers, in Australian dollars:** working session $300 (rising to $450 after five firms), credited towards the audit; audit plus first workflow $3,900 (rising to $5,500 after five firms); rollout $11,500 to $23,000; care plan $1,500 to $3,000 a month; team workshop $2,500 or $4,500. The founder chose these on 29 December 2026.
 - **Month-one targets:** 20 owner conversations, 5 paid working sessions, 4 videos.
 - **Name:** not chosen. Use the placeholder `[Your firm]`. Until a name is chosen, the founder puts their own name in its place.
 
@@ -48,8 +48,8 @@ Several documents repeat these lines. If one changes, change it in every file.
 
 - **The audit:** "your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a one-page AI policy and a written roadmap". Do not write "in daily use".
 - **Its length:** "three weeks, plus a follow-up measurement about 30 days later".
-- **The session refund:** "If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200." Where the refund is explained in full, add: "This is in addition to your rights under the Australian Consumer Law."
-- **The session credit:** "If you go on to the audit, the $200 comes off its price." It comes off the first half of the audit fee. Each audit takes one credit, each session fee counts once, and a refunded fee does not count. Where space is tight, use a shorter version that means the same, such as "credited towards the audit".
+- **The session refund:** "If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300." Where the refund is explained in full, add: "This is in addition to your rights under the Australian Consumer Law."
+- **The session credit:** "If you go on to the audit, the $300 comes off its price." It comes off the first half of the audit fee. Each audit takes one credit, each session fee counts once, and a refunded fee does not count. Where space is tight, use a shorter version that means the same, such as "credited towards the audit".
 - **Moving or cancelling a session:** "You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. If you cancel later or do not attend, I will move the session once to a new time at no charge. I do not refund a change of mind after that point, because I will have prepared for your session and held the time."
 - **Recording:** "I record only if you ask for it and everyone on the call has said yes."
 - **Clients agree first:** "A client's records go into an AI tool, or in front of me, only after that client has agreed."

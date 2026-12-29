@@ -240,9 +240,12 @@ def check_settings(settings, filled, sheet, problems):
             found = not shape and re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), value)
             if found and not (name == "an American spelling" and key.endswith("Name")):  # a person or a firm can be called that
                 problems.append(f'site-settings.js: {name}, "{found.group()}", in {key}')
-    if settings.get("gstLine", "").strip() == "Prices include GST." and "$200" in sheet:
-        problems.append("site-settings.js: gstLine says that prices include GST, but the session is still $200 on the price "
-                        "sheet. With GST it is $220.")
+    # A round price with GST on top can be divided by 11: $300 becomes $330. "US$" prices are Anthropic's own.
+    prices = sorted(int(price[1:].replace(",", "")) for price in sheet if price.startswith("$"))
+    left = ", ".join(f"${price:,}" for price in prices if price % 11)
+    if settings.get("gstLine", "").strip() == "Prices include GST." and left:
+        problems.append(f"site-settings.js: gstLine says that prices include GST, but the price sheet still has {left}. Change every "
+                        "price there to its total with GST: $300 becomes $330. A total that you rounded yourself can stay.")
 
 
 def first_slip(text):

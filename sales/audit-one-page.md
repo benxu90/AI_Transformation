@@ -2,7 +2,7 @@
 
 - **From:** [Your full name], ABN [number], [email]
 - **Length:** three weeks, plus a follow-up measurement about 30 days later
-- **Price:** $2,500 in Australian dollars, fixed. Half at the start and half at the results call, where I present the measurements, the policy and the roadmap. If you have paid for a working session, the $200 comes off the first half. [GST line]
+- **Price:** $3,900 in Australian dollars, fixed. Half at the start and half at the results call, where I present the measurements, the policy and the roadmap. If you have paid for a working session, the $300 comes off the first half. [GST line]
 
 ## What it is
 
@@ -51,7 +51,7 @@ About 30 days later I measure the workflow again at no charge, if you can supply
 
 - Send this to a firm that asks what the audit is.
 - Replace `[Your firm]` with your own name until you have a business name.
-- Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the price becomes $2,750 and the $200 becomes $220.
+- Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the price becomes $4,290 and the $300 becomes $330.
 - The first item under "What I need from you" comes before anything else. A client's records go into an AI tool, or in front of me, only after that client has agreed. The words for the letter come from the firm's adviser or professional body, never from you. If no client agrees and the dates move too far, section 11.2 of the services agreement says what happens.
 - Check two facts again before you send this, and change the date: where Claude keeps data, and the two-seat minimum of the Team plan. Both were last checked on 29 December 2026. See `launch_kit/product-facts.md`.
 - The AI lead's ten hours is my estimate, not a measurement. Correct it after your first audit.

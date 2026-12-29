@@ -16,7 +16,7 @@ Ask for a fixed fee and a date. The law society of your state or territory can h
 >
 > I'm starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes. Claude is an AI tool made by Anthropic, a US company, and each firm buys it directly. I work alone, in [state or territory]. I have drafts and would like a fixed-fee quote to review them:
 >
-> 1. Terms for a $200, 90-minute paid session
+> 1. Terms for a $300, 90-minute paid session
 > 2. A services agreement
 > 3. A statement of work for a three-week fixed-fee project
 > 4. A one-page statement on how I handle client data
@@ -26,7 +26,7 @@ Ask for a fixed fee and a date. The law society of your state or territory can h
 >
 > **The questions that matter most**
 >
-> - **Consumer law and my refund promise.** My terms say: "If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200." Is that a "warranty against defects" that needs set wording? Does the promise in the services agreement to fix or refund faulty work count as one too? Are my liability limits fair and enforceable?
+> - **Consumer law and my refund promise.** My terms say: "If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300." Is that a "warranty against defects" that needs set wording? Does the promise in the services agreement to fix or refund faulty work count as one too? Are my liability limits fair and enforceable?
 > - **Unfair contract terms.** My clients will be small businesses, all on the same terms. Which terms could be unfair? Is it fair to keep the fee after a late cancellation if I offer one new time at no charge?
 > - **The tax agent line.** I am not a registered tax agent or BAS agent. If I build a workflow that applies GST codes which the firm's registered agent has written down, does that stay outside tax agent and BAS services?
 > - **Privacy and overseas storage.** Anthropic stores data from its Claude apps in the United States and may process it in other countries, and I may see records of the firm's clients on a shared screen. Do my drafts say enough about both, and about those clients agreeing first?
@@ -75,7 +75,7 @@ A policy that excludes AI work would be worthless for this business, so the word
 > - Handle client money
 > - Give accounting, tax or legal advice, or act as a tax agent or BAS agent
 >
-> I expect first-year revenue of [under $100,000].
+> I expect first-year revenue of about $[your own estimate].
 >
 > **Please quote for** professional indemnity at $1 million and at $2 million, public liability at $10 million, and cyber at $1 million. Show the premium and the excess for each.
 >
@@ -92,6 +92,8 @@ A policy that excludes AI work would be worthless for this business, so the word
 >
 > Thank you,
 > [Your name]
+
+**The revenue estimate** is yours to make. As a guide, at the prices of 29 December 2026 the sales that the report plans for the first year add up to about $110,000, not counting its paid course for owners. Its slow year adds up to about $43,000. For someone with no network in the industry, the report calls that just as plausible.
 
 **What to do with the answer**
 
@@ -138,7 +140,7 @@ Put these questions in the application's free-text field, or send them to whiche
 >
 > Hi [Name],
 >
-> I'm starting a one-person consulting business. Prices begin at $200 for a session and $2,500 for a three-week project. Before I take the first payment, could you tell me:
+> I'm starting a one-person consulting business. Prices begin at $300 for a session and $3,900 for a three-week project, and I expect first-year revenue of about $[your own estimate]. Before I take the first payment, could you tell me:
 >
 > 1. Am I registered for GST, and should I be? I understand that the $75,000 threshold counts the income of every business under my ABN, and the next 12 months as well as the last.
 > 2. Which line belongs beside my prices: "I am not registered for GST, so no GST is added." or "Prices include GST."?
@@ -152,6 +154,6 @@ Put these questions in the application's free-text field, or send them to whiche
 > Thank you,
 > [Your name]
 
-- **Use the same GST line everywhere:** the price sheet, `gstLine` in the website settings, the session terms, the booking page and your invoices. "Prices include GST." also means that every price changes to its total, such as $220 for the session.
-- **Watch the threshold.** You must register within 21 days of becoming aware that your turnover will go over $75,000 ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), read on 29 December 2026). Two care plans at $3,000 a month come to $72,000 a year.
+- **Use the same GST line everywhere:** the price sheet, `gstLine` in the website settings, the session terms, the booking page and your invoices. "Prices include GST." also means that every price changes to its total, such as $330 for the session.
+- **Watch the threshold.** You must register within 21 days of becoming aware that your turnover will go over $75,000 ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), read on 29 December 2026). Two care plans at $3,000 a month come to $72,000 a year, and one audit on top of them goes over it. So does the report's full plan for the first year.
 - **Leave GST coding out of every workflow** until the lawyer or the accountant has answered question 6 in writing.

@@ -121,7 +121,7 @@ I will not name your firm or publish results of the services unless you have app
 
 10.2 Where the law lets me limit my liability for breaking a consumer guarantee, it is limited to supplying the services again or paying the cost of having them supplied again. `[LAWYER: section 64A, and whether it is fair and reasonable to rely on this limit with a firm that trusts me with client data]`
 
-10.3 For any other claim, neither of us is liable to the other for indirect or consequential loss, and each of us is liable for no more than the fees paid or payable under the SOW that gave rise to the claim. `[LAWYER: this is a proposal. For an audit the limit is $2,500. What should I offer a firm that says it is too low for its clients' data? On a care plan the fees, and so the limit, grow every month. Should it stop at 12 months of fees?]`
+10.3 For any other claim, neither of us is liable to the other for indirect or consequential loss, and each of us is liable for no more than the fees paid or payable under the SOW that gave rise to the claim. `[LAWYER: this is a proposal. For an audit the limit is $3,900. What should I offer a firm that says it is too low for its clients' data? On a care plan the fees, and so the limit, grow every month. Should it stop at 12 months of fees?]`
 
 10.4 The limits in section 10.3 do not apply to your duty to pay fees or to my duty to refund them. `[LAWYER: other exceptions to consider, such as fraud, wilful misconduct and breach of confidentiality]`
 

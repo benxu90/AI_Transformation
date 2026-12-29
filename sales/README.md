@@ -10,7 +10,7 @@ Everything needed to get from a list of names to a first paid working session. T
 | [`outreach-messages.md`](outreach-messages.md) | Who you may write to, and the messages you send, in the order to use them |
 | [`conversation-guide.md`](conversation-guide.md) | The 20-minute conversation with a firm owner, and honest answers to the questions you will hear |
 | [`working-session-what-to-bring.md`](working-session-what-to-bring.md) | The note a firm gets before its session: who attends, what to prepare, what to leave out |
-| [`working-session-runsheet.md`](working-session-runsheet.md) | Running the $200 working session, from the booking to the follow-up |
+| [`working-session-runsheet.md`](working-session-runsheet.md) | Running the $300 working session, from the booking to the follow-up |
 | [`audit-one-page.md`](audit-one-page.md) | The audit described on one page, to send to a firm that asks |
 | [`word/`](word/) | Word copies of the pages you send to a firm: the price sheet, the audit on one page and the "what to bring" note |
 

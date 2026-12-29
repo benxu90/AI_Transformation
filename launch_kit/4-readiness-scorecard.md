@@ -115,7 +115,7 @@ These qualify the lead and open the conversation.
 | Score | Result | What to tell them | Your next step |
 |---|---|---|---|
 | 0–12 | Set the foundations | Fix the lowest-scoring area first. Anthropic has a free online course, AI Fluency for Small Business. | Send the free policy template. Ask whether they would like to hear from you again. |
-| 13–24 | Ready for a first workflow | The firm has enough in place to get one workflow working and measured. Start on sample data, then go client by client as each one agrees. | If they ask what you offer, describe the working session ($200). Offer the audit ($2,500) after a session that goes well. |
+| 13–24 | Ready for a first workflow | The firm has enough in place to get one workflow working and measured. Start on sample data, then go client by client as each one agrees. | If they ask what you offer, describe the working session ($300). Offer the audit ($3,900) after a session that goes well. |
 | 25–36 | Ready to roll out | Most of the groundwork is done. Roll out client by client, as each one agrees. | If they ask what you offer, describe the working session and the audit. A team workshop may also fit. |
 
 Give each firm the short note for its lowest-scoring area:

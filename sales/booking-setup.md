@@ -1,13 +1,13 @@
 # Set up booking and payment
 
-When this is done, a firm can book a working session without writing to you. It opens your booking page, picks a time, answers a few questions, agrees to the session terms and pays $200 by card. The session then appears in your calendar and in theirs, with a link to the video call.
+When this is done, a firm can book a working session without writing to you. It opens your booking page, picks a time, answers a few questions, agrees to the session terms and pays $300 by card. The session then appears in your calendar and in theirs, with a link to the video call.
 
 Three tools do the work:
 
 | Tool | What it does | What it costs |
 |---|---|---|
 | Cal.com, free plan | The booking page, the reminders and the video call | Nothing |
-| Stripe | Takes the card payment and pays it into your bank account | 1.65% + 30c for an Australian card, so $3.60 on $200. 3.5% + 30c for an overseas card, so $7.30. Stripe keeps this fee when you refund. |
+| Stripe | Takes the card payment and pays it into your bank account | 1.65% + 30c for an Australian card, so $5.25 on $300. 3.5% + 30c for an overseas card, so $10.80. Stripe keeps this fee when you refund. |
 | Google Calendar | Shows Cal.com when you are busy, and receives each booking | Nothing |
 
 Facts about these tools were read on 28 December 2026. The sources are at the end. Menus change, so go by what you see on screen.
@@ -40,10 +40,10 @@ Stripe asks for a separate account for each business that runs independently of 
 
 | Your ABN | Price in step 5 | Your `[GST line]` |
 |---|---|---|
-| Not registered for GST | 200 | "I am not registered for GST, so no GST is added." |
-| Registered for GST | 220 | "Prices include GST." |
+| Not registered for GST | 300 | "I am not registered for GST, so no GST is added." |
+| Registered for GST | 330 | "Prices include GST." |
 
-If you are registered, every $200 a firm sees becomes $220, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too.
+If you are registered, every $300 a firm sees becomes $330, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too.
 
 **Invoices.** Use the words "tax invoice" only if you are registered. A firm then needs one from you before it can claim the GST back. Stripe's receipt may not count as one, so ask your accountant, or send a tax invoice yourself after each payment. If you are not registered, call it an "invoice".
 
@@ -88,9 +88,9 @@ Claude shows you both pages first and creates them after you agree. If you do it
 >
 > **Tax and GST.** I am not a registered tax agent or BAS agent. Your firm's registered agent decides every tax and GST rule and checks the work.
 >
-> **Price.** $200 in Australian dollars, paid by card when you book. [GST line] If you go on to the audit, the $200 comes off its price.
+> **Price.** $300 in Australian dollars, paid by card when you book. [GST line] If you go on to the audit, the $300 comes off its price.
 >
-> **Refund.** If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. This is in addition to your rights under the Australian Consumer Law.
+> **Refund.** If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law.
 >
 > **Changes.** You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. If you cancel later or do not attend, I will move the session once to a new time at no charge. I do not refund a change of mind after that point, because I will have prepared for your session and held the time. If I have to cancel, you choose a new time or a full refund.
 >

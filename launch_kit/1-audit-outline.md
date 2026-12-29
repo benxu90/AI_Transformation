@@ -2,9 +2,9 @@
 
 The audit is the offer that separates you from the free or low-cost help a firm can already get, such as Anthropic's own courses, public advisers and ready-made policy templates. It ends with a workflow that the firm's own team has run on live work, measured before and after.
 
-In three weeks a firm gets its recurring work reviewed and measured, one workflow built around its own procedure and run by its team on live work, a one-page AI policy and a written roadmap. A follow-up measurement comes about 30 days later. The launch price is $2,500, rising to $3,500 after five deliveries.
+In three weeks a firm gets its recurring work reviewed and measured, one workflow built around its own procedure and run by its team on live work, a one-page AI policy and a written roadmap. A follow-up measurement comes about 30 days later. The launch price is $3,900 for the first five firms that buy it, then $5,500.
 
-Budget 20 to 25 hours of your own time per audit. At $2,500 that works out to $100 to $125 an hour. This is a planning figure, not a benchmark, so track your real hours on the first three audits.
+Budget 20 to 25 hours of your own time per audit. At $3,900 that works out to $156 to $195 an hour. This is a planning figure, not a benchmark, so track your real hours on the first three audits.
 
 ## Who it is for
 
@@ -67,7 +67,7 @@ Sources are in [`product-facts.md`](product-facts.md) and [`australian-facts.md`
 ## Before the kick-off
 
 - [ ] Before you sign: the questions above answered in writing, one client's written yes or a date for it, and call times that suit the firm's staff and you. Without that yes there is no live run, and the second half of your fee waits for the results call.
-- [ ] Services agreement and statement of work signed; first payment received, less the $200 if the firm paid for a working session
+- [ ] Services agreement and statement of work signed; first payment received, less the $300 if the firm paid for a working session
 - [ ] Claude Team workspace bought by the firm in its own name, with a seat for each person who will run the workflow and at least two in all. The Australian price is at claude.ai/upgrade. The tax follows the billing address of the card, so use one with an Australian address.
 - [ ] Agreement on how you will work in the firm's workspace (see "Working in the firm's workspace" below). Your own account takes only sample data and, once the firm has approved it, the firm's written procedure and records that nobody could link to a client. Never share a login.
 - [ ] The settings check below done with the workspace Owner

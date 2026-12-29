@@ -236,7 +236,7 @@
   .stage th { grid-area: 1 / 1 / auto / -1; }
   .stage .path-name { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.625rem; align-items: baseline; }
   .stage .path-length { grid-area: 2 / 1; margin-top: 0.625rem; line-height: 1.4; }
-  .stage .path-fee { grid-area: 2 / 2; margin-top: 0.375rem; max-width: 11.5rem; text-align: right; }
+  .stage .path-fee { grid-area: 2 / 2; margin-top: 0.375rem; max-width: calc(8.5 * var(--t4)); text-align: right; }  /* room for the longest fee on one line */
   .path .stage .path-what { grid-area: 3 / 1 / auto / -1; margin-top: 0.875rem; }
 
   .line + .stage { padding-top: 0; }
@@ -303,6 +303,7 @@
   .path-intro h2 { grid-column: 1 / span 4; }
   .path-intro p { grid-column: 5 / -1; padding-top: 0.375rem; }
   .path { --cols: 4; }
+  .stage .closed { font-size: min(var(--t4), 2.4vw); }  /* the longest fee stays on one line and clear of the next column */
   .path .line { grid-template-columns: calc((100% - 11 * var(--gap)) / 3 + 4 * var(--gap) - var(--in)) 4fr 2.5fr 2.5fr; }
   .path .line:has(+ .stage) { padding-bottom: 2.5rem; }
   .path .line > :last-child { padding-right: 0; text-align: right; }
@@ -788,7 +789,7 @@
             <p class="path-more"><b>Your time:</b> that person’s 90 minutes, plus about 30 minutes to prepare, or longer if client details have to come out of your examples.</p>
           </td>
           <td role="cell" class="path-length">90 minutes</td>
-          <td role="cell" class="path-fee"><span class="closed">$200</span> <small>credited towards the audit</small></td>
+          <td role="cell" class="path-fee"><span class="closed">$300</span> <small>credited towards the audit</small></td>
         </tr>
         <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">2</span><a href="#audit">Audit plus first workflow</a></div></th>
@@ -797,7 +798,7 @@
             <p class="path-more"><b>Your time:</b> about five hours from the owner or practice manager, about ten from the person you name as AI lead, an hour or two from each person I interview, and a team training of 60 to 90 minutes.</p>
           </td>
           <td role="cell" class="path-length">Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</td>
-          <td role="cell" class="path-fee"><span class="closed">$2,500</span> <small>fixed</small></td>
+          <td role="cell" class="path-fee"><span class="closed">$3,900</span> <small>fixed</small></td>
         </tr>
         <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">3</span><a href="#rollout">Rollout</a></div></th>
@@ -805,7 +806,7 @@
             <p>I set up Claude for 5 to 30 people, with 5 to 15 workflows and team training.</p>
           </td>
           <td role="cell" class="path-length">4 to 6 weeks</td>
-          <td role="cell" class="path-fee"><span class="closed">$7,500 to $15,000</span> <small>fixed and quoted after the audit</small></td>
+          <td role="cell" class="path-fee"><span class="closed">$11,500 to $23,000</span> <small>fixed and quoted after the audit</small></td>
         </tr>
         <tr role="row" class="stage">
           <th role="rowheader" scope="row"><div class="path-name"><span class="path-num">4</span><a href="#care-plan">Care plan</a></div></th>
@@ -1011,7 +1012,7 @@
         <!-- Shown only when sessionTimes is set -->
         <div data-times hidden><dt>Times</dt><dd data-site="sessionTimes"></dd></div>
         <div><dt>Paid</dt><dd>at booking</dd></div>
-        <div class="total"><dt>Fee</dt><dd class="closed">$200</dd></div>
+        <div class="total"><dt>Fee</dt><dd class="closed">$300</dd></div>
       </dl>
       <p class="fine back"><a href="#path">All steps</a></p>
     </div>
@@ -1090,7 +1091,7 @@
 
       <div class="promise">
         <div class="cells">
-          <div id="refund"><h3>The refund</h3><p>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. This is in addition to your rights under the Australian Consumer Law.</p></div>
+          <div id="refund"><h3>The refund</h3><p>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law.</p></div>
           <div id="changes"><h3>If your plans change</h3><p>You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. If you cancel later or do not attend, I will move the session once to a new time at no charge. I do not refund a change of mind after that point, because I will have prepared for your session and held the time. <a class="whole" href="session-terms/index.html">Read the session terms</a></p></div>
         </div>
       </div>
@@ -1099,7 +1100,7 @@
       <div class="actions"><strong data-book>Book a working session</strong></div>
       <div class="next">
         <div><h3 class="label">If you stop here</h3><p>You keep the files, and there is nothing more to pay me.</p></div>
-        <div><h3 class="label">If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $2,500. The $200 you paid comes off that price.</p></div>
+        <div><h3 class="label">If you go on</h3><p>The <a href="#audit">audit</a> comes next, for a fixed $3,900. The $300 you paid comes off that price.</p></div>
       </div>
       </div>
     </div>
@@ -1112,10 +1113,10 @@
       <h2 id="audit-title">Audit plus first workflow</h2>
       <dl class="account facts five">
         <div class="long"><dt>Length</dt><dd>Three weeks, plus a <span class="whole">follow-up</span> measurement about 30 days later</dd></div>
-        <div class="total"><dt>Fixed fee</dt><dd class="closed">$2,500</dd></div>
+        <div class="total"><dt>Fixed fee</dt><dd class="closed">$3,900</dd></div>
         <div><dt>At the start</dt><dd>half</dd></div>
         <div><dt>At the results call</dt><dd>half</dd></div>
-        <div><dt>After a working session</dt><dd>$200 off the first half</dd></div>
+        <div><dt>After a working session</dt><dd>$300 off the first half</dd></div>
       </dl>
       <p class="fine back"><a href="#path">All steps</a></p>
     </div>
@@ -1196,7 +1197,7 @@
         <div><dt>At the start</dt><dd>40%</dd></div>
         <div><dt>At the midpoint</dt><dd>40%</dd></div>
         <div><dt>At handover</dt><dd>20%</dd></div>
-        <div class="total long"><dt>Fee, fixed and quoted after the audit</dt><dd class="closed">$7,500 to $15,000</dd></div>
+        <div class="total long"><dt>Fee, fixed and quoted after the audit</dt><dd class="closed">$11,500 to $23,000</dd></div>
       </dl>
       <p class="fine back"><a href="#path">All steps</a></p>
       <div class="gets" data-fold>
@@ -1264,7 +1265,7 @@
   <section class="row" id="questions" aria-labelledby="questions-title">
     <div class="row-side stay"><h2 id="questions-title">Questions you may have</h2></div>
     <div class="row-main"><div class="folds asks">
-      <details open><summary>“Have you done this before?”</summary><p>Not for a paying firm yet. You would be among my first, which is why the first paid step is $200 and carries <a href="#refund">a refund promise</a>. What I have built and tested is under <a href="#about">About</a>.</p></details>
+      <details open><summary>“Have you done this before?”</summary><p>Not for a paying firm yet. You would be among my first, which is why the first paid step is $300 and carries <a href="#refund">a refund promise</a>. What I have built and tested is under <a href="#about">About</a>.</p></details>
       <details open><summary>“Is our client data safe in Claude?”</summary><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>). Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On <span data-site="trainingFactCheckedOn">29 December 2026</span> I found no setting that keeps it in Australia. You control who has a seat, and a <span class="whole">one-page</span> policy tells your team what to keep out. I am not your compliance adviser: ask yours before client information goes in.</p></details>
       <details id="allowed"><summary>“Are we allowed to use AI on client work?”</summary><p>With your clients’ permission first. The Tax Practitioners Board’s guidance of 22 July 2026 says tax practitioners must get each client’s permission before they pass client information to a third party, which can include entering it into an AI tool. It says a signed engagement letter can give that permission. The Board does not approve or endorse any AI provider, so each firm decides for itself, with its own adviser. <a class="whole" href="https://www.tpb.gov.au/tpbgs-552026-use-artificial-intelligence-and-code-professional-conduct">Read the Board’s guidance</a></p></details>
       <details><summary>“Xero or MYOB already matches our transactions.”</summary><p>Good, keep that. This starts where it stops: explaining the lines that are left, chasing the records that are missing and drafting the commentary, each for a person to approve. A working session uses files you export, so nothing changes in your ledger. Xero and MYOB each make a connection that lets Claude read a ledger but not change it, and MYOB’s is still a beta (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>).</p></details>
@@ -1315,8 +1316,8 @@
     <div class="row-side"><h2 id="book-title">The next step</h2></div>
     <div class="row-main">
       <ol role="list">
-        <li><h3>At booking</h3><p>You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="session-terms/index.html">session terms</a> and pay the $200. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p></li>
-        <li><h3>After the session</h3><p>You can stop there. If you go on to the <a href="#audit">audit</a>, the $200 comes off its price.</p></li>
+        <li><h3>At booking</h3><p>You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="session-terms/index.html">session terms</a> and pay the $300. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p></li>
+        <li><h3>After the session</h3><p>You can stop there. If you go on to the <a href="#audit">audit</a>, the $300 comes off its price.</p></li>
       </ol>
       <div class="actions after">
         <strong data-book>Book a working session</strong>

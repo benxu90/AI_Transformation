@@ -1,8 +1,8 @@
 # Working session run-sheet
 
-The working session is the first thing you sell: 90 minutes, one workflow built on the firm's own work, for $200. It lets a firm try working with you at low cost, and it gives you repeated experience of the build you will later do in audits.
+The working session is the first thing you sell: 90 minutes, one workflow built on the firm's own work, for $300. It lets a firm try working with you at low cost, and it gives you repeated experience of the build you will later do in audits.
 
-With preparation and follow-up, a session earns about $65 an hour for three hours of work after the card fee. The session is the door, not the business, so the number to watch is how many sessions lead to an audit.
+With preparation and follow-up, a session earns about $98 an hour for three hours of work after the card fee. The session is the door, not the business, so the number to watch is how many sessions lead to an audit.
 
 ## Workflows that fit in 90 minutes
 
@@ -36,7 +36,7 @@ The audit leaves out the last three as well.
 
 ## Booking a session
 
-**The usual way is your booking page.** The firm picks a time, ticks the box for the session terms and pays the $200 by card. Within one working day, send it the email under "After each booking" in [`booking-setup.md`](booking-setup.md).
+**The usual way is your booking page.** The firm picks a time, ticks the box for the session terms and pays the $300 by card. Within one working day, send it the email under "After each booking" in [`booking-setup.md`](booking-setup.md).
 
 **The fallback is email.** Use it until the page is ready, or when a firm finds no time that suits or wants to pay by bank transfer. Send one email that does three things:
 
@@ -48,14 +48,14 @@ The audit leaves out the last three as well.
 >
 > **Terms.** The session terms are attached. Please reply "I agree" to accept them.
 >
-> **Payment.** The fee is $200 in Australian dollars. [GST line] [Payment link, or "My invoice is attached."]
+> **Payment.** The fee is $300 in Australian dollars. [GST line] [Payment link, or "My invoice is attached."]
 >
 > **What to bring.** The attached note says who should attend and how to prepare three examples. I'll also send a small starter file to load before the session.
 >
 > [Your name]
 
 - **Terms:** attach the Word copy of the session terms from [`contracts/word/`](../contracts/word/). Fill in every bracket first, and check that the "Draft" line and every `[LAWYER]` note are gone. The tick at booking, or a reply of "I agree", is the acceptance.
-- **Payment:** never add a card fee. After a bank transfer, send a receipt yourself, because the law asks for one on anything over $75. Step 1 of [`booking-setup.md`](booking-setup.md) says which invoice to send, and why each $200 becomes $220 if you are registered for GST.
+- **Payment:** never add a card fee. After a bank transfer, send a receipt yourself, because the law asks for one on anything over $75. Step 1 of [`booking-setup.md`](booking-setup.md) says which invoice to send, and why each $300 becomes $330 if you are registered for GST.
 - **What to bring:** attach the Word copy of [`working-session-what-to-bring.md`](working-session-what-to-bring.md) from `word/`.
 
 **If the lawyer's review is not back when your first session is due,** move the session and do not take the payment. The draft terms say not to use them before a review.
@@ -160,7 +160,7 @@ The summary covers:
 
 Use one sentence everywhere, word for word:
 
-> If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200.
+> If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300.
 
 Where you explain it in full, add "This is in addition to your rights under the Australian Consumer Law."
 
@@ -170,7 +170,7 @@ The promise is a suggestion. Keep it only if you will honour it. The firm's lega
 
 Use one sentence here too, word for word:
 
-> If you go on to the audit, the $200 comes off its price.
+> If you go on to the audit, the $300 comes off its price.
 
 Take it off the first half of the audit fee. Each audit takes one credit, each session fee counts once, and a fee you refunded does not count.
 

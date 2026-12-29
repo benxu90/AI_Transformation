@@ -94,7 +94,7 @@ Send this from day one to the people who know you best. Do not combine it with t
 >
 > I'm starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes. I'm independent of Anthropic, which makes Claude.
 >
-> I'm running my first three working sessions in [month], and I'd like one of them to be with a firm I know. It is 90 minutes on a video call. We build one workflow on a piece of your recurring work, using sample data or records that nobody could link to a client, and you keep the files. It costs $200. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200.
+> I'm running my first three working sessions in [month], and I'd like one of them to be with a firm I know. It is 90 minutes on a video call. We build one workflow on a piece of your recurring work, using sample data or records that nobody could link to a client, and you keep the files. It costs $300. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300.
 >
 > You'd be one of my first, so I'd also ask you for blunt feedback. Would you be up for it, or do you know a firm owner who would?
 >
@@ -198,7 +198,7 @@ Send this the same day.
 
 If they asked what you offer, add:
 
-> You asked how I work with firms. The smallest step is a 90-minute working session where we build one workflow on a piece of your own recurring work. You keep the files, and it costs $200. The details are below.
+> You asked how I work with firms. The smallest step is a 90-minute working session where we build one workflow on a piece of your own recurring work. You keep the files, and it costs $300. The details are below.
 
 ### 10. Working session details
 
@@ -210,7 +210,7 @@ If they asked what you offer, add:
 >
 > **Your Claude account:** Your firm's own Team workspace is best. On a personal plan, use only sample data or records that nobody could link to a client. If you have no account yet, or cannot share examples, we build on sample data on my screen and you still get the files.
 >
-> **Price:** $200 in Australian dollars, paid when you book. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $200. This is in addition to your rights under the Australian Consumer Law. The next step, if you want one, is a three-week audit of your recurring work for $2,500. If you go on to the audit, the $200 comes off its price.
+> **Price:** $300 in Australian dollars, paid when you book. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law. The next step, if you want one, is a three-week audit of your recurring work for $3,900. If you go on to the audit, the $300 comes off its price.
 >
 > **To book:** [booking link]. The session terms are [linked there / attached].
 >
@@ -231,7 +231,7 @@ Send this only if the session went well.
 >
 > If you want it measured properly, that is the audit: your recurring work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a one-page AI policy and a written roadmap. It takes three weeks, plus a follow-up measurement about 30 days later.
 >
-> It is $2,500, half at the start and half at the results call, where I present the measurements, the policy and the roadmap. [GST line] If you go on to the audit, the $200 comes off its price. It comes off the first half.
+> It is $3,900, half at the start and half at the results call, where I present the measurements, the policy and the roadmap. [GST line] If you go on to the audit, the $300 comes off its price. It comes off the first half.
 >
 > One question to settle first. A yes or no: do your signed engagement letters let you put client information into AI tools, and let me see it? If the answer is no, we can still start: the attached page says how. I suggest we begin on [date], clear of your BAS and lodgment deadlines.
 >
@@ -240,6 +240,7 @@ Send this only if the session went well.
 > [Footer]
 
 - Attach the Word copy of [`audit-one-page.md`](audit-one-page.md).
+- If the firm paid an earlier price for its session, its credit is the amount it paid. Change it here and in the audit page.
 - Name a start date that leaves three clear weeks. An audit that starts after about 25 January runs into the February BAS weeks, so 3 March is a better offer.
 
 ### 12. When a firm writes to you about the audit
@@ -253,7 +254,7 @@ The website has a button for this, and a firm can ask without a session first. R
 > 1. Which piece of recurring work would you look at first?
 > 2. Do your signed engagement letters let you put client information into AI tools, and let me see it? If the answer is no, we can still start: the attached page says how.
 >
-> If you would rather see how I work first, a 90-minute working session costs $200. [GST line] If you go on to the audit, the $200 comes off its price.
+> If you would rather see how I work first, a 90-minute working session costs $300. [GST line] If you go on to the audit, the $300 comes off its price.
 >
 > [Your name]
 >

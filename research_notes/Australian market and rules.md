@@ -8,14 +8,14 @@
 
 ## The short version
 
-This note replaces the US report on the market, the rules, the software and the calendar. The report's offers and month-one targets still stand.
+This note replaces the US report on the market, the rules, the software and the calendar. The report's offers and month-one targets still stand, except for three of its prices (see ["Prices"](#prices) below).
 
 - There are about 37,000 accounting businesses, with about four people each. Nobody publishes how many have 5 to 50 people.
 - Most use Xero. The connectors that Xero and MYOB make let Claude read a firm's books, not change them.
 - Surveys suggest that most have tried AI and few have automated a workflow. (Most of those figures are unconfirmed.)
 - Each client must agree before their information goes into an AI tool or in front of you. So check the firm's engagement letter first.
 - You do no tax or BAS work. The firm's registered agent decides the rules and checks the work.
-- Beside Australian asking prices, the session, the audit and the rollout look low. The care plan and the workshop look normal. (Judgement.)
+- The first prices for the session, the audit and the rollout looked low beside Australian asking prices. You raised them on 29 December 2026, and they are still on the low side. The care plan and the workshop look normal. (Judgement.)
 - The best weeks for sessions are 27 January to 12 February 2027, then 3 to 24 March. (Judgement.)
 
 ## Who the firms are, and how many
@@ -71,15 +71,17 @@ Software sellers paid for the first three surveys.
 
 These are asking prices from sellers' own pages, nearly all read as excerpts, and more than half are shown before GST. Links would name the sellers, so they are left out.
 
-| Offer | What Australian sellers ask | Your current price beside it (judgement) |
+| Offer | What Australian sellers ask | Your price beside it (judgement) |
 |---|---|---|
-| Session of one to two hours | $500 to $3,000. The closest match is $500 plus GST for two hours. One seller asks $200 for 30 minutes | $200 for 90 minutes looks low. It is less than one average billed accounting hour |
-| Audit or review | $990 to $10,000. Reviews aimed at accounting firms start at $1,497 to $8,500, with any build priced separately | $2,500 with a built workflow looks low |
+| Session of one to two hours | $500 to $3,000. The closest match is $500 plus GST for two hours. One seller asks $200 for 30 minutes | $300 for 90 minutes is $200 an hour. The closest match is $250 an hour before GST, and an average accounting hour is billed at $231 |
+| Audit or review | $990 to $10,000. Reviews aimed at accounting firms start at $1,497 to $8,500, with any build priced separately | $3,900 with a built workflow is in the lower half |
 | Set-up and first workflow | $1,000 to $5,000 for light set-ups. One seller asks $15,000 to $40,000 for one workflow | Part of the audit |
-| Rollout | $10,000 to $80,000 for a whole firm. A 90-day pilot starts at $5,500 plus GST | $7,500 to $15,000 sits at the low end |
+| Rollout | $10,000 to $80,000 for a whole firm. A 90-day pilot starts at $5,500 plus GST | $11,500 to $23,000 is at the low end |
 | Monthly support | $500 to $4,000. Managed IT support is about $130 to $220 a person | $1,500 to $3,000 fits. It is $100 a seat at 15 or 30 seats |
 | Workshop | General: about $2,300 to $2,500 for a half day and $3,000 to $4,500 for a full day. For accounting firms: from $5,000 plus GST | $2,500 and $4,500 fits the general market |
 
+- Until 29 December 2026 you asked $200, $2,500 and $7,500 to $15,000 for the session, the audit and the rollout. Those were the US report's numbers in Australian dollars.
+- After five firms the plan is $450 for the session and $5,500 for the audit. At $450 the session costs $300 an hour, which is more than the closest match asks, so look at the comparison again before you raise it.
 - An Australian dollar bought roughly 65 US cents in late December 2026 (unconfirmed). So the same number is worth about a third less than it was in US dollars.
 - The searches found at least 28 sellers with a page for accounting or bookkeeping firms. Never say you are the first or only one.
 
