@@ -27,7 +27,7 @@ Name each file by its example, not by the customer: "example-1-messages", "examp
 
 ## Your Claude account
 
-- Your own Team workspace is best. On a personal plan, switch model training off and use no customer's record.
+- Your own Team workspace is best. On a personal plan, switch model training off and use only sample data or records that nobody could link to a person.
 - On a Team plan, ask the workspace Owner to join 15 minutes early and change a few settings while I watch.
 - Sign in on the computer you will use, then close your email, your customer list and any other files.
 - Upload the starter file (a ZIP) as my email says, switch it on and run it once on its sample. Tell me if it fails.

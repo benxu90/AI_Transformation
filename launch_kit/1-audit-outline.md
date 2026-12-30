@@ -44,7 +44,7 @@ The business writes it, with its own adviser if it needs one. You never write it
 
 **Until the decision exists,** work on sample data, or on records that nobody could link to a person. Before you see such a record, the business has to take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. Put a plain label in their place, such as "Customer 1" and "Quote 1", and use the same label in every file. If in doubt, treat it as that customer's record. The interviews and the count can go ahead in the meantime. The first live run waits for the decision, and the week 3 dates move with it.
 
-**If it stalls.** If the dates move by more than [30] days in all, either of you may end the project. Each finished week then counts as a third of the fee. Both rules are in the contract drafts: section 11.2 of the services agreement and section 4 of the statement of work.
+**If it stalls.** If the dates move by more than [30] days in all, either of you may end the project. The business then pays for the part done, a third of the fee for each week. Both rules are in the contract drafts: section 11.2 of the services agreement and section 4 of the statement of work.
 
 **Intake questions.** Write the answers down and leave the legal conclusions to the business's adviser. Never tell a business that a rule does not cover it.
 
@@ -72,9 +72,9 @@ Sources are in [`product-facts.md`](product-facts.md) and [`australian-facts.md`
 ## Before the kick-off
 
 - [ ] Before you sign: the questions above answered in writing, the written decision or a date for it, and call times that suit the business's people and you. Without the decision there is no live run, and the second half of your fee waits for the results call.
-- [ ] Your insurance is in place. Until then you tell owners that you work only on sample data or records that nobody could link to a person, and an audit ends with a live run.
+- [ ] Your insurance is in place. Until then you tell owners that you work only on sample data or records that nobody could link to a person. An audit ends with a live run, so do not start one before you are insured.
 - [ ] Services agreement and statement of work signed; first payment received, less the $300 if the business paid for a working session
-- [ ] Claude Team workspace bought by the business in its own name, with at least two seats. Add one for each person who will run the workflow once you choose it in week 2. The Australian price is at claude.ai/upgrade. The tax follows the billing address of the card, so use one with an Australian address.
+- [ ] Claude Team workspace bought by the business in its own name, with at least two seats. Once you choose the workflow in week 2, each person who will run it needs a seat. The Australian price is at claude.ai/upgrade. The tax follows the billing address of the card, so use one with an Australian address.
 - [ ] Agreement on how you will work in the business's workspace (see "Working in the business's workspace" below). Your own account takes only sample data and, once the business has approved it, its written procedure, the price guide it uses, and records that nobody could link to a person. Never share a login.
 - [ ] The settings check below done with the workspace Owner
 - [ ] One person named as the AI lead, and one to approve each kind of work: replies, follow-ups, claims and posts

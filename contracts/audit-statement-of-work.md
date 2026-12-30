@@ -68,7 +68,7 @@ The work under this SOW ends at the handover. I still owe the Client the follow-
 
 If the Client is late in providing an item in section 5, the dates move by the same number of days. If I am late, I tell the Client at once and we agree new dates. If the dates move by more than [30] days in all, either of us may end this SOW, as section 11.2 of the services agreement says.
 
-If this SOW ends early, each finished week in section 2 counts as a third of the fee, and an unfinished week counts for the part that is done. A session credit counts as money the Client has paid, but I never pay back more than the Client paid me under this SOW. `[LAWYER: whether this is fair, whether the notice in section 11.2 is too long for a three-week project, and when the balance is due if the Client is late]`
+If this SOW ends early, each finished week in section 2 counts as a third of the fee, and an unfinished week counts for the part that is done. A session credit counts as money the Client has paid, but I never pay back more than the Client paid me under this SOW. `[LAWYER: whether this is fair, whether the notice in section 11.2 of the services agreement is too long for a three-week project, and when the balance is due if the Client is late]`
 
 ## 5. What the Client will provide
 
@@ -119,7 +119,7 @@ I am not a lawyer. The Client decides who it may write to and what it may claim,
 
 ## 9. Measurement
 
-I will measure the chosen job before and after the workflow goes live and will report what was counted. One live run does not show a trend. About 30 days after the results call I will count the same things again in the same way, but only from the first live run on, at no extra charge, provided the Client supplies the figures.
+I will measure the chosen job before and after the workflow goes live and will report what was counted. One live run does not show a trend. About 30 days after the results call I will count the same things as in week 1 again, in the same way, but only from the first live run on, at no extra charge, provided the Client supplies the figures.
 
 ## 10. Fee and payment
 
@@ -156,4 +156,4 @@ I record only if the Client asks for it and everyone on the call has said yes.
 - **GST.** Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the fee becomes $4,290 and the credit becomes $330.
 - **Your seat in section 6.** Choose the first option until Anthropic has confirmed in writing that you may hold a seat in a client's workspace. The question is in `sales/three-inquiries.md`.
 - **The AI lead's ten hours.** This is an estimate, not a measurement: the kick-off, the settings check, an interview, building and testing together, the training, the first live run and the results call. Correct it after your first audit.
-- **Keep it in step.** This page must match `sales/audit-one-page.md` and the prices in `launch_kit/2-price-sheet.md`. If you change one, change the others. `launch_kit/1-audit-outline.md` points to section 4 of this page, so change that too if the lawyer renumbers it.
+- **Keep it in step.** This page must match `sales/audit-one-page.md` and the prices in `launch_kit/2-price-sheet.md`. If you change one, change the others. `launch_kit/1-audit-outline.md` and the notes in `sales/audit-one-page.md` point to section 4 of this page, so change both if the lawyer renumbers it.

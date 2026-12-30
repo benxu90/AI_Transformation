@@ -9,7 +9,7 @@ Each one is also a sample of your work. It goes only to someone you have a reaso
 | You may email, text or message | When |
 |---|---|
 | **Someone you already know** | You have a real and continuing relationship: a friend, a former colleague, the owner of a business you deal with often. One purchase is not enough. |
-| **Someone you were introduced to** | They have said yes to hearing from you. |
+| **Someone you were introduced to, or who told you in person or by phone that you may write** | They have said yes to hearing from you. |
 | **A work address the business itself has published for a role**, such as the owner or the general manager | It is fair to assume the person agreed to that, your message is about that role's work, and the page does not say that marketing is unwelcome. You must be able to prove it. |
 | **Nobody else** | Never buy or scrape a list, and never guess an address. Leave a business's enquiry form to its customers. Ask for an introduction, or phone the office. |
 
@@ -54,7 +54,7 @@ Many businesses reopen between 4 and 18 January 2027. That is an assumption, not
 - **Claim no status with Anthropic.** Do not write "partner", "certified", "official" or "approved". When you name Claude, say you are independent.
 - **Claude may draft. You read every word and press send.** Leave the cold-outreach and prospect-list skills in Anthropic's Small Business plugin off: they do not ask about permission.
 - **Follow up once, then stop.**
-- **Log each message in your pipeline sheet the same day**, with the reason you may write: how you know them, who introduced you, or the page that shows the address and the day you saw it. That is your proof.
+- **Log each message in your pipeline sheet the same day**, with the reason you may write: how you know them, who introduced you, when and how they said yes, or the page that shows the address and the day you saw it. That is your proof.
 
 ## People you already know
 
@@ -201,8 +201,6 @@ If they asked what you offer, add:
 > You asked how I work with a business. The smallest step is a 90-minute working session where we build one workflow on a piece of your own marketing or sales work. You keep the files, and it costs $300. The details are below.
 
 ### 10. Working session details
-
-Until your lawyer has reviewed the session terms, send no booking link and no terms. Write instead: "**To book:** tell me which day from 27 January suits you. I'll send the booking link and the session terms once my lawyer has read them."
 
 > **What it is:** 90 minutes on a video call. We take one piece of your recurring marketing or sales work, write down how your team does it, and build it into a workflow for Claude, an AI assistant. Claude prepares. Your people decide. Good first choices are replies to new enquiries, follow-ups on open quotes, the newsletter and posts, or the Monday report.
 >

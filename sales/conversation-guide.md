@@ -157,7 +157,7 @@ Use one rule everywhere:
 
 - **Anyone who asks what you offer** hears about the working session, if their work meets the list under "Workflows that fit in 90 minutes" in the run-sheet.
 - **The audit** is offered after a working session that went well, or when a business asks for it directly (message 12 in `outreach-messages.md`).
-- **A business that is not ready** gets the free policy template and a pointer to Anthropic's free course or a public program.
+- **A business that is not ready** gets the free policy template, once your lawyer has agreed, and a pointer to Anthropic's free course or a public program.
 
 ## After every five conversations
 

@@ -43,6 +43,6 @@ Three answers decide most of what follows, so get them this month:
 
 1. Once the website is online, offer the scorecard at the end of each conversation. Publish it more widely once the wording has held up.
 2. Describe the working session to anyone who asks what you offer, and offer the audit when a session goes well.
-3. Give the policy template away. It is the first video, and the audit fits it to the business.
+3. Give the policy template away, once your lawyer has agreed. It is the first video, and the audit fits it to the business.
 4. Send the price sheet when someone asks what you offer, not before.
 5. Record one video a week from the list. Move a client's case study into the schedule once its audit has measured results and the client has said yes in writing.

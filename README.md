@@ -29,7 +29,7 @@ This plan was written on 29 and 30 December 2026. It assumes that many businesse
 
 Every weekday from 11 January, before anything else, send five messages and update your pipeline sheet. A phone call counts as one. If a day runs short, drop the video work before you drop the messages.
 
-The Spam Act covers even one email, to a business too. So write only to someone you know, someone who said yes through an introduction, or a work address that a business has published for that role. Every message carries your full name, ABN, contact details and a way to stop. The rules and the footer are in [`sales/outreach-messages.md`](sales/outreach-messages.md).
+The Spam Act covers even one email, to a business too. So write only to someone you know, someone who has said yes to hearing from you, or a work address that a business has published for that role. Every message carries your full name, ABN, contact details and a way to stop. The rules and the footer are in [`sales/outreach-messages.md`](sales/outreach-messages.md).
 
 ## Week 1: 11 to 15 January
 
@@ -56,7 +56,7 @@ The Spam Act covers even one email, to a business too. So write only to someone 
 - **Without the broker's answer,** you can go ahead in the business's own account, on sample data or on records that nobody could link to a person.
 - **Without the lawyer's answer on the policy template,** do not give it away yet, anywhere. Record the second video on day 5, publish it on day 6 and hold the second LinkedIn post. Leave out that video's pointer to video 1, and change "Next week" at the end of both videos.
 
-Either way, hold the first sessions with people who know you.
+In every case, hold the first sessions with people who know you.
 
 ## Where you should be after two weeks
 

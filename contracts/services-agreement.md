@@ -202,5 +202,5 @@ Signature ______________ Date __________
 
 - **Names.** Copy both legal names and ABNs from ABN Lookup. Use a trading name only once it is registered as a business name. If you set up a company, the company is the party, so ask the lawyer to change the names and the word "I".
 - **GST.** Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "The fees in each SOW include GST." In that case, change the rest of section 2.5 to "My invoices are tax invoices."
-- **Section 5.5.** Check again where Claude keeps data before you send this, and change the date to the day you checked. The links are in the notes to `data-handling-statement.md`.
-- **Section numbers.** Pages in `contracts/`, `sales/` and `launch_kit/`, and `website/README.md`, point to sections 2, 2.5, 5.2, 5.3, 5.4, 6.4, 9.2 and 11.2 of this agreement. If the lawyer renumbers it, change them there too.
+- **Section 5.5.** Check again where Claude keeps data before you send this, and fill in the day you checked. The links are in the notes to `data-handling-statement.md`.
+- **Section numbers.** Pages in `contracts/` and `launch_kit/`, `website/README.md` and `CLAUDE.md` point to sections 2, 2.5, 5.2, 5.3, 5.4, 6.4, 9.2, 10.3 and 11.2 of this agreement. If the lawyer renumbers it, change them there too.

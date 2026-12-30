@@ -62,7 +62,7 @@ The audit leaves out the last four as well. If the business sells to households,
 
 **If the lawyer's review is not back when your first session is due,** move the session and do not take the payment. The draft terms say not to use them before a review.
 
-## Two days before
+## By the day before
 
 - [ ] Terms accepted, and payment received
 - [ ] Job chosen, and three past examples ready, each with what was really sent, published or reported, or with what should have been if nobody does the job today

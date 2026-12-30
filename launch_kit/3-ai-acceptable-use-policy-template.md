@@ -16,7 +16,7 @@
 
 | Group | Examples | Rule |
 |---|---|---|
-| Open | Public information; our own price guide, procedures and templates; made-up data; records that nobody could link to a person: at least no names, contact details or quote numbers | Fine to use. If in doubt, treat it as customer details |
+| Open | Public information; our own price guide, procedures and templates; made-up data; records that nobody could link to a person: at least no names, contact details, or quote, order or invoice numbers | Fine to use. If in doubt, treat it as customer details |
 | Customer details | Names and contact details; enquiries, quotes and job notes; comments and photos | Needs a yes first: only what [owner or general manager] has approved in writing, after checking our privacy policy, and only what the job needs |
 | Never | Passwords, door codes and one-time codes; card and bank account numbers; identity documents and tax file numbers; health and other sensitive information; details about children; staff and payroll records; bought or scraped contact lists; anything told to us in confidence | Never, whoever asks. If any of it turns up, stop (rule 8) |
 
