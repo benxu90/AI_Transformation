@@ -86,7 +86,7 @@
   .short .lede { grid-column: 7 / -1; }
   .group-head { grid-template-columns: 1.25rem minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr) 1.25rem; gap: 0 1.25rem; align-items: baseline; margin-bottom: 2.25rem; }  /* the columns of the rows below */
   .group-head h2 { grid-column: 1 / span 2; }
-  .group-head .text { grid-column: 3 / -1; }
+  .group-head .text, .group-head noscript { grid-column: 3 / -1; }
 }
 
 /* What opens moves into place, and only then */
@@ -466,7 +466,7 @@
   <div class="cover cloth">
     <div class="opening short">
       <h1>The details</h1>
-      <p class="lede">I’m starting a practice that sets up marketing and sales workflows inside Australian businesses of 5 to 50 people. This page says what each step includes, what I need from you and what stays out. Open the parts you want to read.</p>
+      <p class="lede">I’m starting a practice that sets up marketing and sales workflows inside Australian businesses of 5 to 50 people. A workflow is your own procedure, written down so that Claude, an AI assistant, can follow it. Open the parts you want to read.</p>
     </div>
   </div>
 
@@ -499,7 +499,7 @@
     <details class="chapter first" id="working-session">
       <summary><span class="ch-no">1</span><h3>Working session</h3> <span class="ch-what">One workflow, built live on your own work</span> <span class="flag">Start here</span> <span class="ch-length">90 minutes</span> <span class="ch-fee"><span class="closed">$300</span> <small>paid at booking and credited towards the audit</small></span></summary>
       <div class="ch-body">
-        <p class="lede">We build one workflow live on your own work, by video call. The person who does the work today operates Claude and shares their screen while I guide. The owner or a manager may watch.</p>
+        <p class="lede">We build one workflow live on your own work, by video call. The person who does the work, or will do it, operates Claude and shares their screen while I guide. The owner or a manager may watch.</p>
         <!-- Shown only when sessionTimes is set -->
         <p class="text after" data-times hidden><b>Times:</b> <span data-site="sessionTimes"></span></p>
 
@@ -509,11 +509,11 @@
           <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
           <ol class="cells thirds slots" role="list">
             <li><h5>Set up</h5><p class="when">Minutes 0 to 5</p><p>We agree on the goal, the rule on customers’ details and whether to record.</p></li>
-            <li><h5>Watch you work</h5><p class="when">5 to 20 <span class="timed">Timed by hand</span></p><p>Your team member does the job once, the way they do it today, on the first of your three examples. I time it and write down each step.</p></li>
+            <li><h5>Watch you work</h5><p class="when">5 to 20 <span class="timed">Timed by hand</span></p><p>Your team member does the job once, by hand, on the first of your three examples. I time it and write down each step.</p></li>
             <li><h5>Write it down</h5><p class="when">20 to 35</p><p>We put the steps in order and agree on what a person must check every time, such as the price and the date.</p></li>
             <li><h5>Build</h5><p class="when">35 to 65</p><p>We put your procedure and your own words into a starter workflow, run it on the first example and fix what fails.</p></li>
-            <li><h5>Test</h5><p class="when">65 to 80 <span class="timed">Timed twice</span></p><p>Your team member runs the workflow as it stands on the other two examples and compares each with what you really sent, published or reported. I time each run, review included, and note every failure.</p></li>
-            <li><h5>Wrap up</h5><p class="when">80 to 90</p><p>I show how to run it tomorrow and what it cannot do. We agree on one next step.</p></li>
+            <li><h5>Test</h5><p class="when">65 to 80 <span class="timed">Timed twice</span></p><p>Your team member runs the workflow as it stands on the other two examples and compares each with the result you brought. I time each run, review included, and note every failure.</p></li>
+            <li><h5>Wrap up</h5><p class="when">80 to 90</p><p>I show how to run it, what it cannot do and what must be in place before you use it on live work. We agree on one next step.</p></li>
           </ol>
         </div>
 
@@ -521,7 +521,7 @@
         <div class="half" data-fold>
           <h4>Which work to bring</h4>
           <div class="fits">
-            <div><h5>Fits</h5><p>Marketing or sales work that one person does at least once a week, or every month for the newsletter. One example takes about 15 minutes or less by hand, because we time one in the session. It starts from files you can export or copy today, and ends in a draft or a list that someone checks. If it uses a customer’s name, words or photo, that customer has said yes in writing.</p></div>
+            <div><h5>Fits</h5><p>Marketing or sales work that one person does, or should be doing, at least once a week, or every month for the newsletter. One example takes about 15 minutes or less by hand, because we time one in the session. It starts from files you can export or copy today, and ends in a draft or a list that someone checks. If a post or newsletter names, quotes or pictures a customer, that customer has said yes in writing.</p></div>
             <div><h5>Left out</h5><p>Cold outreach and bought lists, advertising accounts, changes to a website, live connections to a mailbox or a customer database, and anything that sends, posts, spends or changes a price by itself.</p></div>
           </div>
         </div>
@@ -544,7 +544,7 @@
           <div class="tac-side" data-fold>
             <h4>What I need from you</h4>
             <ul role="list">
-              <li>The person who does the work today, for the 90 minutes</li>
+              <li>The person who does the work, or will do it, for the 90 minutes</li>
               <li>One piece of recurring marketing or sales work, with three past examples where you already know the right result. For enquiries, one example is five past messages with the replies that were sent.</li>
               <li>Your written price guide, if the work states a price</li>
               <li>About 30 minutes to prepare the examples and upload to Claude the starter workflow file I send you, or longer if customers’ details have to come out first</li>
@@ -563,7 +563,7 @@
         <div class="folds after">
           <details><summary>Which examples you may use</summary>
             <p>Use sample data, records that nobody could link to a person, or records that <a href="#you-decide-first">your written decision</a> covers. Some information <a href="#stays-out">stays out in every case</a>. You do not send me your files. They stay in your own Claude account, and I see them on your shared screen.</p>
-            <p>For a record that nobody could link to a person, take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer’s record. Keep the dates and the amounts, and bring only the columns that the job needs.</p>
+            <p>For a record that nobody could link to a person, take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer’s record. Keep the dates, the amounts and the last note, and bring only the columns that the job needs.</p>
             <p>Close your email, your customer list and any other files before you share your screen.</p></details>
           <details><summary>Which Claude plan</summary>
             <p>Your business’s own Team workspace is best. On a personal plan we use only sample data, or records that nobody could link to a person, and you switch off model training in the settings first.</p></details>
@@ -600,7 +600,7 @@
             <li><p class="when">Week 1</p><h5>Measure</h5><p>A kick-off call, your team’s own count, and interviews with the owner or general manager and up to four of the people who answer enquiries, send quotes or write the newsletter.</p><p class="due"><span class="flag">Owner needed</span> for the kick-off and one interview</p><p class="pay"><b>Half the fee</b> at the start</p></li>
             <li><p class="when">Week 2</p><h5>Choose and build</h5><p>We agree on one job, I build the workflow around your own procedure, and we test it on past work.</p><p class="due"><span class="flag">Owner needed</span> to draft the AI policy with me</p></li>
             <li><p class="when">Week 3</p><h5>Run and hand over</h5><p>Team training (60 to 90 minutes), the first live run, the results call and the handover.</p><p class="due"><span class="flag">Owner needed</span> for the results call</p><p class="pay"><b>Half the fee</b> at the results call</p></li>
-            <li><p class="when">About 30 days later</p><h5>Measure again</h5><p>I count the same things again in the same way, if you can supply the figures.</p><p class="pay"><b>No charge</b></p></li>
+            <li><p class="when">About 30 days later</p><h5>Measure again</h5><p>I count the same things since the first live run, if you can supply the figures.</p><p class="pay"><b>No charge</b></p></li>
           </ol>
         </div>
 
@@ -614,9 +614,9 @@
               <li>An hour or two from each person I interview</li>
               <li>60 to 90 minutes from the team for the training in week 3</li>
               <li>Your own Claude Team workspace, with a seat for each person who will run the workflow</li>
-              <li>A list of the systems you use, and your team’s own count for week 1</li>
+              <li>A list of the systems you use, and your team’s own count for week 1. That time is extra, and longer if your quotes are not in one list.</li>
               <li>Three to five past examples of the job we choose</li>
-              <li>Three things before the first live run: that written decision, <a href="#blocked">the blocks</a>, and a privacy policy and a note beside your web form that say you use an AI tool, in your own adviser’s words</li>
+              <li>Three things before the first live run: that written decision, <a href="#blocked">the sending tools blocked</a>, and a privacy policy and a note beside your web form that say you use an AI tool, in your own adviser’s words</li>
             </ul>
           </div>
           <div class="tac-side" data-fold data-open>
@@ -634,11 +634,11 @@
         </div>
 
         <div class="folds after">
-          <details><summary>What we count, before and after</summary>
+          <details><summary>What we count in week 1</summary>
             <p>The last 20 enquiries: date in, date of the first reply, who replied and what happened. Every quote sent in the last 90 days: date, amount, <span class="whole">follow-ups</span> and outcome. The last three newsletters or ten posts: hours spent, who approved, and how a claim was checked. And the minutes spent on the weekly numbers.</p></details>
           <details><summary>If you have not decided in writing yet</summary>
-            <p>We can still start, on sample data or on records that nobody could link to a person. The first live run waits until your decision, the blocks and your adviser’s words are in place, and the week 3 dates move with it.</p>
-            <p>The decision is one page, signed by the owner or general manager. It says which customer details may go into Claude, for which job and on which plan, that the business has read its own privacy policy and the note beside its web form, and who decided and when. Your own adviser helps with the words, not me.</p></details>
+            <p>We can still start, on sample data or on records that nobody could link to a person. The first live run waits until your decision and your adviser’s words are in place and the sending tools are blocked, and the week 3 dates move with it.</p>
+            <p>The decision is one page, signed by the owner or general manager. It says which customer details may go into Claude and in front of me, for which job and on which plan, that the business has read its own privacy policy and the note beside its web form, and who decided and when. If you write it before we choose the job in week 2, check then that it covers that job. Your own adviser helps with the words, not me.</p></details>
         </div>
 
         <div class="part beside" data-fold>
@@ -646,7 +646,7 @@
           <ul class="cells thirds" role="list">
             <li>It covers one workflow and one team. More than that is the rollout.</li>
             <li>It has no custom integrations, only the connections Claude already offers.</li>
-            <li>It leaves out cold outreach and bought lists, advertising accounts, changes to a website, a public chatbot, and anything that sends by itself.</li>
+            <li>It leaves out cold outreach and bought lists, advertising accounts, changes to a website, a public chatbot, calls or visits to households about a quote, and anything that sends by itself.</li>
           </ul>
         </div>
 
@@ -654,7 +654,8 @@
           <!-- The script turns this into a link to your email address, and takes it out while email is not set -->
           <div class="actions"><strong data-write="btn">Write to me about the audit</strong></div>
           <div class="next">
-            <div><h4 class="label">If you stop here</h4><p>What I built is stored in your accounts, and you remove any access you gave me. The <span class="whole">follow-up</span> measurement is still included.</p></div>
+            <div><h4 class="label">If you stop here</h4><p>What I built is stored in your accounts, and you remove any access you gave me. The <span class="whole">follow-up</span> measurement is still included. Ongoing support is not.</p></div>
+            <div><h4 class="label">If you stop part-way</h4><p>You can end the audit early, in writing, with the notice our agreement sets. You pay for the part done by then, a third of the fee for each week, and I refund anything you have paid beyond that. This is in addition to your rights under the Australian Consumer Law.</p></div>
           </div>
         </div>
       </div>
@@ -722,7 +723,7 @@
       </div>
     </details>
 
-    <p class="fine group-foot">Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span> Claude seats are extra, and <a href="#claude-seats">your business buys them itself</a>.</p>
+    <p class="fine group-foot">Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span> Claude seats are extra, and <a href="#claude-seats">your business buys them itself</a>. Your own adviser’s fee is extra too.</p>
   </section>
 
   <!-- ================= How every step works ================= -->
@@ -736,9 +737,9 @@
       <div class="ch-body">
         <div class="stack">
           <p class="lede">A workflow is your own procedure, written down so that Claude can follow it, with a checklist for the person who approves the result. This one drafts replies to new enquiries, the first of <a href="#first-choices">four good first choices</a>.</p>
-          <p class="text"><span class="tag">Sample data</span> The sign maker, its people and its customers are invented. The draft was produced in a test on 30 December 2026, as if it were Monday 7 December. Only the paragraph breaks were added. This is not a result from a real business.</p>
+          <p class="text"><span class="tag">Sample data</span> The sign maker, its people and its customers are invented. The draft was produced in a test on 30 December 2026, as if it were Monday 7 December. Only one paragraph break was added. This is not a result from a real business.</p>
         </div>
-        <!-- The email is copied word for word from the test. Only its paragraph breaks were added. Do not edit its text. -->
+        <!-- The email is copied word for word from the test. Only one paragraph break was added. Do not edit its text. -->
         <div class="across">
 
         <div class="spread">
@@ -749,23 +750,24 @@
               <div class="pages">
               <div class="sheet-head">
                 <p><span>To:</span> aroha@<wbr>marrowby.example</p>
-                <p><span>Subject:</span> <b>Your new shop sign and opening hours</b></p>
+                <p><span>Subject:</span> <b>Your painted timber sign and opening hours</b></p>
               </div>
               <div class="sheet-body">
                 <p>Hi Aroha,</p>
                 <div class="band">
-                  <p>Thanks, <mark>your form and your email</mark> both reached me. You asked about a painted timber sign over the door of your second shop, about 3 metres wide, and your opening hours on the door.</p>
-                  <p class="note"><b>One reply for two messages.</b> A web form on Thursday, then an email on Friday.</p>
+                  <p>Yes, <mark>your form reached us</mark>. Thanks for asking about a painted timber sign over the door of your second shop, and your opening hours on the door.</p>
+                  <p class="note"><b>One reply for two messages.</b> A web form on Thursday, then an email on Friday that asked if the form had arrived.</p>
                 </div>
                 <div class="band">
-                  <p>A painted timber shopfront sign up to 4 metres is <mark>from&nbsp;$2,900</mark> including GST and usually takes 3 to 4 weeks. Opening hours on a door are <mark>from&nbsp;$95</mark> including GST, and that usually takes 1 to 2 weeks.</p>
+                  <p>A painted timber shopfront sign up to 4 m is <mark>from&nbsp;$2,900</mark> including GST and usually takes 3 to 4 weeks. Lettering your opening hours on the door is <mark>from&nbsp;$95</mark> including GST and usually takes 1 to 2 weeks.</p>
                   <p class="note"><b>Both prices come from the price guide.</b> Each one says “from”.</p>
                 </div>
                 <div class="band">
-                  <p>Both can run into the days we are closed, Saturday 19 December to Sunday 10 January, so 15 January <mark>may&nbsp;not&nbsp;be&nbsp;possible</mark>.</p>
+                  <p>Both can run into the days we are closed, Saturday 19 December to Sunday 10 January, so having the sign up by 15 January <mark>may&nbsp;not&nbsp;be&nbsp;possible</mark>.</p>
                   <p class="note"><b>The date is not promised.</b> She opens on 15 January, but three to four weeks from 7 December ends while the workshop is closed.</p>
                 </div>
-                <p>To start your quote, I need the address of the new shop and the hours you want on the door. The sign also needs a visit, and we can come on a Tuesday or Thursday morning.</p>
+                <p>Could you send me the address of the second shop and the size of the door? The sign needs a visit, so I could also come by on a Tuesday or Thursday morning.</p>
+                <p>If you would rather not get emails like this from us, just reply and say so.</p>
                 <div class="band">
                   <p>Theo, Copperquill Signs, (02) 5550 0142</p>
                   <p class="note"><b>A person sends it.</b> The workflow writes the draft and stops here.</p>
@@ -786,7 +788,7 @@
               <label><input type="checkbox"> <span>The name, the address or number, and the channel are right.</span></label>
               <label><input type="checkbox"> <span>Every price and time still matches the price guide.</span></label>
               <label><input type="checkbox"> <span>Nothing in the reply sounds like a promise we may not keep.</span></label>
-              <label><input type="checkbox"> <span>Anyone who asked for a call gets a call, not an email.</span></label>
+              <label><input type="checkbox"> <span>Anyone who asked for a call gets a call, not an email. For a household, the settings decide.</span></label>
               <label><input type="checkbox"> <span>The tone suits this customer.</span></label>
             </div>
             <!-- The script fills this in. It only changes words on the page: nothing is sent. -->
@@ -838,8 +840,8 @@
           <div><dt>A person approves</dt><dd>Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business approving. Claude can be wrong, so every workflow has a checklist.</dd></div>
           <div id="blocked"><dt>The sending tools are blocked</dt><dd>Before the first live run we block the tools that send, post, spend, share or delete. Claude writes the draft, and one of your people sends it. An Owner of your Claude workspace sets the blocks while I watch.</dd></div>
           <div id="you-decide-first"><dt>Your business decides first</dt><dd>Your customers’ details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. <a class="whole" href="#allowed">What the regulator says</a></dd></div>
-          <div><dt>Your accounts, your lists</dt><dd>The Claude workspace, the lists, the website and the social media accounts are yours. In your workspace your own staff operate Claude while I guide, and I never use another person’s login. You own what I build for you once it is paid for, and you keep a permanent right to use the templates it is built on. Everything is handed over in writing.</dd></div>
-          <div><dt>True claims, with a source</dt><dd>Every claim in a newsletter or a post comes with its source, and every price comes from your own price guide. A person checks both. A claim without proof becomes a question. No workflow writes, changes or hides a review, and a customer’s name, words, photo or logo appears only after that customer’s written yes.</dd></div>
+          <div><dt>Your accounts, your lists</dt><dd>The Claude workspace, the lists, the website and the social media accounts are yours. In your workspace your own staff operate Claude while I guide, and I never use another person’s login. You own what I build for you once it is paid for, and you keep a permanent right to use and change the templates it is built on. Everything is handed over in writing.</dd></div>
+          <div><dt>True claims, with a source</dt><dd>Claude drafts each claim with its source and takes each price from your price guide or your quote. It can still be wrong, so a person checks both. A claim without proof becomes a question. No workflow writes, changes or hides a review, and a customer’s name, words, photo or logo appears only after that customer’s written yes.</dd></div>
           <div><dt>Measured, not promised</dt><dd>In the audit we count the same things before and after, and I report what changed. A working session gives you three timings, too few to measure anything by. I do not promise more sales, or time or money saved.</dd></div>
           <div><dt>Your business stays private</dt><dd>I never use your data for another business. I publish nothing about yours without your written approval.</dd></div>
           <div><dt>Fixed fees</dt><dd>Every price is agreed before work starts. The audit and the rollout start with a signed services agreement and statement of work.</dd></div>
@@ -860,7 +862,7 @@
           <li>Bought or scraped contact lists</li>
           <li>Anything told to you in confidence</li>
         </ul>
-        <p class="text">Nothing we sign changes that list. If any of it appears, I stop, tell you, save nothing and delete any recording that shows it. I never put identifiable customer data into my own AI accounts. <a class="whole" href="#client-data">Where Claude keeps your data</a></p>
+        <p class="text">Nothing we sign changes that list. If any of it appears, I stop, tell you, save nothing and delete any recording that shows it. I never put identifiable customer data into my own AI accounts. In the audit I build in my own account only if you approve it in writing, from your written procedure, your price guide and records that nobody could link to a person. <a class="whole" href="#client-data">Where Claude keeps your data</a></p>
       </div>
     </details>
 
@@ -883,6 +885,7 @@
               <li>You want something that writes to customers without anyone reading it first.</li>
               <li>Your data must be stored in Australia.</li>
               <li>The work depends on health information or on details about children.</li>
+              <li>You work in health, schools or childcare, finance, gambling, alcohol, or political or charity fundraising. Those fields have rules of their own that I have not checked.</li>
               <li>Nobody with authority will take part.</li>
             </ul>
           </div>
@@ -907,7 +910,7 @@
       <details><summary>“Are you a marketing agency?”</summary><p>No. I do not run your marketing or your sales for you. I set up the workflows, and your own people run them.</p></details>
       <details id="client-data"><summary>“Is our customers’ information safe in Claude?”</summary><p>It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default (last checked on <span data-site="trainingFactCheckedOn">29 December 2026</span>).</p><p>Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On <span data-site="trainingFactCheckedOn">29 December 2026</span> I found no setting that keeps it in Australia.</p><p>You control who has a seat, and a <span class="whole">one-page</span> policy tells your team what to keep out. <a class="whole" href="#stays-out">What stays out in every case</a></p></details>
       <details id="allowed"><summary>“Are we allowed to put customers’ details into it?”</summary><p>That is for your business to decide, with its own adviser: which details, for which job, and whether your privacy policy covers it. I cannot say yes for you.</p><p>A business must follow the Privacy Act if its annual turnover is more than $3&nbsp;million. One that passed $3&nbsp;million in any financial year since 2002 may still be covered. Some smaller businesses must follow it too, such as health services (<a href="https://business.gov.au/online-and-digital/cyber-security/protect-your-customers-information">business.gov.au</a> and the <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business">privacy regulator</a>, as at 30 December 2026).</p><p>The regulator’s <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products">guidance of October 2024</a> recommends, as best practice, not putting personal information into publicly available AI tools. A business plan with its own settings is a different thing, but the regulator has not approved any product.</p></details>
-      <details id="may-we-email"><summary>“May we email these people?”</summary><p>An enquiry is not a yes to marketing. By law your business needs the person’s permission before it sends a marketing email or text (<a href="https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages">business.gov.au</a>, read on 30 December 2026). The newsletter workflow counts who has a record of saying yes and leaves out the rest. A <span class="whole">follow-up</span> on a quote is about that quote and nothing else.</p><p>I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.</p></details>
+      <details id="may-we-email"><summary>“May we email these people?”</summary><p>One enquiry is generally not a yes to marketing. By law your business needs the person’s permission before it sends a marketing email or text (<a href="https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages">business.gov.au</a>, read on 30 December 2026). The newsletter workflow counts who has a record of saying yes and leaves out the rest. A <span class="whole">follow-up</span> on a quote is about that quote and nothing else. I found no statement from ACMA, the spam regulator, about following up a quote, so ask your adviser about that one.</p><p>I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.</p></details>
       <details><summary>“Our CRM or email tool already does this.”</summary><p>Good, keep it. This starts where it stops: the reply that needs a price and a date, the quote whose last note says “ask us in January”, the claim nobody has checked. A working session uses lists you export or copy, so nothing changes in your system.</p></details>
       <details><summary>“Anthropic’s own plugin does this.”</summary><p>Anthropic’s Small Business plugin already does versions of these jobs, and Anthropic says it is available on every paid Claude plan. Try it first. What I add is a job that follows your own rules, is tested on your own past cases and is run by your own people.</p></details>
       <details><summary>“How much more will we sell?”</summary><p>I have no results to show yet, and I do not promise more sales. We count before and after, on your own work. I would distrust anyone who gave you a number before counting.</p></details>
@@ -915,7 +918,7 @@
       <details><summary>“Will this replace my staff?”</summary><p>That is not what I set up. Everything I build prepares work for a person to approve.</p></details>
       <details><summary>“Can’t my team do this themselves?”</summary><p>Yes, they can. It takes time, and one person who owns it. The <a href="#free-material">policy template and the scorecard</a> are yours either way.</p></details>
       <details><summary>“We already use ChatGPT or Copilot.”</summary><p>Good. I would ask what you use it for, and on which accounts. Written rules, checking and counting matter with any tool. I have chosen to specialise in Claude.</p></details>
-      <details><summary>“The government offers free help.”</summary><p>Yes, and some of it may suit you better. <a href="https://business.gov.au/expertise-and-advice/ai-adopt-centres">AI Adopt Centres</a> give free help with AI in some industries. <a href="https://business.gov.au/expertise-and-advice/digital-solutions-australian-small-business-advisory-services">Digital Solutions</a> gives a business with fewer than 20 <span class="whole">full-time</span> staff up to five hours of advice for <a href="https://business.gov.au/grants-and-programs/australian-small-business-advisory-services-digital-solutions-round-3">$110</a> (both read on 30 December 2026). What I add is one workflow, built on your own work with the person who does it.</p></details>
+      <details><summary>“The government offers free help.”</summary><p>Yes, and some of it may suit you better. <a href="https://business.gov.au/expertise-and-advice/ai-adopt-centres">AI Adopt Centres</a> give free help with AI in some industries, to businesses that trade between states or overseas. Their funded work ends by 31&nbsp;March 2027. <a href="https://business.gov.au/expertise-and-advice/digital-solutions-australian-small-business-advisory-services">Digital Solutions</a> gives a business with fewer than 20 <span class="whole">full-time</span> staff up to five hours of advice for <a href="https://business.gov.au/grants-and-programs/australian-small-business-advisory-services-digital-solutions-round-3">$110</a> (both read on 30 December 2026). What I add is one workflow, built on your own work with the person who does it.</p></details>
       <!-- Shown only when takenAnthropicCourse is true -->
       <details data-course hidden><summary>“Anthropic gives away training. Why would we pay you?”</summary><p>Use it. Its free AI Fluency for Small Business course is a good starting point. What I offer is the step after: your own procedure, your own rules on customers’ details, and a count on your own work, before and after.</p></details>
     </div></div>
@@ -926,7 +929,7 @@
     <div class="row-side"><h2 id="book-title">The next step</h2></div>
     <div class="row-main">
       <p class="lede">You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="../session-terms/index.html">session terms</a> and pay the $300. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p>
-      <p class="text after">You can stop after the session. If you go on to the audit, the $300 comes off its price. You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. <a class="whole" href="#refund">If it does not work, or you cancel later</a></p>
+      <p class="text after">You can stop after the session. If you go on to the audit, the $300 comes off its price. You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. <a class="whole" href="#refund">If the workflow does not run, or you cancel later</a></p>
       <div class="actions after">
         <strong data-book>Book a working session</strong>
         <a class="btn" href="../scorecard/index.html">Take the free scorecard</a>
@@ -988,7 +991,8 @@
   const typed = filled("email") ? SITE.email.trim().replace(/^mailto:/i, "") : "";
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed) ? typed : "";
   const mail = "mailto:" + email + "?subject=" + encodeURIComponent("Working session");
-  const booking = address("bookingUrl");
+  const bookingLink = address("bookingUrl"), standIn = /^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(bookingLink);
+  const booking = standIn || filled("sessionTermsFrom") ? bookingLink : "";  // nobody pays while the terms are a draft
 
   all("[data-book]", function (text) {
     const line = document.createElement("span");
@@ -1059,7 +1063,7 @@
   if (!window.SITE_SETTINGS) {
     document.getElementById("preview-text").textContent = "The page cannot read site-settings.js. The main page says what to look for.";
     note.hidden = false;
-  } else if (!filled("firmName") || !filled("pricesValidFrom") || !filled("gstLine") || (!booking && !email)) {
+  } else if (["firmName", "pricesValidFrom", "gstLine", "abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); }) || !email) {
     document.getElementById("preview-text").textContent = "Some settings are still missing. The main page lists them.";
     note.hidden = false;
   } else {

@@ -74,7 +74,7 @@
   --max: 76rem;             /* the widest the grid gets */
   --edge: max(var(--gutter), (100% - var(--max)) / 2);
 
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 /* The opening, the list of what stays out, the scorecard's result and the foot of

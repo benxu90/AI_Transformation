@@ -17,13 +17,13 @@ This plan was written on 29 and 30 December 2026. It assumes that many businesse
 
 | What you do | What is ready for you |
 |---|---|
-| Get an ABN if you do not have one. It is free, and your messages, invoices and Stripe account need it. Try the Australian Business Register's own site now: only business.gov.au's registration service is listed as offline until 4 January 2027. A review can take 20 business days. | [business.gov.au](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) |
+| Get an ABN if you do not have one. It is free, and your messages, invoices and Stripe account need it. The register's online service is offline until 4 January 2027, so apply that day. If the form is complete you get an answer at once, but a review can take 20 business days. If the number has not come by 11 January, phone people you know first: a call counts as a message. | [business.gov.au](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) |
 | Send four emails. Ask your accountant about GST, sole trader or company, and any business name. Ask a lawyer to review the session terms and the policy template. Then write to an insurance broker and to Anthropic. Offices may be closed too, so ask each one for a date. | [`sales/three-inquiries.md`](sales/three-inquiries.md), [`contracts/word/`](contracts/word/) |
 | Set up your Stripe account and your booking page, and test both with your own card. The GST answer decides the price you enter: $300, or $330 if you are registered. | [`sales/booking-setup.md`](sales/booking-setup.md) |
 | Read two official pages in full: on marketing by email or text, and on privacy and AI tools. The messages and the policy rely on them, and the second has been read only as search excerpts. | [business.gov.au](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages), [the privacy regulator](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products) |
 | Do the four practice exercises. | [`practice_lab/README.md`](practice_lab/README.md) |
 | Write down 60 people in a private spreadsheet, first those whose work comes in through enquiries and quotes. Beside each one, note why you may write to them. | [`sales/pipeline-template.csv`](sales/pipeline-template.csv), [`sales/README.md`](sales/README.md) |
-| Update your LinkedIn profile. Take Anthropic's free AI Fluency for Small Business course and try its Small Business plugin, so that you can speak about both from experience. Leave its cold-outreach, prospect-list and win-back skills off: they do not ask about permission. | [`content/linkedin.md`](content/linkedin.md) |
+| Update your LinkedIn profile. Open a YouTube channel in your own name, and verify your phone number there. Take Anthropic's free AI Fluency for Small Business course and try its Small Business plugin, so that you can speak about both from experience. Leave four of its skills off, `outreach-composer`, `lead-finder`, `grow-pipeline` and `reactivate`: they do not ask about permission. | [`content/linkedin.md`](content/linkedin.md) |
 
 ## The daily rule
 
@@ -54,6 +54,7 @@ The Spam Act covers even one email, to a business too. So write only to someone 
 
 - **Without the lawyer's answer,** move the session and do not take the payment. The draft terms say not to use them before a review, and sessions can wait until late January.
 - **Without the broker's answer,** you can go ahead in the business's own account, on sample data or on records that nobody could link to a person.
+- **Without the lawyer's answer on the policy template,** do not give it away yet, anywhere. Record the second video on day 5, publish it on day 6 and hold the second LinkedIn post. Leave out that video's pointer to video 1, and change "Next week" at the end of both videos.
 
 Either way, hold the first sessions with people who know you.
 
@@ -72,7 +73,7 @@ The month-one targets are 20 conversations, 5 paid working sessions and 4 videos
 
 ## After the two weeks
 
-Tuesday 26 January is a public holiday, so send fewer messages around it. The weeks from 27 January to 24 March should suit sessions. That is a judgement, so ask each owner which weeks are busy for them. Monday 8 March is a public holiday in Victoria, South Australia, Tasmania and the ACT, and Easter starts on Friday 26 March.
+Tuesday 26 January is a public holiday, so send fewer messages around it. The weeks from 27 January to 24 March should suit sessions. That is a judgement, so ask each owner which weeks are busy for them. Monday 1 March is a public holiday in Western Australia, Monday 8 March in Victoria, South Australia, Tasmania and the ACT, and Easter starts on Friday 26 March.
 
 Three free workshops are worth a look, because you hear there what owners ask. Each is meant for businesses in its own state, so ask the organiser whether you may come, and do not sell there. The pages were read on 30 December 2026 through a tool that shortens them, so check the date before you book.
 
@@ -93,7 +94,7 @@ Most files here are plain text with light formatting marks. You do not send them
 - **Contracts.** Word copies for your lawyer are in [`contracts/word/`](contracts/word/). Send a business nothing from there while it still has a "Draft" line or a `[LAWYER]` note in it.
 - **The policy template.** The Word document and the PDF in [`content/free-files/`](content/free-files/) are the versions to give away. Both still say `[Your firm]` at the bottom, so first ask Claude for copies with your name there, saved outside this folder while it is public. The business fills in the other brackets.
 - **The website.** [`website/`](website/) is a finished site: a short main page that shows four jobs before and after, a details page with every step and rule, the session terms, and the scorecard. Fill in one settings file, then put the folder on a web host. [`website/README.md`](website/README.md) has the steps. You do not need it to start conversations.
-- **The scorecard.** It is part of the website, so share its link once the site is online. Until then, offer the policy template at the end of a conversation. Do not send the file on its own: it takes your name and its links from the rest of the folder.
+- **The scorecard.** It is part of the website, so share its link once the site is online. Until then, offer the policy template at the end of a conversation, once your lawyer has agreed. Do not send the file on its own: it takes your name and its links from the rest of the folder.
 - **Starter workflows.** The ZIP files in [`practice_lab/skill-zips/`](practice_lab/skill-zips/) are what a business uploads before a working session.
 
 If you change a source file, ask Claude to run `python3 tools/make_word_copies.py` so that the Word copy matches. If you change the session terms, ask for `python3 tools/make_terms_page.py` too.
@@ -130,7 +131,7 @@ One thing is still open: **your business name.** Work under your own name for no
 
 - The website, in one browser (Chromium): its prices and shared wording against the other documents, the counts in its pictures against the practice files, the links between its pages, and its layout on screens from 280 to 2560 pixels wide, with the settings empty, partly filled in and complete.
 - The scorecard, in the same browser: scores, result bands and the area to start with, for a set of test answers.
-- The practice lab: the sample data is rebuilt identically on each run. On 30 December 2026 separate Claude agents that had not seen the answer key ran each starter workflow at least twice, plus one stop test, and the main counts matched the key. Some instructions were then made clearer. The results and their limits are in [`practice_lab/README.md`](practice_lab/README.md).
+- The practice lab: the sample data is rebuilt identically on each run. On 30 December 2026 separate Claude agents that had not seen the answer key ran each starter workflow at least seven times. The main counts matched the key each time, the last time with the files as they are now. The results and their limits are in [`practice_lab/README.md`](practice_lab/README.md).
 - The policy template: the Word document and the PDF are one page each and match the source text.
 - The Word copies: each one-page document fits on one page when opened in LibreOffice.
 

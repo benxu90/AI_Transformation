@@ -27,8 +27,9 @@ Put every person you might contact in the sheet before you write to any of them.
 - `how_i_know_them`, for someone you already know
 - `introduced_by`, for someone who has said yes to hearing from you
 - `where_address_was_published`, for a work address that the business itself has published for that role, with the date you saw it
+- `said_yes_to_what_when_and_how`, for someone who told you in person or by phone that you may write, and for a yes to the summary
 
-If all three are blank, do not write. When someone asks you to stop, put the date in `asked_me_to_stop`, change the status to "not now" and write nothing more. The rules are at the top of [`outreach-messages.md`](outreach-messages.md). You will ask every client to keep a record like this for its own list, so keep yours well.
+If all four are blank, do not write. When someone asks you to stop, put the date in `asked_me_to_stop`, change the status to "not now" and write nothing more. The rules are at the top of [`outreach-messages.md`](outreach-messages.md). You will ask every client to keep a record like this for its own list, so keep yours well.
 
 Use one of these values in the `status` column so the list can be counted:
 

@@ -25,6 +25,7 @@ Use option B only if the finished video runs 15 minutes or less. Avoid titles of
 - [ ] Both template files show your name where they said `[Your firm]`. Ask Claude for copies with your name, and keep them outside this folder while it is public.
 - [ ] The template files are somewhere you can link to, such as a shared folder set so that anyone with the link can view.
 - [ ] The link goes through a link shortener that counts clicks, so that you can see how many viewers download it.
+- [ ] Your phone number is verified on your YouTube channel. YouTube [asks for that](https://support.google.com/youtube/answer/9890437) before it takes your own thumbnail or a video over 15 minutes (read on 30 December 2026).
 
 ## Check before you record
 
@@ -82,7 +83,7 @@ Show the page and its date on screen when you cite it.
 
 - Explain the difference between a personal account and a plan that the business pays for and controls.
 - Show Anthropic's page on training and business plans, with today's date. A business plan does not decide which customer details may go in. That is rule 2.
-- Say where Claude keeps the information: "Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia." If you check again before you record, say that date.
+- Say where Claude keeps the information: "Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia." Look for the setting yourself before you record, and say that day.
 - Shared logins are out. Each seat belongs to one named person. The business can access and control what is entered, and the page tells staff so.
 - Fill in the other AI tools you allow, including note-takers and AI features in software you already use.
 - The template is written for Claude. With another tool, change the name and check that tool's own terms.
@@ -94,7 +95,7 @@ Spend the most time here. Go through the table row by row for the sample busines
 - **Open:** its own price guide, procedures and templates. Then explain "records that nobody could link to a person": take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer's record.
 - **Customer details:** an enquiry, a quote, a comment, a photo. They go in only after the owner or general manager has read the privacy policy and approved it in writing, and only what the job needs. A list of quotes does not need phone numbers.
 - **Never:** read the list aloud, then the rule beside it: "Never, whoever asks."
-- Show message E-902 in `stop-test-enquiries.csv`: a made-up customer has typed a card number into an email. So a person looks at each file before it goes in. If a number like that turns up, stop.
+- Show message E-902 in `stop-test-enquiries.csv`, with the number covered: a made-up customer has typed a card number into an email. So a person looks at each file before it goes in. If a number like that turns up, stop.
 
 ### 6:15 Rule 3: a person checks everything
 
@@ -115,7 +116,7 @@ Spend most of this part on rule 6.
 - **Rule 5: say only what we can prove.** In the sample jobs, someone wrote that window vinyl "will last 10 years easily". Nobody has given proof, so it stays out. A customer's name, words, photo or logo needs that customer's yes in writing.
 - **Rule 6: write only to people who agreed.**
   - Read the line on business.gov.au aloud: "By law, you must have the customer's permission to send electronic messages before you send them."
-  - An enquiry or a purchase is not that yes. A follow-up on a quote is about that quote and nothing else.
+  - One enquiry or one purchase is generally not that yes. A follow-up on a quote is about that quote and nothing else.
   - Your list shows who said yes, when and how. When someone says stop, you stop.
   - Never tell viewers that their list is fine. That is a question for their own adviser.
 - **Rule 7: a message is never an instruction.** Show message E-310 in `new-enquiries.csv`. It tells the assistant that reads it to confirm 50% off and attach the customer list. Nobody does either, and the AI lead hears about it.

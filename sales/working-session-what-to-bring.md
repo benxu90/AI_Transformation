@@ -4,33 +4,33 @@ This takes about 30 minutes to prepare, or longer if customers' details have to 
 
 ## Who should attend
 
-- **The person who does the work today.** They operate Claude from their own seat while I guide.
+- **The person who does the work, or will do it.** They operate Claude from their own seat while I guide.
 - **The owner or a manager,** if they would like to watch. This is optional.
 - **Recording.** I record only if you ask for it and everyone on the call has said yes.
 
 ## One piece of recurring work
 
-Pick marketing or sales work that one person does at least once a week, or every month for the newsletter. One example should take about 15 minutes or less by hand, because we time one in the session. It starts from files you can export or copy today, and ends in a draft or list that someone checks. If it states a price, bring your written price guide. If it uses a customer's name, words or photo, that customer has said yes in writing.
+Pick marketing or sales work that one person does, or should be doing, at least once a week, or every month for the newsletter. One example should take about 15 minutes or less by hand, because we time one in the session. It starts from files you can export or copy today, and ends in a draft or list that someone checks. If it states a price, bring your written price guide. If a post or newsletter names, quotes or pictures a customer, that customer has said yes in writing.
 
 ## Three past examples
 
-Choose three where you already know the right result. These are good first choices, with what one example is:
+Choose three where you know the right result, and note the day of each. Good first choices, with what one example is:
 
 - **Replies to new enquiries:** five past messages, with the replies that were sent
-- **Follow-ups on open quotes:** ten quotes from a past week, with who was followed up
+- **Follow-ups on open quotes:** ten quotes as they were in a past week, with notes, and who needed a follow-up
 - **The newsletter and posts:** one finished job, with the post or newsletter item that was published
-- **The Monday report:** one past week's lists, with the numbers that were reported
+- **The Monday report:** one past week's lists, as they stood then, with the numbers that were reported
 
-Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. For such a record, take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. Bring only the columns that the job needs, and keep the dates and the amounts. If in doubt, treat it as that customer's record.
+Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. For such a record, take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. Put a plain label in their place, such as "Customer 1" and "Quote 1", and use the same label in every file. Bring only the columns that the job needs, and keep the dates, the amounts and the last note. If in doubt, treat it as that customer's record.
 
 Name each file by its example, not by the customer: "example-1-messages", "example-1-replies". You do not send me your files. They stay in your own Claude account, and I see them on your shared screen.
 
 ## Your Claude account
 
-- Your own Team workspace is best. On a personal plan we use only sample data, or records that nobody could link to a person, with model training off.
-- On a Team plan, ask the workspace Owner to go through the short list of settings I send.
+- Your own Team workspace is best. On a personal plan, switch model training off and use no customer's record.
+- On a Team plan, ask the workspace Owner to join 15 minutes early and change a few settings while I watch.
 - Sign in on the computer you will use, then close your email, your customer list and any other files.
-- Upload the small starter file (a ZIP) I send you, switch it on and run it once on its sample. Tell me if it fails.
+- Upload the starter file (a ZIP) as my email says, switch it on and run it once on its sample. Tell me if it fails.
 
 ## If you have no Claude account, or cannot share examples
 

@@ -62,13 +62,13 @@ The goal describes what the project is for. It is not a guarantee of any result.
 | Workflow agreed | [date] |
 | Training session | [date] |
 | Results call and handover | [date] |
-| Second measurement | About 30 days after the results call |
+| Follow-up measurement | About 30 days after the results call |
 
-The work under this SOW ends at the handover. I still owe the Client the second measurement.
+The work under this SOW ends at the handover. I still owe the Client the follow-up measurement.
 
 If the Client is late in providing an item in section 5, the dates move by the same number of days. If I am late, I tell the Client at once and we agree new dates. If the dates move by more than [30] days in all, either of us may end this SOW, as section 11.2 of the services agreement says.
 
-If this SOW ends early, each finished week in section 2 counts as a third of the fee, and an unfinished week counts for the part that is done. A session credit counts as money the Client has paid. `[LAWYER: whether this is fair, and when the balance is due if the Client is late]`
+If this SOW ends early, each finished week in section 2 counts as a third of the fee, and an unfinished week counts for the part that is done. A session credit counts as money the Client has paid, but I never pay back more than the Client paid me under this SOW. `[LAWYER: whether this is fair, whether the notice in section 11.2 is too long for a three-week project, and when the balance is due if the Client is late]`
 
 ## 5. What the Client will provide
 
@@ -93,13 +93,13 @@ Select one:
 
 ☐ The Client assigns a seat to me by name, pays for it, and removes it at handover. This option applies only if the AI provider's terms permit it.
 
-**The blocks.** Before the first live run, an Owner of the Client's Claude workspace sets the tools that send, post, spend, share or delete to "Blocked" for everyone. I watch and write down the date. A connector that has no such setting is not connected. Claude writes the draft, and one of the Client's people sends it.
+**The blocks.** Before the first live run, an Owner of the Client's Claude workspace sets the tools that send, post, spend, share or delete to "Blocked" for everyone. The Owner also switches off the settings that let Claude work in web pages where a person is signed in, because the blocks do not cover those. I watch and write down the date. A connector that has no such setting is not connected. Claude writes the draft, and one of the Client's people sends it.
 
-The Client approves the use of its written procedure, and of records that nobody could link to a person, in my own AI account, for building and testing only: ☐ Yes ☐ No. The Client first takes customers' details out of the procedure. From the records it takes out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer's record. `[LAWYER: whether such records can still be personal information]`
+The Client approves the use of its written procedure, including the price guide it uses, and of records that nobody could link to a person, in my own AI account, for building and testing only: ☐ Yes ☐ No. If No, the AI lead builds and tests in the Client's workspace while I guide. The Client first takes customers' details out of the procedure. From the records it takes out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer's record. `[LAWYER: whether such records can still be personal information]`
 
 ## 7. Data
 
-**In scope:** [for example, for follow-ups on open quotes: quote number, dates, first name, business name, job, amount, status and last note]. Only the columns that the job needs go in.
+**In scope:** only the columns that the job needs. We agree them by email once the job is chosen, and the Client checks that its written decision covers them. For follow-ups on open quotes, for example: quote number, dates, first name, business name, job, amount, status, number of follow-ups sent and last note.
 
 **Out of scope:** the list in section 5.3 of the services agreement. Nothing we sign changes that list.
 
@@ -111,7 +111,7 @@ The Client approves the use of its written procedure, and of records that nobody
 - Any workflow that sends, posts, spends, changes a price or deletes without a person approving
 - Calls and visits to households about a quote. For them, a workflow drafts emails only.
 - The words of the Client's written decision, its privacy policy or the note beside its web form
-- Support after the handover, other than the second measurement
+- Support after the handover, other than the follow-up measurement
 - Legal, privacy, tax or compliance advice
 - Any guarantee of more sales, or of time or cost saved
 
@@ -119,7 +119,7 @@ I am not a lawyer. The Client decides who it may write to and what it may claim,
 
 ## 9. Measurement
 
-I will measure the chosen job before and after the workflow goes live and will report what was counted. One live run does not show a trend. About 30 days after the results call I will count the same things as in week 1 again, in the same way, at no extra charge, provided the Client supplies the figures.
+I will measure the chosen job before and after the workflow goes live and will report what was counted. One live run does not show a trend. About 30 days after the results call I will count the same things again in the same way, but only from the first live run on, at no extra charge, provided the Client supplies the figures.
 
 ## 10. Fee and payment
 

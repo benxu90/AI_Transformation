@@ -6,7 +6,7 @@
 **Free file:** `quote-follow-ups.zip` from [`practice_lab/skill-zips/`](../practice_lab/skill-zips/), with the sample list it reads
 **Call to action:** Download the skill file
 
-This video shows a starter workflow that already exists. The four starter workflows were run blind on 30 December 2026, twice each, plus one stop test, and compared with the answer key. You use the same data, so every business and person on screen is made up.
+This video shows a starter workflow that already exists. The four starter workflows were run blind on 30 December 2026, at least seven times each, and compared with the answer key. You use the same data, so every business and person on screen is made up.
 
 The opening and the close are written out. The middle is in beats.
 
@@ -63,7 +63,7 @@ Use the largest one, the gym's outside sign for $12,600.
 
 - It names the job, the price and the day the price runs out, all from the list.
 - It mentions the partners' meeting on 3 December, because the last note does. That day has passed, so a person first checks whether they have decided.
-- It asks one question, offers no discount and says how to get no more emails about this quote.
+- It asks one question, offers no discount and says how to stop emails like this.
 - It is marked as a draft. Marnie reads it first, because the quote is for $10,000 or more.
 
 ### 6:15 What a person checks
@@ -78,7 +78,7 @@ Go through the list at the end of the output.
 ### 7:45 Change one setting
 
 - Change the first follow-up from 3 working days to 5, and run it again.
-- Two customers move to "not due yet". That leaves 5 emails for 5 quotes and 24 quotes left alone. These numbers come from counting dates, not from a test run, so try it before you film.
+- Two customers move to "not due yet". That leaves 5 emails for 5 quotes and 24 quotes left alone. Five test runs on 30 December 2026 gave these numbers. Do it once yourself before you film.
 
 ### 9:00 What it does not do
 
@@ -92,7 +92,7 @@ Go through the list at the end of the output.
 
 - Use it in the business's own workspace, under its AI policy. Point to video 1. Keep a reviewer's checklist and a short log of who checked what, and when.
 - Say: "Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in." Until then, use the sample list, or records that nobody could link to a person.
-- Put in only the columns the job needs. The sample list shows email addresses. A real one leaves them out unless that decision lets them in, and a person adds the address when sending. Run the sample once without that column first, because it was not tested.
+- Put in only the columns the job needs. The sample list shows email addresses. A real one leaves them out unless that decision lets them in, and a person adds the address when sending. Three test runs without that column drafted emails for the same seven customers.
 - If a mailbox is connected to Claude, an Owner sets its sending tools to "Blocked" first.
 - Show the upload steps, and say the date you checked them.
 

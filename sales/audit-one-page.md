@@ -1,10 +1,10 @@
 # [Your firm]: audit plus first workflow
 
-I measure how your marketing and sales work runs today and build one workflow in Claude that your team runs on live work, such as replies to new enquiries or follow-ups on open quotes. Claude prepares. Your people decide.
+I measure how your marketing and sales work runs and build one workflow in Claude, an AI assistant, that your team runs on live work, such as replies to new enquiries or follow-ups on open quotes. Claude prepares. Your people decide.
 
 - **From:** [Your full name], ABN [number], [email]
 - **Length:** three weeks, plus a follow-up measurement about 30 days later. We meet by video call.
-- **Price:** $3,900 in Australian dollars, fixed. Half at the start and half at the results call, where I present the measurements, the policy and the roadmap. If you have paid for a working session, the $300 comes off the first half. [GST line]
+- **Price:** $3,900 in Australian dollars, fixed. Half at the start and half at the results call, where I present the measurements, the policy and the roadmap. If you have paid for a working session, the $300 comes off the first half. [GST line] You can end it early with notice, and pay only for the part done by then.
 
 ## What you receive
 
@@ -14,7 +14,7 @@ I measure how your marketing and sales work runs today and build one workflow in
 4. A training session for the team. I record only if you ask for it and everyone on the call has said yes.
 5. Before-and-after measurements for that workflow
 6. A written roadmap of the next three to five workflows, with a fixed price if you want my help
-7. A handover file, so that you can run everything without me
+7. A handover file, so that you can run everything without me. Ongoing support is not included.
 
 ## How it runs
 
@@ -22,17 +22,17 @@ I measure how your marketing and sales work runs today and build one workflow in
 - **Week 1.** Kick-off, interviews with the owner or general manager and up to four of the people who answer enquiries, send quotes or write the newsletter, and your team's own count: the last 20 enquiries, every quote sent in the last 90 days, the last three newsletters or ten posts, and the minutes spent on the weekly numbers
 - **Week 2.** We agree on one job, I build the workflow around your own procedure, and we test it on three to five past examples, either ones that nobody could link to a person or ones that your written decision covers.
 - **Week 3.** Team training (60 to 90 minutes), the first live run, the results call and the handover
-- **About 30 days later.** I count the same things again in the same way, at no charge, if you can supply the figures.
+- **About 30 days later.** I count the same things since the first live run, at no charge, if you can supply the figures.
 
 ## What I need from you
 
-- **Three things before the first live run.** Your written decision; a privacy policy and a note beside your web form that say you use an AI tool, in your own adviser's words; and a block on the tools that send, post, spend, share or delete, set by an Owner of your Claude workspace. The week 3 dates move until all three are in place.
-- **Time.** About five hours from the owner or general manager, and an hour or two from each person I interview. One person is your AI lead, who can decide and operates Claude while I guide: about ten hours.
-- **Seats.** Your own Claude Team workspace, bought from Anthropic, with a seat for each person who will run the workflow and at least two in all. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia.
+- **Three things before the first live run.** Your written decision; a privacy policy and a note beside your web form that say you use an AI tool, in your own adviser's words (their fee is extra); and a block on the tools that send, post, spend, share or delete, set by an Owner of your Claude workspace. The week 3 dates wait for all three.
+- **Time.** About five hours from the owner or general manager, an hour or two from each person I interview, and the count. One person is your AI lead, who can decide and operates Claude while I guide: about ten hours.
+- **Seats.** Your own Claude Team workspace, bought from Anthropic, with a seat for each person who will run the workflow and at least two in all. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia.
 
 ## What it is not
 
-- I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. The audit leaves out cold outreach and bought lists, advertising accounts, changes to a website, custom integrations, a public chatbot, and anything that sends by itself.
+- I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. The audit leaves out cold outreach and bought lists, advertising accounts, changes to a website, custom integrations, a public chatbot, calls or visits to households about a quote, and anything that sends by itself.
 - Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business approving.
 - I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.
 - I have no results to show yet, and I do not promise more sales. We count before and after, on your own work.
@@ -47,7 +47,7 @@ I measure how your marketing and sales work runs today and build one workflow in
 - Send this to a business that asks what the audit is.
 - Replace `[Your firm]` with your own name until you have a business name.
 - Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the price becomes $4,290 and the $300 becomes $330.
-- The yes or no before week 1 comes before anything else. The written decision is one page. The business writes it, with its own adviser if it needs one, never you. `launch_kit/1-audit-outline.md` lists what it holds. If the decision does not come and the dates move too far, section 11.2 of the services agreement says what happens.
+- The yes or no before week 1 comes before anything else. The written decision is one page. The business writes it, with its own adviser if it needs one, never you. `launch_kit/1-audit-outline.md` lists what it holds. If there is no decision yet, say before you sign what a delay can cost: once the dates have moved by more than [30] days, either of you may end the audit, and the business pays a third of the fee for each finished week (section 4 of the statement of work).
 - Check two facts again before you send this, and change the date: where Claude keeps data, and the two-seat minimum of the Team plan. Both were last checked on 29 December 2026. See `launch_kit/product-facts.md`.
 - The AI lead's ten hours is an estimate, not a measurement. Correct it after your first audit.
 - This page must match `contracts/audit-statement-of-work.md` and the website. If you change one, change the others.

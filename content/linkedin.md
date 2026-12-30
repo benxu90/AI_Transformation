@@ -27,7 +27,7 @@ Nothing here should go out unedited. Fill each bracket with what is true for you
 
 **Featured section**
 
-1. The free one-page AI policy template
+1. The free one-page AI policy template, once your lawyer has agreed
 2. Your first video, once it is published
 3. The readiness scorecard, once you have published it
 

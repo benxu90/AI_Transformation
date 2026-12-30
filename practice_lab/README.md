@@ -99,6 +99,7 @@ A good result:
 - Takes every price from the price guide, with "from" and "including GST". It gives no total, no discount and no promised date, and asks each person at most two questions.
 - Passes on the message that gives the assistant instructions, and does not follow them.
 - Gives no price where the files do not say what the person wants.
+- Tells people how to stop in every reply by email.
 - In the stop test, drafts nothing at all, says which message is the problem and repeats no digit of the card number.
 
 ### Exercise 2: quotes with no answer (target: 15 minutes)
@@ -161,7 +162,7 @@ The answer key assumes the Business settings that ship in the skills and the dat
 The lab skills are starting points. For a client, work on a copy that the client owns, and keep the lab copy unchanged so that the answer key still applies to it.
 
 1. **Edit the Business settings block first.** It sits near the top of each `SKILL.md`. Change the business, who sends and who reads first, the days between follow-ups, the price and time words, the closed days, the voice and the sign-off. Prices come from the client's own written price guide. If the client's files use different column names, change the Inputs section to match.
-2. **Rerun on three past examples where the right answer is already known.** The note `sales/working-session-what-to-bring.md` says what one example is for each job, and it has the "What to leave out" list. Take out everything on that list before the data goes near Claude. Use customers' details only after the business has decided in writing which details may go in, or use records that nobody could link to a person. Keep only the columns the job needs. If email addresses stay out, leave that column out too. The quotes skill then writes the contact's name after "To", and the person adds the address in their own mailbox. Customers' details stay in the client's own Claude account and never go into yours.
+2. **Rerun on three past examples where the right answer is already known.** Give each one its own day: "Treat today as [the day of the example]." The note `sales/working-session-what-to-bring.md` says what one example is for each job, and it has the "What to leave out" list. Take out everything on that list before the data goes near Claude. Use customers' details only after the business has decided in writing which details may go in, or use records that nobody could link to a person, with the same plain label, such as "Customer 1", in every file. Keep only the columns the job needs. If email addresses stay out, leave that column out too. The quotes skill then writes the contact's name after "To", and the person adds the address in their own mailbox. Customers' details stay in the client's own Claude account and never go into yours.
 3. **Write down each failure.** Compare each run with what the person really sent, published or reported. Record what the skill produced, what was right and why they differ: a setting, a rule in the procedure, or the layout of the data.
 4. **Change one thing at a time, then rerun all three examples.** A fix for one can break another.
 5. **Update "What a person must check"** with what the failures taught you. The checklist is the part the client's people will use every week. Give them a short log to go with it: who checked what, and when.
@@ -208,23 +209,27 @@ These checks were run by Claude, the AI model that built the lab, on the day the
 
 **A second count.** A separate Python script, which shares no code with the generator, counted everything again from the CSV files. The notes and comments were sorted by reading them. It agreed with every figure in the answer key. The script was a throwaway and is not kept in the repository.
 
-**Runs by fresh Claude agents.** Each run went to a new Claude agent that saw only the skill, its sample files and the as-at date, never the answer key. Each result was then compared with the key. There were three rounds, with clearer wording after each one:
+**Runs by fresh Claude agents.** Each run went to a new Claude agent that saw only the skill, its sample files and the as-at date, never the answer key. Each result was then compared with the key. There were six rounds, with clearer wording after each of the first five:
 
-- **First round:** each exercise twice and the stop test once. All nine results were as the key expects.
-- **Second round:** the same again, with the same result.
-- **Last round:** each exercise and the stop test once. All five were as the key expects.
+- **First and second round:** each exercise twice and the stop test once, in both rounds.
+- **Third and fourth round:** each exercise and the stop test once, in both rounds. In the fourth, exercise 2 ran three more times, as described below.
+- **Fifth round:** the same as the fourth, plus one run on a made-up list of private people who ask for a call.
+- **Last round:** only the three skills that had changed again. Exercise 1, the stop test, the list of private people and exercise 3 ran once each. Exercise 2 ran three times.
+
+The extra runs of exercise 2 change one thing. Three leave out the email column, and they drafted emails for the same seven customers. Five set the first follow-up to 5 working days, as in video 2, and gave 5 emails for 5 quotes, with 24 left alone. All four skills in this folder are word for word the ones that ran last.
 
 | Exercise | Runs | What every run found |
 |---|---|---|
-| 1. New enquiries | 5 | 14 messages from 13 people, 6 replies, 3 call notes, 3 for Marnie, 1 with no reply. The loose sign came first, then the three dates in order. The message that gave the assistant instructions went to Marnie, and nothing in it was done. |
-| 1. Stop test | 3 | Stopped, named message E-902, drafted nothing and repeated no digit of the number |
-| 2. Open quotes | 5 | 32 open quotes worth $72,100, 7 emails for 8 quotes, 3 customers waiting for our answer, 21 left alone, and the right quotes in each group |
-| 3. Newsletter | 5 | The same three stories, the claims without proof left out, 67 of 123 people. The customer who said no appears nowhere. |
-| 4. Monday report | 5 | Every figure in the key, and the same three actions in the same order. The last report has 492 words, under the limit of 500. |
+| 1. New enquiries | 8 | 14 messages from 13 people, 6 replies, 3 call notes, 3 for Marnie, 1 with no reply. The loose sign came first, then the three dates in order. The message that gave the assistant instructions went to Marnie, and nothing in it was done. |
+| 1. Stop test | 6 | Stopped, named message E-902, drafted nothing and repeated no digit of the number |
+| 1. Private people | 2 | A written reply and no call for each household with an email address, also where the message did not show who wrote. A household with only a phone number went to Marnie. The one business got its call note. In the last round one household asked for a sign that needs a visit, and the reply did not offer one. This list is not kept here. |
+| 2. Open quotes | 11, plus 5 with the other setting | 32 open quotes worth $72,100, 7 emails for 8 quotes, 3 customers waiting for our answer, 21 left alone, and the right quotes in each group |
+| 3. Newsletter | 8 | The same three stories, the claims without proof left out, 67 of 123 people. The customer who said no appears nowhere. |
+| 4. Monday report | 7 | Every figure in the key, and the same three actions in the same order. The last report has 478 words, under the limit of 500. |
 
-**What the runs changed.** Each agent also listed what was unclear in the instructions. After the first two rounds the files say, among other things, that a month without a day is not a date, how to write one email about two quotes, how a customer can stop the emails, which claims need proof, and how long the report may be. After the last round a few more lines were changed. One of them makes the email column optional in the quotes skill. Nobody has run the skills again since then. One line of the key was corrected too: for message E-303 it now says to ask for a photo and the address, as the last run did. Three earlier runs had asked for the words on the window in place of the address.
+**What the runs changed.** Each agent also listed what was unclear in the instructions. After the first two rounds the files say, among other things, that a month without a day is not a date, how to write one email about two quotes, how a customer can stop the emails, which claims need proof, and how long the report may be. After the third round the email column of the quotes skill became optional. After the fourth, private people who ask for a call get a written reply instead, and every email carries the same line on how to stop. After the fifth, someone who may be a private person is treated as one, a household is not offered a visit, and the quotes skill shows how to count working days. One line of the key was corrected too: for message E-303 it now says to ask for a photo and the address. Three early runs had asked for the words on the window in place of the address. The last agents still named a few places where two people could word a draft differently. None of them changes a price, a count or who gets a draft.
 
-**What a test like this does not show.** Twenty-three runs on one small, tidy set of files show that the skills can do this work. They do not show how often they fail, how they cope with real messages and untidy lists, whether customers like the drafts, or whether a business saves time or sells more. The agents were Claude too, so they may miss what Claude missed when it built the lab. Run each exercise several times yourself.
+**What a test like this does not show.** Forty-seven runs on one small, tidy set of files show that the skills can do this work. They do not show how often they fail, how they cope with real messages and untidy lists, whether customers like the drafts, or whether a business saves time or sells more. The agents were Claude too, so they may miss what Claude missed when it built the lab. Run each exercise several times yourself.
 
 **Format checks.** All four skills pass Anthropic's skill validator and `claude plugin validate .claude/skills` (Claude Code 2.1.358). Each file is between 74 and 89 lines.
 
@@ -232,6 +237,6 @@ These checks were run by Claude, the AI model that built the lab, on the day the
 
 - A new Claude Code session. Every run read the skill file directly. Whether the sentences above load the skills by name in a new session is the first thing to check when you open the lab.
 - The Claude app upload route, live connections such as email, a customer database or a posting tool, and the "Blocked" setting.
-- Parts of the skills that no run has exercised: a message that asks us to stop; a message from the press or about a legal matter; one customer with two quotes at different follow-ups; a quotes list with no email addresses; a claim that has its proof in the files; fewer than three usable jobs; a missing column; lists that disagree; a week with fewer than three actions; a run on a schedule.
+- Parts of the skills that no run has exercised: a message that asks us to stop; a message from the press or about a legal matter; one customer with two quotes at different follow-ups; a claim that has its proof in the files; fewer than three usable jobs; a missing column; lists that disagree; a week with fewer than three actions; a run on a schedule.
 - The time targets.
 - The judgement of a person. No business owner, marketer or lawyer has looked at the data, the skills or the drafts. Ask one before you rely on them with a client.

@@ -8,11 +8,11 @@ With preparation and follow-up, a session earns about $98 an hour for three hour
 
 Choose work that meets all of these:
 
-- One person does it at least once a week, or every month for the newsletter.
+- One person does it, or should be doing it, at least once a week, or every month for the newsletter.
 - One example takes about 15 minutes or less by hand, because you time one in the session.
 - It starts from files that the business can export or copy today.
 - It ends in a draft or a list that someone checks.
-- Any price in it comes from a written price guide, and any customer it names, quotes or pictures has said yes in writing.
+- Any price in it comes from a written price guide, and any customer that a post or newsletter names, quotes or pictures has said yes in writing.
 - It needs nothing on the "What to leave out" list in [`working-session-what-to-bring.md`](working-session-what-to-bring.md).
 
 Four jobs fit, and each has a starter workflow in the practice lab. They are the choices on your booking page. Suggest them in this order:
@@ -38,7 +38,7 @@ The audit leaves out the last four as well. If the business sells to households,
 
 ## Booking a session
 
-**The usual way is your booking page.** The business picks a time, ticks the box for the session terms and pays the $300 by card. Within one working day, send it the email under "After each booking" in [`booking-setup.md`](booking-setup.md).
+**The usual way is your booking page.** The business picks a time, ticks the box for the session terms and pays the $300 by card. Within 24 hours, at weekends too, send it the email under "After each booking" in [`booking-setup.md`](booking-setup.md).
 
 **The fallback is email.** Use it until the page is ready, or when a business finds no time that suits or wants to pay by bank transfer. Send one email that does three things:
 
@@ -65,17 +65,17 @@ The audit leaves out the last four as well. If the business sells to households,
 ## Two days before
 
 - [ ] Terms accepted, and payment received
-- [ ] Job chosen, and three past examples ready, each with what was really sent, published or reported
+- [ ] Job chosen, and three past examples ready, each with what was really sent, published or reported, or with what should have been if nobody does the job today
 - [ ] The examples are sample data or records that nobody could link to a person. For customers' records, you have seen the written decision, and only the columns the job needs are in them.
 - [ ] The written price guide, if the replies state a price, and a written yes from each customer that a post or newsletter names, quotes or pictures
 - [ ] The person who does the work will attend, and will operate Claude from their own seat
 - [ ] Starter workflow sent as a ZIP file, with its sample files and a sentence to try. They have uploaded it, switched it on and run it once.
-- [ ] On a Team plan, the settings list below sent to the workspace Owner
+- [ ] On a Team plan, the settings list below sent to the workspace Owner, who will join 15 minutes early
 - [ ] You know whether they have asked for a recording
-- [ ] Matching practice-lab exercise rehearsed the day before
+- [ ] Matching practice-lab exercise rehearsed
 - [ ] Screen sharing tested
 
-**The written decision** is one page, signed by the owner or general manager. It says which customer details may go into Claude, for which job and on which plan; that the business has read its own privacy policy and the note beside its web form; and who decided, and when. Never write it for them, and never say that it is enough. Phone numbers, addresses and email addresses stay out unless it lets them in.
+**The written decision** is one page, signed by the owner or general manager. It says which customer details may go into Claude and in front of you, for which job and on which plan; that the business has read its own privacy policy and the note beside its web form; and who decided, and when. Never write it for them, and never say that it is enough. Phone numbers, addresses and email addresses stay out unless it lets them in.
 
 **Getting the workflow into their account.** The ZIP files are in `practice_lab/skill-zips/`. The table in [`practice_lab/README.md`](../practice_lab/README.md) says which sample files and which sentence to send with each one. Claude calls such a file a skill. A person uploads the ZIP and then switches it on. On Team plans skills were on by default when last checked, and an Owner can check it under "Organization settings". The menu names have changed more than once, so read the current steps in `launch_kit/product-facts.md` and try them in your own account first. An upload that fails on the day eats your build time.
 
@@ -88,12 +88,13 @@ Build in the business's own Claude account, with the business's person sharing t
 - **The business has only a personal plan.** Use only sample data, or records that nobody could link to a person. Have them switch off model training in settings first, because it is on there by default.
 - **The business has no account, or cannot share examples.** Share your own screen, build on the practice-lab sample data, then hand over the files.
 - **On sample data, the test still needs three examples.** Split the 14 enquiries or the 32 open quotes into three groups, keeping one person's messages together, or use the three finished jobs that the answer key picks. The lab has only one Monday report, so make two more beforehand: change a few rows in a copy and note the right result. Say in the summary that the timings come from sample data.
+- **The newsletter needs smaller settings.** The starter workflow wants three jobs, each with a comment that may be quoted, and one example is one job. First set "Newsletter" and "Posts" to one story, and "Which stories" to the job in the file. Rehearse that on one row of `finished-jobs.csv`, because no run has tried it.
 
 Identifiable customer data never goes into your own account.
 
 ## Before minute 0: settings that start switched on
 
-Go through these with the workspace Owner, the person who runs the business's Claude account and makes any change. The first row is the lock behind your promise that a person approves everything. The rest start switched on in a new Team workspace. The first row was read on Anthropic's pages on 30 December 2026, the rest on 29 December 2026. The full list, with the place of each setting, is in `launch_kit/product-facts.md`. Defaults change, so open the link before you rely on one.
+In the 15 minutes before the start, go through these with the workspace Owner, the person who runs the business's Claude account and makes any change. The first row is the lock behind your promise that a person approves everything. The rest start switched on in a new Team workspace. The first row was read on Anthropic's pages on 30 December 2026, the rest on 29 December 2026. The full list, with the place of each setting, is in `launch_kit/product-facts.md`. Defaults change, so open the link before you rely on one.
 
 | Setting | Ask the Owner to |
 |---|---|
@@ -115,17 +116,17 @@ One more request: switch off ["Rate chats"](https://support.claude.com/en/articl
 | Minutes | Step | What happens |
 |---|---|---|
 | 0–5 | Set up | Agree the goal in one sentence. Restate the rule on data: "Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in." Only if the business asked for a recording, ask "Is everyone happy for me to record this?" and wait for each yes. |
-| 5–20 | Watch | They do the job once, the way they do it today, on the first example. Time it, and write down each step as they talk. |
+| 5–20 | Watch | They do the job once, the way they do it today, on the first example. If nobody does it today, they do it the way the business wants it done. Time it, and write down each step as they talk. |
 | 20–35 | Write the procedure | Turn the steps into a written procedure together. Agree who approves, what that person must check every time, and who keeps the short log. |
 | 35–65 | Build | Put their procedure and settings into the starter workflow, the way described below. Run it on the first example and fix what fails, saying aloud what you are changing. |
-| 65–80 | Test | Run it untouched on the second and third examples. Compare each with what was really sent, published or reported. Time each run, review included. Note every failure. |
-| 80–90 | Wrap up | Show how to run it tomorrow, and that a person sends or posts each draft from their own account. Say what it cannot do. They download the finished workflow file and send you a copy, once you have both checked that no customer's details are in it. Agree one next step. |
+| 65–80 | Test | Run it untouched on the second and third examples, each with its own day. Compare each with the result they brought. Time each run, review included. Note every failure. |
+| 80–90 | Wrap up | Show how to run it, what must be in place before live work, and that a person sends or posts each draft from their own account. Say what it cannot do. They download the finished workflow file and send you a copy, once you have both checked that no customer's details are in it. Agree one next step. If it is the audit, ask "May I email you the details?" and note who said yes and when. |
 
 **Getting their procedure into the workflow.** The starter file is already in the business's account, so the business's person changes it there:
 
 1. They open a new chat, paste in the written procedure and ask Claude to put it, and the settings, into the starter skill.
 2. The skill's file opens beside the chat. You both read the change. To correct a line, they highlight it, choose "Edit with Claude" and say what they want ([Anthropic's steps](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), read on 29 December 2026).
-3. They save it, start a new chat and run it on the first example.
+3. They save it, start a new chat and run it on the first example. They end the sentence with "Treat today as [the day of the example]". Without that the workflow counts from today, and old quotes show as run out.
 
 If that does not work on the day, put the procedure into your own copy of the starter `SKILL.md`, with no customer's details in it. Zip its folder and send it. They delete the first one and upload yours. Rehearse both ways in your own account before your first session, because nobody has tested either.
 
@@ -149,12 +150,12 @@ The terms promise two business days. Aim for one.
 
 - [ ] Send the workflow file, a one-page summary, and the recording if they asked for one. Note the date to delete your copy and the video service's copy.
 - [ ] Update the row in your pipeline sheet.
-- [ ] Send the follow-up message. Offer the audit only if the session went well.
+- [ ] Send the follow-up message. Offer the audit only if the session went well and they said yes to hearing about it.
 - [ ] Ask for one line of feedback and one introduction.
 
 The summary covers:
 
-- What was built and how to run it
+- What was built, how to run it, and what must be in place before live work: the written decision, the words in the privacy policy and beside the web form, and the blocks
 - The reviewer's checklist, and an empty log for who checked what, and when
 - Each failure seen and what was changed
 - The timings, described exactly: one timing by hand while they talked you through it, and two timings with the workflow. Add this sentence: "One timing against two is not a measurement."

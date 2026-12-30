@@ -25,7 +25,7 @@ window.SITE_SETTINGS = {
   email: "",
 
   // Where someone books a working session: a scheduling page or a payment link.
-  // While it is empty, the button turns into an email link.
+  // While it is empty, or while sessionTermsFrom is empty, the button is an email link.
   bookingUrl: "",
 
   // Optional. When you hold working sessions, for example "weekday mornings, Perth

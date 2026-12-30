@@ -30,7 +30,7 @@ Edit this block for each business. The steps below refer to these settings by na
 
 1. Finished jobs: job_no, finished, customer, what_we_made, photos, may_we_name_them, workshop_note.
 2. Customer comments: date, customer, where, comment, may_we_quote_it, note.
-3. Contacts: contact_id, email, kind, newsletter, how_they_agreed, agreed_on. Leave out every other column, names too. The count does not need them.
+3. Contacts: contact_id, email, kind, newsletter, how_they_agreed, agreed_on. Leave out every other column, names too. The count does not need them. Before a real list is loaded, the business takes out every address that was bought or scraped.
 
 ## Procedure
 

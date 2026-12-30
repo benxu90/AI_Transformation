@@ -6,11 +6,11 @@
 
 ## Where the work happens
 
-The work happens in the Client's own Claude workspace, which it buys and controls. Its own people operate it while I guide. I build and test in my own account, on [plan name], with model training [switched off / not applied to this plan]. It holds only sample data and, once the Client approves, its procedure and records that nobody could link to a person.
+The work happens in the Client's own Claude workspace, which it buys and controls. Its own people operate it while I guide. I build and test in my own account, on [plan name], with model training [switched off / not applied to this plan]. It holds only sample data and, once the Client approves, its procedure and price guide, and records that nobody could link to a person.
 
 ## What I see
 
-I see only the details that a job needs, chosen by the Client's AI lead. Customers' details go into an AI tool, or in front of me, only after the Client has checked its privacy policy and decided in writing which details may go in.
+I see only the details that a job needs and that the Client has approved in writing. Customers' details go into an AI tool, or in front of me, only after the Client has checked its privacy policy and decided in writing which details may go in.
 
 ## What stays out in every case
 
@@ -32,13 +32,13 @@ I never use another person's login, write to the Client's customers, post for it
 
 ## Where the data is kept
 
-Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia. Anthropic says that it does not train its models on business data from Team and Enterprise plans by default. On a Team plan a chat is kept until the person who wrote it deletes it. I last checked both on [date you checked]. The Client should read Anthropic's current terms with its own adviser.
+Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia. Anthropic says that it does not train its models on business data from Team and Enterprise plans by default. On a Team plan a chat is kept until its writer deletes it. I last checked both on [date you checked]. The Client should read Anthropic's current terms with its own adviser.
 
-I use other companies for video calls [name, country], booking [name, country], card payments [name, country] and email [name, country]. They hold contact, booking and payment details. The video company also carries what is said and shown on a call.
+I use other companies for video calls [name, country], booking [name, country], card payments [name, country] and email [name, country]. They hold contact, booking and payment details. The video company also carries what is said and shown on a call, and the email company holds what the Client sends me, such as its procedure.
 
 ## When a project ends
 
-Everything I built is stored in the Client's accounts, and a handover file lists what was built, where it is and who has access. The Client removes any access it gave me, and I confirm in writing that I retain none. Within [30] days I delete or return any Client data I hold, and confirm it if asked. I keep only my own business records, such as invoices.
+Everything I built is in the Client's accounts. A handover file says where, and who has access. The Client removes any access it gave me, and I confirm in writing that I have none. Within [30] days after the work ends, or after any follow-up measurement, I delete or return any Client data I hold, and confirm it if asked. I keep only my own business records.
 
 **If something goes wrong.** If I cause or learn of a problem with Client data, I tell the Client within 24 hours of learning of it. I say what happened, which data it touched and what I have done.
 

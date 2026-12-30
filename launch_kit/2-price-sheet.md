@@ -12,12 +12,12 @@ I'm starting a practice that sets up marketing and sales workflows inside Austra
 
 ## What you pay Anthropic directly
 
-You buy your own Claude Team seats from Anthropic. On [date you checked] Anthropic's help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude.
+Claude is an AI assistant made by Anthropic. You buy your own Claude Team seats from Anthropic. On [date you checked] Anthropic's help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude.
 
 ## How I work: Claude prepares. Your people decide.
 
 - **Every price is fixed** and agreed before work starts.
-- **The workspace and the data are yours.** You own what I build for you once it is paid for, with a permanent right to use the templates it is built on. I hand everything over in writing.
+- **The workspace and the data are yours.** You own what I build for you once it is paid for, with a permanent right to use and change the templates it is built on. I hand everything over in writing.
 - **I do not run your marketing or your sales for you.** I set up the workflows, and your own people run them.
 - **Nothing I set up** sends, posts, spends, changes a price or deletes without a person at your business approving.
 - **Your customers' details** go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. **Some information stays out in every case:** passwords, door codes and one-time codes, card and bank account numbers, identity documents and tax file numbers, health and other sensitive information, details about children, staff and payroll records, bought or scraped contact lists, and anything told to you in confidence. Nothing we sign changes that list.

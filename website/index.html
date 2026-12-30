@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
 <meta name="description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one desk before and after, the steps and what they cost.">
-<meta property="og:title" content="Marketing and sales, before and after">
+<meta property="og:title" content="Marketing and sales, before and after AI">
 <meta property="og:description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one desk before and after, the steps and what they cost.">
 <meta property="og:type" content="website">
 <!-- A page on charcoal, with one line still to be signed -->
@@ -30,10 +30,10 @@
 /* ================= A picture that goes from before to after ================= */
 .picture { position: relative; margin: 0; }
 .scene, .drawing, .first h1, .last h2 { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.scene { position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.scene { position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 /* The yellow handle. The slider that belongs to it is out of sight, but the keyboard reaches it.
    Neither is there when a browser runs no script, because then they could not do anything */
-.handle { display: none; position: absolute; width: 84px; height: 52px; overflow: visible; scroll-margin: 1rem; }
+.handle { display: none; position: absolute; width: 84px; height: 52px; overflow: visible; scroll-margin-block: 1rem; }
 .handle-shape { fill: var(--brand); stroke: #18191B; stroke-width: 1.5; }
 .handle-arrows { fill: none; stroke: #18191B; stroke-width: 3; stroke-linecap: square; }
 .handle-ring { fill: var(--ring-fill, none); stroke: var(--ring, none); stroke-width: 4; }
@@ -62,7 +62,7 @@
 @supports (height: 100svh) { .desk-picture .scene { --screen: 100svh; } }  /* a phone whose browser bars are open */
 .tall { position: relative; left: 50%; display: block; width: calc(var(--tall) * 620 / 470); height: 100%; overflow: visible; transform: translateX(-50%); }
 /* "After" lies on top of "before", in register. Only the part to the right of the divide shows */
-.after { position: absolute; inset: 0; background: var(--floor); clip-path: inset(0 0 0 50%); }
+.after { position: absolute; inset: 0; background: var(--floor); box-shadow: 0 -1px 0 var(--floor); clip-path: inset(-1px 0 0 50%); } .scene > .wide { clip-path: inset(0 1px); }
 .divide { position: absolute; top: 0; bottom: 5.5%; left: 50%; width: 0; }
 .divide i { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; background: var(--brand); border: solid #18191B; border-width: 0 1.5px; }
 .divide .handle { left: -42px; bottom: -14px; }
@@ -94,11 +94,11 @@
   /* The desk: its top, its front edge, and its shadow on the floor. In a low window the papers get smaller, and the desk keeps its width */
   .ground { display: block; position: absolute; left: 1.389%; right: 1.389%; top: 2.9%; bottom: 4.17%; border-radius: 4px; background: linear-gradient(var(--desk) 97.466%, #131416 0); box-shadow: 12px 14px 0 var(--floor-shade); }
   /* The title is as wide as the desk */
-  .first { --half: min(50vw - var(--gutter), var(--max) / 2); --others: calc(14.975rem + var(--half) * 0.1405); display: grid; grid-template-columns: 1fr 1fr; padding: 1.25rem var(--edge) 1.75rem; }
-  .first h1 { grid-column: 1 / -1; margin: 0; font-size: calc(var(--half) / 7.4); line-height: 1.04; white-space: nowrap; }
+  .first { --half: min(50vw - var(--gutter), var(--max) / 2); --others: calc(14.975rem + var(--half) * 0.1303); display: grid; grid-template-columns: 1fr 1fr; padding: 1.25rem var(--edge) 1.75rem; }
+  .first h1 { grid-column: 1 / -1; margin: 0; font-size: calc(var(--half) / 7.98); line-height: 1.04; white-space: nowrap; }
   .claim { grid-column: 1; grid-row: 2; margin: 0.625rem 0 0 0.1rem; }
   .first > .lede { grid-column: 1; grid-row: 3; margin: 0.125rem 1.5rem 0 0.1rem; font-size: 1.125rem; line-height: 1.4; }
-  .first > .actions { grid-column: 2; grid-row: 2 / span 2; margin: 1rem 0 0 calc(var(--half) / 43); align-self: start; }  /* right under "and after" */
+  .first > .actions { grid-column: 2; grid-row: 2 / span 2; margin: 1rem 0 0; align-self: start; justify-content: flex-end; } .first > .actions > span { text-align: right; }  /* they end where the title and the desk end */
   .desk-picture { grid-column: 1 / -1; grid-row: 4; grid-template-columns: 1fr auto 1fr; margin: 0.25rem calc(var(--half) / -35) 0; }
   .desk-picture .scene { height: min(calc(var(--half) * 0.7886), max(19.25rem, 100vh - var(--others) - var(--note, 0px))); }  /* as tall as the window allows beside the title and the other words */
   .desk-picture .divide { top: 1.6%; bottom: 2.9%; }
@@ -111,7 +111,7 @@
 /* A low window shows the title and the whole desk first, and the words after them */
 @media (min-width: 62rem) and (max-height: 45.99rem) {
   .masthead.masthead { min-height: 0; padding-block: 0.3125rem; }
-  .first { --others: calc(9.25rem + var(--half) * 0.1405); padding-top: 0.75rem; }
+  .first { --others: calc(9.25rem + var(--half) * 0.1303); padding-top: 0.75rem; }
   .claim { margin-top: 0.5rem; } .desk-picture { grid-row: 3; } .first > .lede, .first > .actions { grid-row: 4; margin-top: 1rem; }
   .desk-picture .say.say { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.625rem; margin-top: -0.25rem; } .desk-picture .say-after.say-after { justify-content: flex-end; }
 }
@@ -131,6 +131,7 @@
 @media (max-width: 15.5rem) { .job .say.say { flex-basis: 100%; align-items: flex-start; text-align: left; } .job .say-after.say-after { padding-top: 0; } }
 .person { margin: 1rem calc(var(--gutter) * -1) 0 auto; }
 .aside { flex: 1 0 100%; margin-top: 0.875rem; }
+@media (min-width: 48rem) and (max-width: 74.99rem) { .aside { flex: 1 1 0; order: 1; align-self: center; margin: 1rem 1.5rem 0 0; } .person { order: 2; align-self: center; } }
 
 /* A yellow flag, the kind that says "sign here" */
 .tab { position: relative; z-index: 0; display: inline-block; padding: 0.3125rem 0.875rem 0.3125rem 1.5rem; color: var(--on-mark); font-weight: 600; line-height: 1.25; white-space: nowrap; }
@@ -182,7 +183,7 @@
 .veil { background: #FFFFFF; --shown: 0.72; --at: 420ms; --for: 250ms; }
 .quote-job .veil { width: 132px; height: 198px; --to: translate(-190px, 40px); }
 .marks { --to: translate(-194px, 0); --at: 420ms; --for: 200ms; }
-.mark { stroke: #18191B; stroke-width: 3.2; } .mark-to { fill: none; stroke: #FFFFFF; stroke-width: 1.5; }
+.rows.picked { font-weight: 600; fill: #FFFFFF; } .mark-to { fill: none; stroke: #FFFFFF; stroke-width: 1.5; }
 .ties { --at: 700ms; --for: 160ms; } .quote-job .ties { --to: translate(-54px, 0); }
 .settle { width: 208px; height: 368px; --from: translate(480px, 14px) rotate(6deg); --to: translate(-34px, 8px) rotate(0deg); --at: 230ms; }
 .settle ul { margin-top: 6px; }
@@ -201,17 +202,19 @@
 .news-job .veil { width: 255px; --to: translate(-190px, 12px); } .veil-1 { height: 174px; } .news-job .veil-2 { height: 147px; --to: translate(-190px, 208px); }
 .four { --to: translate(-190px, 12px) scale(0.5273); --at: 420ms; --for: 200ms; } .four-2 { --to: translate(-190px, 208px) scale(0.5273); }
 .mark-row { fill: #18191B; } .mark-text { font-size: 19px; font-weight: 600; fill: #FFFFFF; }
-.draft { width: 236px; --from: translate(480px, 30px) rotate(7deg); --to: translate(-60px, 10px) rotate(0deg); --at: 230ms; }
-.draft p { margin-top: 7px; } .draft .subject { margin-top: 0; } .draft b:not(.tab) { display: block; font-weight: 600; color: #18191B; }
+.draft { width: 240px; --from: translate(480px, 30px) rotate(7deg); --to: translate(-64px, 8px) rotate(0deg); --at: 230ms; }
+.draft p { margin-top: 7px; } .draft .subject { margin-top: 0; font-size: 15px; }  /* two lines, so the last flag stays clear of the handle */
+.draft b:not(.tab) { display: block; font-weight: 600; color: #18191B; }
 .draft .ask { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); line-height: 1.15; } .draft .ask + .ask { margin-top: 7px; }
 .draft .left-out { margin-top: 9px; color: #55565B; } .draft .left-out + .ask { margin-top: 4px; }
 .draft .tab { flex: none; margin: 0 -25px 0 4px; padding-block: 3px; font-size: 13px; }
 
 /* Job 4: three lists become one pile, and one page lies on top */
-.list-1 { --from: translate(-216px, 20px) rotate(-8deg) scale(1); --to: translate(-150px, 30px) rotate(-2deg) scale(0.86); }
-.list-2 { --from: translate(-60px, 170px) rotate(10deg) scale(1); --to: translate(-164px, 24px) rotate(0deg) scale(0.86); }
-.list-3 { --from: translate(-20px, -30px) rotate(5deg) scale(1); --to: translate(-172px, 14px) rotate(0deg) scale(0.86); }
-.monday { width: 306px; --from: translate(480px, 60px) rotate(8deg); --to: translate(-130px, 30px) rotate(0deg); --at: 260ms; }
+.list-1 { --from: translate(-206px, 26px) rotate(-6deg) scale(1); --to: translate(-150px, 30px) rotate(-2deg) scale(0.86); }
+.list-2 { --from: translate(-140px, 116px) rotate(5deg) scale(1); --to: translate(-164px, 24px) rotate(0deg) scale(0.86); }
+.list-3 { --from: translate(-70px, 246px) rotate(-4deg) scale(1); --to: translate(-172px, 14px) rotate(0deg) scale(0.86); }
+.monday-job .veil { width: 296px; height: 378px; --to: translate(-172px, 14px); }
+.monday { width: 306px; --from: translate(480px, 60px) rotate(8deg); --to: translate(-130px, 52px) rotate(0deg); --at: 260ms; }
 .monday ol { margin-top: 6px; } .monday li { position: relative; padding-block: 7px 9px; border-top: 1px solid var(--rule); }
 .monday li b:first-child { display: block; font-size: 14px; padding-right: 68px; }
 .monday em, .monday li span { display: block; color: #44454A; font-style: normal; }
@@ -241,9 +244,8 @@
 
   .near-3 { --from: translate(-430px, 60px) rotate(-10deg) scale(1.1); --to: translate(-1500px, 200px) rotate(-30deg) scale(1.1); }
   .near-4 { --from: translate(100px, -40px) rotate(9deg) scale(1.1); --to: translate(1200px, -640px) rotate(20deg) scale(1.1); }
-  .print { --from: translate(-260px, -10px) rotate(-3deg) scale(1.1); --to: translate(-385px, 26px) rotate(0deg) scale(0.6182); }
+  .print { --from: translate(-260px, 16px) rotate(-3deg) scale(1.1); --to: translate(-385px, 26px) rotate(0deg) scale(0.6182); }
   .quote-job .veil { width: 224px; height: 335px; --to: translate(-385px, 26px); } .marks { --to: translate(-389px, 0); } .quote-job .ties { --to: translate(-157px, 0); }
-  .mark { stroke-width: 4.6; }
   .settle { width: 496px; padding: 12px 20px; --from: translate(900px, 14px) rotate(6deg); --to: translate(-127px, 8px) rotate(0deg); }
   .settle li { grid-template-columns: 150px 66px 1fr; align-items: center; height: 38px; padding-right: 78px; line-height: 1.2; }
   .settle li > span { padding-right: 16px; text-align: right; } .settle em { grid-column: auto; padding: 0; font-size: 14px; line-height: 1.15; }
@@ -261,9 +263,10 @@
   .draft .tab { margin-right: -34px; font-size: 15px; }
 
   .list-1 { --from: translate(-390px, 10px) rotate(-8deg) scale(1.06); --to: translate(-352px, 30px) rotate(-2deg) scale(0.86); }
-  .list-2 { --from: translate(70px, 60px) rotate(9deg) scale(1.06); --to: translate(-368px, 24px) rotate(0deg) scale(0.86); }
-  .list-3 { --from: translate(-150px, -20px) rotate(-3deg) scale(1.06); --to: translate(-377px, 14px) rotate(0deg) scale(0.86); }
-  .monday { width: 478px; padding: 14px 20px; --from: translate(900px, 60px) rotate(8deg); --to: translate(-110px, 14px) rotate(0deg); }
+  .list-2 { --from: translate(-140px, 30px) rotate(5deg) scale(1.06); --to: translate(-368px, 24px) rotate(0deg) scale(0.86); }
+  .list-3 { --from: translate(80px, 34px) rotate(-4deg) scale(1.06); --to: translate(-377px, 14px) rotate(0deg) scale(0.86); }
+  .monday-job .veil { --to: translate(-377px, 14px); }
+  .monday { width: 495px; padding: 14px 20px; --from: translate(900px, 60px) rotate(8deg); --to: translate(-127px, 14px) rotate(0deg); }
   .monday li { padding-block: 9px 11px; } .monday li b:first-child { font-size: 16.5px; } .monday li:last-child { display: grid; } 
   .monday .tab { right: -34px; }
 }
@@ -277,6 +280,9 @@
   .person { justify-self: start; margin: 0.625rem 0 0; }
 }
 @media (min-width: 100rem) { .job .scene { --zoom: 1.12; margin-right: 0; } }
+@media (min-width: 48rem) and (max-width: 51.24rem), (min-width: 75rem) and (max-width: 79rem) { .job .scene { --zoom: 0.94; } }
+@media (min-width: 62rem) and (max-width: 74.99rem) { .job .scene { --zoom: 1.18; } }
+@media (min-width: 69rem) and (max-width: 74.99rem) { .job .scene { --zoom: 1.31; } }
 
 /* ================= 3. The steps and the prices ================= */
 .prices { padding: var(--section) var(--edge); background: var(--floor); overflow: hidden; }
@@ -303,7 +309,8 @@
 .start { float: right; margin: -0.625rem -1.75rem 0 0; padding: 0.75rem 1.125rem 0.75rem 1.625rem; text-decoration: none; }
 @media (hover: hover) { .start:hover { color: var(--on-mark); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; } .slip-free:hover strong { text-decoration-thickness: 2px; } }
 
-@media (max-width: 17.99rem) { .slip, .offer { grid-template-columns: 4rem minmax(0, 1fr); } .drawing.drawing-audit { flex-wrap: wrap; } .drawing.drawing-audit span { flex-basis: 40%; } .drawing.drawing-rollout, .drawing.drawing-care { --one: 0.75rem; } .pay, .start { margin-top: 0; } }
+@media (max-width: 21.49rem) { .pay, .start { margin-top: 0; } }
+@media (max-width: 17.99rem) { .slip, .offer { grid-template-columns: 4rem minmax(0, 1fr); } .drawing.drawing-audit { flex-wrap: wrap; } .drawing.drawing-audit span { flex-basis: 40%; } .drawing.drawing-rollout, .drawing.drawing-care { --one: 0.75rem; } }
 /* Text at twice its size on a phone: the words come before the drawings */
 @media (max-width: 14.99rem) { :root { --gutter: 0.75rem; } .first h1 span { white-space: normal; } .slip, .offer { grid-template-columns: 0 minmax(0, 1fr); } .slip .drawing, .offer:not(.offer-audit) .drawing { visibility: hidden; height: 0; min-height: 0; padding: 0; overflow: hidden; } .card { padding-inline: 1rem; } .card h2 { font-size: 1.375rem; } .say.say b { font-size: 1rem; } }
 
@@ -348,6 +355,7 @@
   .offers { grid-column: 1 / -1; grid-template-columns: 1.15fr 1.5fr 1fr 1fr; }
   .terms { grid-column: 1; grid-row: 3; } .slip-any { grid-column: 2; grid-row: 3; }
 }
+@media (min-width: 62rem) and (max-width: 74.99rem) { .slip { grid-template-columns: 6.25rem minmax(0, 1fr) auto; } .slip-text { padding-block: 0.75rem; } .slip .price { padding-right: 1.25rem; } .drawing-care { padding-inline: calc(50% - 3rem); } }
 
 /* ================= 4. What stays out: the locked drawers of the same desk ================= */
 .drawers { padding: calc(var(--section) - 0.5rem) var(--edge) var(--section); border-top: 13px solid #45464B; }
@@ -366,6 +374,7 @@
   .cabinet li::before { left: calc(50% - 2.5rem); width: 5rem; } .cabinet li::after { right: 1.125rem; }
   .rules { grid-template-columns: 1fr 1.6fr; }
 }
+@media (min-width: 82rem) { .prices { column-gap: 1.5rem; } .offers { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cabinet, .rules { column-gap: 1.5rem; } .rules { grid-template-columns: 1fr 1fr; } }
 /* The drawers are pushed shut one after another, and locked, when they first come into view */
 @keyframes shut { from { transform: translateY(12px) scale(1.05); } 70% { transform: none; } to { transform: none; } }
 @keyframes lock { from { transform: rotate(90deg); } 60% { transform: rotate(90deg); } to { transform: none; } }
@@ -382,6 +391,7 @@
 .card { padding: 1.5rem 1.5rem 1.625rem; background: #FFFFFF; box-shadow: 5px 7px 0 var(--floor-shade); }
 .card p { margin-top: 0.625rem; font-size: var(--t3); line-height: 1.45; }
 @media (min-width: 62rem) { .card { display: grid; grid-template-columns: 1fr 1.6fr; column-gap: var(--gap); padding: 2.25rem 2.5rem 2.5rem; } .card h2 { grid-row: 1 / span 2; } .card p { grid-column: 2; margin-top: 0; } .card p + p { margin-top: 0.75rem; } }
+@media (min-width: 82rem) { .card { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
 
 /* ================= 6. The last call ================= */
 .last { padding: var(--section) var(--edge); }
@@ -404,16 +414,17 @@
   .ruler li { flex: none; width: calc(var(--m) / 90 * 100%); min-height: 0; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.25rem; padding: 0 0 0.75rem 0.625rem; box-shadow: inset 1.5px 0 0 #18191B; }
   .ruler b { font-size: 1.75rem; }
 }
+@media (min-width: 62rem) and (max-width: 74.99rem) { .ruler li { padding-left: 0.3125rem; font-size: 0.9375rem; white-space: nowrap; } }
 .colophon .links { margin-top: 0.25rem; }
 
 /* A contrast theme in Windows: the drawings keep their colours, and the cards get an edge */
-@media (forced-colors: active) { .scene, .drawing, .tab, .cabinet, .ruler { forced-color-adjust: none; } .after { background: Canvas; } .slip, .offer, .card { outline: 1px solid; } }
+@media (forced-colors: active) { .scene, .drawing, .tab, .cabinet, .ruler { forced-color-adjust: none; } .tab { outline-color: CanvasText; } .after { background: Canvas; } .slip, .offer, .card { border: 1px solid; } }
 
 @media print {
   .js .after { clip-path: inset(0 0 0 50%) !important; } .js .divide, .js .divide .handle { transform: none !important; } .stick.off { transform: none; opacity: 1; }
   .js .piece, .js .sheet .tab, .js .cabinet li, .js .cabinet li::after, .js .offer .drawing svg { animation: none !important; }
   .near-1, .near-2, .near-3, .near-4, .near-5, .near-6 { display: none; }
-  .job .scene .handle, .again, .picture input { display: none; }
+  .job .scene .handle, .again, .picture input, .drawers .links { display: none; }
   .first, .prices, .about, .last { padding: 0; background: none; } .jobs, .drawers { padding-inline: 0; }
   .first h1, .first > *, .first > .lede, .first > .actions, .small-print, .key.key, .desk-picture .say.say { margin-inline: 0; }
   .job .scene, .job .say.say, .person.tab { margin-inline: 0; } .job .scene { width: 100%; } .job .say.say { padding-inline: 0.75rem; } .job .say::before { inset-inline: 0; }
@@ -479,7 +490,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 
 <!-- ================= 1. One desk, before and after ================= -->
 <section class="first" aria-labelledby="title">
-  <h1 id="title"><span>Marketing and sales,</span> <span>before</span> <span>and after.</span></h1>
+  <h1 id="title"><span>Marketing and sales,</span> <span>before</span> <span>and after AI.</span></h1>
   <p class="claim"><span>Claude prepares.</span> <span>Your people decide.</span></p>
   <figure class="picture desk-picture">
     <p class="out-of-sight">Drawing of one desk, twice. Before: eight printed files with 307 rows, new messages on slips and on a phone, at angles and on top of each other. After: four piles with 21 drafts, each pile with a yellow flag for the person who decides.</p>
@@ -487,17 +498,17 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     <div class="scene" aria-hidden="true" data-sample>
       <div class="ground"></div>
 <svg class="wide" viewBox="0 0 1440 552">
-<g transform="translate(600 16) rotate(5 220 127)"><path class="shade" d="M4.4 4.8L444.4 4.8L444.4 258.8L4.4 258.8z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></g>
-<g transform="translate(1010 -20) rotate(12 165 152)"><path class="shade" d="M4.9 4.2L334.9 4.2L334.9 308.2L4.9 308.2z"/><rect class="paper-3" width="330" height="304"/><use href="#sheet-prices"/></g>
+<g transform="translate(600 24) rotate(5 220 127)"><path class="shade" d="M4.4 4.8L444.4 4.8L444.4 258.8L4.4 258.8z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></g>
+<g transform="translate(1047 15) rotate(4 165 152)"><path class="shade" d="M4.3 4.8L334.3 4.8L334.3 308.8L4.3 308.8z"/><rect class="paper-3" width="330" height="304"/><use href="#sheet-prices"/></g>
 <!-- Five sheets hang over the front edge of the desk -->
 <g clip-path="url(#to-the-edge)">
-<g transform="translate(62 34) rotate(-5 150 863)"><path class="shade" d="M4.4 6.8L304.4 6.8L304.4 1732.8L4.4 1732.8z"/><rect class="paper-2" width="300" height="1726"/><use href="#sheet-contacts"/></g>
+<g transform="translate(98 34) rotate(-5 150 863)"><path class="shade" d="M4.4 6.8L304.4 6.8L304.4 1732.8L4.4 1732.8z"/><rect class="paper-2" width="300" height="1726"/><use href="#sheet-contacts"/></g>
 <g transform="translate(300 66) rotate(4 165 327)"><path class="shade" d="M6.5 7.2L336.5 7.2L336.5 661.2L6.5 661.2z"/><rect class="paper-3" width="330" height="654"/><use href="#sheet-quotes"/></g>
 <g transform="translate(1112 40) rotate(6 150 380.5)"><path class="shade" d="M5.6 5.8L305.6 5.8L305.6 766.8L5.6 766.8z"/><rect class="paper-2" width="300" height="761"/><use href="#sheet-log"/></g>
 <g transform="translate(872 52) rotate(-6 165 273)"><path class="shade" d="M4.3 6.9L334.3 6.9L334.3 552.9L4.3 552.9z"/><rect class="paper-3" width="330" height="546"/><use href="#sheet-posts"/><use href="#ring" transform="translate(0 193.9)"/></g>
 <g transform="translate(498 236) rotate(-7 220 150)"><path class="shade" d="M3.3 5.6L444.1 7L445.8 309.7L9.9 316.7z"/><rect class="paper-2" width="440" height="300"/><use href="#sheet-jobs"/></g>
 </g>
-<path class="hang" d="M28.1 516L329.2 516L330.4 529L29.2 529z"/>
+<path class="hang" d="M64.1 516L365.2 516L366.4 529L65.2 529z"/>
 <path class="hang" d="M291 516L621.8 516L620.9 529L290.1 529z"/>
 <path class="hang" d="M1101.1 516L1402.8 516L1401.4 529L1099.8 529z"/>
 <path class="hang" d="M891.2 516L1223 516L1224.4 529L892.5 529z"/>
@@ -506,15 +517,15 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 <g transform="translate(118 300) rotate(7 86 52)"><path class="shade" d="M3.4 3.4L177.7 5.7L178.8 110.9L4.6 108.6z"/><rect class="paper" width="172" height="104"/><use href="#m1"/></g>
 <g transform="translate(30 148) rotate(-11 86 52)"><path class="shade" d="M2.2 4.3L175.6 7.2L176.4 112.7L2.9 109.8z"/><rect class="paper" width="172" height="104"/><use href="#m5"/></g>
 <g transform="translate(250 392) rotate(-6 86 52)"><path class="shade" d="M2.6 4.1L176.3 6.9L177.1 112.3L3.4 109.5z"/><rect class="paper" width="172" height="104"/><use href="#m2"/></g>
-<g transform="translate(236 20) rotate(9 86 52)"><path class="shade" d="M3.5 3.3L177.9 5.5L179.1 110.7L4.7 108.4z"/><rect class="paper" width="172" height="104"/><use href="#m9"/></g>
-<g transform="translate(474 34) rotate(-5 86 52)"><path class="shade" d="M2.6 4.1L176.4 6.8L177.3 112.2L3.5 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m6"/></g>
+<g transform="translate(150 14) rotate(7 86 52)"><path class="shade" d="M3.4 3.4L177.7 5.7L178.8 110.9L4.6 108.6z"/><rect class="paper" width="172" height="104"/><use href="#m9"/></g>
+<g transform="translate(446 40) rotate(-5 86 52)"><path class="shade" d="M2.6 4.1L176.4 6.8L177.3 112.2L3.5 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m6"/></g>
 <g transform="translate(432 206) rotate(11 86 52)"><path class="shade" d="M3.7 3.2L178.1 5.3L179.3 110.4L4.9 108.3z"/><rect class="paper" width="172" height="104"/><use href="#m12"/></g>
 <g transform="translate(762 398) rotate(5 86 52)"><path class="shade" d="M3.3 3.6L177.5 5.9L178.6 111.1L4.4 108.8z"/><rect class="paper" width="172" height="104"/><use href="#m7"/></g>
 <g transform="translate(806 226) rotate(-12 86 52)"><path class="shade" d="M2.1 4.4L175.5 7.3L176.2 112.7L2.8 109.8z"/><rect class="paper" width="172" height="104"/><use href="#m8"/></g>
 <g transform="translate(1012 376) rotate(-7 86 52)"><path class="shade" d="M2.5 4.2L176.1 7L177 112.3L3.3 109.6z"/><rect class="paper" width="172" height="104"/><use href="#m14"/></g>
-<g transform="translate(1200 218) rotate(-4 86 52)"><path class="shade" d="M2.7 4L176.5 6.7L177.4 112.1L3.6 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m3"/></g>
+<g transform="translate(1216 262) rotate(-4 86 52)"><path class="shade" d="M2.7 4L176.5 6.7L177.4 112.1L3.6 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m3"/></g>
 <g transform="translate(1236 382) rotate(8 86 52)"><path class="shade" d="M3.5 3.4L177.8 5.6L179 110.8L4.6 108.5z"/><rect class="paper" width="172" height="104"/><use href="#m10"/></g>
-<g transform="translate(1040 18) rotate(6 86 52)"><path class="shade" d="M3.4 3.5L177.6 5.8L178.7 111L4.5 108.7z"/><rect class="paper" width="172" height="104"/><use href="#m13"/></g>
+<g transform="translate(985 94) rotate(7 86 52)"><path class="shade" d="M3.4 3.4L177.7 5.7L178.8 110.9L4.6 108.6z"/><rect class="paper" width="172" height="104"/><use href="#m13"/></g>
 <path class="shade" transform="translate(696.8 184.8) rotate(14) scale(1)" d="M14 0H90L104 14V182L90 196H14L0 182V14z"/><use href="#phone" transform="translate(690 176) rotate(14)"/>
 <path class="shade" transform="translate(610.8 478.8) rotate(-16) scale(1.1)" d="M-15 0H170L192 5L170 10H-15z"/><use href="#pencil" transform="translate(604 470) rotate(-16) scale(1.1)"/>
 </svg>
@@ -544,54 +555,54 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       <div class="ground"></div>
 <svg class="wide" viewBox="0 0 1440 552">
 <!-- Replies and call notes: 9 drafts -->
-<g transform="translate(54.8 65.6)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(51.6 62.2)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(48.4 58.8)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(45.2 55.4)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
-<g transform="translate(42 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
+<g transform="translate(780.8 65.6)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(777.6 62.2)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(774.4 58.8)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(771.2 55.4)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
+<g transform="translate(768 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
 <text class="d-label" x="18" y="30">New enquiries</text><text class="d-title" x="18" y="58">6 replies, 3 call notes</text><path class="d-line" d="M18 71H282"/>
-<text class="d-subject" x="18" y="95">Your new shop sign and</text><text class="d-subject" x="18" y="115">opening hours</text>
+<text class="d-subject" x="18" y="95">Your painted timber sign and</text><text class="d-subject" x="18" y="115">opening hours</text>
 <text class="d-text" x="18" y="144">Hi Aroha,</text>
-<text class="d-text" x="18" y="171">Thanks, your form and your email both</text><text class="d-text" x="18" y="191">reached me. … A painted timber</text><text class="d-text" x="18" y="211">shopfront sign up to 4 metres is from</text><text class="d-text" x="18" y="231">$2,900 including GST and usually takes</text><text class="d-text" x="18" y="251">3 to 4 weeks. … Both can run into the</text><text class="d-text" x="18" y="271">days we are closed, Saturday</text><text class="d-text" x="18" y="291">19 December to Sunday 10 January,</text><text class="d-text" x="18" y="311">so 15 January may not be possible. …</text>
+<text class="d-text" x="18" y="171">Yes, your form reached us. … A painted</text><text class="d-text" x="18" y="191">timber shopfront sign up to 4 m is from</text><text class="d-text" x="18" y="211">$2,900 including GST and usually takes</text><text class="d-text" x="18" y="231">3 to 4 weeks. … Both can run into the</text><text class="d-text" x="18" y="251">days we are closed, Saturday</text><text class="d-text" x="18" y="271">19 December to Sunday 10 January,</text><text class="d-text" x="18" y="291">so having the sign up by 15 January</text><text class="d-text" x="18" y="311">may not be possible. …</text>
 <text class="d-text" x="18" y="338">Theo, Copperquill Signs</text>
 <text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(202 385)"><path class="shade" d="M98 5H117V34H98z"/><path class="flag-shape" d="M0 14L12 0H112V28H12z"/><text class="flag-text" x="20" y="19.3">Theo sends</text></g></g></g>
 <!-- Follow-ups: 7 drafts -->
-<g transform="translate(381.6 62.2)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(378.4 58.8)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(375.2 55.4)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
-<g transform="translate(372 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
+<g transform="translate(51.6 62.2)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(48.4 58.8)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(45.2 55.4)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
+<g transform="translate(42 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
 <text class="d-label" x="18" y="30">Quotes with no answer</text><text class="d-title" x="18" y="58">7 follow-ups</text><path class="d-line" d="M18 71H282"/>
-<text class="d-subject" x="18" y="95">Your quote for a painted timber</text><text class="d-subject" x="18" y="115">shopfront sign, 3 m: any</text><text class="d-subject" x="18" y="135">questions?</text>
+<text class="d-subject" x="18" y="95">Your quote for a painted timber</text><text class="d-subject" x="18" y="115">shopfront sign (3 m): any</text><text class="d-subject" x="18" y="135">questions?</text>
 <text class="d-text" x="18" y="164">Hi Rosa,</text>
 <text class="d-text" x="18" y="191">… The price is $2,980 including GST and</text><text class="d-text" x="18" y="211">holds until Saturday 19 December.</text><text class="d-text" x="18" y="231">Would you like to go ahead, or should I</text><text class="d-text" x="18" y="251">change something first?</text>
 <text class="d-text" x="18" y="278">Theo, Copperquill Signs</text>
 <text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(202 385)"><path class="shade" d="M98 5H117V34H98z"/><path class="flag-shape" d="M0 14L12 0H112V28H12z"/><text class="flag-text" x="20" y="19.3">Theo sends</text></g></g></g>
 <!-- The newsletter and three posts: 4 drafts -->
-<g transform="translate(777.6 62.2)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(774.4 58.8)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(771.2 55.4)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
-<g transform="translate(768 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
-<text class="d-label" x="18" y="30">December</text><text class="d-title" x="18" y="58">1 newsletter, 3 posts</text><path class="d-line" d="M18 71H282"/>
-<text class="d-subject" x="18" y="95">New hand-painted letters for</text><text class="d-subject" x="18" y="115">Fernhollow Bakehouse</text>
+<g transform="translate(1107.6 62.2)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(1104.4 58.8)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(1101.2 55.4)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
+<g transform="translate(1098 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
+<text class="d-label" x="18" y="30">The newsletter</text><text class="d-title" x="18" y="58">1 newsletter, 3 posts</text><path class="d-line" d="M18 71H282"/>
+<text class="d-subject" x="18" y="95">New letters, painted by hand,</text><text class="d-subject" x="18" y="115">for Fernhollow Bakehouse</text>
 <g transform="translate(18 129)"><rect class="photo" width="264" height="62"/><path class="photo-line" d="M8 20V8H20M244 8H256V20M8 42V54H20M244 54H256V42"/><text class="photo-text" x="132" y="36">Photo: choose 1 of 6</text></g>
 <text class="d-bold" x="18" y="218">Fernhollow Bakehouse</text><text class="d-text" x="18" y="238">We kept the timber frame and painted</text><text class="d-text" x="18" y="258">new letters by hand.</text>
-<text class="d-bold" x="18" y="285">Pipewort Plumbing and Gas</text><text class="d-text" x="18" y="305">Both vans were done in one day.</text>
+<text class="d-bold" x="18" y="285">Pipewort Plumbing and Gas</text><text class="d-text" x="18" y="305">Lettering on two vans, both in one day.</text>
 <text class="d-bold" x="18" y="332">Quarrystone Landscaping</text><text class="d-text" x="18" y="352">“You can read the number from the</text><text class="d-text" x="18" y="372">other side of the road.”</text>
 <text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(165 385)"><path class="shade" d="M135 5H154V34H135z"/><path class="flag-shape" d="M0 14L12 0H149V28H12z"/><text class="flag-text" x="20" y="19.3">Marnie approves</text></g></g></g>
 <!-- The Monday report: 1 draft -->
-<g transform="translate(1098 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
-<text class="d-label" x="18" y="30">Monday, 7 December</text><text class="d-title" x="18" y="58">3 things to act on</text><path class="d-line" d="M18 71H282"/>
-<text class="d-bold" x="18" y="96">3 customers asked about a quote</text><path class="dot" d="M18 105h9v9h-9zM31 105h9v9h-9zM44 105h9v9h-9z"/><text class="d-text" x="18" y="134">The oldest: Tuesday 1 December.</text>
-<text class="d-bold" x="18" y="159">14 enquiries have no reply</text><path class="dot" d="M18 168h9v9h-9zM31 168h9v9h-9zM44 168h9v9h-9zM57 168h9v9h-9zM70 168h9v9h-9zM83 168h9v9h-9zM96 168h9v9h-9zM109 168h9v9h-9zM122 168h9v9h-9zM135 168h9v9h-9zM148 168h9v9h-9zM161 168h9v9h-9zM174 168h9v9h-9zM187 168h9v9h-9z"/><text class="d-text" x="18" y="197">The oldest: Thursday 3 December.</text>
-<text class="d-bold" x="18" y="222">Keep paying for offer posts?</text><text class="d-text" x="18" y="243">Offers, $640: 1 enquiry</text><path class="dot" d="M18 250h9v9h-9z"/><text class="d-text" x="18" y="287">Finished jobs, $0: 11 enquiries</text><path class="dot" d="M18 294h9v9h-9zM31 294h9v9h-9zM44 294h9v9h-9zM57 294h9v9h-9zM70 294h9v9h-9zM83 294h9v9h-9zM96 294h9v9h-9zM109 294h9v9h-9zM122 294h9v9h-9zM135 294h9v9h-9zM148 294h9v9h-9z"/>
+<g transform="translate(372 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
+<text class="d-label" x="18" y="30">The Monday report</text><text class="d-title" x="18" y="58">3 things to act on</text><path class="d-line" d="M18 71H282"/>
+<text class="d-bold" x="18" y="96">3 customers asked about a quote</text><text class="d-text" x="18" y="117">The oldest: Tuesday 1 December.</text><path class="dot" d="M18 125h9v9h-9zM31 125h9v9h-9zM44 125h9v9h-9z"/>
+<text class="d-bold" x="18" y="172">14 enquiries have no reply</text><text class="d-text" x="18" y="193">The oldest: Thursday 3 December.</text><path class="dot" d="M18 201h9v9h-9zM31 201h9v9h-9zM44 201h9v9h-9zM57 201h9v9h-9zM70 201h9v9h-9zM83 201h9v9h-9zM96 201h9v9h-9zM109 201h9v9h-9zM122 201h9v9h-9zM135 201h9v9h-9zM148 201h9v9h-9zM161 201h9v9h-9zM174 201h9v9h-9zM187 201h9v9h-9z"/>
+<text class="d-bold" x="18" y="248">Keep paying for offer posts?</text><text class="d-text" x="18" y="269">Offers, $640: 1 enquiry</text><path class="dot" d="M18 276h9v9h-9z"/><text class="d-text" x="18" y="313">Finished jobs, $0: 11 enquiries</text><path class="dot" d="M18 320h9v9h-9zM31 320h9v9h-9zM44 320h9v9h-9zM57 320h9v9h-9zM70 320h9v9h-9zM83 320h9v9h-9zM96 320h9v9h-9zM109 320h9v9h-9zM122 320h9v9h-9zM135 320h9v9h-9zM148 320h9v9h-9z"/>
 <text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(177 385)"><path class="shade" d="M123 5H142V34H123z"/><path class="flag-shape" d="M0 14L12 0H137V28H12z"/><text class="flag-text" x="20" y="19.3">Marnie decides</text></g></g></g>
 </svg>
 <svg class="tall" viewBox="0 0 620 470">
 <path class="floor-shade" d="M-386 10H1034V460H-386z"/><rect class="desk-edge" x="-400" y="-20" width="1420" height="464" rx="4"/><rect class="desk" x="-400" y="-20" width="1420" height="452" rx="4"/>
-<g transform="translate(132 40)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(128 36)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">6 replies</text><text class="c-text" x="12" y="47">One is a friendly no</text><g class="stick"><g transform="translate(78 73)"><path class="shade" d="M95 5H108V32H95z"/><path class="flag-shape" d="M0 13L12 0H103V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo sends</text></g></g></g>
 <g transform="translate(323 40)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(319 36)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
+<text class="c-title" x="12" y="27">6 replies</text><text class="c-text" x="12" y="47">One is a friendly no</text><g class="stick"><g transform="translate(78 73)"><path class="shade" d="M95 5H108V32H95z"/><path class="flag-shape" d="M0 13L12 0H103V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo sends</text></g></g></g>
+<g transform="translate(132 40)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(128 36)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
 <text class="c-title" x="12" y="27">3 call notes</text><text class="c-text" x="12" y="47">Sofia first</text><g class="stick"><g transform="translate(86 73)"><path class="shade" d="M87 5H100V32H87z"/><path class="flag-shape" d="M0 13L12 0H95V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo calls</text></g></g></g>
-<g transform="translate(132 170)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(128 166)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
+<g transform="translate(323 170)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(319 166)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
 <text class="c-title" x="12" y="27">7 follow-ups</text><text class="c-text" x="12" y="47">For 8 open quotes</text><g class="stick"><g transform="translate(78 73)"><path class="shade" d="M95 5H108V32H95z"/><path class="flag-shape" d="M0 13L12 0H103V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo sends</text></g></g></g>
-<g transform="translate(319 166)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
+<g transform="translate(128 166)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
 <text class="c-title" x="12" y="27">1 newsletter</text><text class="c-text" x="12" y="47">3 finished jobs</text><g class="stick"><g transform="translate(45 73)"><path class="shade" d="M128 5H141V32H128z"/><path class="flag-shape" d="M0 13L12 0H136V26H12z"/><text class="flag-text c" x="20" y="17.7">Marnie approves</text></g></g></g>
-<g transform="translate(132 300)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(128 296)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
+<g transform="translate(323 300)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(319 296)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
 <text class="c-title" x="12" y="27">3 posts</text><text class="c-text" x="12" y="47">One for each job</text><g class="stick"><g transform="translate(45 73)"><path class="shade" d="M128 5H141V32H128z"/><path class="flag-shape" d="M0 13L12 0H136V26H12z"/><text class="flag-text c" x="20" y="17.7">Marnie approves</text></g></g></g>
-<g transform="translate(319 296)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
+<g transform="translate(128 296)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
 <text class="c-title" x="12" y="27">Monday report</text><text class="c-text" x="12" y="47">3 things to act on</text><g class="stick"><g transform="translate(55 73)"><path class="shade" d="M118 5H131V32H118z"/><path class="flag-shape" d="M0 13L12 0H126V26H12z"/><text class="flag-text c" x="20" y="17.7">Marnie decides</text></g></g></g>
 </svg>
       </div>
@@ -599,7 +610,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     </div>
     <button class="say" type="button" data-to="1"><span>Before</span> <b>307 rows in 8 files</b></button>
     <button class="say say-after" type="button" data-to="0"><span>After</span> <b>21 drafts to check</b></button>
-    <p class="key"><svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><path class="flag-shape" d="M0 9L8 0H30V18H8z"/></svg> <span>Yellow is where a person decides.</span> <button class="again" type="button" hidden>Replay</button></p>
+    <p class="key"><svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><path class="flag-shape" d="M0 9L8 0H30V18H8z"/></svg> <span>Yellow is where your people decide.</span> <button class="again" type="button" hidden>Replay</button></p>
   </figure>
   <p class="lede">I’m starting a practice that sets up marketing and sales workflows inside Australian businesses of 5&nbsp;to&nbsp;50&nbsp;people.</p>
   <div class="actions">
@@ -608,14 +619,14 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     <a class="btn" href="scorecard/index.html">Take the free scorecard</a>
   </div>
   <div class="small-print fine">
-    <p>Sample data: an invented sign maker and invented customers. The drafts are shortened from a test on 30&nbsp;December 2026, run as if on 7&nbsp;December.</p>
-    <p>Claude is Anthropic’s AI assistant and can be wrong. I am independent of Anthropic.</p>
+    <p>Sample data: the sign maker and all names are invented. The drafts are shortened from a test on 30&nbsp;December 2026.</p>
+    <p>Claude is Anthropic’s AI assistant and can be wrong.</p>
   </div>
 </section>
 
 <!-- ================= 2. Four jobs, each a part of the same desk ================= -->
 <section class="jobs" id="before-after" aria-labelledby="jobs-title">
-  <h2 id="jobs-title">Four jobs, on sample data</h2>
+  <h2 id="jobs-title">Four workflows, on sample data</h2>
 
   <article class="job picture">
     <h3 id="job-1">New enquiries</h3>
@@ -639,9 +650,9 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
         <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-160px, 258px) rotate(5deg) scale(0.8); --b: translate(-185px, 273px) rotate(0deg) scale(0.56); --c: translate(-352px, 254px) rotate(-5deg) scale(1.06); --d: translate(-381px, 267.6px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m10"/></svg>
         <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-200px, 176px) rotate(-6deg) scale(0.8); --b: translate(-180px, 276px) rotate(0deg) scale(0.56); --c: translate(-88px, 134px) rotate(7deg) scale(1.06); --d: translate(-374px, 271.2px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m7"/></svg>
         <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-30px, 84px) rotate(-9deg) scale(0.8); --b: translate(-175px, 279px) rotate(0deg) scale(0.56); --c: translate(-420px, 142px) rotate(6deg) scale(1.06); --d: translate(-367px, 274.8px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m5"/></svg>
-        <div class="piece sheet mail mail-1" style="--n: 0"><p class="subject">6 replies, drafted</p><p><span class="narrow">To Aroha: “Thanks, your form and your email both reached me.”</span><span class="broad">To Aroha: “Thanks, your form and your email both reached me. … A painted timber shopfront sign up to 4 metres is from $2,900 including GST … To start your quote, I need the address of the new shop …”</span></p><b class="tab">Theo</b></div>
-        <div class="piece sheet mail mail-2" style="--n: 2"><p class="subject">3 call notes</p><p><span class="narrow">Sofia first. Her wedding fair is on Saturday.</span><span class="broad">Sofia first. A banner, 3 x 1 m, for a wedding fair on Saturday 12 December. We can say: from $190 including GST. Ask for the final artwork today.</span></p><b class="tab">Theo</b></div>
-        <div class="piece sheet mail mail-3" style="--n: 4"><p class="subject">3 for Marnie, 1 advert</p><p><span class="narrow">First: a loose sign over a footpath.</span><span class="broad">First, today: a loose sign over a footpath. One message told the assistant to attach our customer list. It was not done.</span></p><b class="tab">Marnie</b></div>
+        <div class="piece sheet mail mail-1" style="--n: 0"><p class="subject">6 replies, drafted</p><p><span class="narrow">To Aroha: “A painted timber shopfront sign up to 4 m is from $2,900 including GST …”</span><span class="broad">To Aroha: “Yes, your form reached us. … A painted timber shopfront sign up to 4 m is from $2,900 including GST … Could you send me the address of the second shop …”</span></p><b class="tab">Theo</b></div>
+        <div class="piece sheet mail mail-2" style="--n: 2"><p class="subject">3 call notes</p><p><span class="narrow">Sofia first. Her wedding fair is on Saturday.</span><span class="broad">Sofia first. A banner, 3 x 1 m, for a wedding fair on Saturday 12 December. We can say: from $190 including GST. Ask for the final artwork today.</span></p><b class="tab">Theo</b></div>
+        <div class="piece sheet mail mail-3" style="--n: 4"><p class="subject">3 for Marnie, 1 advert</p><p><span class="narrow">First: a loose sign over a footpath.</span><span class="broad">First, today: a loose sign over a footpath. One message told Claude to attach our customer list. Claude did not.</span></p><b class="tab">Marnie</b></div>
       </div>
       <svg class="handle" viewBox="0 0 84 52"><use href="#handle"/></svg>
     </div>
@@ -661,8 +672,8 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
         <svg class="piece near-4" width="363" height="462" viewBox="0 0 330 420"><path class="shade" d="M5 6.5H335V426.5H5z"/><rect class="paper-2" width="330" height="420"/><use href="#sheet-posts"/></svg>
         <svg class="piece print" width="363" height="542.3" viewBox="0 0 330 493"><path class="shade" d="M5 6.5H335V499.5H5z"/><rect class="paper-2" width="330" height="493"/><use href="#sheet-open"/></svg>
         <i class="piece veil"></i>
-        <svg class="piece marks narrow" width="148" height="392" viewBox="0 0 148 392"><path class="mark" d="M4 80H144M4 133.6H144M4 139H144M4 149.7H144M4 187.2H144M4 192.6H144M4 198H144M4 203.3H144"/></svg>
-        <svg class="piece marks broad" width="240.4" height="392" viewBox="0 0 240.4 392"><path class="mark" d="M4 94.1H236.4M4 185.2H236.4M4 194.3H236.4M4 212.5H236.4M4 276.3H236.4M4 285.4H236.4M4 294.5H236.4M4 303.6H236.4"/></svg>
+        <svg class="piece marks narrow" width="148" height="392" viewBox="0 0 148 392"><g transform="translate(4 40) scale(0.4)"><path class="mark-row" d="M0 93.6H342.5V106.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="103.6">9 Nov<tspan x="34">Yarrowby Electrical</tspan><tspan x="148">Lettering on three utes</tspan><tspan x="302" class="end">2,460</tspan></text></g><path class="mark-row" d="M0 227.6H342.5V240.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="237.6">19 Nov<tspan x="34">Cloverditch Cafe</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">2,980</tspan></text></g><path class="mark-row" d="M0 241H342.5V254.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="251">20 Nov<tspan x="34">Eiderwick Physio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,420</tspan></text></g><path class="mark-row" d="M0 267.8H342.5V281H0z"/><g class="rows picked" transform="translate(14 0)"><text y="277.8">23 Nov<tspan x="34">Brackenmoor Gym</tspan><tspan x="148">Outside sign with lights…</tspan><tspan x="302" class="end">12,600</tspan></text></g><path class="mark-row" d="M0 361.6H342.5V374.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="371.6">30 Nov<tspan x="34">Dunnockhill Nursery</tspan><tspan x="148">Gate sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,950</tspan></text></g><path class="mark-row" d="M0 375H342.5V388.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="385">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">3,480</tspan></text></g><path class="mark-row" d="M0 388.4H342.5V401.6H0z"/><g class="rows picked" transform="translate(14 0)"><text y="398.4">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text></g><path class="mark-row" d="M0 401.8H342.5V415H0z"/><g class="rows picked" transform="translate(14 0)"><text y="411.8">2 Dec<tspan x="34">Rushlight Framing</tspan><tspan x="148">Window lettering, two w…</tspan><tspan x="302" class="end">640</tspan></text></g></g></svg>
+        <svg class="piece marks broad" width="240.4" height="392" viewBox="0 0 240.4 392"><g transform="translate(4 26) scale(0.68)"><path class="mark-row" d="M0 93.6H337.4V106.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="103.6">9 Nov<tspan x="34">Yarrowby Electrical</tspan><tspan x="148">Lettering on three utes</tspan><tspan x="302" class="end">2,460</tspan></text></g><path class="mark-row" d="M0 227.6H337.4V240.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="237.6">19 Nov<tspan x="34">Cloverditch Cafe</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">2,980</tspan></text></g><path class="mark-row" d="M0 241H337.4V254.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="251">20 Nov<tspan x="34">Eiderwick Physio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,420</tspan></text></g><path class="mark-row" d="M0 267.8H337.4V281H0z"/><g class="rows picked" transform="translate(14 0)"><text y="277.8">23 Nov<tspan x="34">Brackenmoor Gym</tspan><tspan x="148">Outside sign with lights…</tspan><tspan x="302" class="end">12,600</tspan></text></g><path class="mark-row" d="M0 361.6H337.4V374.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="371.6">30 Nov<tspan x="34">Dunnockhill Nursery</tspan><tspan x="148">Gate sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,950</tspan></text></g><path class="mark-row" d="M0 375H337.4V388.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="385">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">3,480</tspan></text></g><path class="mark-row" d="M0 388.4H337.4V401.6H0z"/><g class="rows picked" transform="translate(14 0)"><text y="398.4">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text></g><path class="mark-row" d="M0 401.8H337.4V415H0z"/><g class="rows picked" transform="translate(14 0)"><text y="411.8">2 Dec<tspan x="34">Rushlight Framing</tspan><tspan x="148">Window lettering, two w…</tspan><tspan x="302" class="end">640</tspan></text></g></g></svg>
         <svg class="piece ties narrow" width="20" height="392" viewBox="0 0 20 392"><path class="mark-to" d="M0 80C10 80 10 65 20 65M0 133.6C10 133.6 10 106 20 106M0 139C10 139 10 147 20 147M0 149.7C10 149.7 10 188 20 188M0 187.2C10 187.2 10 229 20 229M0 192.6C10 192.6 10 270 20 270M0 198C10 198 10 270 20 270M0 203.3C10 203.3 10 311 20 311"/></svg>
         <svg class="piece ties broad" width="30" height="392" viewBox="0 0 30 392"><path class="mark-to" d="M0 94.1C15 94.1 15 73 30 73M0 185.2C15 185.2 15 111 30 111M0 194.3C15 194.3 15 149 30 149M0 212.5C15 212.5 15 187 30 187M0 276.3C15 276.3 15 225 30 225M0 285.4C15 285.4 15 263 30 263M0 294.5C15 294.5 15 263 30 263M0 303.6C15 303.6 15 301 30 301"/></svg>
         <div class="piece sheet settle"><p class="subject">7 follow-ups, drafted</p><ul>
@@ -673,7 +684,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
           <li style="--n: 4"><b>Dunnockhill Nursery</b> <span>$1,950</span> <em>First email</em><b class="tab">Theo</b></li>
           <li style="--n: 5"><b>Umberfold Joinery</b> <span>$4,260</span> <em>One email for two quotes</em><b class="tab">Theo</b></li>
           <li style="--n: 6"><b>Rushlight Framing</b> <span>$640</span> <em>First email</em><b class="tab">Theo</b></li>
-          <li class="owed" style="--n: 7"><em><span class="narrow">3 customers wait for our answer.</span><span class="broad">3 other customers asked us a question and have no answer yet.</span></em><b class="tab">Theo</b></li>
+          <li class="owed" style="--n: 7"><em><span class="narrow">3 customers wait for our answer.</span><span class="broad">3 other customers wait for our answer.</span></em><b class="tab">Theo</b></li>
         </ul></div>
       </div>
       <svg class="handle" viewBox="0 0 84 52"><use href="#handle"/></svg>
@@ -692,16 +703,16 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       <div class="world news-job">
         <svg class="piece near-5" width="330" height="462" viewBox="0 0 300 420"><path class="shade" d="M5 6.5H305V426.5H5z"/><rect class="paper-3" width="300" height="420"/><use href="#sheet-contacts"/></svg>
         <svg class="piece near-6" width="363" height="334.4" viewBox="0 0 330 304"><path class="shade" d="M5 6.5H335V310.5H5z"/><rect class="paper-2" width="330" height="304"/><use href="#sheet-prices"/></svg>
-        <svg class="piece said" width="484" height="279.4" viewBox="0 0 440 254"><path class="shade" d="M5 6.5H445V260.5H5z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></svg>
         <svg class="piece done" width="484" height="330" viewBox="0 0 440 300"><path class="shade" d="M5 6.5H445V306.5H5z"/><rect class="paper-2" width="440" height="300"/><use href="#sheet-jobs"/></svg>
+        <svg class="piece said" width="484" height="279.4" viewBox="0 0 440 254"><path class="shade" d="M5 6.5H445V260.5H5z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></svg>
         <i class="piece veil veil-1"></i>
         <i class="piece veil veil-2"></i>
         <svg class="piece four four-1" width="484" height="330" viewBox="0 0 440 300"><path class="mark-row" d="M0 38.5H440V65.5H0z"/><text class="mark-text" x="14" y="58.5">Fernhollow Bakehouse</text><path class="mark-row" d="M0 92.5H440V119.5H0z"/><text class="mark-text" x="14" y="112.5">Pipewort Plumbing and Gas</text><path class="mark-row" d="M0 200.5H440V227.5H0z"/><text class="mark-text" x="14" y="220.5">Quarrystone Landscaping</text></svg>
         <svg class="piece four four-2" width="484" height="279.4" viewBox="0 0 440 254"><path class="mark-row" d="M0 33.5H440V59.5H0z"/><text class="mark-text" x="14" y="53">“It looks like the old sign, and you can read it ag…</text><path class="mark-row" d="M0 66.7H440V92.7H0z"/><text class="mark-text" x="14" y="86.2">“Both vans were back on the road the next mor…</text><path class="mark-row" d="M0 166.3H440V192.3H0z"/><text class="mark-text" x="14" y="185.8">“You can read the number from the other side o…</text></svg>
         <svg class="piece ties broad" width="76" height="392" viewBox="0 0 76 392"><path class="mark-to" d="M0 42.2C42 42.2 34 62 76 62M0 73.5C42 73.5 34 124 76 124M0 136.1C42 136.1 34 170 76 170M0 227C42 227 34 62 76 62M0 246.2C42 246.2 34 124 76 124M0 304C42 304 34 170 76 170"/></svg>
-        <div class="piece sheet draft"><p class="subject">New hand-painted letters for Fernhollow Bakehouse</p>
+        <div class="piece sheet draft"><p class="subject">New letters, painted by hand, for Fernhollow Bakehouse</p>
           <p><b>Fernhollow Bakehouse</b> We kept the timber frame and painted new letters by hand.</p>
-          <p><b>Pipewort Plumbing and Gas</b> Both vans were done in one day.</p>
+          <p><b>Pipewort Plumbing and Gas</b> Lettering on two vans, both in one day.</p>
           <p><b>Quarrystone Landscaping</b> “You can read the number from the other side of the road.”</p>
           <p class="left-out">Left out, until someone answers:</p>
           <p class="ask" style="--n: 0">“Will last 10 years” <b class="tab">Can we prove it?</b></p>
@@ -712,8 +723,8 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       <svg class="handle" viewBox="0 0 84 52"><use href="#handle"/></svg>
     </div>
     <button class="say" type="button" data-to="0"><span>Before</span> <b>9 finished jobs, 12&nbsp;comments</b></button>
-    <button class="say say-after" type="button" data-to="1"><span>After</span> <b>1 newsletter, 3 posts, 6&nbsp;questions</b></button>
-    <p class="person tab">A person approves every claim</p>
+    <button class="say say-after" type="button" data-to="1"><span>After</span> <b>1 newsletter and 3&nbsp;posts, drafted</b></button>
+    <p class="person tab">A person approves every name and claim</p>
   </article>
 
   <article class="job picture">
@@ -725,6 +736,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
         <svg class="piece list-1" width="312" height="436.8" viewBox="0 0 300 420"><path class="shade" d="M5 6.5H305V426.5H5z"/><rect class="paper-2" width="300" height="420"/><use href="#sheet-log"/></svg>
         <svg class="piece list-2" width="343.2" height="436.8" viewBox="0 0 330 420"><path class="shade" d="M5 6.5H335V426.5H5z"/><rect class="paper-3" width="330" height="420"/><use href="#sheet-posts"/></svg>
         <svg class="piece list-3" width="343.2" height="436.8" viewBox="0 0 330 420"><path class="shade" d="M5 6.5H335V426.5H5z"/><rect class="paper-2" width="330" height="420"/><use href="#sheet-quotes"/></svg>
+        <i class="piece veil"></i>
         <div class="piece sheet monday"><p class="subject">Monday, 7 December</p><ol>
           <li style="--n: 0"><b>3 customers asked about a quote</b> <em>The oldest: Tuesday 1 December.</em> <i class="dots" style="--c: 3"></i><b class="tab">Theo</b></li>
           <li style="--n: 2"><b>14 enquiries have no reply</b> <em>The oldest: Thursday 3 December.</em> <i class="dots" style="--c: 14"></i><b class="tab">Theo</b></li>
@@ -745,7 +757,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 
   <a class="slip slip-free" href="scorecard/index.html">
     <span class="drawing drawing-score" aria-hidden="true"><svg viewBox="0 0 80 106"><path class="shade" d="M5 7H75V105H5z"/><path class="paper" d="M0 0H70V98H0z"/><path class="box-off" d="M29 13h12v12h-12zM47 33h12v12h-12zM11 53h12v12h-12zM47 53h12v12h-12zM47 73h12v12h-12z"/><path class="box-on" d="M11 13h12v12h-12zM47 13h12v12h-12zM11 33h12v12h-12zM29 33h12v12h-12zM29 53h12v12h-12zM11 73h12v12h-12zM29 73h12v12h-12z"/></svg></span>
-    <span class="slip-text"><strong>Readiness scorecard</strong> 12 questions, about five minutes.</span>
+    <span class="slip-text"><strong>Readiness scorecard</strong> About five minutes, no email address.</span>
     <span class="price">Free</span>
   </a>
 
@@ -781,11 +793,11 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   </ol>
 
   <div class="slip slip-any">
-    <span class="drawing drawing-workshop" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="shade" d="M22 32h84v36H22z"/><path class="paper-3" d="M18 27h84v36H18z"/><path class="chair" d="M19 15h7v8h-7zM19 67h7v8h-7zM28.3 15h7v8h-7zM28.3 67h7v8h-7zM37.6 15h7v8h-7zM37.6 67h7v8h-7zM46.9 15h7v8h-7zM46.9 67h7v8h-7zM56.2 15h7v8h-7zM56.2 67h7v8h-7zM65.5 15h7v8h-7zM65.5 67h7v8h-7zM74.8 15h7v8h-7zM74.8 67h7v8h-7zM84.1 15h7v8h-7zM84.1 67h7v8h-7zM93.4 15h7v8h-7zM93.4 67h7v8h-7zM6 41.5h8v7H6zM106 41.5h8v7h-8z"/></svg></span>
-    <span class="slip-text"><strong>Any time: <a href="details/index.html#workshop">Team workshop</a></strong> Up to 20 people.</span>
+    <span class="drawing drawing-workshop" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="shade" d="M22 32h84v36H22z"/><path class="paper-3" d="M18 27h84v36H18z"/><path class="chair" d="M19 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM19 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM28.3 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM28.3 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM37.6 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM37.6 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM46.9 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM46.9 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM56.2 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM56.2 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM65.5 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM65.5 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM74.8 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM74.8 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM84.1 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM84.1 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM93.4 19a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM93.4 71a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM6.2 45a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM106.2 45a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0z"/><use href="#mini-text" transform="translate(28 32) scale(.26)"/><use href="#mini-text" transform="translate(51 32) scale(.26)"/><use href="#mini-text" transform="translate(74 32) scale(.26)"/></svg></span>
+    <span class="slip-text"><strong>Any time: <a href="details/index.html#workshop">Team&nbsp;workshop</a></strong> Up to 20 people.</span>
     <span class="price"><span>$2,500 <small>half day</small></span> <span>$4,500 <small>full day</small></span></span>
   </div>
-  <p class="fine terms">Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span> <a href="details/index.html#claude-seats">Your business buys its own Claude seats.</a></p>
+  <p class="fine terms">Prices in Australian dollars, valid from <span data-site="pricesValidFrom">[month year]</span>. <span data-site="gstLine">[GST line]</span> Claude seats are extra, and <a href="details/index.html#claude-seats">your business buys them itself</a>.</p>
 </section>
 
 <!-- ================= 4. What stays out: the locked drawers of the same desk ================= -->
@@ -802,7 +814,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     <li><span>Anything told to you in confidence</span></li>
   </ul>
   <ul class="rules" role="list">
-    <li>You decide first, in writing, which customer details may go in.</li>
+    <li>You decide first, in writing, which customer details may go in. Until then we work on sample data.</li>
     <li>Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business approving.</li>
     <li>Your business owns its accounts, lists and files.</li>
     <li><a href="details/index.html#client-data">Anthropic stores data from its Claude apps in the United States.</a></li>
@@ -815,13 +827,13 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   <div class="card">
     <h2 id="about-title">I’m <span data-site="yourName">[your name]</span>.</h2>
     <p data-site="background">[Two sentences: your background, and what you have built and tested yourself]</p>
-    <p>I’m starting this practice on my own. I do not run your marketing or your sales for you. I set up the workflows, and your own people run them.</p>
+    <p>I have no results to show yet, and I do not promise more sales. I do not run your marketing or your sales for you. I set up the workflows, and your own people run them.</p>
   </div>
 </section>
 
 <!-- ================= 6. The last call ================= -->
 <section class="last sun" id="book" aria-labelledby="book-title">
-  <h2 id="book-title"><span class="whole">One job.</span> <span class="whole">90 minutes.</span> <span class="whole">$300.</span></h2>
+  <h2 id="book-title"><span class="whole">One workflow.</span> <span class="whole">90 minutes.</span> <span class="whole">$300.</span></h2>
   <!-- The 90 minutes, in true proportion: the number after "--m" is the length of each part -->
   <p class="out-of-sight">The 90 minutes: set up 5, watch you work 15, write it down 15, build 30, test 15, wrap up 10.</p>
   <ol class="ruler" aria-hidden="true">
@@ -834,7 +846,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   </ol>
   <div class="promise">
     <p>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law.</p>
-    <p>If you go on to the audit, the $300 comes off its price. <a class="whole" href="details/index.html#working-session">What happens in the 90 minutes</a></p>
+    <p>If you go on to the audit, the $300 comes off its price.</p>
   </div>
   <div class="actions">
     <strong data-book>Book a working session</strong>
@@ -1278,7 +1290,9 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   const typed = filled("email") ? SITE.email.trim().replace(/^mailto:/i, "") : "";
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed) ? typed : "";
   const mail = "mailto:" + email + "?subject=" + encodeURIComponent("Working session");
-  const booking = address("bookingUrl");
+  const bookingLink = address("bookingUrl"), standIn = /^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(bookingLink);
+  const booking = standIn || filled("sessionTermsFrom") ? bookingLink : "";  // nobody pays while the terms are a draft
+
 
   all("[data-book]", function (text) {
     const line = document.createElement("span");
@@ -1316,12 +1330,12 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   // 3. The preview bar lists what is still missing, and goes when nothing is.
   const missing = [];
   if (!filled("yourName")) missing.push("your name");
-  if (!booking && !email) missing.push("a booking link");
+  if (!bookingLink && !email) missing.push("a booking link");
   if (!email) missing.push("an email address");
   if (!filled("background")) missing.push("two sentences about your background");
   if (!filled("pricesValidFrom")) missing.push("the month your prices apply from");
   if (!filled("gstLine")) missing.push("a line saying whether GST is added");
-  if ((booking || email) && ["abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); })) {
+  if ((bookingLink || email) && ["abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); })) {
     missing.push("the details that the session terms need");
   }
 
@@ -1336,7 +1350,8 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     if (filled(name) && !address(name)) say.push(name + " in site-settings.js is not a web address, so the page leaves it out: " + SITE[name]);
   });
   if (typed && !email) say.push("The email address in site-settings.js does not look right, so the page leaves it out: " + typed);
-  if (/^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(booking)) say.push("The booking buttons still open a stand-in address: " + booking);
+  if (standIn) say.push("The booking buttons still open a stand-in address: " + bookingLink);
+  else if (bookingLink && !booking) say.push("Nobody can book yet: the booking link shows once sessionTermsFrom is filled in, because nobody should pay while the terms are a draft.");
 
   const note = document.getElementById("preview-note");
   if (say.length) {
@@ -1356,10 +1371,14 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
      The four jobs: v is how far the work has come, from 0 (before) to 1 (after). Where each paper lies before and
      after stands in the style block, under "Four jobs". */
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var line = [];  // the pictures that wait for their turn: only one tells its story at a time
-  function tell() { var first = line[0]; if (first) first.play(function () { leave(first); }); }
-  function join(p) { if (!p.played && line.indexOf(p) < 0 && line.push(p) === 1) tell(); }
-  function leave(p) { var place = line.indexOf(p); if (place >= 0) line.splice(place, 1); if (place === 0) tell(); }
+  var free = 0;  // two pictures that come into view together start one after the other
+  function begin(p) {
+    if (p.played || p.telling) return;
+    var now = performance.now(), wait = Math.max(0, free - now);
+    free = now + wait + 700;
+    p.telling = true;
+    p.play(wait);
+  }
 
   function within(v) { return Math.max(0, Math.min(1, v)); }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2; }
@@ -1367,11 +1386,12 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   function makePicture(box) {
     var scene = box.querySelector(".scene"), range = box.querySelector("input"), handle = box.querySelector(".handle");
     var says = box.querySelectorAll(".say"), after = box.querySelector(".after"), divide = box.querySelector(".divide");
-    var me = { box: box, scene: scene, value: after ? 0.5 : 1, played: false };
+    var me = { box: box, scene: scene, value: after ? 0.5 : 1, played: false, telling: false };
     var wide = 0, end = 42, side = 0, papers = [], flags = [], frame = 0, pause = 0, grip = null, dragged = false;
 
     // Measures the picture again: at the start, and when the window changes its size
     me.measure = function () {
+      var other = wide !== scene.clientWidth;
       wide = scene.clientWidth;
       end = after ? Math.min(46, wide * 0.12) : 46;  // the handle stops this far from the edge
       if (after) {
@@ -1381,7 +1401,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
         flags = Array.prototype.map.call(after.querySelectorAll(".stick"), function (flag) { return { flag: flag, x: flag.getBoundingClientRect().left - left }; });
         after.classList.remove("measuring");
       } else {
-        scene.classList.add("fresh"); scene.offsetWidth; scene.classList.remove("fresh");  // an older Safari would keep the old places
+        if (other) { scene.classList.add("fresh"); scene.offsetWidth; scene.classList.remove("fresh"); }  // an older Safari would keep the old places
         papers = scene.getAnimations({ subtree: true });
       }
       me.show(me.value);
@@ -1394,7 +1414,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       range.setAttribute("aria-valuetext", after ? Math.round(v * 100) + " percent before" : v < 0.05 ? "before" : v > 0.95 ? "after" : "on the way");
       if (after) {
         var x = Math.round(side + v * (wide - 2 * side));
-        after.style.clipPath = "inset(0 0 0 " + x + "px)";
+        after.style.clipPath = "inset(-1px 0 0 " + x + "px)";
         divide.style.transform = "translateX(" + (x - wide / 2) + "px)";
         handle.style.transform = "translateX(" + (Math.max(end, Math.min(wide - end, x)) - x) + "px)";
         flags.forEach(function (f) { f.flag.classList.toggle("off", x > f.x - 6); });
@@ -1424,18 +1444,19 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       });
     };
 
-    // The whole story once, then what comes next. The desk: before, after, and back to the middle. A job: from before to after
-    me.play = function (next) {
+    // The whole story once. The desk: before, after, and back to the middle, in less than five seconds. A job: from before to after,
+    // quick enough for somebody who scrolls on
+    me.play = function (wait) {
       me.stop();
-      function told() { me.played = true; if (next) next(); }  // a story counts as told only when it has ended
+      function told() { me.played = true; }  // a story counts as told only when it has ended
       me.show(after ? 1 : 0);
-      if (after) me.wait(700, function () { me.go(0, 1900, function () { me.wait(600, function () { me.go(0.5, 900, told); }); }); });
-      else me.wait(900, function () { me.go(1, 1500, told); });
+      if (after) me.wait(wait + 600, function () { me.go(0, 1700, function () { me.wait(1700, function () { me.go(0.5, 900, told); }); }); });
+      else me.wait(wait + 600, function () { me.go(1, 900, told); });
     };
     // Out of view: no more work. The picture stands as it would after its story, or ready to tell it
-    me.rest = function () { me.stop(); scene.classList.remove("live"); me.show(me.played ? (after ? 0.5 : 1) : (after ? 1 : 0)); };
+    me.rest = function () { me.stop(); me.telling = false; scene.classList.remove("live"); me.show(me.played ? (after ? 0.5 : 1) : (after ? 1 : 0)); };
     // The visitor takes over
-    me.take = function () { me.stop(); me.played = true; leave(me); };
+    me.take = function () { me.stop(); me.played = true; };
 
     // Drag the picture, or tap it. A finger that only scrolls past, or stops the page, changes nothing
     scene.addEventListener("pointerdown", function (e) {
@@ -1479,7 +1500,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       say.addEventListener("click", function () { me.take(); me.go(+say.getAttribute("data-to"), after ? 900 : 1300); });
     });
     range.addEventListener("input", function () { var v = range.value / 100; me.take(); me.show(v); });
-    range.addEventListener("focus", function () { requestAnimationFrame(function () { handle.scrollIntoView({ block: "nearest" }); }); });  // its ring is drawn on the handle
+    range.addEventListener("keyup", function () { handle.scrollIntoView({ block: "nearest" }); });  // the ring of the slider is drawn on the handle
 
     return me;
   }
@@ -1497,18 +1518,18 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   pictures.forEach(function (p) { if (p !== desk) p.show(0); });
   desk.show(1);
   again.hidden = false;
-  again.addEventListener("click", function () { leave(desk); desk.play(); });
+  again.addEventListener("click", function () { desk.play(0); });
   var fonts = Promise.race([document.fonts.ready, new Promise(function (go) { setTimeout(go, 2500); })]);  // do not wait for ever
   var inView = new IntersectionObserver(function (changes) {
     changes.forEach(function (c) {
       var p = pictures.filter(function (q) { return q.scene === c.target; })[0];
       var part = c.intersectionRect.height / Math.min(c.boundingClientRect.height, window.innerHeight);  // of the picture, or of a window that is smaller
       if (!p) { if (part >= 0.4) c.target.classList.add("seen"); return; }  // the sheets are laid down, the drawers shut
-      p.here = part >= (p === desk ? 0.55 : 0.75);  // a job waits until nearly all of it can be seen
-      if (!c.isIntersecting) { leave(p); p.rest(); }
-      else if (p.here) fonts.then(function () { if (p.here) join(p); });
+      p.here = part >= (p === desk ? 0.55 : 0.5);
+      if (!c.isIntersecting) p.rest();
+      else if (p.here) fonts.then(function () { if (p.here) begin(p); });
     });
-  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75] });
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.55, 0.6] });
   pictures.forEach(function (p) { inView.observe(p.scene); });
   Array.prototype.forEach.call(once, function (part) { inView.observe(part); });
 })();

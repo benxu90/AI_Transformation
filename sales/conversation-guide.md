@@ -29,7 +29,7 @@ Finish at 20 minutes. If the conversation is going well, ask "Do you have ten mo
 
 Ask everyone how many quotes are open and whether there is a written AI policy. Your third LinkedIn post counts those answers.
 
-**The scorecard.** Once the website is online, offer it at the close: "I've turned these questions into a twelve-question scorecard that gives your business a score. Would you like me to send it?" Until then, offer the policy template. Do not run the scorecard on the call unless they ask.
+**The scorecard.** Once the website is online, offer it at the close: "I've turned these questions into a twelve-question scorecard that gives your business a score. Would you like me to send it?" Until then, offer the policy template, once your lawyer has agreed. Do not run the scorecard on the call unless they ask.
 
 ## How to listen
 
@@ -58,13 +58,13 @@ No. I do not run your marketing or your sales for you. I set up the workflows, a
 No. Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business approving. Before the first live run we block the tools that send, post, spend, share or delete. Claude writes the draft, and one of your people sends it.
 
 **"Is our customers' information safe in Claude?"**
-It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default, and you control who has a seat. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia. Some information stays out in every case, starting with passwords and card numbers, and I can send you the list.
+It depends on the plan and on your own rules. Anthropic says that on its Team and Enterprise plans it does not train its models on your business data by default, and you control who has a seat. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia. Some information stays out in every case, starting with passwords and card numbers, and I can send you the list.
 
 **"Are we allowed to put customers' details into it?"**
 That is for your business to decide, with its own adviser: which details, for which job, and whether your privacy policy covers it. I can't say yes for you. Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person.
 
 **"May we email these people?"**
-An enquiry is not a yes to marketing. By law your business needs the person's permission before it sends a marketing email or text. The workflow counts who has a record of saying yes and leaves out the rest. I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.
+One enquiry is generally not a yes to marketing. By law your business needs the person's permission before it sends a marketing email or text. The workflow counts who has a record of saying yes and leaves out the rest. I found no statement from ACMA, the spam regulator, about following up a quote, so ask your adviser about that one. I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.
 
 **"Our CRM or email tool already does this."**
 Good, keep it. This starts where it stops: the reply that needs a price and a date, the quote whose last note says "ask us in January", the claim nobody has checked. A working session uses lists you export or copy, so nothing changes in your system.
@@ -76,7 +76,7 @@ Anthropic's Small Business plugin already does versions of these jobs, and Anthr
 Good. What for, and on which accounts? Written rules, checking and counting matter with any tool. I've chosen to specialise in Claude.
 
 **"The government offers free help."**
-Yes, and some of it may suit you better. AI Adopt Centres give free help in some industries, and one of them sells an "AI audit" that costs less than mine and ends in a ranked plan. Digital Solutions gives a business with fewer than 20 full-time staff up to five hours of advice for $110. Take that help first if you want advice on where AI could be useful, or if my price is more than you want to risk. What I add is one workflow, built on your own work with the person who does it, and run by your own team. I can send you the links.
+Yes, and some of it may suit you better. AI Adopt Centres give free help in some industries, to businesses that trade between states or overseas, and one of them sells an "AI audit" that costs less than mine and ends in a ranked plan. Digital Solutions gives a business with fewer than 20 full-time staff up to five hours of advice for $110. Take that help first if you want advice on where AI could be useful, or if my price is more than you want to risk. What I add is one workflow, built on your own work with the person who does it, and run by your own team. I can send you the links.
 
 **"Someone else quoted us a different price."**
 Some offers cost more than mine and some cost less. Ask each of us the same three things: does the price include a workflow that your own team has run, who owns it afterwards, and is GST included? If another offer suits you better, take it.
@@ -97,7 +97,7 @@ $300 for a working session and $3,900 for the audit, in Australian dollars. [GST
 You buy your own Claude Team seats from Anthropic. On [date you checked] Anthropic's help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude.
 
 **"Are you insured?"**
-Yes, professional indemnity of $[amount]. I can send you the certificate of currency. *(Say this only once it is true. Until then: "Not yet, so I work only on sample data or records that nobody could link to a person.")*
+Yes, professional indemnity of $[amount]. I can send you the certificate of currency. *(Say this only once it is true. Until then: "Not yet. Until I am, I work only on sample data or records that nobody could link to a person, and I do not start an audit.")*
 
 **"Will this replace my staff?"**
 That is not what I set up. Everything I build prepares work for a person to approve.
@@ -142,11 +142,11 @@ Thank them, send what you promised and move on. Say it plainly:
 > - The work depends on health information or on details about children.
 > - Nobody with authority will take part.
 
-Finance, gambling, alcohol, and political or charity fundraising are not a first fit either, because nobody here has checked their own rules. Say that too.
+Health, schools and childcare, finance, gambling, alcohol, and political or charity fundraising are not a first fit either, because nobody here has checked their own rules. Say that too.
 
 ## After the call (10 minutes, the same day)
 
-- Fill in the row: top pain in their words, hours a month, where enquiries and quotes live, next step and date.
+- Fill in the row: top pain in their words, hours a month, open quotes, written AI policy, where enquiries and quotes live, what they said yes to, next step and date.
 - Send the follow-up from `outreach-messages.md`.
 - Add anyone they named to the list. Write to that person only once they have said yes.
 - If they asked you not to write again, put the date in the row and stop.
@@ -155,7 +155,7 @@ Finance, gambling, alcohol, and political or charity fundraising are not a first
 
 Use one rule everywhere:
 
-- **Anyone who asks what you offer** hears about the working session, if their work passes the fit test in the run-sheet.
+- **Anyone who asks what you offer** hears about the working session, if their work meets the list under "Workflows that fit in 90 minutes" in the run-sheet.
 - **The audit** is offered after a working session that went well, or when a business asks for it directly (message 12 in `outreach-messages.md`).
 - **A business that is not ready** gets the free policy template and a pointer to Anthropic's free course or a public program.
 

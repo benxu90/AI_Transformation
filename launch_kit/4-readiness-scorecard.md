@@ -114,20 +114,20 @@ These open the conversation. On the page, the last one is the booking button.
 
 | Score | Result | What to tell them | Your next step |
 |---|---|---|---|
-| 0–12 | Set the foundations | Fix the lowest-scoring area first. Anthropic has a free online course, AI Fluency for Small Business. | Send the free policy template. Ask whether they would like to hear from you again. |
+| 0–12 | Set the foundations | Fix the lowest-scoring area first. Anthropic has a free online course, AI Fluency for Small Business. A low score does not rule out a working session: that needs one job and three past examples. | Send the free policy template. If they ask what you offer, describe the working session ($300). Ask whether they would like to hear from you again. |
 | 13–24 | Ready for a first workflow | Your business has enough in place to get one workflow working and measured. Start on sample data. Customers' details go in only after you have checked your privacy policy and decided in writing which ones may. | If they ask what you offer, describe the working session ($300). Offer the audit ($3,900) after a session that goes well. |
-| 25–36 | Ready to roll out | Most of the groundwork is done. Add one workflow at a time, and count before and after each one. | If they ask what you offer, describe the working session and the audit. A team workshop may also fit. |
+| 25–36 | Ready to roll out | Most of the groundwork is done. Add one workflow at a time, and count before and after each one. Customers' details go in only after you have checked your privacy policy and decided in writing which ones may. | If they ask what you offer, describe the working session and the audit. A team workshop may also fit. |
 
 Give each business the short note for its lowest-scoring area:
 
 - **Foundations:** AI works on what it can reach. Keep one list of enquiries, with the date, where each came from and who replied, and one list of quotes, with the status and the last note. A spreadsheet is enough to start. Before a list goes into an AI tool, decide in writing which customer details may go in.
 - **Process:** A workflow that is not written down cannot be handed to AI or measured. Start with the steps for answering an enquiry and following up a quote. Then look at your last 20 quotes and note what happened to each one.
-- **People:** Without an owner, AI tools tend to be quietly dropped. Name one person and give them time.
+- **People:** Give AI one owner. Name one person and give them time.
 - **Governance:** Check your privacy policy, then decide in writing which customer details may go into AI tools. Keep a record of who agreed to get your news and offers, when and how. Then write a one-page AI policy for your team. [Link to the free template.]
 
 ## Notes for you
 
-- **Who to talk to first.** Owners and general managers of businesses of 5 to 50 people that score 13 or more and win their work through enquiries and quotes. Health services, schools and childcare, finance, gambling, alcohol, and political or charity fundraising are not a first fit, whatever the score. They have rules of their own that nobody here has checked.
+- **Who to talk to first.** Owners and general managers of businesses of 5 to 50 people that win their work through enquiries and quotes. A score under 13 does not rule one out. Health services, schools and childcare, finance, gambling, alcohol, and political or charity fundraising are not a first fit, whatever the score. They have rules of their own that nobody here has checked.
 - **Why "None" scores above personal accounts in question 3.** A personal account may train on what staff type into it, and the business cannot see or control it. No account at all is the safer start.
 - **An opener for question 5.** "I have not found a reliable Australian figure on slow replies or on quotes that nobody follows up. Let's count yours."
 - **Why question 11 is there.** It asks for the written decision that comes before any customer's details go in. If an owner asks what the law requires, say "ask your adviser", and never tell a business that it is exempt from the Privacy Act. A business can score 13 or more and still answer 0 here. Its first workflow then runs on sample data, or on records that nobody could link to a person.

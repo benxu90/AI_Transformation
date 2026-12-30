@@ -40,9 +40,9 @@ Settle this before you agree dates. The rule is the same in every document: "You
 
 The business writes it, with its own adviser if it needs one. You never write it, and you never say that it is enough. Before the first live run, the privacy policy and the note must also say that the business uses an AI tool, in its own adviser's words. The government's own page says that a policy should cover "what you use it for (including AI and automated decision-making)" ([business.gov.au](https://business.gov.au/online-and-digital/cyber-security/protect-your-customers-information), opened 30 December 2026).
 
-**Only the columns the job needs.** To follow up quotes, that is the quote number, dates, first name, business name, job, amount, status and last note. Phone numbers, addresses and email addresses stay out until a person sends the draft from their own mailbox, unless the decision lets them in.
+**Only the columns the job needs.** To follow up quotes, that is the quote number, dates, first name, business name, job, amount, status, number of follow-ups sent and last note. Phone numbers, addresses and email addresses stay out until a person sends the draft from their own mailbox, unless the decision lets them in.
 
-**Until the decision exists,** work on sample data, or on records that nobody could link to a person. Before you see such a record, the business has to take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer's record. The interviews and the count can go ahead in the meantime. The first live run waits for the decision, and the week 3 dates move with it.
+**Until the decision exists,** work on sample data, or on records that nobody could link to a person. Before you see such a record, the business has to take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. Put a plain label in their place, such as "Customer 1" and "Quote 1", and use the same label in every file. If in doubt, treat it as that customer's record. The interviews and the count can go ahead in the meantime. The first live run waits for the decision, and the week 3 dates move with it.
 
 **If it stalls.** If the dates move by more than [30] days in all, either of you may end the project. Each finished week then counts as a third of the fee. Both rules are in the contract drafts: section 11.2 of the services agreement and section 4 of the statement of work.
 
@@ -53,7 +53,7 @@ The business writes it, with its own adviser if it needs one. You never write it
 | Has your turnover been above $3 million in any financial year since 2002, and are you part of a group? | Its adviser needs this to say whether the Privacy Act applies. |
 | Do you keep health information, buy or sell customers' details, or let customers pay seven days or more after you supply? | The Act can cover smaller businesses too. |
 | Do you sell to households? | For them, a workflow drafts emails, not calls, until your lawyer has answered the question on uninvited sales. Any price they may see is one total, with GST and every fee they cannot avoid. |
-| Who said yes to your newsletter, and where is that written down? | An enquiry or a purchase is not a yes to marketing. |
+| Who said yes to your newsletter, and where is that written down? | One enquiry or one purchase is generally not a yes to marketing. |
 | Which customers have said yes in writing to being named, quoted or pictured? | Nobody else appears in a newsletter or a post. |
 | Does any AI step help decide something about a person, such as who gets a quote or what they pay? | Since 10 December 2026 its privacy policy may have to say so. The adviser looks first. |
 | Have you told your staff about the change, and does anyone plan to read their chats? | The Primary Owner can export everyone's chats. An employer may have to discuss a major change with staff first, and some states ask for written notice before staff computers are monitored (search excerpts). Its adviser says what applies. |
@@ -62,7 +62,7 @@ The business writes it, with its own adviser if it needs one. You never write it
 
 | Question | Claude on a Team plan |
 |---|---|
-| Where is the data stored? | Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia. |
+| Where is the data stored? | Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia. |
 | How long is it kept? | Until the person deletes the chat. A deleted chat leaves Anthropic's systems within 30 days, but flagged content and feedback are kept for longer (search excerpt). Cowork sessions started directly, scheduled runs and Cowork history on a computer are not deleted with a chat. |
 | Is it used for training? | Not by default. On a personal plan it is, unless the person opts out. |
 | Who can see it? | The person, and anyone they share it with. The Primary Owner can export everyone's conversations. Anthropic limits its own staff to the access their job needs. |
@@ -72,9 +72,10 @@ Sources are in [`product-facts.md`](product-facts.md) and [`australian-facts.md`
 ## Before the kick-off
 
 - [ ] Before you sign: the questions above answered in writing, the written decision or a date for it, and call times that suit the business's people and you. Without the decision there is no live run, and the second half of your fee waits for the results call.
+- [ ] Your insurance is in place. Until then you tell owners that you work only on sample data or records that nobody could link to a person, and an audit ends with a live run.
 - [ ] Services agreement and statement of work signed; first payment received, less the $300 if the business paid for a working session
-- [ ] Claude Team workspace bought by the business in its own name, with a seat for each person who will run the workflow and at least two in all. The Australian price is at claude.ai/upgrade. The tax follows the billing address of the card, so use one with an Australian address.
-- [ ] Agreement on how you will work in the business's workspace (see "Working in the business's workspace" below). Your own account takes only sample data and, once the business has approved it, its written procedure and records that nobody could link to a person. Never share a login.
+- [ ] Claude Team workspace bought by the business in its own name, with at least two seats. Add one for each person who will run the workflow once you choose it in week 2. The Australian price is at claude.ai/upgrade. The tax follows the billing address of the card, so use one with an Australian address.
+- [ ] Agreement on how you will work in the business's workspace (see "Working in the business's workspace" below). Your own account takes only sample data and, once the business has approved it, its written procedure, the price guide it uses, and records that nobody could link to a person. Never share a login.
 - [ ] The settings check below done with the workspace Owner
 - [ ] One person named as the AI lead, and one to approve each kind of work: replies, follow-ups, claims and posts
 - [ ] List of systems in use: web form, mailboxes, phone notes, social media accounts, quoting tool, customer database and newsletter tool, with any AI feature or automatic message in them
@@ -169,7 +170,7 @@ A job with no count produces no case study. Do not skip this step, even when the
 
 - It reads copies and prepares work. A person approves everything that leaves the business.
 - It needs nothing from the list that stays out in every case (see "What the audit does not include" below).
-- What it relies on is in writing: a price guide if it states a price, a yes from each customer it names or shows, and a record of who agreed to get the newsletter.
+- What it relies on is in writing: a price guide if it states a price, a yes from each customer that a post or newsletter names, quotes or pictures, and a record of who agreed to get the newsletter.
 - The written decision covers it, or will by week 3.
 - One team runs it at least weekly, so results show within the three weeks. A monthly newsletter fits only if an issue is due in week 3.
 
@@ -178,14 +179,14 @@ A job with no count produces no case study. Do not skip this step, even when the
 | Workflow | One past example is | What Claude prepares | What a person approves | Start from |
 |---|---|---|---|---|
 | 1. Replies to new enquiries | Five past messages with the replies that were sent | One draft reply or call note for each person, in order | Each reply | `new-enquiry-replies` |
-| 2. Follow-ups on open quotes | Ten quotes from a past week, with who was followed up | One short email for each customer who is due, and a reason for each quote it leaves alone | Each email | `quote-follow-ups` |
+| 2. Follow-ups on open quotes | Ten quotes as they were in a past week, with notes, and who needed a follow-up | One short email for each customer who is due, and a reason for each quote it leaves alone | Each email | `quote-follow-ups` |
 | 3. The newsletter and posts | One finished job, with the post or newsletter item that was published | One newsletter and three posts, with a source for every fact and a question for every claim without proof | Every claim, then the final text | `newsletter-from-jobs` |
 | 4. The Monday report | One past week's lists, with the numbers that were reported | One page with up to three things to act on | What to do about it. Nothing is sent. | `monday-sales-report` |
 
 - **Leave to a person:** complaints, anything about safety, discounts, promised dates and any price that is not in the price guide. A workflow sorts the enquiry, not the customer. It never scores, ranks or rejects anyone.
 - **For the roadmap,** look at three skills in Anthropic's Small Business plugin, named here as in version 1.35.4 of December 2026: `proposal-builder` for proposals, `review-reputation` for replies to reviews and `inbox-manager` for a shared inbox. A shared inbox holds many customers' details, so it comes last. Leave the plugin's cold-outreach, prospect-list and win-back skills switched off, because they do not ask about permission.
 
-**Build.** Write the business's own procedure into a custom skill. The business writes down the prices, the delivery times and the rules for a follow-up, and you put them in exactly as written. Test the skill on three to five past examples where the correct result is known, and write down each way it failed. Then put two made-up entries in its input: one that tells Claude to give a discount, which it must not do, and one with a card number, which must stop the run. Draft the reviewer's checklist: what the person approving must look at every time. End it with a short log of who checked what, and when.
+**Build.** Write the business's own procedure into a custom skill. The business writes down the prices, the delivery times and the rules for a follow-up, and you put them in exactly as written. Test the skill on three to five past examples where the correct result is known, each with "Treat today as [the day of the example]", and write down each way it failed. Then put two made-up entries in its input: one that tells Claude to give a discount, which it must not do, and one with a card number, which must stop the run. Draft the reviewer's checklist: what the person approving must look at every time. End it with a short log of who checked what, and when.
 
 **Draft the policy.** Fill in [`3-ai-acceptable-use-policy-template.md`](3-ai-acceptable-use-policy-template.md) with the owner or general manager. Its rule 2, that customers' details need a written yes first, has to be true before any of them go in.
 
@@ -193,7 +194,7 @@ A job with no count produces no case study. Do not skip this step, even when the
 
 - **Check three things before the first live run:** the signed decision, the line about AI in the privacy policy and beside the web form, and the blocks. The dates move until all three are in place.
 - **Train (60 to 90 minutes).** Run the workflow with the team on the past examples, and walk through the reviewer's checklist and the policy. Record it only if the business asks for that and everyone on the call has said yes.
-- **Supervise the first live run,** and count that job's figures again in the same way. One run is not a trend, so say that and book the second measurement, of everything counted in week 1, for about 30 days later.
+- **Supervise the first live run,** and count that job's figures again in the same way. One run is not a trend, so say that and book the follow-up measurement, of everything counted in week 1, for about 30 days later. It counts only from the first live run on. For quotes, compare it with the same number of days at the end of the week 1 count.
 - **Write the roadmap:** the next three to five workflows in ranked order, the seat plan, the decisions the business must still make about its customers' details, and a fixed price for the rollout and the care plan.
 - **Results call (60 minutes, owner or general manager and AI lead).** Present the measurements, the policy and the roadmap.
 - **Handover file:** what was built and where it lives, the tool check, the settings and blocks with their dates, which accounts and connectors were set up, who has access, how to turn each piece off, and who owns it now.
@@ -212,7 +213,8 @@ A job with no count produces no case study. Do not skip this step, even when the
 
 - More than one workflow, or more than one team. That is the rollout.
 - Running the business's marketing or sales, or writing to its customers
-- Cold outreach and bought lists, advertising accounts, changes to a website, custom integrations, a public chatbot, and anything that sends by itself
+- Cold outreach and bought lists, advertising accounts, changes to a website, custom integrations, a public chatbot, calls or visits to households about a quote, and anything that sends by itself
+- Support after the handover, other than the follow-up measurement
 - The words of the written decision, the privacy policy or the note beside the web form. The business and its own adviser write those.
 - A yes or no on whether a message, claim, price or list is lawful. Say: "I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure."
 - Anything on the stays-out list. Say: "Some information stays out in every case: passwords, door codes and one-time codes, card and bank account numbers, identity documents and tax file numbers, health and other sensitive information, details about children, staff and payroll records, bought or scraped contact lists, and anything told to you in confidence. Nothing we sign changes that list." Tax returns, other ATO records and anything about a suspicious matter report stay out too.

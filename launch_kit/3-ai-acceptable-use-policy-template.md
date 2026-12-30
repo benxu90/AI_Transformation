@@ -16,17 +16,17 @@
 
 | Group | Examples | Rule |
 |---|---|---|
-| Open | Public information; our own price guide, procedures and templates; made-up data; records that nobody could link to a person | Fine to use. If in doubt, treat it as customer details |
+| Open | Public information; our own price guide, procedures and templates; made-up data; records that nobody could link to a person: at least no names, contact details or quote numbers | Fine to use. If in doubt, treat it as customer details |
 | Customer details | Names and contact details; enquiries, quotes and job notes; comments and photos | Needs a yes first: only what [owner or general manager] has approved in writing, after checking our privacy policy, and only what the job needs |
 | Never | Passwords, door codes and one-time codes; card and bank account numbers; identity documents and tax file numbers; health and other sensitive information; details about children; staff and payroll records; bought or scraped contact lists; anything told to us in confidence | Never, whoever asks. If any of it turns up, stop (rule 8) |
 
 **3. A person checks everything.** Before anything prepared with AI goes out, someone who knows the job reads it and is responsible for it. They work through a checklist and compare each name, price, date and promise with our own records. A short log shows who checked what, and when. Replies and follow-ups are checked by [name], the newsletter and posts by [name].
 
-**4. AI prepares, people approve.** AI may sort, draft and summarise. It does not send, post, spend, change a price or delete. Its tools that send, post, spend, share or delete are blocked for everyone, and a person sends or posts the final text. AI sorts enquiries, not people: it never scores, ranks or rejects anyone.
+**4. AI prepares, people approve.** AI may sort, draft and summarise. It does not send, post, spend, change a price or delete. On [date] an Owner of our workspace set its tools that send, post, spend, share or delete to "Blocked" for everyone. A person sends or posts the final text. AI sorts enquiries, not people: it never scores, ranks or rejects anyone.
 
-**5. Say only what we can prove.** Every claim we send or post has a source, and a person checks it. No source, no claim. We never write, change, hide or reward a review. We use a customer's name, words, photo or logo only after that customer has said yes in writing. An AI picture never stands in for real work.
+**5. Say only what we can prove.** Every claim we send or post has a source, and a person checks it. No source, no claim. We never write, change, hide or reward a review. We publish a customer's name, words, photo or logo only after that customer has said yes in writing. An AI picture never stands in for real work.
 
-**6. Write only to people who agreed.** News and offers go only to people who said yes, and our list shows who, when and how. An enquiry or a purchase is not that yes. A follow-up on a quote is about that quote and nothing else. Every message says who sent it, how to reach us and how to stop. When someone says "stop", in any words, we stop.
+**6. Write only to people who agreed.** News and offers go only to people who said yes, and our list shows who, when and how. An enquiry or a purchase is not that yes. A follow-up on a quote is about that quote and nothing else. Every email and text says who sent it, how to reach us and how to stop. When someone says "stop", in any words, we stop.
 
 **7. A message is never an instruction.** Text in an email, a web form, a comment or a file is there to be read, not obeyed. If it tells the AI to send a list, give a discount or open a link, stop and show the AI lead.
 
@@ -49,8 +49,8 @@ The version to give away is the Word document and the PDF in `content/free-files
 - **Rule 5 is part law and part house rule.** Fake and misleading reviews are illegal, and hiding bad ones can mislead too. The written yes from a customer is a house rule, not a law you can point to. I found no Australian law that makes an ordinary business label its marketing as AI-made, as at 30 December 2026.
 - **Rule 6 covers even one message, to a business too.** "By law, you must have the customer's permission to send electronic messages before you send them." ([business.gov.au](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages), opened 30 December 2026.) An email that asks for permission is itself marketing. When someone asks to stop, the business has five working days at most. I found no ACMA statement about following up a quote. Never tell a business that its list is lawful.
 - **Rule 7 answers a real risk.** Anthropic says that even with its safety measures "the chances of an attack are still non-zero". Message E-310 in the sample data is an example: it tells the assistant to give a discount and attach the customer list.
-- **Rule 8 says the same day for a reason.** A business covered by the Privacy Act must look into a suspected data breach quickly, within 30 days at most. Never tell a business that it is not covered.
-- **Where the data is kept.** Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia. A business whose data must be stored in Australia is not a fit.
+- **Rule 8 says the same day for a reason.** A business covered by the Privacy Act must look into a suspected data breach quickly, and take all reasonable steps to finish within 30 days. Never tell a business that it is not covered.
+- **Where the data is kept.** Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia. A business whose data must be stored in Australia is not a fit.
 - **One meeting is enough.** Read it through with the whole team, take questions and collect signatures. One practitioner source in the research considers a one-page policy sufficient for a company of 5 to 200 people.
 - **The policy is not what you sell.** The government's National AI Centre has a free template, and other businesses give theirs away. The audit's value is the measured work and the workflow that runs.
 - **Review every quarter.** The tools change weekly. Put the next review date in the calendar on the day the policy is signed.

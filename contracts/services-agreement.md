@@ -4,7 +4,7 @@
 
 *Open points for the lawyer that have no clause yet: whether to add indemnities, for example over marketing material that a workflow drafted and the Client published, and what must change once the insurer has answered on AI exclusions.* `[LAWYER: a business of 5 to 50 people is probably a small business under the unfair contract terms rules. I have tried to make each term run both ways or give its reason. Which ones still fail?]`
 
-This agreement is between **[Your full legal name]**, ABN [number], trading as [trading name, if any], of [address] ("I", "me"), and **[Client's legal name]**, ABN [number], trading as [trading name, if any], of [address] ("the Client"). It starts on **[date]**. "Customers" means the people and businesses that buy from the Client or ask it about buying. `[LAWYER: this assumes I am a sole trader. How should we name a Client that trades through a trust?]`
+This agreement is between **[Your full legal name]**, ABN [number], trading as [trading name, if any], of [address] ("I", "me"), and **[Client's legal name]**, ABN [number], trading as [trading name, if any], of [address] ("the Client"). It starts on **[date]**. In this agreement and its SOWs, "customers" means the people and businesses that buy from the Client or ask it about buying, and anyone else named in the messages and lists that the work uses, such as a supplier or a person looking for work. `[LAWYER: this assumes I am a sole trader. How should we name a Client that trades through a trust?]`
 
 ## 1. Services
 
@@ -35,8 +35,9 @@ The Client will:
 - name one person with authority to make decisions on each project (the "AI lead");
 - give me timely access to the people and information the project needs;
 - decide in writing which customers' details may be used, within the rules in sections 5.3 and 5.4;
-- where a workflow prepares marketing messages, keep a record of who agreed to get them, when and how, and of who asked to stop;
-- check and approve all output before it is used, as section 6.2 says; and
+- where a workflow prepares marketing messages or posts, keep a record of who agreed to get the messages, when and how, of who asked to stop, and of each customer's written yes to the use of their name, words, photo or logo;
+- check and approve all output before it is used, as section 6.2 says;
+- keep the blocks in section 6.3 on after the handover, and check them every quarter, because a connector can gain new tools; and
 - follow the laws that apply to its business, its messages and its advertising.
 
 ## 4. The Client's accounts
@@ -45,7 +46,7 @@ The Client will:
 
 4.2 I work in the Client's AI accounts only in a way that the Client authorises and the AI provider's terms permit. The Client's own people operate the account while I guide. Where those terms permit and the SOW says so, the Client may instead assign a seat to me by name. I never use another person's login.
 
-4.3 I do not put Client data into my own AI accounts. There are two exceptions, once the Client has approved them in writing: its written procedure, and records that nobody could link to a person.
+4.3 I do not put Client data into my own AI accounts. There are two exceptions, once the Client has approved them in writing: its written procedure, including the price guide it uses, and records that nobody could link to a person.
 
 4.4 The AI provider may change its products, prices, limits and terms at any time. I do not control its services, so I am not responsible for their availability or for changes to them. Work that such a change makes necessary after delivery is not part of the SOW, unless we agree otherwise.
 
@@ -70,15 +71,15 @@ The Client will:
 
 Nothing we sign changes that list. I never ask for a tax file number, and I never copy or store one. If anything on the list appears, I stop the work, tell the Client, save nothing and delete any recording that shows it. `[LAWYER: the Tax File Number Rule binds anyone who holds a record that contains one. Is "told to the Client in confidence" clear enough, when some quotes and price lists are confidential too?]`
 
-5.4 **The Client decides first.** Customers' details go into an AI tool, or in front of me, only after the Client has checked its privacy policy and decided in writing which details may go in. The owner or general manager signs the decision. It says which details, for which job and on which AI plan, and it covers what I see on a shared screen. The Client keeps it on file and tells me if it changes. Only the columns that the job needs go in. Until there is a decision, we work on sample data, or on records that nobody could link to a person. If a customer's details appear that the decision does not cover, I stop the work, tell the Client, save nothing and delete any recording that shows them. Before the first live run, the Client's privacy policy and the note beside its web form say that it uses an AI tool. Its own adviser supplies those words. I never say that they, or the decision, are enough. `[LAWYER: may I rely on this decision for what I see, or must the Client's customers be told about me as well?]`
+5.4 **The Client decides first.** Customers' details go into an AI tool, or in front of me, only after the Client has checked its privacy policy and decided in writing which details may go in. The owner or general manager signs the decision. It says which details, for which job and on which AI plan, and it covers what I see on a shared screen. The Client keeps it on file and tells me if it changes. Only the columns that the job needs go in. Until there is a decision, we work on sample data, or on records that nobody could link to a person. If a customer's details appear that the decision does not cover, I stop the work, tell the Client, save nothing and delete any recording that shows them. Before a workflow first runs on live work (the "first live run"), the Client's privacy policy and the note beside its web form say that it uses an AI tool. Its own adviser supplies those words. I never say that they, or the decision, are enough. `[LAWYER: may I rely on this decision for what I see, or must the Client's customers be told about me as well? And may their details go into the week 2 tests, or into a working session, before the privacy policy and the note name the AI tool?]`
 
-5.5 **Where the data is kept.** Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia. The Client decides whether that suits its business and its customers. `[LAWYER: what Australian Privacy Principle 8, on sending personal information overseas, asks of the Client and of me]`
+5.5 **Where the data is kept.** Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia. The Client decides whether that suits its business and its customers. `[LAWYER: what Australian Privacy Principle 8, on sending personal information overseas, asks of the Client and of me]`
 
 5.6 Each of us will keep the other's non-public information confidential and use it only for this agreement. This does not apply to information that is public, was already known, was developed independently, or must be disclosed by law. Whoever has to disclose it tells the other first, where the law allows that.
 
-5.7 Within [30] days after the work under an SOW ends, or after any second measurement if that is later, I will delete or return Client data, and confirm this in writing if the Client asks. I keep only my own business records, such as this agreement and my invoices. `[LAWYER: any other records the law says I must keep]`
+5.7 Within [30] days after the work under an SOW ends, or after any follow-up measurement if that is later, I will delete or return Client data, and confirm this in writing if the Client asks. I keep only my own business records, such as this agreement and my invoices. `[LAWYER: any other records the law says I must keep]`
 
-5.8 **If something goes wrong.** If I cause or learn of a problem with Client data, I tell the Client within 24 hours of learning of it. I say what happened, which data it touched and what I have done. `[LAWYER: why 24 hours. A business that the Privacy Act covers must look into a suspected breach quickly, within 30 days at most, and Anthropic promises its own business customers notice within 48 hours]`
+5.8 **If something goes wrong.** If I cause or learn of a problem with Client data, I tell the Client within 24 hours of learning of it. I say what happened, which data it touched and what I have done. `[LAWYER: why 24 hours. A business that the Privacy Act covers must look into a suspected breach quickly, and take all reasonable steps to finish within 30 days, and Anthropic promises its own business customers notice within 48 hours]`
 
 5.9 **Recordings.** I record only if the Client asks for it and everyone on the call has said yes. An AI note-taker counts as a recording. I send the recording only to the Client. I will not publish it or share it with anyone else unless the Client approves in writing and everyone in the recording agrees. I delete my copies, including the one the video service keeps, within [30] days after sending it to the Client. `[LAWYER: recording laws differ between states and territories]`
 
@@ -88,7 +89,7 @@ Nothing we sign changes that list. I never ask for a tax file number, and I neve
 
 6.2 **A person checks and approves.** Someone at the Client who knows the work checks every message, claim, price and list against its source, and approves it before it is used. The Client is responsible for that check and for its use of AI output, because I do not see every result.
 
-6.3 **Workflows prepare, people approve.** Nothing I set up sends, posts, spends, changes a price or deletes without a person at the Client's business approving. Before the first live run we block the tools that send, post, spend, share or delete. An Owner of the Client's Claude workspace sets each one to "Blocked" for everyone. I watch, and write down the date. A connector that has no such setting is not connected. Claude writes the draft, and one of the Client's people sends it from the Client's own account. No workflow scores, ranks or rejects a person. `[LAWYER: what to say about a tool that the Client unblocks later]`
+6.3 **Workflows prepare, people approve.** Nothing I set up sends, posts, spends, changes a price or deletes without a person at the Client's business approving. Before the first live run we block the tools that send, post, spend, share or delete. An Owner of the Client's Claude workspace sets each one to "Blocked" for everyone. The Owner also switches off the settings that let Claude work in web pages where a person is signed in, because the blocks do not cover those. I watch, and write down the date. A connector that has no such setting is not connected. Claude writes the draft, and one of the Client's people sends it from the Client's own account. A workflow sorts enquiries, not people: it never scores, ranks or rejects anyone. `[LAWYER: what to say about a tool that the Client unblocks later]`
 
 6.4 **The Client's messages and claims.** I am not a lawyer. The Client decides who it may write to and what it may claim, and asks its own adviser when it is not sure. It stays responsible for its messages, claims, prices, promotions and privacy policy, and I do not say whether any of them is lawful. No workflow writes, changes or hides a review, or puts a customer's name, words, photo or logo into marketing before that customer has said yes in writing. Nothing in section 6 moves onto the Client a responsibility that the law puts on me.
 
@@ -98,6 +99,8 @@ Nothing we sign changes that list. I never ask for a tax file number, and I neve
 
 `[LAWYER: customers in marketing. What must a customer's written yes say before their name, words, photo or logo appears in a newsletter or a post, and what if they take it back?]`
 
+`[LAWYER: complaints about a message. Must I help the Client answer a customer or a regulator, for how long, and at whose cost?]`
+
 6.5 **No professional advice.** I do not give legal, tax, accounting, investment or compliance advice. Templates that I provide, including any AI policy, are starting points for the Client's own advisers to review.
 
 6.6 **AI provider's policies.** Each of us follows the AI provider's usage policies, and the Client is responsible for its own staff.
@@ -106,7 +109,7 @@ Nothing we sign changes that list. I never ask for a tax file number, and I neve
 
 7.1 Once the Client has paid in full for an SOW, I assign to it the copyright, and any other intellectual property rights I own, in the deliverables created specifically for it under that SOW. That includes procedures, skill files, checklists and reports. This section is the written assignment. I claim no rights in the messages, newsletters, posts and reports that the Client makes with a workflow. `[LAWYER: assignment wording for work that does not exist yet, and for part-finished work if an SOW ends early. Who owns a text that AI drafted and a person edited, and can the Client stop others from copying it?]`
 
-7.2 My existing materials and my general methods, templates and know-how stay mine. Where a deliverable includes them, the Client receives a permanent, non-exclusive, royalty-free licence to use them inside its business.
+7.2 My existing materials and my general methods, templates and know-how stay mine. Where a deliverable includes them, the Client receives a permanent, non-exclusive, royalty-free licence to use and change them inside its business.
 
 7.3 I may reuse general knowledge and techniques gained in the services. I may not reuse Client data or the Client's confidential information.
 
@@ -130,7 +133,7 @@ I will not name the Client or publish results of the services unless the Client 
 
 10.2 Where the law lets me limit my liability for breaking a consumer guarantee, it is limited to supplying the services again or paying the cost of having them supplied again. `[LAWYER: section 64A, and whether it is fair and reasonable to rely on this limit with a Client that trusts me with its customers' details]`
 
-10.3 For any other claim, neither of us is liable to the other for indirect or consequential loss, and each of us is liable for no more than the fees paid or payable under the SOW that gave rise to the claim. `[LAWYER: this is a proposal. For an audit the limit is $3,900. What should I offer a Client that says it is too low for its customers' details? On a care plan the fees, and so the limit, grow every month. Should it stop at 12 months of fees?]`
+10.3 For any other claim, neither of us is liable to the other for indirect or consequential loss, and each of us is liable for no more than the fees paid or payable under the SOW that gave rise to the claim. `[LAWYER: this is a proposal. For an audit the limit is $3,900. What should I offer a Client that says it is too low for its customers' details? On a care plan the fees, and so the limit, grow every month. Should it stop at 12 months of fees? Which losses does "indirect or consequential" leave out, in plain words? Does it leave out the cost of telling the Client's customers about a mistake of mine?]`
 
 10.4 The limits in section 10.3 do not apply to the Client's duty to pay fees or to my duty to refund them. `[LAWYER: other exceptions to consider, such as fraud, wilful misconduct and breach of confidentiality]`
 
@@ -169,7 +172,7 @@ When the work under an SOW is complete, or the SOW ends early:
 
 14.1 The law of [state or territory], Australia, applies to this agreement, and its courts can decide a dispute that section 14.2 does not settle. `[LAWYER]`
 
-14.2 **If we disagree.** Whoever has the concern writes to the other, and we talk within five business days. If that does not settle it, we try mediation and share the cost. Neither of us goes to court before then, except to ask for an urgent order or to recover money that is not in dispute. `[LAWYER]`
+14.2 **If we disagree.** Whoever has the concern writes to the other, and we talk within five business days. If that does not settle it, we try mediation and share the cost. Neither of us goes to court before then, except to ask for an urgent order or to recover money that is not in dispute. `[LAWYER: does this keep a small business out of a low-cost tribunal until it has paid for mediation? It should not.]`
 
 14.3 This agreement and its SOWs are the whole agreement between us on their subject.
 

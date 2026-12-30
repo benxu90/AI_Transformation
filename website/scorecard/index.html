@@ -365,7 +365,7 @@ legend { padding: 0; }
 
 @media print {
   /* The result fits on one page */
-  :root:root:root { font-size: 87.5%; }
+  :root:root:root { font-size: 78%; }
   .row-side { padding: 1rem 1rem 1rem 0; }
   .row-main, .row-side + .row-main { padding-block: 1rem; }
   #view-results .row.row { padding-block: 0; }
@@ -385,7 +385,8 @@ legend { padding: 0; }
   .answers-row { break-before: page; }
   .row + .answers-row { border-top: 2px solid var(--ink); }
   .answers-row:has(details:not([open])) { display: none; }
-  .answers-row .folds, .answers-box { border: 0; }
+  .answers-row .folds, .answers-row .answers-box { border: 0; }
+  #template-link[data-address]::after { content: " (" attr(data-address) ")"; overflow-wrap: anywhere; }
   .answers-box summary { display: none; }
   .answers { margin-top: 0; }
   .answers li:first-child { padding-top: 0; border-top: 0; }
@@ -660,7 +661,7 @@ legend { padding: 0; }
       id: "people",
       name: "People",
       about: "Who owns AI, how the team uses it, and training.",
-      tip: "Without an owner, AI tools tend to be quietly dropped. Name one person and give them time.",
+      tip: "Give AI one owner. Name one person and give them time.",
       questions: [
         {
           text: "Who would own AI in the business?",
@@ -735,7 +736,7 @@ legend { padding: 0; }
       min: 0,
       max: 12,
       name: "Set the foundations",
-      message: "Fix the lowest-scoring area first. Anthropic has a free online course, AI Fluency for Small Business."
+      message: "Fix the lowest-scoring area first. Anthropic has a free online course, AI Fluency for Small Business. A low score does not rule out a working session: that needs one job and three past examples."
     },
     {
       min: 13,
@@ -747,7 +748,7 @@ legend { padding: 0; }
       min: 25,
       max: 36,
       name: "Ready to roll out",
-      message: "Most of the groundwork is done. Add one workflow at a time, and count before and after each one."
+      message: "Most of the groundwork is done. Add one workflow at a time, and count before and after each one. Customers’ details go in only after you have checked your privacy policy and decided in writing which ones may."
     }
   ];
 
@@ -1019,7 +1020,7 @@ legend { padding: 0; }
           id: name,
           name: name,
           inputmode: "numeric",
-          maxlength: "5",
+          maxlength: "20",
           "aria-describedby": name + "-hint"
         }),
         el("span", { class: "input-suffix", text: "hours a month" })
@@ -1250,6 +1251,7 @@ legend { padding: 0; }
     $("tip-note").textContent = lowestNote(result);
     $("tip-text").textContent = startArea.tip;
     $("template-link").hidden = !startArea.showTemplateLink;
+    if (templateAddress()) $("template-link").setAttribute("data-address", templateAddress());
 
     const echo = $("firm-echo");
     echo.textContent = "";
@@ -1586,6 +1588,19 @@ legend { padding: 0; }
     buildStepList();
     buildSteps();
 
+    // The second half of a double click on one of these buttons lands on the step that
+    // has just opened. It must not choose or change an answer there.
+    let last = null;
+    document.addEventListener("click", function (event) {
+      if (last && Date.now() - last.at < 500 && event.target.closest(".opt")
+          && Math.abs(event.clientX - last.x) < 12 && Math.abs(event.clientY - last.y) < 12) {
+        event.preventDefault();
+        event.stopPropagation();
+      } else if (event.detail && event.target.closest("#btn-start, #btn-back, #btn-next, #btn-edit")) {
+        last = { x: event.clientX, y: event.clientY, at: Date.now() };
+      }
+    }, true);
+
     $("btn-start").addEventListener("click", function () { show(1, true); });
     $("btn-back").addEventListener("click", function () { show(state.step - 1, true); });
     $("btn-next").addEventListener("click", onNext);
@@ -1633,6 +1648,7 @@ legend { padding: 0; }
       ["book-link", "course-link", "template-link", "site-link"].forEach(function (id) {
         $(id).target = "_blank";
         $(id).rel = "noopener";
+        $(id).title = "Opens in a new tab";
       });
     }
 

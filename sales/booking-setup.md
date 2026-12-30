@@ -63,7 +63,7 @@ Connecting it lets Claude create the pages for you. If you would rather do it by
 
 Claude shows you both pages first and creates them after you agree. If you do it by hand, these are the settings.
 
-**Your hours.** One schedule for both pages: [your hours], in [your time zone]. Use the hours you will really keep. Weekday times that end by 7 pm suit a business best: later, or on a Saturday, it may have to pay its staff a higher rate (read as a search excerpt). Each business sees the times in its own time zone.
+**Your hours.** One schedule for both pages: [your hours], in [your time zone]. Use the hours you will really keep. Weekday times that end by 7 pm suit a business best: later, or on a Saturday, it may have to pay its staff a higher rate. The source is under "The business's own staff" in [`australian-facts.md`](../launch_kit/australian-facts.md). Each business sees the times in its own time zone.
 
 | Setting | Working session | Scorecard review |
 |---|---|---|
@@ -78,17 +78,17 @@ Claude shows you both pages first and creates them after you agree. If you do it
 | Most in one day | 1 | 2 |
 | Hide your email address | Yes | Yes |
 
-**Text for the working session page.** Put in your GST line and the link to your session terms.
+**Text for the working session page.** Put in your GST line and the link to your session terms. Look for the Australian storage setting yourself first, and put in the day you looked. The links are in the notes of [`data-handling-statement.md`](../contracts/data-handling-statement.md).
 
-> We take one piece of your recurring marketing or sales work, write down how your team does it, and build it into a Claude workflow that prepares the work for a person to approve. Good first choices are replies to new enquiries, follow-ups on open quotes, the newsletter and posts, or the Monday report. It is a 90-minute video call. The person who does the work today operates Claude while I guide.
+> We take one piece of your recurring marketing or sales work, write down how your team does it, and build it into a Claude workflow that prepares the work for a person to approve. Good first choices are replies to new enquiries, follow-ups on open quotes, the newsletter and posts, or the Monday report. It is a 90-minute video call. The person who does the work, or will do it, operates Claude while I guide.
 >
 > **You keep** the workflow file and a one-page summary with a reviewer's checklist.
 >
 > **You approve.** Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business approving.
 >
-> **Your business decides first.** Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia.
+> **Your business decides first.** Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On [the date you checked] I found no setting that keeps it in Australia.
 >
-> **What I do not do.** I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.
+> **What I do not do.** I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure. Health, schools and childcare, finance, gambling, alcohol, and political or charity fundraising have rules of their own that I have not checked, so write to me at [email] before you book.
 >
 > **Price.** $300 in Australian dollars, paid by card when you book. [GST line] If you go on to the audit, the $300 comes off its price.
 >
@@ -153,7 +153,7 @@ If the call drops or the quality is poor, change the place to another video tool
 
 ## 7. Put the links on the website
 
-Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. "Book a working session" then becomes a button, and the scorecard offers the 15-minute review. Fill in `gstLine` and the settings for the session terms at the same time. [`website/README.md`](../website/README.md) lists them.
+Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. "Book a working session" becomes a button once `sessionTermsFrom` is filled in too, and the scorecard offers the 15-minute review. Fill in `gstLine` and the settings for the session terms at the same time. [`website/README.md`](../website/README.md) lists them.
 
 Both links contain your name. While this repository is public, put them only in the copy of the website that you publish.
 
@@ -169,9 +169,9 @@ Until the website is online, send the working session link in a message to a bus
 
 ## After each booking
 
-Cal.com sends the confirmation. On the free plan you cannot change its wording, so send your own email within one working day. Read the answers first:
+Cal.com sends the confirmation. On the free plan you cannot change its wording, so send your own email within 24 hours, at weekends too. Read the answers first:
 
-- **"Something else, or not sure yet."** Agree the work before you send the email, using the fit test in the [run-sheet](working-session-runsheet.md). If nothing fits, refund the full amount.
+- **"Something else, or not sure yet."** Agree the work before you send the email, using the list under "Workflows that fit in 90 minutes" in the [run-sheet](working-session-runsheet.md). If nothing fits, refund the full amount.
 - **A personal plan.** Their person operates in their own account, and only on sample data or on records that nobody could link to a person. Ask them to switch off model training in settings first. If taking the details out is too much work, they need no examples.
 - **No Claude plan yet.** They need no examples either. You share your own screen, so leave out "One file to load first".
 - **A health service, a school or childcare centre, or a business in finance, gambling, alcohol, or political or charity fundraising.** They have rules of their own that nobody here has checked. Offer the session on sample data only, or refund the full amount.
@@ -184,9 +184,9 @@ The email:
 >
 > Thank you for booking. We meet on [day, date and time] by video call. The link is in your calendar invitation.
 >
-> **What to bring.** The attached note says who should attend and how to prepare three examples. It takes about 30 minutes, or longer if customers' details have to come out first. Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. If your business has already decided, please send me a copy of that decision by [two days before].
+> **What to bring.** The attached note says who should attend and how to prepare three examples. It takes about 30 minutes, or longer if customers' details have to come out first. Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. If your business has already decided, please send me a copy of that decision by [the day before].
 >
-> **One file to load first.** I've attached a small starter file, a sample and one sentence to try. Please have [the person who will operate Claude] upload it, switch it on and run the sentence once by [two days before]. If it doesn't work, tell me and we'll fix it before the session.
+> **One file to load first.** I've attached a small starter file, a sample and one sentence to try. Please have [the person who will operate Claude] upload it in Claude ([the menu steps you checked today]), switch it on, attach the sample to a new chat and run the sentence once by [the day before]. If it doesn't work, tell me and we'll fix it before the session.
 >
 > **Terms.** A copy of the session terms you agreed to is attached.
 >

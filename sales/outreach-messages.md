@@ -43,7 +43,7 @@ Save it as your email signature, and paste it where you see `[Footer]` below. Ke
 
 Send five messages every weekday before you do anything else, and count a phone call as one. That is about 100 in the month. If one in three people who know you agrees to talk, 60 messages produce 20 conversations. That ratio is a planning guess, so track your own in your pipeline sheet.
 
-Many businesses reopen between 4 and 18 January 2027. That is an assumption, not a statistic. Send your first messages on Monday 11 January. Good weeks are 11 to 22 January for first messages and 27 January to 24 March for sessions. That is a judgement, so ask each owner which weeks are busy. Tuesday 26 January is a public holiday, and so is Monday 8 March in Victoria, South Australia, Tasmania and the ACT.
+Many businesses reopen between 4 and 18 January 2027. That is an assumption, not a statistic. Send your first messages on Monday 11 January. Good weeks are 11 to 22 January for first messages and 27 January to 24 March for sessions. That is a judgement, so ask each owner which weeks are busy. Tuesday 26 January is a public holiday. So is Monday 1 March in Western Australia, and Monday 8 March in Victoria, South Australia, Tasmania and the ACT.
 
 ## Rules
 
@@ -102,7 +102,7 @@ Send this from day one to the people who know you best.
 >
 > [Footer]
 
-If they are interested, send message 10.
+If they are interested, send message 10. Read the note under it first.
 
 ## Introductions
 
@@ -142,9 +142,9 @@ Use this last. It is better to meet an owner first, for example at a business ch
 
 ### 6. An email to a published work address
 
-A general address such as info@ is not published for a role, so phone instead. Give something before you ask.
+A general address such as info@ is not published for a role, so phone instead. Give something before you ask. Use this message only once your lawyer has agreed that you may give the template away.
 
-> **Subject:** A free one-page AI policy template for [Business name]
+> **Subject:** A free one-page AI policy template
 >
 > Hi [Name],
 >
@@ -202,6 +202,8 @@ If they asked what you offer, add:
 
 ### 10. Working session details
 
+Until your lawyer has reviewed the session terms, send no booking link and no terms. Write instead: "**To book:** tell me which day from 27 January suits you. I'll send the booking link and the session terms once my lawyer has read them."
+
 > **What it is:** 90 minutes on a video call. We take one piece of your recurring marketing or sales work, write down how your team does it, and build it into a workflow for Claude, an AI assistant. Claude prepares. Your people decide. Good first choices are replies to new enquiries, follow-ups on open quotes, the newsletter and posts, or the Monday report.
 >
 > **What you keep:** the workflow file and a one-page summary with a reviewer's checklist. I record only if you ask for it and everyone on the call has said yes.
@@ -220,16 +222,17 @@ If they asked what you offer, add:
 >
 > [Footer]
 
+- **Until your lawyer has reviewed the session terms,** send no booking link and no terms. Write instead: "**To book:** tell me which day from 27 January suits you. I'll send the booking link and the session terms once my lawyer has read them."
 - Keep the refund promise only if you are willing to honour it.
 - Step 1 of [`booking-setup.md`](booking-setup.md) says which GST line to use. If you are registered, every price in these messages must be its total with GST, so $330 and $4,290.
 
 ### 11. After the session: offering the audit
 
-Send this only if the session went well.
+Send all of it only if the session went well and they said yes to hearing about the audit. Otherwise send the first two paragraphs and the footer.
 
 > Here are the workflow file and the summary [and the recording].
 >
-> When [person] did [task] by hand once, while talking me through it, it took [X] minutes. The workflow took [Y] minutes on each of two other examples, including review. That is one timing against two, so I wouldn't plan around it.
+> When [person] did [task] by hand once, while talking me through it, it took [X] minutes. The workflow took [Y] and [Z] minutes on two other examples, including review. That is one timing against two, so I wouldn't plan around it.
 >
 > If you want it measured properly, that is the audit: your recurring marketing and sales work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a one-page AI policy and a written roadmap. It takes three weeks, plus a follow-up measurement about 30 days later.
 >
