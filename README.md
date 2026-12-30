@@ -11,7 +11,7 @@ This plan was written on 29 and 30 December 2026. It assumes that many businesse
 1. **Decide whether this repository stays public.** It was public on GitHub on 27 December 2026, so anyone can read the price notes and the scripts. An owner who looks you up could find the script behind the message you sent. Making it private first is the safer choice. On GitHub, open the repository, then Settings, then General, then "Change repository visibility" at the bottom of the page.
 2. **Write two true sentences about yourself:** one on your background and one on what you have built and tested. The messages ask for them. See [`content/name-and-positioning.md`](content/name-and-positioning.md).
 3. **Use your own name.** Wherever a document says `[Your firm]`, put your own name until you have chosen a business name.
-4. **Set up your business email.** The footer of every message, Stripe, Cal.com and the session terms all show its address. [`sales/email-setup.md`](sales/email-setup.md) has the steps. Start now: they take about an hour, and then up to a week of waiting.
+4. **Set up your business email.** The footer of every message, Stripe, Cal.com and the session terms all show its address. [`sales/email-setup.md`](sales/email-setup.md) has the steps. Start now: they take less than two hours in all, but with up to a week of waiting once the address is yours.
 
 ## Before businesses reopen: 29 December to 8 January
 
