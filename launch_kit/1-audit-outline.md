@@ -4,7 +4,7 @@ The audit is the offer that separates you from the free or low-cost help a busin
 
 In three weeks a business gets its recurring marketing and sales work reviewed and measured, one workflow built around its own procedure and run by its team on live work, a one-page AI policy and a written roadmap. A follow-up measurement comes about 30 days later. The launch price is $3,900 for the first five businesses that buy it, then $5,500.
 
-Budget 20 to 25 hours of your own time per audit. At $3,900 that works out to $156 to $195 an hour. This is a planning figure, not a benchmark, so track your real hours on the first three audits.
+Budget 20 to 25 hours of your own time per audit. At $3,900 without GST, that works out to $156 to $195 an hour. This is a planning figure, not a benchmark, so track your real hours on the first three audits.
 
 ## Who it is for
 

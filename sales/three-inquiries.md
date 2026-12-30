@@ -1,6 +1,6 @@
 # Four emails to send first
 
-Three answers decide most of what follows. Two of them come from other people and take time: an insurance broker and Anthropic. The third, whether owners will pay, comes from your conversations. This page also has an email to a lawyer and one to your own accountant, because you need reviewed terms and the right GST line before your first paid session.
+Three answers decide most of what follows. Two of them come from other people and take time: an insurance broker and Anthropic. The third, whether owners will pay, comes from your conversations. This page also has an email to a lawyer and one to your own accountant, because you need reviewed terms before your first paid session, and need to know when you have to register for GST.
 
 Fill in the brackets and send these yourself. Keep every reply in writing.
 
@@ -154,16 +154,15 @@ Put these questions in the application's free-text field, or send them to whiche
 >
 > I'm starting a one-person consulting business that sets up marketing and sales workflows inside other businesses. Prices begin at $300 for a session and $3,900 for a three-week project, and I expect first-year revenue of about $[your own estimate]. Before I take the first payment, could you tell me:
 >
-> 1. Am I registered for GST, and should I be? I understand that the $75,000 threshold counts the income of every business under my ABN, and the next 12 months as well as the last.
-> 2. Which line belongs beside my prices: "I am not registered for GST, so no GST is added." or "Prices include GST."?
-> 3. Should I be a sole trader or a company?
-> 4. Do the personal services income rules affect me?
-> 5. If I trade under any name other than my own, do I need to register it as a business name?
+> 1. I am not registered for GST. Do I have to register now, or at what point? I understand that the $75,000 threshold counts the income of every business under my ABN, and the next 12 months as well as the last.
+> 2. Should I be a sole trader or a company?
+> 3. Do the personal services income rules affect me?
+> 4. If I trade under any name other than my own, do I need to register it as a business name?
 >
-> Could I have the first two answers by [date]?
+> Could I have the first answer by [date]?
 >
 > Thank you,
 > [Your name]
 
-- **Use the same GST line everywhere:** the price sheet, `gstLine` in the website settings, the session terms, the booking page and your invoices. "Prices include GST." also means that every price changes to its total, such as $330 for the session. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
-- **Watch the threshold.** You must register within 21 days of becoming aware that your turnover will go over $75,000 ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), read on 29 December 2026). Two care plans at $3,000 a month come to $72,000 a year, and one audit on top of them goes over it. So does the report's full plan for the first year.
+- **The same GST line stands everywhere:** "I am not registered for GST, so no GST is added." It is on the price sheet, on the website, in the contracts and in the messages. Put it on your booking page and your invoices too. If you register, it becomes "Prices include GST." and every price changes to its total, such as $330 for the session. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
+- **Watch the threshold.** You must register within 21 days of becoming aware that your turnover will go over $75,000, and a new business should register if it expects to reach that in its first year ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), read on 30 December 2026). Turnover is your business income, not your profit. Two care plans at $3,000 a month come to $72,000 a year, and one audit on top of them goes over it. So does the report's full plan for the first year.

@@ -123,7 +123,7 @@ I will measure the chosen job before and after the workflow goes live and will r
 
 ## 10. Fee and payment
 
-The fee is **$[3,900]** in Australian dollars, fixed. [GST line]
+The fee is **$[3,900]** in Australian dollars, fixed. I am not registered for GST, so no GST is added.
 
 - 50% is due at the start, when we both sign. Work begins when I receive it. If the Client has paid for a working session, and that fee has not been refunded or already credited, $[300] comes off this half.
 - 50% is due at the results call and handover.
@@ -153,7 +153,7 @@ I record only if the Client asks for it and everyone on the call has said yes.
 ## Notes for you (delete before sending)
 
 - **The yes or no in section 5.** Ask for the answer before you agree the dates. The client writes the decision, with its own adviser if it needs one. You never write it, and you never say that it is enough. `launch_kit/1-audit-outline.md` lists what it holds, and how the blocks in section 6 are set.
-- **GST.** Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the fee becomes $4,290 and the credit becomes $330.
+- **GST.** You are not registered (30 December 2026), so no GST is added. If you register, the line in section 10 becomes "Prices include GST.", the fee $4,290 and the credit $330. The steps are under "If you register for GST" in `website/README.md`.
 - **Your seat in section 6.** Choose the first option until Anthropic has confirmed in writing that you may hold a seat in a client's workspace. The question is in `sales/three-inquiries.md`.
 - **The AI lead's ten hours.** This is an estimate, not a measurement: the kick-off, the settings check, an interview, building and testing together, the training, the first live run and the results call. Correct it after your first audit.
 - **Keep it in step.** This page must match `sales/audit-one-page.md` and the prices in `launch_kit/2-price-sheet.md`. If you change one, change the others. `launch_kit/1-audit-outline.md` and the notes in `sales/audit-one-page.md` point to section 4 of this page, so change both if the lawyer renumbers it.

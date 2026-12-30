@@ -1,6 +1,6 @@
 # [Your firm]: services and prices
 
-I'm starting a practice that sets up marketing and sales workflows inside Australian businesses of 5 to 50 people. *Prices in Australian dollars, valid from [month year]. [GST line]*
+I'm starting a practice that sets up marketing and sales workflows inside Australian businesses of 5 to 50 people. *Prices in Australian dollars, valid from [month year]. I am not registered for GST, so no GST is added.*
 
 | Service | What you get | How long | Price |
 |------|-------------------------|----------|---------|
@@ -38,14 +38,12 @@ Claude is an AI assistant made by Anthropic. You buy your own Claude Team seats 
 ## Notes for you (delete before sending)
 
 - **Your name.** Replace `[Your firm]` with your own name until you have a business name.
-- **The GST line.** Ask your accountant first. One GST registration covers every business you run under the same ABN. Then replace `[GST line]` with one of these:
-  - Not registered: "I am not registered for GST, so no GST is added."
-  - Registered: "Prices include GST." Change every price to its total with GST: $330 for the session and its credit, $4,290 for the audit, $12,650 to $25,300 for the rollout, $1,650 to $3,300 a month, and $2,750 or $4,950 for a workshop. Sole traders and partnerships read this page too, so show them the full price and never add GST in small print. The steps are under "If you register for GST" in `website/README.md`.
+- **GST.** You are not registered (30 December 2026), so these are the full prices and no GST is added. If you register, every price becomes its total with GST: $330 for the session and its credit, $4,290 for the audit, $12,650 to $25,300 for the rollout, $1,650 to $3,300 a month, and $2,750 or $4,950 for a workshop. Sole traders and partnerships read this page too, so show them the full price and never add GST in small print. The steps are under "If you register for GST" in `website/README.md`.
 - **Paying by card.** Never add a card fee. Card surcharges have been banned since 1 October 2026.
-- **Receipts and invoices.** Give a receipt for anything over $75. Write "tax invoice" only if you are registered for GST. Otherwise write "invoice", and say on it that GST is not included.
+- **Receipts and invoices.** Give a receipt for anything over $75. Write "invoice", never "tax invoice", because you are not registered for GST. An invoice has to show that GST was not included, so put this line on it: "I am not registered for GST, so no GST is added."
 - **These prices are a test.** You chose them on 29 December 2026, after a look at what Australian sellers ask, and no business has paid them yet. The comparison is under "Prices" in `research_notes/Australian market and rules.md`. It was made before you chose marketing and sales work. To change a price, follow the steps under "Change a price" in `website/README.md`. They start with this page.
 - **The seat price.** Check it at the source on the day you send this, and fill in the date. The figures above were read on 29 December 2026. Look up the Australian price yourself at claude.ai/upgrade. See `product-facts.md`.
-- **Launch prices.** $300 for the session and $3,900 for the audit are for the first five businesses that buy each one. Then raise the session to $450 and the audit to $5,500, which is $495 and $6,050 with GST. A business that already has your quote keeps its price.
+- **Launch prices.** $300 for the session and $3,900 for the audit are for the first five businesses that buy each one. Then raise the session to $450 and the audit to $5,500. If you have registered for GST by then, that is $495 and $6,050 with GST. A business that already has your quote keeps its price.
 - **Rollout quotes.** One way to quote inside the range is $11,500 for 5 to 10 seats, $17,000 for 11 to 20 and $23,000 for 21 to 30. These breakpoints are a suggestion, not a benchmark.
 - **Care plan quotes.** One way to split the range is $1,500 for up to 15 seats with one workflow a month, and $3,000 for up to 30 seats or two workflows a month. This is also a suggestion. A law against unfair trading practices starts on 1 July 2027, and its rules on subscriptions protect small businesses too. Ask your lawyer what that changes in the care plan.
 - **Payment terms.** These are suggestions too. The one to keep is the final rollout payment tied to handover.

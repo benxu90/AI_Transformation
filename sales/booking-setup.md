@@ -36,16 +36,9 @@ Stripe asks for a separate account for each business that runs independently of 
 4. Open **Settings**, then **Business**, then **Public details**. Customers see these on receipts and card statements. Use your business email and not your home address or personal phone number, unless you are happy for customers to see them.
 5. In **Settings**, **Business**, **Customer emails**, turn on **Successful payments** and **Refunds**. Stripe then emails a receipt for each payment. By law you must give a receipt for anything over $75. To put your colour on it, open **Business**, then **Branding**, and use the codes in [`content/brand-colour.md`](../content/brand-colour.md).
 
-**GST.** Find out whether your ABN is registered for GST before you set a price. One registration covers every business you run under the same ABN, and the $75,000 threshold counts the income of all of them together, including what you expect in the next 12 months. If you are not sure, look up your ABN at abr.business.gov.au or ask your accountant.
+**GST.** You are not registered (30 December 2026), so the price in step 5 is $300 and no GST is added. One registration covers every business you run under the same ABN, and the $75,000 threshold counts the income of all of them together, including what you expect in the next 12 months. If you register, every $300 a business sees becomes $330, the refund and the credit included, and your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
 
-| Your ABN | Price in step 5 | Your `[GST line]` |
-|---|---|---|
-| Not registered for GST | 300 | "I am not registered for GST, so no GST is added." |
-| Registered for GST | 330 | "Prices include GST." |
-
-If you are registered, every $300 a business sees becomes $330, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
-
-**Invoices.** Use the words "tax invoice" only if you are registered. A business then needs one from you before it can claim the GST back. Stripe's receipt may not count as one, so ask your accountant, or send a tax invoice yourself after each payment. If you are not registered, call it an "invoice".
+**Invoices.** Write "invoice", never "tax invoice", because you are not registered. An invoice has to show that GST was not included, so put this line on it: "I am not registered for GST, so no GST is added."
 
 **Card fees.** Do not add a card fee to the price. Since 1 October 2026 businesses in Australia can no longer add a surcharge to card payments.
 
@@ -70,7 +63,7 @@ Claude shows you both pages first and creates them after you agree. If you do it
 | Name | Working session: one workflow in 90 minutes | Scorecard review |
 | Link ending | `working-session` | `scorecard-review` |
 | Length | 90 minutes | 15 minutes |
-| Price | The price from step 1, set by you in step 5 | Free |
+| Price | $300, set by you in step 5 | Free |
 | Place | Cal Video | Cal Video |
 | Time kept free before and after | 30 minutes each side | 15 minutes after |
 | Shortest notice | 4 days, so that there is time to prepare | 1 day |
@@ -78,7 +71,7 @@ Claude shows you both pages first and creates them after you agree. If you do it
 | Most in one day | 1 | 2 |
 | Hide your email address | Yes | Yes |
 
-**Text for the working session page.** Put in your GST line and the link to your session terms. Look for the Australian storage setting yourself first, and put in the day you looked. The links are in the notes of [`data-handling-statement.md`](../contracts/data-handling-statement.md).
+**Text for the working session page.** Put in the link to your session terms. Look for the Australian storage setting yourself first, and put in the day you looked. The links are in the notes of [`data-handling-statement.md`](../contracts/data-handling-statement.md).
 
 > We take one piece of your recurring marketing or sales work, write down how your team does it, and build it into a Claude workflow that prepares the work for a person to approve. Good first choices are replies to new enquiries, follow-ups on open quotes, the newsletter and posts, or the Monday report. It is a 90-minute video call. The person who does the work, or will do it, operates Claude while I guide.
 >
@@ -90,7 +83,7 @@ Claude shows you both pages first and creates them after you agree. If you do it
 >
 > **What I do not do.** I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure. Health, schools and childcare, finance, gambling, alcohol, and political or charity fundraising have rules of their own that I have not checked, so write to me at [email] before you book.
 >
-> **Price.** $300 in Australian dollars, paid by card when you book. [GST line] If you go on to the audit, the $300 comes off its price.
+> **Price.** $300 in Australian dollars, paid by card when you book. I am not registered for GST, so no GST is added. If you go on to the audit, the $300 comes off its price.
 >
 > **Refund.** If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law.
 >
@@ -135,7 +128,7 @@ Claude cannot do this step. The Cal.com connection has no setting for a price.
 1. Go to cal.com/apps, find **Stripe** and install it. **Check the account name before you agree.** It must be the account you made for this business in step 1, not another one you own.
 2. In Cal.com, open **Links**, then **Working session**, then **Payments & Seats**.
 3. Turn on **Paid booking** and choose **Stripe**. Do not choose Cal Pay.
-4. Enter the price and choose **AUD**. Choose **Collect payment on booking**.
+4. Enter 300 and choose **AUD**. Choose **Collect payment on booking**.
 5. Set the refund policy to **If cancelled**, **1**, **calendar days**. This matches "up to 24 hours before" in the session terms.
 6. Click **Save**. The button on the form should now say "Pay to book".
 
@@ -153,7 +146,7 @@ If the call drops or the quality is poor, change the place to another video tool
 
 ## 7. Put the links on the website
 
-Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. "Book a working session" becomes a button once `sessionTermsFrom` is filled in too, and the scorecard offers the 15-minute review. Fill in `gstLine` and the settings for the session terms at the same time. [`website/README.md`](../website/README.md) lists them.
+Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. "Book a working session" becomes a button once `sessionTermsFrom` is filled in too, and the scorecard offers the 15-minute review. Fill in the settings for the session terms at the same time. [`website/README.md`](../website/README.md) lists them.
 
 Both links contain your name. While this repository is public, put them only in the copy of the website that you publish.
 

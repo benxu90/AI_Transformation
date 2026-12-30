@@ -56,7 +56,7 @@ The links were read on 29 and 30 December 2026. Only the business.gov.au pages c
 - [ ] You are sending the Word copy from [`word/`](word/), saved under a new name, not the file in this folder
 - [ ] Every `[bracket]` filled in, and every `[LAWYER]` note and every line at the top meant for the lawyer removed
 - [ ] Your legal name and ABN match ABN Lookup, and any trading name is a registered business name
-- [ ] The GST line is right, and your invoices say "tax invoice" only if you are registered for GST
+- [ ] You are still not registered for GST, and your invoices say "invoice", never "tax invoice". If you have registered, follow "If you register for GST" in `website/README.md` first
 - [ ] The insurance section is true, or taken out
 - [ ] Prices and payment terms match `launch_kit/2-price-sheet.md`
 - [ ] `[Your firm]` replaced with your business name, or with your own name until you have one

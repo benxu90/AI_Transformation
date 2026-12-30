@@ -43,11 +43,11 @@ window.SITE_SETTINGS = {
   // The month your prices apply from, for example "January 2027".
   pricesValidFrom: "",
 
-  // The line about GST that stands beside your prices. Ask your accountant first.
+  // The line about GST that stands beside your prices.
   // Not registered for GST: "I am not registered for GST, so no GST is added."
   // Registered: "Prices include GST." Change every price to its total with GST
   // before you use that one, starting with launch_kit/2-price-sheet.md.
-  gstLine: "",
+  gstLine: "I am not registered for GST, so no GST is added.",
 
   // For the session terms: the name and the number on your ABN record, and the
   // state or territory whose law applies. The ABN is also shown at the foot of

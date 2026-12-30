@@ -50,14 +50,14 @@ The audit leaves out the last four as well. If the business sells to households,
 >
 > **Terms.** The session terms are attached. Please reply "I agree" to accept them.
 >
-> **Payment.** The fee is $300 in Australian dollars. [GST line] [Payment link, or "My invoice is attached."]
+> **Payment.** The fee is $300 in Australian dollars. I am not registered for GST, so no GST is added. [Payment link, or "My invoice is attached."]
 >
 > **What to bring.** The attached note says who should attend and how to prepare three examples. I'll also send a small starter file to load before the session.
 >
 > [Your name]
 
 - **Terms:** attach the Word copy of the session terms from [`contracts/word/`](../contracts/word/). Fill in every bracket first, and check that the "Draft" line and every `[LAWYER]` note are gone. The tick at booking, or a reply of "I agree", is the acceptance.
-- **Payment:** never add a card fee. After a bank transfer, send a receipt yourself, because the law asks for one on anything over $75. Step 1 of [`booking-setup.md`](booking-setup.md) says which invoice to send, and why each $300 becomes $330 if you are registered for GST.
+- **Payment:** never add a card fee. After a bank transfer, send a receipt yourself, because the law asks for one on anything over $75. Step 1 of [`booking-setup.md`](booking-setup.md) says what to write on an invoice.
 - **What to bring:** attach the Word copy of [`working-session-what-to-bring.md`](working-session-what-to-bring.md) from `word/`.
 
 **If the lawyer's review is not back when your first session is due,** move the session and do not take the payment. The draft terms say not to use them before a review.

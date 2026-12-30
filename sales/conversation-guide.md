@@ -91,7 +91,7 @@ It might, until it follows your own words. We start from replies you have alread
 Yes, they can. It takes time, and one person who owns it. Anthropic's free course, AI Fluency for Small Business, is a good start. The policy template and the scorecard are yours either way.
 
 **"What does it cost?"**
-$300 for a working session and $3,900 for the audit, in Australian dollars. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law. If you go on to the audit, the $300 comes off its price.
+$300 for a working session and $3,900 for the audit, in Australian dollars. I am not registered for GST, so no GST is added. If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law. If you go on to the audit, the $300 comes off its price.
 
 **"And what does Claude cost?"**
 You buy your own Claude Team seats from Anthropic. On [date you checked] Anthropic's help page listed a standard seat at US$25 a month, or US$20 a month when billed annually, for customers in the United States and before tax. A Team plan needs at least two seats. Claude shows the Australian price at claude.ai/upgrade. I do not resell or mark up Claude.
@@ -116,7 +116,7 @@ The sources are in [`product-facts.md`](../launch_kit/product-facts.md) (about C
 - **The block.** An Owner of a Team or Enterprise plan can set a connector's tool to "Blocked" for everyone. "Wait for my approval" in a workflow is not a lock.
 - **The plugin.** Never call it free. Its cold-outreach, prospect-list and win-back skills do not ask about permission, so suggest leaving them off.
 - **Statistics.** Never use "five minutes", "21 times", "78%" or "80%" about replies and follow-ups. No sound source was found.
-- **Your prices.** If you are registered for GST, every price here becomes its total with GST, so $330 and $4,290.
+- **Your prices.** You are not registered for GST, so no GST is added. If you register, every price here becomes its total with GST, so $330 and $4,290.
 - **Seat prices.** Other businesses' guides give $43 a seat a month, or $34 on annual billing, GST included. Do not quote them. Point the business to claude.ai/upgrade.
 
 Public programs, as they stood on 29 and 30 December 2026. "Excerpt" means that only a search excerpt was read, so open the page first.

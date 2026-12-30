@@ -4,7 +4,7 @@ I measure how your marketing and sales work runs and build one workflow in Claud
 
 - **From:** [Your full name], ABN [number], [email]
 - **Length:** three weeks, plus a follow-up measurement about 30 days later. We meet by video call.
-- **Price:** $3,900 in Australian dollars, fixed. Half at the start and half at the results call, where I present the measurements, the policy and the roadmap. If you paid for a working session, the $300 comes off the first half. [GST line] To stop early, give written notice and pay for the part done.
+- **Price:** $3,900 in Australian dollars, fixed. Half at the start and half at the results call, where I present the measurements, the policy and the roadmap. If you paid for a working session, the $300 comes off the first half. I am not registered for GST, so no GST is added. To stop early, give written notice and pay for the part done.
 
 ## What you receive
 
@@ -46,7 +46,7 @@ I measure how your marketing and sales work runs and build one workflow in Claud
 
 - Send this to a business that asks what the audit is.
 - Replace `[Your firm]` with your own name until you have a business name.
-- Replace `[GST line]` once you have asked your accountant. Not registered: "I am not registered for GST, so no GST is added." Registered: "Prices include GST." In that case the price becomes $4,290 and the $300 becomes $330.
+- You are not registered for GST (30 December 2026), so no GST is added. If you register, the price becomes $4,290 and the $300 becomes $330. The steps are under "If you register for GST" in `website/README.md`.
 - The yes or no before week 1 comes before anything else. The written decision is one page. The business writes it, with its own adviser if it needs one, never you. `launch_kit/1-audit-outline.md` lists what it holds. If there is no decision yet, say before you sign what a delay can cost: once the dates have moved by more than [30] days, either of you may end the audit, and the business pays for the part done by then, a third of the fee for each week (section 4 of the statement of work).
 - Check two facts again before you send this, and fill in the date: where Claude keeps data, and the two-seat minimum of the Team plan. Both were last checked on 29 December 2026. See `launch_kit/product-facts.md`.
 - The AI lead's ten hours is an estimate, not a measurement. Correct it after your first audit.

@@ -32,7 +32,7 @@ Everything about you is in one file, [`site-settings.js`](site-settings.js). All
 | `email` | The address people can write to. The main page, the details page and the session terms show it, and it is how a business asks for the audit. Message 12 in [`sales/outreach-messages.md`](../sales/outreach-messages.md) is the reply | Yes. A visitor needs it to ask a question or to claim the refund |
 | `sessionTimes` | When you hold sessions, for example "weekday mornings, Perth time". Say whose time it is, because the states differ | No |
 | `pricesValidFrom` | The month your prices apply from | Yes |
-| `gstLine` | The line about GST that stands beside your prices. Ask your accountant whether you are registered. The file gives the two lines to choose from | Yes |
+| `gstLine` | The line about GST that stands beside your prices. It says that you are not registered, as on 30 December 2026. The file also gives the line for a registered business | Yes, and it is filled in |
 | `abnName` and `abn` | The name and the number on your ABN record. They are used in the session terms, and the ABN is also shown at the foot of the main page and the details page | Before anyone can book |
 | `homeState` | The state or territory whose law applies to the session terms | Before anyone can book |
 | `sessionTermsFrom` | The day the session terms start. Fill it in before `bookingUrl`, once a lawyer has reviewed the terms. Until then the terms page says that it is a draft, and nobody should pay under a draft | Before anyone can book |
@@ -47,7 +47,7 @@ What you put in this file is public once the site is online. While this reposito
 ## Before it goes online
 
 1. **Fill in the settings.** A careful owner looks for the words about your background, so do not go online without those two sentences.
-2. **Settle GST with your accountant.** If you are registered, a public page has to show the full price with GST included, because a sole trader or a partnership may read it. In that case, first follow the steps under ["If you register for GST"](#if-you-register-for-gst).
+2. **Check that the GST line is still true.** It says that you are not registered. If you have registered by now, first follow the steps under ["If you register for GST"](#if-you-register-for-gst), because a public page then has to show the full price with GST included: a sole trader or a partnership may read it. Your accountant can tell you when you have to register.
 3. **Put your name in the policy template.** The Word file and the PDF in `files/` still say `[Your firm]` at the bottom. After you fill in the settings, ask Claude to run `bash content/free-files/build/final.sh`. It takes your name from the settings.
 4. **Decide on the refund, the credit and the changes.** Both the main page and the details page promise to refund the session fee if the workflow has not run by the end of the session, and to take that fee off the audit price if a business goes on. The details page also promises to refund a cancellation made at least 24 hours ahead. Keep each promise, or take it out of every document that has it. If you take out the refund or the changes, also ask Claude to delete their sentences near the top of `tools/check_website.py`, or the check keeps asking for them.
 5. **Read the facts again.** They are the seat price, the statement about training on business data, where Anthropic stores data, what its Small Business plugin does, and each Australian rule that the details page names. The sources are in [`launch_kit/product-facts.md`](../launch_kit/product-facts.md) and [`launch_kit/australian-facts.md`](../launch_kit/australian-facts.md). Then change the two dates in the settings. The dates beside the Australian rules and the government programs stand in the questions in `details/index.html`, so change those there.
@@ -91,7 +91,7 @@ A price stands in many files, and these steps take the old one out of all of the
    - Look in `sales/`, `contracts/`, the rest of `launch_kit/`, the main `README.md` and `CLAUDE.md`.
    - Search for the old price with GST and without it. Leave out the dollar sign, because the statement of work puts a bracket after it.
    - Read each place before you change it. The same number can be another seller's price, a fine, an entry in the practice data or part of a colour code, and a sentence about the first five businesses needs new words.
-   - Work out again what comes from the price: the card fees from the full price, and the hourly rates from the price without GST. To find the rates, search for "an hour".
+   - Work out again what comes from the price: the card fees from the full price, and the hourly rates from the price without GST. To find the rates, search for "an hour". If the care plan's price changes, work out the yearly sum under "Watch the threshold" in [`sales/three-inquiries.md`](../sales/three-inquiries.md) again too.
 5. **The commands.** Run `python3 tools/make_terms_page.py`, `python3 tools/make_word_copies.py` and `python3 tools/check_website.py`. The second one writes every Word copy again, and stops if somebody changed one in Word. The check looks for old prices on the website and in the pages, contracts, messages and answers for a business. It does not read your own notes.
 6. **What is outside this folder.** Upload the website again. If you saved a PDF of a page for a business, or a payment link, make it again, because the old one keeps the old price. If the session's fee changes, change your booking page on the same day, because nothing in this folder does. Only you can set the price it charges, and the amounts in its text change too (steps 5 and 3 of [`sales/booking-setup.md`](../sales/booking-setup.md)).
 
@@ -101,8 +101,9 @@ A business that already has your quote keeps its price. Its credit is always the
 
 From the day your registration starts, every price is its total with GST, which is the price plus 10%. The totals are in the notes on the price sheet. Follow the six steps above on that day. Do these as well, before the commands in step 5, because the commands copy the GST line too:
 
-- **The GST line.** Put "Prices include GST." in `gstLine` and on your booking page. Then search for `[GST line]` and for "not registered for GST", and put the new line in every page, contract and message for a business. The services agreement has its own words for it, in its notes.
-- **What stays the same.** Leave every hourly rate as it is, because you do not keep the GST.
-- **`CLAUDE.md`.** Write there that the prices include GST, so that nobody adds it a second time.
-- **Your invoices.** Call them tax invoices from that day.
+- **The GST line.** Put "Prices include GST." in `gstLine` and on your booking page. Then search for "not registered" and for "no GST". Put the new line in every page, contract and message for a business, and correct the notes for you that say you are not registered. The services agreement has its own words for it, in its notes.
+- **What stays the same.** Leave every hourly rate as it is, because you do not keep the GST. Leave the price beside the rate in [`launch_kit/1-audit-outline.md`](../launch_kit/1-audit-outline.md) too: it is the price without GST.
+- **What has done its job.** In [`sales/three-inquiries.md`](../sales/three-inquiries.md), leave the email to your accountant as it is, and delete the note "Watch the threshold" under it.
+- **`CLAUDE.md`.** Write there that you are registered and that the prices include GST, so that nobody adds it a second time.
+- **Your invoices.** Call them tax invoices from that day, and take the old line about GST off them. [business.gov.au](https://business.gov.au/finance/payments-and-invoicing/how-to-invoice) lists what a tax invoice has to show. A business needs one before it can claim the GST back, and Stripe's receipt may not count as one. So send one yourself after each card payment too, or ask your accountant.
 - **Work that is already agreed.** Section 2.5 of the services agreement that the business signed says what happens to its fee.

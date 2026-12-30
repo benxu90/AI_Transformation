@@ -18,7 +18,7 @@ These are the working documents for the first month, written for setting up mark
 
 ## Before you use them
 
-- **Fill the placeholders.** Anything in [square brackets] is yours to replace. Put your own name in place of `[Your firm]` until you have a business name. Ask your accountant before you replace `[GST line]`.
+- **Fill the placeholders.** Anything in [square brackets] is yours to replace. Put your own name in place of `[Your firm]` until you have a business name. The line about GST is filled in, because you are not registered.
 - **Treat the prices as a test.** You chose them on 29 December 2026, after a look at what Australian sellers ask, and no business has paid them yet. Month one is where you find out whether owners do.
 - **The business decides first.** "Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in." The audit outline starts with this check.
 - **Get the legal pieces reviewed.** The policy template and the contract drafts in `contracts/` are starting points, not legal advice. A client's own lawyer or compliance adviser should review its policy, and an Australian lawyer should review your contracts. Never tell a business that a message, a claim or a list is lawful.

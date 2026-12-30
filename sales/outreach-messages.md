@@ -94,7 +94,7 @@ Send this from day one to the people who know you best.
 >
 > I'm starting a practice that sets up marketing and sales workflows inside Australian businesses of 5 to 50 people. I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. I use Claude, an AI assistant. I'm independent of Anthropic, which makes it.
 >
-> I'm running my first three working sessions in [month], and I'd like one of them to be with a business I know. It is 90 minutes on a video call. We build one workflow, such as replies to new enquiries or follow-ups on open quotes. We use sample data or records that nobody could link to a person, and you keep the files. It costs $300. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300.
+> I'm running my first three working sessions in [month], and I'd like one of them to be with a business I know. It is 90 minutes on a video call. We build one workflow, such as replies to new enquiries or follow-ups on open quotes. We use sample data or records that nobody could link to a person, and you keep the files. It costs $300. I am not registered for GST, so no GST is added. If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300.
 >
 > You'd be one of my first, so I'd also ask you for blunt feedback. Would you be up for it, or do you know an owner who would?
 >
@@ -212,7 +212,7 @@ If they asked what you offer, add:
 >
 > **What it leaves out:** cold outreach and bought lists, advertising accounts, changes to a website, live connections to a mailbox or a customer database, and anything that sends, posts, spends or changes a price by itself.
 >
-> **Price:** $300 in Australian dollars, paid when you book. [GST line] If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law. The next step, if you want one, is a three-week audit for $3,900. If you go on to the audit, the $300 comes off its price.
+> **Price:** $300 in Australian dollars, paid when you book. I am not registered for GST, so no GST is added. If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law. The next step, if you want one, is a three-week audit for $3,900. If you go on to the audit, the $300 comes off its price.
 >
 > **To book:** [booking link]. The session terms are [linked there / attached].
 >
@@ -222,7 +222,7 @@ If they asked what you offer, add:
 
 - **Until your lawyer has reviewed the session terms,** send no booking link and no terms. Write instead: "**To book:** tell me which day from 27 January suits you. I'll send the booking link and the session terms once my lawyer has read them."
 - Keep the refund promise only if you are willing to honour it.
-- Step 1 of [`booking-setup.md`](booking-setup.md) says which GST line to use. If you are registered, every price in these messages must be its total with GST, so $330 and $4,290.
+- You are not registered for GST, so no GST is added. If you register, every price in these messages must be its total with GST, so $330 and $4,290.
 
 ### 11. After the session: offering the audit
 
@@ -234,7 +234,7 @@ Send all of it only if the session went well and they said yes to hearing about 
 >
 > If you want it measured properly, that is the audit: your recurring marketing and sales work reviewed and measured, one workflow built around your own procedure and run by your team on live work, a one-page AI policy and a written roadmap. It takes three weeks, plus a follow-up measurement about 30 days later.
 >
-> It is $3,900, half at the start and half at the results call, where I present the measurements, the policy and the roadmap. [GST line] If you go on to the audit, the $300 comes off its price. It comes off the first half.
+> It is $3,900, half at the start and half at the results call, where I present the measurements, the policy and the roadmap. I am not registered for GST, so no GST is added. If you go on to the audit, the $300 comes off its price. It comes off the first half.
 >
 > One question to settle first, yes or no. Has your business decided in writing which customer details may go into Claude, and may I see them? If the answer is no, we can still start: the attached page says how. I suggest we begin on [date].
 >
@@ -257,7 +257,7 @@ The website has a button for this, and a business can ask without a session firs
 > 1. Which piece of your marketing or sales work would you look at first?
 > 2. Has your business decided in writing which customer details may go into Claude, and may I see them? If the answer is no, we can still start: the attached page says how.
 >
-> If you would rather see how I work first, a 90-minute working session costs $300. [GST line] If you go on to the audit, the $300 comes off its price.
+> If you would rather see how I work first, a 90-minute working session costs $300. I am not registered for GST, so no GST is added. If you go on to the audit, the $300 comes off its price.
 >
 > [Your name]
 >
