@@ -64,6 +64,8 @@ Say these plainly when asked. They build trust.
 
 Before you commit, check IP Australia's trade mark search, ASIC's business names register, the `.com.au` domain (you need an ABN to get one), and the YouTube and LinkedIn names.
 
+You do not have to wait for a name to get a web address and a business email. Your own name works for both, and you can add the new one later: [`sales/email-setup.md`](../sales/email-setup.md).
+
 Registering a business name costs $47 for one year or $108 for three. That does not give you exclusive rights to the name. A trade mark does.
 
 Read on business.gov.au on 29 December 2026: [your own name](https://business.gov.au/planning/new-businesses/choose-a-business-name), [the ABN and the domain](https://business.gov.au/registrations/register-for-an-australian-business-number-abn), [the fee and the rights](https://business.gov.au/registrations/register-your-business-name).

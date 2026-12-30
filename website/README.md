@@ -29,7 +29,7 @@ Everything about you is in one file, [`site-settings.js`](site-settings.js). All
 | `yourName` | Your name | Yes |
 | `background` | Two true sentences: one on your background, one on what you have built and tested yourself. Do the practice exercises before you write the second one. So far, Claude has built and tested the starter workflows | Yes |
 | `bookingUrl` | The link where someone books and pays for a working session. [`sales/booking-setup.md`](../sales/booking-setup.md) shows how to make one | Yes, unless people book by email. Without it, or while `sessionTermsFrom` is empty, the button writes to your email address |
-| `email` | The address people can write to. The main page, the details page and the session terms show it, and it is how a business asks for the audit. Message 12 in [`sales/outreach-messages.md`](../sales/outreach-messages.md) is the reply | Yes. A visitor needs it to ask a question or to claim the refund |
+| `email` | The address people can write to. The main page, the details page and the session terms show it, and it is how a business asks for the audit. Message 12 in [`sales/outreach-messages.md`](../sales/outreach-messages.md) is the reply | Yes. A visitor needs it to ask a question or to claim the refund. [`sales/email-setup.md`](../sales/email-setup.md) shows how to get one |
 | `sessionTimes` | When you hold sessions, for example "weekday mornings, Perth time". Say whose time it is, because the states differ | No |
 | `pricesValidFrom` | The month your prices apply from | Yes |
 | `gstLine` | The line about GST that stands beside your prices. It says that you are not registered, as on 30 December 2026. The file also gives the line for a registered business | Yes, and it is filled in |
@@ -62,6 +62,7 @@ Any web host that serves a folder of files will do, often called static hosting.
 
 - Choose a web address without "Claude" or "Anthropic" in it.
 - Ask Anthropic whether a plain mention of Claude on the site is fine. Its guidelines allow use "only in materials we approve beforehand". The question is ready in [`sales/three-inquiries.md`](../sales/three-inquiries.md).
+- **Keep your email working.** Your web address carries your email too. When you point it at the host, add the records that the host asks for and leave all MX and TXT records alone. If the host wants you to change the nameservers, copy those records to it first, from your own list at VentraIP, because two of them hold codes that are only yours. What each one does is in [`sales/email-setup.md`](../sales/email-setup.md).
 - No host has been tried yet. Tell Claude which one you want and ask for the steps.
 - The pages set no cookies, have no forms and no visitor tracking, and load nothing from other websites. The terms page says which details the booking tools hold. Before you add an email list or visitor statistics, or change the booking tools, ask your lawyer whether you need a longer privacy notice.
 

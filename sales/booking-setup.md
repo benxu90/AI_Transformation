@@ -8,11 +8,13 @@ Three tools do the work:
 |---|---|---|
 | Cal.com, free plan | The booking page, the reminders and the video call | Nothing |
 | Stripe | Takes the card payment and pays it into your bank account | 1.65% + 30c for an Australian card, so $5.25 on $300. 3.5% + 30c for an overseas card, so $10.80. Stripe keeps this fee when you refund. |
-| Google Calendar | Shows Cal.com when you are busy, and receives each booking | Nothing |
+| Google Calendar | Shows Cal.com when you are busy, and receives each booking | Nothing more: it comes with your mailbox |
 
 Facts about these tools were read on 28 December 2026. The sources are at the end. Menus change, so go by what you see on screen.
 
 ## Who does what
+
+Set up your business email first, with [`email-setup.md`](email-setup.md). Stripe and Cal.com both need an address that already receives mail, and customers see it.
 
 Steps 1, 2, 4 and 5 need your own sign-in, so only you can do them.
 
@@ -23,17 +25,22 @@ Steps 1, 2, 4 and 5 need your own sign-in, so only you can do them.
 | 3. Create the two booking pages | Claude, after you say yes |
 | 4. Connect your calendar | You |
 | 5. Connect Stripe and set the price | You |
-| 6. Test it with your own card, then hold a 90-minute test call | You, with someone to help |
+| 6. Test a booking, then hold a 90-minute test call | You, with someone to help |
 | 7. Put the links on the website | Claude |
 
 ## 1. Open a Stripe account for this business
 
 Stripe asks for a separate account for each business that runs independently of the others. You can keep the same login.
 
-1. Sign in to Stripe. If you already have an account there, click its name in the upper left corner and choose **New account**. If not, sign up at stripe.com.
-2. Have these ready: your ABN, your legal name as it appears on the ABN, an email address for this business, a bank account for the payouts, and either a website or a description of what you sell.
+1. Sign in to Stripe. If you already have an account there, click its name in the upper left corner and choose **New account**. If not, sign up at stripe.com with your business email address. A new account under an old login keeps that login. Customers do not see it: they see the support email in point 4.
+2. Have these ready: your ABN, your legal name as it appears on the ABN, your business email address, a bank account for the payouts, and the address of your website. While the website is not online, try the full link to your LinkedIn profile, with a description of what you sell. Stripe looks there for your name, what you sell, how to reach you, and your refund and cancellation rules, and may hold the account back until it finds them.
 3. Describe the business in plain words. For example: "Paid 90-minute video sessions and consulting projects that set up marketing and sales workflows with AI tools inside Australian businesses. Sessions are paid by card at booking. Cancellations up to 24 hours before the session are refunded in full."
-4. Open **Settings**, then **Business**, then **Public details**. Customers see these on receipts and card statements. Use your business email and not your home address or personal phone number, unless you are happy for customers to see them.
+4. Open **Settings**, **Business**, **Business details**, and choose **Edit** under **Public details**. Every receipt shows your legal name and three things you enter here:
+   - **Support email:** your business email address.
+   - **Support address:** a PO box. If you leave it empty, Stripe shows the address of your business account, which may be your home. A small box costs a business [about $192 a year](https://auspost.com.au/business/receiving/po-boxes-and-locked-bags), and more at some post offices. No page was found that says whether Stripe takes one here, so ask its support before you rent it.
+   - **Privacy policy:** once your website is online, the link to your session terms page with `#your-details` at the end. Until then, leave it empty if Stripe lets you. Ask the lawyer whether that part of the page is enough.
+
+   Leave out your personal phone number.
 5. In **Settings**, **Business**, **Customer emails**, turn on **Successful payments** and **Refunds**. Stripe then emails a receipt for each payment. By law you must give a receipt for anything over $75. To put your colour on it, open **Business**, then **Branding**, and use the codes in [`content/brand-colour.md`](../content/brand-colour.md).
 
 **GST.** You are not registered (30 December 2026), so the price in step 5 is $300 and no GST is added. One registration covers every business you run under the same ABN, and the $75,000 threshold counts the income of all of them together, including what you expect in the next 12 months. If you register, every $300 a business sees becomes $330, the refund and the credit included, and your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
@@ -48,7 +55,7 @@ Connecting it lets Claude create the pages for you. If you would rather do it by
 
 1. In Claude, open claude.ai/customize/connectors, click **Add**, then **Add custom connector**.
 2. Give it the name `Cal.com` and the address `https://mcp.cal.com/mcp`.
-3. Click **Connect**. On the Cal.com screen choose **Create account**, confirm your email address and approve the connection.
+3. Click **Connect**. On the Cal.com screen choose **Create account** and sign up with your business email address, not with the Google button of your personal account. Confirm the address and approve the connection. If Cal.com asks how you plan to use it, choose **For personal use**: that is the free plan.
 4. Choose your username with care. It becomes part of every link you share. Use your own name, for example `cal.com/firstname-lastname`. Leave out "Claude" and "Anthropic". Short or common names cost a monthly fee, so pick one that is free.
 5. Go back to your chat with Claude and say "Cal.com is connected".
 
@@ -69,7 +76,7 @@ Claude shows you both pages first and creates them after you agree. If you do it
 | Shortest notice | 4 days, so that there is time to prepare | 1 day |
 | How far ahead | 42 days | 21 days |
 | Most in one day | 1 | 2 |
-| Hide your email address | Yes | Yes |
+| Hide your email address | No: it is your business address, and a reply to the booking email should reach you | No |
 
 **Text for the working session page.** Put in the link to your session terms. Look for the Australian storage setting yourself first, and put in the day you looked. The links are in the notes of [`data-handling-statement.md`](../contracts/data-handling-statement.md).
 
@@ -119,7 +126,7 @@ Ask for two things: the business's name (needed) and the score out of 36 (not ne
 
 ## 4. Connect your calendar
 
-In Cal.com, open **Apps**, find Google Calendar and connect it. Claude can also give you the link. Use the calendar that holds your real commitments, or Cal.com will offer times when you are busy.
+In Cal.com open **Settings**, **My account**, **Calendars** and choose **Connect your first calendar**. Connect the calendar of your business account, then your personal one, so that Cal.com offers no time when you are busy in either. Turn both on under **Check for conflicts**. Under **Add events to**, choose the business calendar. Claude can also give you the link.
 
 ## 5. Connect Stripe and set the price
 
@@ -134,19 +141,22 @@ Claude cannot do this step. The Cal.com connection has no setting for a price.
 
 ## 6. Test it before anyone else uses it
 
-- [ ] Set the price to $1. Book a session from a private browser window with a different email address and your own card.
-- [ ] Check the two confirmation emails, the calendar entry and the Stripe receipt. Your personal email address and phone number should not appear in any of them.
-- [ ] Move the booking to another time. It should not charge you again.
-- [ ] Cancel it more than a day ahead. The refund should appear in Stripe.
-- [ ] Look at the payment in Stripe. The only cost should be Stripe's own fee.
-- [ ] Set the price back.
+- [ ] Turn **Paid booking** off. Then book a session from a private browser window, with a different email address.
+- [ ] Check the two confirmation emails and the calendar entry. They show your business email address, and not your personal one, your phone number or your home address.
+- [ ] Answer the booking email from the other address. The answer should arrive in your business mailbox, because a business may accept the terms that way.
+- [ ] Move the booking to another time, then cancel it.
+- [ ] Turn **Paid booking** on again. The page shows $300, and the button says "Pay to book".
 - [ ] Hold one full 90-minute call on Cal Video with two other people or devices, and share a screen. Cal.com's pages do not say whether the free plan limits the length of a call or can record one, so find out before a client does.
 
-If the call drops or the quality is poor, change the place to another video tool. Google Meet on a free account stops at 60 minutes when three or more people join, which is too short.
+If the call drops or the quality is poor, change the place to Google Meet, which comes with your mailbox. On Business Starter a call can last 24 hours, but Meet cannot save a recording. Then name Google as the video company on the session terms page and in the data-handling page.
+
+**Do not test with your own card.** Stripe's agreement prohibits that, and its [page on testing](https://docs.stripe.com/testing) says: "Don't use real card details." So look closely at your first real payment: the receipt, Stripe's fee, and that moving the session does not charge the business again. The first time a business cancels in time, check that the refund goes out.
 
 ## 7. Put the links on the website
 
 Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. "Book a working session" becomes a button once `sessionTermsFrom` is filled in too, and the scorecard offers the 15-minute review. Fill in the settings for the session terms at the same time. [`website/README.md`](../website/README.md) lists them.
+
+On the day the website goes online, put its address and the privacy link into Stripe.
 
 Both links contain your name. While this repository is public, put them only in the copy of the website that you publish.
 
@@ -200,8 +210,9 @@ Attach the Word copies of [`working-session-what-to-bring.md`](working-session-w
 
 ## Sources
 
-All read on 28 December 2026.
+Read on 28 December 2026, and those marked * again on 30 December 2026.
 
-- Cal.com: [paid bookings](https://cal.com/help/bookings/paid-bookings), [plans](https://cal.com/pricing), [connecting an AI assistant](https://cal.com/docs/mcp-server), [usernames](https://cal.com/help/quick-start/create-account), [links in a tick box](https://cal.com/blog/v-3-2)
-- Stripe: [prices in Australia](https://stripe.com/au/pricing), [more than one account](https://docs.stripe.com/get-started/account/multiple-accounts), [receipts](https://docs.stripe.com/receipts)
+- Cal.com: [calendars](https://cal.com/help/my-account/calendars-and-conferencing)*, [the first screens](https://cal.com/help/quick-start/complete-onboarding)*, [hiding your email address](https://cal.com/help/event-types/hideorganizersemail)*, [paid bookings](https://cal.com/help/bookings/paid-bookings), [plans](https://cal.com/pricing), [connecting an AI assistant](https://cal.com/docs/mcp-server), [usernames](https://cal.com/help/quick-start/create-account), [links in a tick box](https://cal.com/blog/v-3-2)
+- Stripe: [prices in Australia](https://stripe.com/au/pricing), [more than one account](https://docs.stripe.com/get-started/account/multiple-accounts), [receipts](https://docs.stripe.com/receipts)*, [testing](https://docs.stripe.com/testing)*, [the support address](https://docs.stripe.com/invoicing/customize)*, [when a website is needed](https://support.stripe.com/questions/business-website-for-account-activation-faq)* (read as a search excerpt)
+- Google and Australia Post: [what each plan's video calls allow](https://workspace.google.com/pricing.html)*, [the price of a PO box](https://auspost.com.au/business/receiving/po-boxes-and-locked-bags)* (read as a search excerpt)
 - Australian rules: [receipts and your customers' rights](https://business.gov.au/legal/fair-trading/australian-consumer-law-and-your-business), [invoices](https://business.gov.au/finance/payments-and-invoicing/how-to-invoice), [card surcharges](https://business.gov.au/news/card-payment-surcharge-changes), [registering for GST](https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst) (read as a search excerpt)

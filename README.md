@@ -11,19 +11,20 @@ This plan was written on 29 and 30 December 2026. It assumes that many businesse
 1. **Decide whether this repository stays public.** It was public on GitHub on 27 December 2026, so anyone can read the price notes and the scripts. An owner who looks you up could find the script behind the message you sent. Making it private first is the safer choice. On GitHub, open the repository, then Settings, then General, then "Change repository visibility" at the bottom of the page.
 2. **Write two true sentences about yourself:** one on your background and one on what you have built and tested. The messages ask for them. See [`content/name-and-positioning.md`](content/name-and-positioning.md).
 3. **Use your own name.** Wherever a document says `[Your firm]`, put your own name until you have chosen a business name.
-4. **Open a mailbox for your practice in your own name.** The four emails, the footer of every message, Stripe, Cal.com and the session terms all show its address. A free one will do until you have a domain.
+4. **Set up your business email.** The footer of every message, Stripe, Cal.com and the session terms all show its address. [`sales/email-setup.md`](sales/email-setup.md) has the steps. Start now: they take about an hour, and then up to a week of waiting.
 
 ## Before businesses reopen: 29 December to 8 January
 
 | What you do | What is ready for you |
 |---|---|
 | Get an ABN if you do not have one. It is free, and your messages, invoices and Stripe account need it. The register's online service is offline until 4 January 2027, so apply that day. If the form is complete you get an answer at once, but a review can take 20 business days. If the number has not come by 11 January, phone people you know first: a call counts as a message. | [business.gov.au](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) |
-| Send four emails. Ask your accountant when you have to register for GST, whether to be a sole trader or a company, and about any business name. Ask a lawyer to review the session terms and the policy template. Then write to an insurance broker and to Anthropic. Offices may be closed too, so ask each one for a date. | [`sales/three-inquiries.md`](sales/three-inquiries.md), [`contracts/word/`](contracts/word/) |
-| Set up your Stripe account and your booking page, and test both with your own card. The price is $300, and no GST is added, because you are not registered. | [`sales/booking-setup.md`](sales/booking-setup.md) |
+| Set up your business email: your own name as the web address, with Google's mailbox behind it. Order the address first, which may have to wait until 4 January. Open the mailbox once the address is yours. Your first messages go out on 11 January. | [`sales/email-setup.md`](sales/email-setup.md) |
+| Send four emails. Ask your accountant when you have to register for GST, whether to be a sole trader or a company, and about any business name. Ask a lawyer to review the session terms and the policy template. Then write to an insurance broker and to Anthropic. Offices may be closed too, so ask each one for a date. If your new address is not ready, send these four from your personal one. | [`sales/three-inquiries.md`](sales/three-inquiries.md), [`contracts/word/`](contracts/word/) |
+| Once your business email works, set up your Stripe account and your booking page, and test a booking. The price is $300, and no GST is added, because you are not registered. | [`sales/booking-setup.md`](sales/booking-setup.md) |
 | Read two official pages in full: on marketing by email or text, and on privacy and AI tools. The messages and the policy rely on them, and the second has been read only as search excerpts. | [business.gov.au](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages), [the privacy regulator](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products) |
 | Do the four practice exercises. | [`practice_lab/README.md`](practice_lab/README.md) |
 | Write down 60 people in a private spreadsheet, first those whose work comes in through enquiries and quotes. Beside each one, note why you may write to them. | [`sales/pipeline-template.csv`](sales/pipeline-template.csv), [`sales/README.md`](sales/README.md) |
-| Update your LinkedIn profile. Open a YouTube channel in your own name, and verify your phone number there. Take Anthropic's free AI Fluency for Small Business course and try its Small Business plugin, so that you can speak about both from experience. Leave four of its skills off, `outreach-composer`, `lead-finder`, `grow-pipeline` and `reactivate`: they do not ask about permission. | [`content/linkedin.md`](content/linkedin.md) |
+| Update your LinkedIn profile. Open a YouTube channel in your own name from your personal Google account, and verify your phone number there. Take Anthropic's free AI Fluency for Small Business course and try its Small Business plugin, so that you can speak about both from experience. Leave four of its skills off, `outreach-composer`, `lead-finder`, `grow-pipeline` and `reactivate`: they do not ask about permission. | [`content/linkedin.md`](content/linkedin.md) |
 
 ## The daily rule
 
@@ -112,7 +113,7 @@ One thing is still open: **your business name.** Work under your own name for no
 | Folder | Contents |
 |---|---|
 | [`launch_kit/`](launch_kit/) | Audit outline, price sheet, AI policy template, scorecard questions, the first 12 video topics, and two dated lists of facts with their sources: Claude, and Australia |
-| [`sales/`](sales/) | The first four emails, the booking and payment guide, messages, conversation guide, working-session run-sheet, "what to bring" note, and the audit on one page |
+| [`sales/`](sales/) | The guides for your business email and for booking and payment, the first four emails, messages, conversation guide, working-session run-sheet, "what to bring" note, and the audit on one page |
 | [`contracts/`](contracts/) | Drafts for a lawyer: services agreement, audit statement of work, session terms, data-handling statement |
 | [`content/`](content/) | Positioning, the [brand colour](content/brand-colour.md), the first video script, an outline for the second, LinkedIn copy, and the policy template as a Word document and a PDF |
 | [`website/`](website/) | The four pages of the website, the settings you fill in, and the files a business can download |
@@ -140,6 +141,7 @@ One thing is still open: **your business name.** Work under your own name for no
 - Uploading a starter workflow's ZIP file in the Claude app. Do this yourself on day 4.
 - Whether the setting "Always ask" stops a tool when Claude works in Auto mode. So these documents use "Blocked" for tools that send.
 - Any file in Microsoft Word, or the website in Safari, in Firefox or on a web host.
+- The steps for your business email and for booking and payment, with real accounts.
 - The starter workflows, the prices, the messages and the scorecard's score bands with real businesses.
 
 **Not verified.** Most market figures in the report and the research notes. They came from search excerpts.

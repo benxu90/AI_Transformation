@@ -19,11 +19,11 @@ Australia's Spam Act asks for the person's agreement before you send even one me
 
 ## The footer under every email and direct message
 
-> [Your full name], ABN [number], [email], [business phone or PO box]
+> [Your full name], ABN [number], [email], [business phone or PO box, if you have one]
 >
 > Reply "unsubscribe" and I won't write again.
 
-Save it as your email signature, and paste it where you see `[Footer]` below. Keep it even under a note to a friend. When someone asks you to stop, in any words, stop the same day and note it in their row. The law allows [five working days](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages). Your reply address must also keep working for at least 30 days after each message, so remember that if you change to a business address.
+Save it as your email signature, and paste it where you see `[Footer]` below. Keep it even under a note to a friend. When someone asks you to stop, in any words, stop the same day and note it in their row. The law allows [five working days](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages). Your reply address must also keep working for at least 30 days after each message, so write from your business address from the first message on. [`email-setup.md`](email-setup.md) shows how to get one.
 
 ## Two kinds of message, never mixed
 

@@ -103,6 +103,20 @@ Rules, dates and programs change. This page is the one place where each Australi
 | A sole trader who trades under their own name needs no business name registration. A name that is different from your own does. | [Choose a business name](https://business.gov.au/planning/new-businesses/choose-a-business-name) | 29 Dec, opened |
 | A business name costs $47 for one year or $108 for three. It goes on your invoices and quotes. It gives no exclusive rights; a trade mark does. | [Register your business name](https://business.gov.au/registrations/register-your-business-name) | 29 Dec, opened |
 
+## Your web address and email address
+
+The steps are in [`email-setup.md`](../sales/email-setup.md).
+
+| Fact | Source | Read |
+|---|---|---|
+| A `.com.au` address needs an ABN or an ACN. "Most Australian businesses use .com.au domains." | [Register a domain name](https://business.gov.au/online-and-digital/business-website/register-a-domain-name) | 30 Dec, opened |
+| The address has to match the holder's own legal name, business name or trade mark: some or all of its words, in the same order, with nothing added. The rules allow a few other grounds. Nothing was found that lets a nickname pass for `.com.au`. | [auDA's licensing rules, July 2026](https://files.auda.org.au/documents/au-Licensing-Rules-July-2026.pdf) | 30 Dec, excerpt |
+| An address that ends in `.au` alone needs no ABN. A citizen or permanent resident may hold one. | [auDA](https://www.auda.org.au/au-domain-names/the-different-au-domain-names/au-direct-domain-names/) | 30 Dec, excerpt |
+| Anyone can look up the holder's legal name, ABN, contact name and contact email, but not the street address or phone number. A privacy service is not allowed. | [auDA's policy](https://www.auda.org.au/au-domain-names/au-rules-and-policies/whois-policy-2025-11/) and its licensing rules, above | 30 Dec, excerpt |
+| If the ABN is cancelled, the right to a `.com.au` address ends too. | [auDA](https://www.auda.org.au/au-domain-names/the-different-au-domain-names/com-au-domain-names/) | 30 Dec, excerpt |
+| A business email address is "better for your business than a free email address from services like gmail.com, outlook.com or yahoo.com", and some newsletter tools restrict free ones. | [Get a business email address](https://business.gov.au/online-and-digital/get-a-business-email-address) | 30 Dec, opened |
+| Contact details on the ABN register are changed within 28 days. | [Australian Business Register](https://www.abr.gov.au/business-super-funds-charities/updating-or-cancelling-your-abn/update-your-abn-details) | 30 Dec, excerpt |
+
 ## Your own outreach
 
 Everything in the first two tables covers your own messages and calls too. Keep offers out of your booking confirmations, reminders and invoices.
@@ -155,7 +169,7 @@ Everything in the first two tables covers your own messages and calls too. Keep 
 
 ## Look these up again
 
-- **In January 2027:** the draft calling standard, because comments close on 31 January, and anything new from ACMA on following up quotes.
+- **In January 2027:** the draft calling standard, because comments close on 31 January, and anything new from ACMA on following up quotes. After 15 January, see what auDA decides about [tighter rules for `.com.au`](https://www.auda.org.au/consultations/proposed-changes-to-the-au-licensing-rules-and-implementation-plan-au-licensing-rules-review/) (30 December 2026, excerpt).
 - **In the last week of March 2027:** the new calling standard and the new tax file number rule. The old ones end on 1 April. Look at the AI Adopt Centres too: their funded work ends by 31 March, so change the answer on the details page and in the conversation guide.
 - **Before 1 May 2027:** the advertising industry's new code.
 - **Before 1 July 2027:** the subscription rules, before you sell or renew a care plan, and the rule on fees added to a price.

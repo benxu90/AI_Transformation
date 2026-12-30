@@ -4,11 +4,11 @@ Three answers decide most of what follows. Two of them come from other people an
 
 Fill in the brackets and send these yourself. Keep every reply in writing.
 
-**Order:** send all four before you start writing to businesses. The lawyer's and the accountant's go first, because you need those answers soonest. Offices may be closed for part of January, so ask each one for a date.
+**Order:** send all four before you start writing to businesses. The lawyer's and the accountant's go first, because you need those answers soonest. Offices may be closed for part of January, so ask each one for a date. If your [business email](email-setup.md) is not ready, send these four from your personal address and say that a new one is coming.
 
 ## 1. Lawyer: the session terms and the policy template first
 
-Ask for a fixed fee and a date. The law society of your state or territory can help you find someone. Attach the Word copies from `contracts/word/` and the policy template from `content/free-files/`. The questions follow the list in [`contracts/README.md`](../contracts/README.md), which has the detail and the sources.
+Ask for a fixed fee and a date. The law society of your state or territory can help you find someone. Attach the Word copies from `contracts/word/` and the policy template from `content/free-files/`. Add the text of "Your booking details" at the end of the email. It stands only on the website's terms page, so ask Claude to copy it for you. The questions follow the list in [`contracts/README.md`](../contracts/README.md), which has the detail and the sources.
 
 > **Subject:** Fixed-fee review of consulting contract templates
 >
@@ -39,6 +39,7 @@ Ask for a fixed fee and a date. The law society of your state or territory can h
 > - Who owns a message or a post that AI drafted and a person edited?
 > - Is a month-by-month support plan a "subscription contract" under the unfair trading law that starts on 1 July 2027?
 > - Is ticking a box at booking enough to accept the session terms?
+> - Stripe asks for the link to a privacy policy. I plan to link to the part of my terms page called "Your booking details", which I have copied below. Is it enough for a one-person practice?
 > - Does giving away a policy template marked "not legal advice" create exposure for me?
 > - Should I be a sole trader or a company, and does anything in these drafts depend on it?
 >

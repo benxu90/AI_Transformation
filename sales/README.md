@@ -4,6 +4,7 @@ Everything needed to get from a list of names to a first paid working session. T
 
 | File | Use it for |
 |---|---|
+| [`email-setup.md`](email-setup.md) | Setting up an email address at your own web address, before you open Stripe and Cal.com |
 | [`three-inquiries.md`](three-inquiries.md) | Four emails to send first: a lawyer, an insurance broker, Anthropic and your own accountant |
 | [`booking-setup.md`](booking-setup.md) | Setting up the page where a business books a working session and pays for it |
 | [`pipeline-template.csv`](pipeline-template.csv) | The column layout for your list of contacts |

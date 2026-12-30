@@ -21,7 +21,7 @@ This repository is the working folder for a new one-person business. The busines
 | `reports/` | The strategy report, written for US accounting firms before the focus changed. A record |
 | `research_notes/` | Research behind the report, and `Australian market and rules.md`. A record |
 | `launch_kit/` | Audit outline, price sheet, AI policy template, scorecard questions, first 12 video topics, `product-facts.md` (facts about Claude) and `australian-facts.md` (rules, dates and market facts) |
-| `sales/` | Outreach messages, conversation guide, booking set-up guide, working-session run-sheet, "what to bring" note, the audit on one page, the first four emails (`three-inquiries.md`), pipeline template |
+| `sales/` | Outreach messages, conversation guide, business email guide, booking set-up guide, working-session run-sheet, "what to bring" note, the audit on one page, the first four emails (`three-inquiries.md`), pipeline template |
 | `contracts/` | Drafts for a lawyer to review |
 | `content/` | Positioning, brand colour, video scripts, LinkedIn copy, free downloads |
 | `website/` | The public website: a short main page that shows four jobs before and after, a details page with the steps, fees and rules, the session terms, the readiness scorecard, and copies of the free downloads. Names, links and dates are in `website/site-settings.js` only, and the look is in `website/site.css` |
