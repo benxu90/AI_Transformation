@@ -60,9 +60,9 @@ What you put in this file is public once the site is online. While this reposito
 
 Any web host that serves a folder of files will do, often called static hosting. Upload `index.html`, `site.css`, `site-settings.js`, and the `details/`, `session-terms/`, `scorecard/`, `files/` and `fonts/` folders, arranged as they are here. Leave this README out. It holds notes for you, and anyone could open it.
 
-- Choose a web address without "Claude" or "Anthropic" in it.
+- Use the web address that you bought for your email, without "Claude" or "Anthropic" in it.
 - Ask Anthropic whether a plain mention of Claude on the site is fine. Its guidelines allow use "only in materials we approve beforehand". The question is ready in [`sales/three-inquiries.md`](../sales/three-inquiries.md).
-- **Keep your email working.** Your web address carries your email too. When you point it at the host, add the records that the host asks for and leave all MX and TXT records alone. If the host wants you to change the nameservers, copy those records to it first, from your own list at VentraIP, because two of them hold codes that are only yours. What each one does is in [`sales/email-setup.md`](../sales/email-setup.md).
+- **Keep your email working.** Your web address carries your email too. When you point it at the host, add the records that the host asks for and leave all MX and TXT records alone. If the host wants you to change the nameservers, copy those records to it first, from your own list at VentraIP, because two of them hold codes that are only yours. What all five mail records do is in [`sales/email-setup.md`](../sales/email-setup.md).
 - No host has been tried yet. Tell Claude which one you want and ask for the steps.
 - The pages set no cookies, have no forms and no visitor tracking, and load nothing from other websites. The terms page says which details the booking tools hold. Before you add an email list or visitor statistics, or change the booking tools, ask your lawyer whether you need a longer privacy notice.
 

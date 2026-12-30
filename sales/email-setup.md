@@ -7,7 +7,7 @@ When this is done, you write from an address at your own web address, such as `[
 | Your web address, also called a domain | VentraIP, an Australian seller | $10.95 for the first year, then $24.95 a year, GST included |
 | Your mailbox and work calendar | Google Workspace, the plan called Business Starter | $11.80 a month plus 10% GST, so $12.98. Free until you start the paid service in step 6, for up to 14 days. |
 
-That is about $167 in the first year. VentraIP has been giving new customers [the first year of an address free](https://ventraip.com.au/domain-giveaway/), and Google sometimes takes less from new customers in the first months, so look for both. Prices were read on 30 December 2026, and some of them only as search excerpts, so go by the amount at the checkout. The sources are at the end.
+That is about $167 in the first year. VentraIP has been giving new customers [the first year of an address free](https://ventraip.com.au/domain-giveaway/), and on some visits Google shows 50% off for the first three months, so look for both. Prices were read on 30 December 2026, and some of them only as search excerpts, so go by the amount at the checkout. The sources are at the end.
 
 Only you can do these steps, because each one needs your own sign-in, your identity or your card. Claude can fill in the settings for you to copy, and can read a screen you are unsure about. Cover passwords, codes and card numbers before you send a picture.
 
@@ -16,7 +16,7 @@ Only you can do these steps, because each one needs your own sign-in, your ident
 ## Before you start
 
 - **Your ABN, and your name as it stands there.** Look it up at [ABN Lookup](https://abr.business.gov.au/), or take the letter that came with your ABN. A `.com.au` address made from your own name has to match that name: first name first, nothing added, no short form. A middle name may be left out. If people know you by another name, a `.com.au` may be refused, so ask VentraIP before you buy.
-- **A name for the address.** Use your own. You can add another address when you have chosen a business name. Leave out "Claude" and "Anthropic".
+- **A name for the address.** Use your own. If it is taken, ask Claude for others. Leave out "Claude" and "Anthropic".
 - **What goes before the @.** Your first name is enough. It is the address people will see everywhere, so keep it short.
 - **A computer, a payment card and your bank's app.** Google asks for the card before it opens the mailbox, and may test it.
 
@@ -28,23 +28,25 @@ Only you can do these steps, because each one needs your own sign-in, your ident
 2. Order it for one year, with your ABN, "sole trader" and your name as it stands on the ABN. Choose a password that you use nowhere else. Say no to every extra: hosting, email, a website builder, privacy. Privacy services are not allowed for `.au` addresses anyway.
 3. As the contact, give an email address that is **not** at the new web address. Reminders then still reach you if it ever lapses. Anyone can look up this email, your name and your ABN, but not your street address or phone number.
 4. Check the spelling before you pay. A processed order is not refunded.
-5. Afterwards, turn on automatic renewal, which is off at first, and see under **Billing** that a card is saved. Without one, nothing renews, and if the address lapses, your email stops with it. VentraIP tries the card only once, so set a reminder in your calendar too, for a month before.
+5. When VentraIP shows the address under **Domains** as registered, turn on automatic renewal there. It is off at first. Then see under **Billing** that a card is saved: without one nothing renews, and if the address lapses, your email stops with it. VentraIP tries the card only once, so set a reminder in your calendar too, for a month before.
 
-**Your order may wait until 4 January 2027,** because the ABN register's online services are off until then. If it is refused, order again that day. Open the mailbox only when the address is yours: Google may refuse one that is not registered yet, and its free days run from the moment you sign up.
+**VentraIP may hold your order until 4 January 2027,** because the ABN register's online services are off until then. If it is refused, order again that day. Open the mailbox only when the address is registered: Google may refuse it before that, and its free days run from the moment you sign up.
 
-**No ABN yet?** You can apply from 4 January 2027. A complete application can get its number at once, but a review can take 20 business days, so into February. If you cannot wait, buy the same name with the ending `.au`. A citizen or permanent resident needs no ABN for it. VentraIP checks your identity with a driver licence, passport or Medicare card, and you type that number on its page only. First make sure that nobody else holds the `.com.au`, because you will want to add it later. The two cost about $50 a year together.
+**No ABN yet?** You can apply from 4 January 2027. A complete application can get its number at once, but a review can take 20 business days, so into February. If you cannot wait, buy the same name with the ending `.au`. A citizen or permanent resident needs no ABN for it, but Stripe and the signature in step 5 need yours. Until it comes, go on with step 6. VentraIP checks a driver licence, passport or Medicare card, and you type its number on its page only. First make sure that nobody else holds the `.com.au`, because you will want to add it later. The two cost about $50 a year together.
 
 ## 2. Open the mailbox
 
-1. Use a computer. In Chrome, click your picture at the top right and choose **Add Chrome profile**. If it offers to sign you in, say no. This is your business window, apart from your personal account. In another browser, open a private window.
-2. A link opens in the window you are reading in, which is your personal one. So copy this address into the business window: `workspace.google.com/intl/en_au/lp/business/`. Turn the switch **Annual** off, and start the free trial under **Starter**.
+1. Use a computer, and do not stop halfway: an unfinished sign-up can block your address. In Chrome, click your picture at the top right and choose **Add Chrome profile**. If it offers to sign you in, say no. This is your business window, and the same picture reopens it. In another browser, open a private window.
+2. A link opens in the window you are reading in, which is your personal one. So copy this address into the business window: `workspace.google.com/pricing?hl=en_au&region=AU`. On some visits Google shows 50% off for three months, about $19 in all. Reload the page a few times, and go on without it if it does not come. Turn the switch **Annual** off, and choose **Try now** under **Starter**.
 3. Your own name will do as the business name. Number of people: just you. Country: Australia. If Google asks for your current email address, give your personal one. There it is only a contact.
-4. When Google asks about a domain, say that you have one and type your new address. Do not buy one there. Check the spelling twice, because it cannot be changed during the trial.
+4. When Google asks about a domain, say that you have one and type the address you bought. It cannot be changed during the trial. Do not buy one there.
 5. Choose what goes before the @, and a new password that you use nowhere else.
 6. Billing: Australia and Australian dollars, because these cannot be changed later. Take the **Flexible Plan**, which you can leave in any month. The yearly plan saves about $25 a year, but you owe the whole year even if you stop.
-7. Pay by card, not by bank transfer. Google charges the card only after the free days, but it may test it with a small amount and ask for the six digits beside it.
+7. Pay by card, but not a prepaid or virtual one, and not by bank transfer. Google charges the card only after the free days, but it may test it with a small amount and ask for the six digits beside it.
 
-**Change your mind?** Cancel within the 14 days and before step 6, and you pay Google nothing. The web address stays yours.
+**Google says that it cannot complete your sign-up, or that the address is not registered?** The address may be too new. Try again daily for three days. If that fails, ask Claude before you buy anything else.
+
+**Change your mind?** Cancel at `admin.google.com` under **Billing**, **Subscriptions**, **More**, within the 14 days and before step 6, and you pay Google nothing. The web address stays yours.
 
 ## 3. Lock both accounts
 
@@ -58,9 +60,9 @@ Whoever gets into either one can read your mail.
 
 ## 4. Join the address to the mailbox
 
-**At Google, get your code.** In the business window, open `admin.google.com`. Go to **Menu**, **Account**, **Domains**, **Manage domains**, and choose **Verify domain**, then **Get started**. If VentraIP is not in the list of companies, choose **My domain uses a different host**. Copy the text that starts with `google-site-verification=`.
+**At Google, get your code.** In the business window, open `admin.google.com`. Go to **Menu**, **Account**, **Domains**, **Manage domains**, and choose **Verify domain**, then **Get started**. If VentraIP is not in the list of companies, choose **My domain uses a different host**. Copy the text that starts with `google-site-verification=`, and leave the page open.
 
-**At VentraIP, add three records.** Log in at the top right of ventraip.com.au. The page that opens is called VIPcontrol. Open **Domains**, then **DNS** beside your address, then **DNS Hosting**, which is free. Choose **Enable**, then **Set DNS**. Go on if it warns you about existing records: a new address has none to lose. Then choose **Add App Preset**, **Google Workspace**, **Apply DNS Preset**. That adds the first two. Compare them with the table. Add the third by hand: fill in the empty row at the top of the list and click the plus sign beside it.
+**At VentraIP, add three records.** Log in at the top right of ventraip.com.au. The page that opens is called VIPcontrol. Open **Domains**, then **DNS** beside your address, then **DNS Hosting**, which is free. Choose **Enable**, then **Set DNS**. Go on if it warns you about existing records: a new address has none to lose. Then choose **Add App Preset**, **Google Workspace**, **Apply DNS Preset**. That should add the first two. Compare them with the table. Add the third, and any that is missing, by hand: fill in the empty row at the top of the list and click the plus sign beside it.
 
 | Record | Type | Host | Value | What it does |
 |---|---|---|---|---|
@@ -74,18 +76,18 @@ If the form asks for a TTL, leave what is there. Each MX record needs the word `
 
 ## 5. Add your signature
 
-In the business window, open Gmail and choose the gear, **See all settings**, **General**, **Signature**, **Create new**. Paste the footer from [`outreach-messages.md`](outreach-messages.md), fill it in, choose it for new messages and for replies, and save.
+In the business window, open Gmail and choose the gear, **See all settings**, **General**, **Signature**, **Create new**. Paste the footer from [`outreach-messages.md`](outreach-messages.md), fill it in, choose it for new messages and for replies, and tick **Insert signature before quoted text in replies**. Without that box, replies hide it. Then save.
 
 Leave out your home address and your personal number. No business phone or PO box yet? Take that part out: your email address says how to reach you.
 
 ## 6. Send a test, then start the paid service
 
 - [ ] Write from the new address to your personal Gmail address, and answer from there. Both messages arrive.
-- [ ] Open the message in your personal Gmail on a computer. Beside **Reply**, choose the three dots, then **Show original**. Beside SPF it says PASS. Leave the DKIM line for now: until step 7, Google signs there with a name of its own.
-- [ ] In the business window, open `admin.google.com`, then **Billing**, **Subscriptions**, and choose **Start Paid Service**. If there is no such button, ask Google's support to start it. The first bill comes at the start of the next month.
+- [ ] Open the message in your personal Gmail on a computer. Beside **Reply**, choose the three dots, then **Show original**. Beside SPF it says PASS. If not, compare record 2 and test again the next day. Ignore the other lines until step 8, even a warning: Google still signs with a name of its own.
+- [ ] In the business window, open `admin.google.com`, then **Billing**, **Subscriptions**, and choose **Start paid service** in the banner at the top, then **Start paid service now**. If there is no such banner, show Claude a picture of the page. The first bill comes at the start of the next month.
 - [ ] On your phone, open the Gmail app, tap your picture, then **Add another account**, **Google**.
 
-**Why pay before the 14 days are over?** Google's terms for the free trial say not to send or receive personal data. So start the paid service before you write to anyone else, and before you open Stripe or Cal.com with this address.
+**Why pay before the 14 days are over?** Google's terms for the free trial say not to send or receive personal data. So start the paid service before you open Stripe or Cal.com with this address. Write to other people after step 8.
 
 ## 7. Sign your mail, one to three days after step 4
 
@@ -98,11 +100,11 @@ This signature is a hidden one. It lets the other side check that a message real
 
 ## 8. Add the last record and test again, two days after step 7
 
-1. At VentraIP add record 5: type TXT, host `_dmarc`, value `v=DMARC1; p=none`.
-2. A few hours later, send another test to your personal Gmail and open **Show original** again. SPF, DKIM and DMARC should all say PASS. If one is missing, test again the next day.
+1. At VentraIP add record 5: type TXT, host `_dmarc`, value `v=DMARC1; p=none`. It asks others to check records 2 and 4.
+2. A few hours later, send another test to your personal Gmail and open **Show original** again. SPF, DKIM and DMARC should all say PASS. If one is missing, compare records 2, 4 and 5 letter by letter, and test again the next day.
 3. Beside DKIM must stand your own web address. If the name there ends in `gappssmtp.com`, go back to step 7 and choose **Start authentication**.
 
-Now the address is ready for the people you want to work with. A new address has no reputation yet, so begin with a few personal messages a day, as the plan in [`README.md`](../README.md) says. Do not send a newsletter from it in the first weeks.
+Now the address is ready for the people you want to work with. A new address has no reputation yet, so begin with five personal messages a day, as the plan in [`README.md`](../README.md) says. Do not send a newsletter from it in the first weeks.
 
 ## Where the address goes next
 
@@ -127,6 +129,7 @@ Now the address is ready for the people you want to work with. A new address has
 | What you see | What to do |
 |---|---|
 | Google cannot verify the address | Compare record 3 letter by letter. Then wait and try again. |
+| Google says the address is already in use | A sign-up was left halfway. Try to sign in at `admin.google.com` with the new address and finish it there. If that fails, [Google's form](https://support.google.com/a/contact/domain_in_use) frees it. |
 | Mail does not come in, or Gmail cannot be activated | Each MX record at VentraIP needs the word `google` in its value. If it still fails the next day, add record 1 if it is missing. Only then delete every other MX record, and choose **Activate Gmail** again. |
 | The test lands in spam | Mark it "Not spam" and finish steps 7 and 8 before you write to anyone. |
 | VentraIP refuses the long text in record 4 | At Google, make a new one with 1024 in place of 2048. |
@@ -135,14 +138,14 @@ Now the address is ready for the people you want to work with. A new address has
 
 - **A free Gmail address.** You may use one for a business. But it cannot be renamed to your own address later. You would have to change it on the website, in Stripe, in Cal.com and in every document, and keep the old mailbox open for at least 30 days after your last message. The government's page also calls an address at your own web address "better for your business than a free email address", and says that some newsletter tools restrict free ones ([business.gov.au](https://business.gov.au/online-and-digital/get-a-business-email-address)).
 - **A cheaper mailbox.** Other companies sell one at your own address for less. You would then learn a new mail program, and some of them have no calendar. You can change later and keep your address, because the web address is yours.
-- **The same mailbox from VentraIP.** VentraIP sells Google's mailbox too, for $12.95 a month. You would have one login and one bill, but no free days. These steps go to Google itself, because a reseller gives the support in Google's place and can open the admin pages of your account until you switch that off. Choose one of the two ways, and never start both with the same address.
+- **The same mailbox from VentraIP.** It costs about the same, $12.95 a month, with one bill and a local phone line. These steps go to Google itself, because with a reseller a second company stands between you and your mail. VentraIP can open the admin pages until you switch that off, and it stops a service when a bill is more than seven days late. If one bill and a phone line matter more to you, decide before step 2, because changing halfway is hard. First ask its chat four things, and keep the answers. Is $12.95 the monthly price with GST? Is the mailbox paid from the first day, not a trial? How late may a bill be? Do the mailbox buttons in VIPcontrol still work once I switch off your access? Then ask Claude for the steps.
 
 ## Sources
 
 All read on 30 December 2026.
 
-- **Opened:** [Google's Australian prices](https://workspace.google.com/intl/en_au/lp/business/), [Google's questions and answers](https://workspace.google.com/intl/en_au/faq/), [terms of the free trial](https://workspace.google.com/terms/supplemental_terms/), [its terms on resellers](https://workspace.google.com/terms/service-terms/), [Chrome profiles](https://support.google.com/chrome/answer/2364824), [the Gmail app](https://support.google.com/mail/answer/6078445), [recovery details](https://support.google.com/accounts/answer/183723), [two-step sign-in](https://support.google.com/accounts/answer/185839) and [backup codes](https://support.google.com/accounts/answer/1187538), [signatures](https://support.google.com/mail/answer/8395), [how to see the test result](https://support.google.com/mail/answer/29436), [sharing a calendar](https://support.google.com/calendar/answer/37082), [who owns a YouTube channel](https://support.google.com/youtube/answer/4628007), business.gov.au on [web addresses](https://business.gov.au/online-and-digital/business-website/register-a-domain-name) and [business email](https://business.gov.au/online-and-digital/get-a-business-email-address)
-- **Read as search excerpts:** VentraIP on [its price](https://ventraip.com.au/domain-names/extensions/com-au/), [its Google mailbox](https://ventraip.com.au/email-apps/google-workspace/), [the records for Google](https://ventraip.com.au/support-centre/setting-up-google-workspace-mx-records/), [adding a record](https://ventraip.com.au/support-centre/add-remove-or-manage-dns-records-within-vipcontrol/), [two-factor sign-in](https://ventraip.com.au/support-centre/setting-up-two-factor-authentication-2fa/), [automatic payment](https://ventraip.com.au/support-centre/how-do-i-set-up-automatic-payments/), [renewal](https://ventraip.com.au/support-centre/enabling-and-using-automatic-renewal-on-your-domain-names/) and [the contact email](https://ventraip.com.au/support-centre/why-your-registrant-email-shouldnt-match-your-domain/); Google's help pages on [the free trial](https://knowledge.workspace.google.com/admin/getting-started/about-your-google-workspace-free-trial), [the card test](https://support.google.com/a/answer/12235911), [addresses that are not registered yet](https://support.google.com/a/answer/80610), [getting back into the account](https://support.google.com/a/answer/9436964), [what a reseller can open](https://knowledge.workspace.google.com/admin/billing/change-a-resellers-access-to-your-admin-console), [choosing where data is kept](https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions), [MX](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim), [DKIM before you switch it on](https://support.google.com/a/answer/180504) and [when it fails](https://support.google.com/a/answer/11612790), [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc) and [proving that the address is yours](https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace)
+- **Opened:** [Google's Australian prices](https://workspace.google.com/intl/en_au/lp/business/) and [its offers](https://workspace.google.com/pricing?hl=en_au&region=AU), [Google's questions and answers](https://workspace.google.com/intl/en_au/faq/), [terms of the free trial](https://workspace.google.com/terms/supplemental_terms/), [its terms on resellers](https://workspace.google.com/terms/service-terms/), [Chrome profiles](https://support.google.com/chrome/answer/2364824), [the Gmail app](https://support.google.com/mail/answer/6078445), [recovery details](https://support.google.com/accounts/answer/183723), [two-step sign-in](https://support.google.com/accounts/answer/185839) and [backup codes](https://support.google.com/accounts/answer/1187538), [signatures](https://support.google.com/mail/answer/8395) and [why replies hide them](https://support.google.com/mail/answer/11468381), questions to Google about [a refused sign-up](https://support.google.com/a/thread/392311984), [one left halfway](https://support.google.com/a/thread/391685379) and [cards it does not take](https://support.google.com/a/thread/389360487), [how to see the test result](https://support.google.com/mail/answer/29436), [sharing a calendar](https://support.google.com/calendar/answer/37082), [who owns a YouTube channel](https://support.google.com/youtube/answer/4628007), business.gov.au on [web addresses](https://business.gov.au/online-and-digital/business-website/register-a-domain-name) and [business email](https://business.gov.au/online-and-digital/get-a-business-email-address)
+- **Read as search excerpts:** VentraIP on [its price](https://ventraip.com.au/domain-names/extensions/com-au/), [its Google mailbox](https://ventraip.com.au/email-apps/google-workspace/), [late bills](https://ventraip.com.au/terms-policies-agreements/terms-of-service/), [its phone line](https://ventraip.com.au/blog/support-update-2026/), [the records for Google](https://ventraip.com.au/support-centre/setting-up-google-workspace-mx-records/), [adding a record](https://ventraip.com.au/support-centre/add-remove-or-manage-dns-records-within-vipcontrol/), [two-factor sign-in](https://ventraip.com.au/support-centre/setting-up-two-factor-authentication-2fa/), [automatic payment](https://ventraip.com.au/support-centre/how-do-i-set-up-automatic-payments/), [renewal](https://ventraip.com.au/support-centre/enabling-and-using-automatic-renewal-on-your-domain-names/) and [the contact email](https://ventraip.com.au/support-centre/why-your-registrant-email-shouldnt-match-your-domain/); Google's help pages on [signing up with a personal Gmail address](https://support.google.com/a/answer/15627411), [the free trial](https://knowledge.workspace.google.com/admin/getting-started/about-your-google-workspace-free-trial), [the card test](https://support.google.com/a/answer/12235911), [addresses that are not registered yet](https://support.google.com/a/answer/80610), [getting back into the account](https://support.google.com/a/answer/9436964), [what a reseller can open](https://knowledge.workspace.google.com/admin/billing/change-a-resellers-access-to-your-admin-console), [choosing where data is kept](https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions), [MX](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace), [SPF](https://knowledge.workspace.google.com/admin/security/set-up-spf), [DKIM](https://knowledge.workspace.google.com/admin/security/set-up-dkim), [DKIM before you switch it on](https://support.google.com/a/answer/180504) and [when it fails](https://support.google.com/a/answer/11612790), [DMARC](https://knowledge.workspace.google.com/admin/security/set-up-dmarc) and [proving that the address is yours](https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace)
 
 The rules on who may hold an Australian web address are in [`australian-facts.md`](../launch_kit/australian-facts.md), under "Your web address and email address".
 

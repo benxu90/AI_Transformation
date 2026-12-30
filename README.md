@@ -11,14 +11,14 @@ This plan was written on 29 and 30 December 2026. It assumes that many businesse
 1. **Decide whether this repository stays public.** It was public on GitHub on 27 December 2026, so anyone can read the price notes and the scripts. An owner who looks you up could find the script behind the message you sent. Making it private first is the safer choice. On GitHub, open the repository, then Settings, then General, then "Change repository visibility" at the bottom of the page.
 2. **Write two true sentences about yourself:** one on your background and one on what you have built and tested. The messages ask for them. See [`content/name-and-positioning.md`](content/name-and-positioning.md).
 3. **Use your own name.** Wherever a document says `[Your firm]`, put your own name until you have chosen a business name.
-4. **Set up your business email.** The footer of every message, Stripe, Cal.com and the session terms all show its address. [`sales/email-setup.md`](sales/email-setup.md) has the steps. Start now: they take less than two hours in all, but with up to a week of waiting once the address is yours.
+4. **Set up your business email.** The footer of every message, Stripe, Cal.com and the session terms all show its address. [`sales/email-setup.md`](sales/email-setup.md) has the steps. Start now: they take less than two hours in all, but with three to ten days of waiting once the address is registered.
 
 ## Before businesses reopen: 29 December to 8 January
 
 | What you do | What is ready for you |
 |---|---|
 | Get an ABN if you do not have one. It is free, and your messages, invoices and Stripe account need it. The register's online service is offline until 4 January 2027, so apply that day. If the form is complete you get an answer at once, but a review can take 20 business days. If the number has not come by 11 January, phone people you know first: a call counts as a message. | [business.gov.au](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) |
-| Set up your business email: your own name as the web address, with Google's mailbox behind it. Order the address first, which may have to wait until 4 January. Open the mailbox once the address is yours. Your first messages go out on 11 January. | [`sales/email-setup.md`](sales/email-setup.md) |
+| Set up your business email: your own name as the web address, with Google's mailbox behind it. Order the address now, because VentraIP may hold it until 4 January. Open the mailbox once the address is registered. Your first messages go out on 11 January. | [`sales/email-setup.md`](sales/email-setup.md) |
 | Send four emails. Ask your accountant when you have to register for GST, whether to be a sole trader or a company, and about any business name. Ask a lawyer to review the session terms and the policy template. Then write to an insurance broker and to Anthropic. Offices may be closed too, so ask each one for a date. If your new address is not ready, send these four from your personal one. | [`sales/three-inquiries.md`](sales/three-inquiries.md), [`contracts/word/`](contracts/word/) |
 | Once your business email works, set up your Stripe account and your booking page, and test a booking. The price is $300, and no GST is added, because you are not registered. | [`sales/booking-setup.md`](sales/booking-setup.md) |
 | Read two official pages in full: on marketing by email or text, and on privacy and AI tools. The messages and the policy rely on them, and the second has been read only as search excerpts. | [business.gov.au](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages), [the privacy regulator](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products) |
@@ -90,7 +90,7 @@ Ask each person you meet whether you may write to them, and note when and where 
 
 Most files here are plain text with light formatting marks. You do not send them as they are.
 
-- **Messages.** Copy the text of a message into your email or LinkedIn, fill in the brackets and keep the footer.
+- **Messages.** Copy the text of a message into your email or LinkedIn, fill in the brackets, and check that the footer stands there once.
 - **Pages for a business.** Word copies of the price sheet, the audit on one page and the "what to bring" note are in [`sales/word/`](sales/word/). The notes meant only for you are already removed. Open one in Word or Google Docs, save it under a new name, fill in the brackets and save it as a PDF.
 - **Contracts.** Word copies for your lawyer are in [`contracts/word/`](contracts/word/). Send a business nothing from there while it still has a "Draft" line or a `[LAWYER]` note in it.
 - **The policy template.** The Word document and the PDF in [`content/free-files/`](content/free-files/) are the versions to give away. Both still say `[Your firm]` at the bottom, so first ask Claude for copies with your name there, saved outside this folder while it is public. The business fills in the other brackets.
