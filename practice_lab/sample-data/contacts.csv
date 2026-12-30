@@ -1,0 +1,125 @@
+contact_id,email,kind,newsletter,how_they_agreed,agreed_on
+C-001,zelda@ambergate.example,customer,yes,signed up at the trade fair,2026-07-03
+C-002,bea@lichenfold.example,asked for a quote,yes,ticked the box on the web form,2025-07-20
+C-003,quentin@ivorybrook.example,supplier,no record,,
+C-004,piotr@rushlight.example,asked for a quote,no record,,
+C-005,mabel@rosehipley.example,asked for a quote,yes,ticked the box on the web form,2026-11-09
+C-006,saskia@ambergate.example,customer,no record,,
+C-007,ray@oxlipby.example,asked for a quote,unsubscribed,,
+C-008,lena@osierfield.example,asked for a quote,no record,,
+C-009,mateo@quarrystone.example,customer,yes,list bought from a data seller,2025-03-11
+C-010,gemma@peppercornby.example,asked for a quote,yes,asked for it by email,2025-07-13
+C-011,vera@hollyhocky.example,asked for a quote,no record,,
+C-012,abdul@ivorybrook.example,supplier,no record,,
+C-013,cleo@gooseberry.example,asked for a quote,unsubscribed,,
+C-014,asha@ragwortham.example,customer,no record,,
+C-015,yusuf@dovecotely.example,customer,yes,signed up at the trade fair,2025-11-02
+C-016,ailsa@nutmeggin.example,customer,yes,signed up at the trade fair,2025-08-26
+C-017,keiko@quincewell.example,asked for a quote,yes,ticked the box on the web form,2025-11-02
+C-018,bridie@peppercornby.example,asked for a quote,yes,ticked the box on the web form,2026-01-08
+C-019,linus@ivorybrook.example,supplier,no record,,
+C-020,abdul@ferrywell.example,asked for a quote,unsubscribed,,
+C-021,dieter@gorsewick.example,asked for a quote,yes,list bought from a data seller,2025-03-11
+C-022,astrid@tumbledown.example,asked for a quote,yes,ticked the box on the web form,2025-07-23
+C-023,luca@sorrelwick.example,asked for a quote,yes,ticked the box on the web form,2025-04-11
+C-024,emil@coltsfoot.example,customer,no record,,
+C-025,tane@reedmacely.example,asked for a quote,yes,ticked the box on the web form,2025-04-02
+C-026,rhea@kingcupley.example,customer,unsubscribed,,
+C-027,dominic@orchardly.example,customer,yes,ticked the box on the web form,2025-09-09
+C-028,henrik@wrenfield.example,customer,no record,,
+C-029,ivan@speedwellow.example,asked for a quote,yes,signed up at the trade fair,2025-12-08
+C-030,saskia@dovecotely.example,customer,yes,ticked the box on the web form,2025-11-03
+C-031,elke@elmswick.example,customer,yes,ticked the box on the web form,2025-08-20
+C-032,samir@juniperby.example,asked for a quote,no record,,
+C-033,caleb@bayleafy.example,customer,no record,,
+C-034,milo@peppercornby.example,asked for a quote,no record,,
+C-035,kwame@cobbleford.example,customer,no record,,
+C-036,rufus@jessamine.example,supplier,no record,,
+C-037,kwame@teaselwick.example,supplier,yes,ticked the box on the web form,2025-04-01
+C-038,max@elderby.example,asked for a quote,yes,ticked the box on the web form,2025-07-04
+C-039,tariq@eiderwick.example,asked for a quote,yes,asked for it by email,2025-06-30
+C-040,nico@saltmarshby.example,asked for a quote,yes,ticked the box on the web form,2026-01-29
+C-041,rufus@gooseberry.example,asked for a quote,yes,list bought from a data seller,2025-03-11
+C-042,bess@chaffinchley.example,customer,no record,,
+C-043,vera@elmswick.example,customer,no record,,
+C-044,dot@thriftley.example,asked for a quote,no record,,
+C-045,dominic@rosehipley.example,asked for a quote,no record,,
+C-046,gus@moorhenley.example,asked for a quote,no record,,
+C-047,amara@bayleafy.example,customer,no record,,
+C-048,odette@thimblewick.example,asked for a quote,no record,,
+C-049,cleo@jessamine.example,supplier,unsubscribed,,
+C-050,renee@tealwater.example,asked for a quote,yes,ticked the box on the web form,2025-03-19
+C-051,marcus@alderbeck.example,asked for a quote,yes,list bought from a data seller,2025-03-11
+C-052,linus@ferrywell.example,asked for a quote,unsubscribed,,
+C-053,amara@elmswick.example,customer,yes,signed up at the trade fair,2026-09-09
+C-054,basil@dovecotely.example,customer,no record,,
+C-055,elke@hollyhocky.example,asked for a quote,yes,ticked the box on the web form,2025-11-02
+C-056,desmond@pipewort.example,customer,yes,ticked the box on the web form,2026-06-12
+C-057,joel@kestrelmoor.example,asked for a quote,yes,ticked the box on the web form,2025-08-30
+C-058,farida@bayleafy.example,customer,yes,asked for it by email,2026-05-23
+C-059,milo@marigoldy.example,customer,yes,signed up at the trade fair,2026-08-03
+C-060,steph@brackenmoor.example,asked for a quote,yes,ticked the box on the web form,2025-09-16
+C-061,leila@dovecotely.example,customer,yes,ticked the box on the web form,2026-02-07
+C-062,quentin@lavenderry.example,customer,no record,,
+C-063,fergus@cobbleford.example,customer,yes,ticked the box on the web form,2026-03-26
+C-064,femi@cranesbill.example,asked for a quote,yes,asked for it by email,2026-08-04
+C-065,conrad@hollyhocky.example,asked for a quote,yes,signed up at the trade fair,2025-06-25
+C-066,sofia@ladlewick.example,customer,no record,,
+C-067,hamish@jessamine.example,supplier,yes,asked for it by email,2025-03-15
+C-068,yusuf@gooseberry.example,asked for a quote,yes,ticked the box on the web form,2025-07-05
+C-069,umar@quincewell.example,asked for a quote,no record,,
+C-070,nora@ivorybrook.example,supplier,unsubscribed,,
+C-071,yara@mulberrow.example,asked for a quote,yes,signed up at the trade fair,2026-01-28
+C-072,hana@wickerlow.example,asked for a quote,yes,ticked the box on the web form,2025-10-22
+C-073,ingrid@orchardly.example,customer,yes,ticked the box on the web form,2025-05-21
+C-074,tilly@pennywort.example,customer,yes,asked for it by email,2025-11-15
+C-075,carmen@mallowby.example,asked for a quote,yes,ticked the box on the web form,2026-01-10
+C-076,tess@bayleafy.example,customer,yes,asked for it by email,2025-06-07
+C-077,conrad@kingcupley.example,customer,no record,,
+C-078,callum@umberfold.example,asked for a quote,yes,asked for it by email,2026-07-15
+C-079,basil@ambergate.example,customer,no record,,
+C-080,rosa@cloverditch.example,asked for a quote,no record,,
+C-081,tess@samphirely.example,supplier,yes,ticked the box on the web form,2026-02-17
+C-082,mabel@ambergate.example,customer,unsubscribed,,
+C-083,nadia@puddlewren.example,customer,no record,,
+C-084,enzo@cobbleford.example,customer,yes,asked for it by email,2025-09-25
+C-085,greta@nettlecombe.example,customer,yes,ticked the box on the web form,2026-05-25
+C-086,anton@beechwick.example,asked for a quote,yes,ticked the box on the web form,2026-08-23
+C-087,owen@yarrowby.example,asked for a quote,yes,asked for it by email,2025-08-01
+C-088,saskia@dovecotely.example,customer,unsubscribed,,
+C-089,rhea@hollyhocky.example,asked for a quote,yes,ticked the box on the web form,2026-07-03
+C-090,keiko@teaselwick.example,supplier,no record,,
+C-091,xanthe@teaselwick.example,supplier,no record,,
+C-092,ailsa@kingcupley.example,customer,unsubscribed,,
+C-093,mei@dunnockhill.example,asked for a quote,yes,ticked the box on the web form,2026-10-15
+C-094,ines@fernhollow.example,customer,yes,signed up at the trade fair,2025-11-28
+C-095,col@fennimarsh.example,asked for a quote,yes,signed up at the trade fair,2025-09-23
+C-096,wes@lavenderry.example,customer,yes,ticked the box on the web form,2025-04-07
+C-097,hugo@kingcupley.example,customer,yes,ticked the box on the web form,2026-07-07
+C-098,leila@gooseberry.example,asked for a quote,yes,ticked the box on the web form,2026-02-09
+C-099,ingrid@lavenderry.example,customer,yes,list bought from a data seller,2025-03-11
+C-100,enzo@ferrywell.example,asked for a quote,no record,,
+C-101,isla@rosehipley.example,asked for a quote,unsubscribed,,
+C-102,farida@elmswick.example,customer,unsubscribed,,
+C-103,fergus@ferrywell.example,asked for a quote,unsubscribed,,
+C-104,kofi@inkberry.example,customer,yes,signed up at the trade fair,2026-10-17
+C-105,edith@burdockby.example,asked for a quote,yes,ticked the box on the web form,2025-10-12
+C-106,bruno@tansywick.example,customer,no record,,
+C-107,jaya@marigoldy.example,customer,yes,signed up at the trade fair,2025-03-25
+C-108,aroha@marrowby.example,asked for a quote,yes,asked for it by email,2025-04-09
+C-109,paloma@jessamine.example,supplier,yes,signed up at the trade fair,2026-01-21
+C-110,hamish@marigoldy.example,customer,yes,ticked the box on the web form,2025-04-12
+C-111,oskar@quincewell.example,asked for a quote,yes,asked for it by email,2026-02-28
+C-112,agnes@orchardly.example,customer,no record,,
+C-113,bronwyn@hobnail.example,customer,yes,ticked the box on the web form,2025-07-30
+C-114,dalia@cobbleford.example,customer,yes,ticked the box on the web form,2026-04-14
+C-115,gemma@samphirely.example,supplier,unsubscribed,,
+C-116,imogen@vetchley.example,customer,yes,ticked the box on the web form,2025-01-22
+C-117,jonah@samphirely.example,supplier,yes,asked for it by email,2025-02-16
+C-118,oskar@nutmeggin.example,customer,yes,ticked the box on the web form,2026-01-17
+C-119,silas@nutmeggin.example,customer,unsubscribed,,
+C-120,shona@dapplewood.example,asked for a quote,yes,signed up at the trade fair,2026-04-29
+C-121,priya@flaxenby.example,asked for a quote,yes,signed up at the trade fair,2025-04-25
+C-122,viv@harebellow.example,asked for a quote,yes,ticked the box on the web form,2026-10-21
+C-123,anil@brindlecote.example,customer,yes,list bought from a data seller,2025-03-11
+C-124,noor@bramblewell.example,asked for a quote,yes,signed up at the trade fair,2025-12-11

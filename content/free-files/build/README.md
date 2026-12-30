@@ -50,7 +50,7 @@ npm install -g docx
 python3 -m pip install pypdf pdfplumber Pillow
 ```
 
-Tested on Linux on 29 December 2026. Not tested on a Mac or on Windows.
+Tested on Linux on 30 December 2026. Not tested on a Mac or on Windows.
 
 ## What each script does
 

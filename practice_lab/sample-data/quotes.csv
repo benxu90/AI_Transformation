@@ -1,0 +1,45 @@
+quote_no,sent,customer,contact,email,job,amount_inc_gst,valid_until,status,closed_on,followups_sent,last_contact,last_note
+Q-2201,2026-10-27,Pennywort Gifts,Tilly,tilly@pennywort.example,Footpath sign,260,2026-11-26,won,2026-11-10,1,2026-11-10,Said yes.
+Q-2202,2026-10-29,Inkberry Print Shop,Kofi,kofi@inkberry.example,Lettering on one van,780,2026-11-28,won,2026-11-12,1,2026-11-12,Said yes.
+Q-2203,2026-11-02,Beechwick Dental,Anton,anton@beechwick.example,Reception sign,1240,2026-12-02,lost,2026-11-13,1,2026-11-13,Said no.
+Q-2204,2026-11-02,Bramblewell Optical,Noor,noor@bramblewell.example,"Shopfront sign with lights, 4 m",6100,2026-12-02,open,,2,2026-11-16,Second follow-up sent. No answer.
+Q-2205,2026-11-03,Chaffinchley Music,Bess,bess@chaffinchley.example,"Window lettering, one window",360,2026-12-03,won,2026-11-17,1,2026-11-17,Said yes.
+Q-2206,2026-11-03,Reedmacely Removals,Tane,tane@reedmacely.example,Lettering on two trucks,1980,2026-12-03,open,,2,2026-11-17,Second follow-up sent. No answer.
+Q-2207,2026-11-04,Dapplewood Kennels,Shona,shona@dapplewood.example,"Gate sign on posts, 2 x 1 m",1720,2026-12-04,open,,1,2026-11-10,First follow-up sent. No answer.
+Q-2208,2026-11-05,Mulberrow Fabrics,Yara,yara@mulberrow.example,"Painted timber shopfront sign, 3.6 m",3350,2026-12-05,lost,2026-11-19,1,2026-11-19,Said no.
+Q-2209,2026-11-06,Saltmarshby Seafood,Nico,nico@saltmarshby.example,Menu board,610,2026-12-06,open,,1,2026-11-12,First follow-up sent. No answer.
+Q-2210,2026-11-09,Coltsfoot Shoes,Emil,emil@coltsfoot.example,"Shopfront sign with lights, 3 m",4950,2026-12-09,won,2026-11-24,1,2026-11-24,Said yes.
+Q-2211,2026-11-09,Yarrowby Electrical,Owen,owen@yarrowby.example,Lettering on three utes,2460,2026-12-09,open,,2,2026-11-23,Second follow-up sent. No answer.
+Q-2212,2026-11-10,Burdockby Blinds,Edith,edith@burdockby.example,Reception sign,1280,2026-12-10,open,,3,2026-12-01,Third follow-up sent. No answer.
+Q-2213,2026-11-10,Elderby Records,Max,max@elderby.example,"Wall sign, flat panel, 2.4 m",1310,2026-12-10,lost,2026-11-25,1,2026-11-25,Said no.
+Q-2214,2026-11-11,Cranesbill Cleaning,Femi,femi@cranesbill.example,Lettering on two vans,1560,2026-12-11,open,,3,2026-12-02,Third follow-up sent. No answer.
+Q-2215,2026-11-12,Fennimarsh Fishing,Col,col@fennimarsh.example,"Banner, 3 x 1 m",190,2026-12-12,lost,2026-11-26,1,2026-11-26,Said no.
+Q-2216,2026-11-12,Lichenfold Pottery,Bea,bea@lichenfold.example,"Painted timber shopfront sign, 2 m",2900,2026-12-12,open,,2,2026-11-27,Second follow-up sent. No answer.
+Q-2217,2026-11-13,Moorhenley Marine,Gus,gus@moorhenley.example,Lettering on a boat trailer,980,2026-12-13,open,,1,2026-11-19,Selling the old trailer first. He will write to us.
+Q-2218,2026-11-16,Juniperby Travel,Samir,samir@juniperby.example,"Shopfront sign with lights, 3 m",5200,2026-12-16,open,,1,2026-11-20,On leave until 14 December. Asks us to write then.
+Q-2219,2026-11-16,Ragwortham Rentals,Asha,asha@ragwortham.example,Lettering on two cars,1560,2026-12-16,won,2026-12-01,1,2026-12-01,Said yes.
+Q-2220,2026-11-17,Harebellow Interiors,Viv,viv@harebellow.example,"Window lettering, one window",340,2026-12-17,open,,1,2026-11-23,Budget is decided in January. Asks us to write on 18 January.
+Q-2221,2026-11-17,Oxlipby Motors,Ray,ray@oxlipby.example,"Wall sign, flat panel, 3 m",1490,2026-12-17,open,,1,2026-11-23,Please stop emailing me.
+Q-2222,2026-11-18,Speedwellow Couriers,Ivan,ivan@speedwellow.example,Lettering on five vans,3900,2026-12-18,open,,1,2026-12-04,Said yes by phone. We are waiting for his email.
+Q-2223,2026-11-18,Tansywick Hardware,Bruno,bruno@tansywick.example,"Painted timber shopfront sign, 4 m",4350,2026-12-18,open,,1,2026-12-01,Asks if he can pay in two parts. No answer from us yet.
+Q-2224,2026-11-19,Cloverditch Cafe,Rosa,rosa@cloverditch.example,"Painted timber shopfront sign, 3 m",2980,2026-12-19,open,,1,2026-11-24,First follow-up sent. No answer.
+Q-2225,2026-11-19,Puddlewren Toys,Nadia,nadia@puddlewren.example,"Painted timber shopfront sign, 2 m",2900,2026-12-19,won,2026-12-02,1,2026-12-02,Said yes.
+Q-2226,2026-11-20,Eiderwick Physio,Tariq,tariq@eiderwick.example,Reception sign,1420,2026-12-20,open,,1,2026-11-25,First follow-up sent. No answer.
+Q-2227,2026-11-20,Ladlewick Catering,Sofia,sofia@ladlewick.example,Lettering on one van,780,2026-12-20,won,2026-12-03,1,2026-12-03,Said yes.
+Q-2228,2026-11-20,Tealwater Pools,Renee,renee@tealwater.example,"Yard sign on posts, 2.4 x 1.2 m",1650,2026-12-20,open,,1,2026-11-26,Asks for time until 11 December to choose colours.
+Q-2229,2026-11-23,Brackenmoor Gym,Steph,steph@brackenmoor.example,"Outside sign with lights, 6 m",12600,2026-12-23,open,,1,2026-11-26,First follow-up sent. She said the partners meet on 3 December.
+Q-2230,2026-11-23,Vetchley Pilates,Imogen,imogen@vetchley.example,Footpath sign,260,2026-12-23,lost,2026-12-04,1,2026-12-04,Said no.
+Q-2231,2026-11-24,Wickerlow Veterinary,Hana,hana@wickerlow.example,"Frosted window film, three windows",1180,2026-12-24,open,,1,2026-12-03,Asks if the price includes taking the old film off. No answer from us yet.
+Q-2232,2026-11-25,Gorsewick Flooring,Dieter,dieter@gorsewick.example,"Yard sign on posts, 2 x 1 m",1490,2026-12-25,open,,1,2026-11-30,First follow-up sent. No answer.
+Q-2233,2026-11-25,Thriftley Furniture,Dot,dot@thriftley.example,Footpath sign,260,2026-12-25,open,,0,2026-11-30,Has chosen another sign maker.
+Q-2234,2026-11-26,Fernhollow Bakehouse,Ines,ines@fernhollow.example,Menu board for the second shop,890,2026-12-26,open,,0,2026-12-02,Asks if the board can go outside. No answer from us yet.
+Q-2235,2026-11-26,Mallowby Dance Studio,Carmen,carmen@mallowby.example,Reception sign,1230,2026-12-26,open,,1,2026-12-01,First follow-up sent. No answer.
+Q-2236,2026-11-27,Sorrelwick Deli,Luca,luca@sorrelwick.example,Menu board,580,2026-12-27,open,,1,2026-12-02,First follow-up sent. No answer.
+Q-2237,2026-11-30,Dunnockhill Nursery,Mei,mei@dunnockhill.example,"Gate sign on posts, 2.4 x 1.2 m",1950,2026-12-30,open,,0,2026-11-30,Quote emailed. She liked the version with the fern.
+Q-2238,2026-12-01,Umberfold Joinery,Callum,callum@umberfold.example,"Painted timber shopfront sign, 2.4 m",3480,2026-12-31,open,,0,2026-12-01,Quote emailed. He is choosing between two colours.
+Q-2239,2026-12-01,Umberfold Joinery,Callum,callum@umberfold.example,Lettering on one van,780,2026-12-31,open,,0,2026-12-01,Quote emailed with the sign quote.
+Q-2240,2026-12-02,Rushlight Framing,Piotr,piotr@rushlight.example,"Window lettering, two windows",640,2027-01-01,open,,0,2026-12-02,Quote emailed.
+Q-2241,2026-12-03,Alderbeck Tiles,Marcus,marcus@alderbeck.example,"Wall sign, flat panel, 2 m",1380,2027-01-02,open,,0,2026-12-03,Quote emailed.
+Q-2242,2026-12-03,Thimblewick Tailoring,Odette,odette@thimblewick.example,"Window lettering, two windows",690,2027-01-02,open,,0,2026-12-03,Quote emailed.
+Q-2243,2026-12-04,Flaxenby Hair,Priya,priya@flaxenby.example,"Frosted window film, two windows",790,2027-01-03,open,,0,2026-12-04,Quote emailed.
+Q-2244,2026-12-04,Kestrelmoor Security,Joel,joel@kestrelmoor.example,Lettering on four cars,3240,2027-01-03,open,,0,2026-12-04,Quote emailed.

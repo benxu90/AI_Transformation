@@ -1,0 +1,53 @@
+enquiry_id,received,channel,came_from,post_id,first_reply,result
+E-263,2026-11-09,web form,customer already,,2026-11-11,no answer from them
+E-264,2026-11-09,phone note,post,P-01,2026-11-09,quoted
+E-265,2026-11-10,Instagram,web search,,2026-11-11,quoted
+E-266,2026-11-10,web form,word of mouth,,2026-11-11,no answer from them
+E-267,2026-11-10,web form,newsletter,P-03,2026-11-13,quoted
+E-268,2026-11-12,phone note,not known,,2026-11-16,not for us
+E-269,2026-11-12,web form,not known,,2026-11-13,not for us
+E-270,2026-11-12,phone note,customer already,,2026-11-16,quoted
+E-271,2026-11-13,web form,web search,,2026-11-16,quoted
+E-272,2026-11-16,web form,post,P-11,2026-11-18,quoted
+E-273,2026-11-16,Instagram,post,P-01,2026-11-18,visit booked
+E-274,2026-11-17,web form,post,P-10,2026-11-17,quoted
+E-275,2026-11-18,Instagram,web search,,2026-11-23,not for us
+E-276,2026-11-18,email,post,P-04,2026-11-20,visit booked
+E-277,2026-11-18,web form,newsletter,P-03,2026-11-19,quoted
+E-278,2026-11-18,email,web search,,2026-11-23,visit booked
+E-279,2026-11-19,Instagram,web search,,2026-11-20,not for us
+E-280,2026-11-19,Instagram,post,P-07,2026-11-20,visit booked
+E-281,2026-11-20,phone note,post,P-14,2026-11-23,no answer from them
+E-282,2026-11-22,web form,not known,,2026-11-25,no answer from them
+E-283,2026-11-22,web form,web search,,2026-11-26,quoted
+E-284,2026-11-24,email,web search,,2026-11-30,not for us
+E-285,2026-11-24,Instagram,not known,,2026-11-27,quoted
+E-286,2026-11-25,web form,post,P-21,2026-11-30,no answer from them
+E-287,2026-11-25,email,customer already,,2026-11-26,no answer from them
+E-288,2026-11-25,web form,word of mouth,,2026-11-26,visit booked
+E-289,2026-11-25,web form,not known,,2026-11-25,quoted
+E-290,2026-11-26,web form,web search,,2026-11-26,no answer from them
+E-291,2026-11-26,phone note,web search,,2026-11-26,quoted
+E-292,2026-11-26,email,post,P-18,2026-11-30,quoted
+E-293,2026-11-27,Instagram,post,P-11,2026-12-01,visit booked
+E-294,2026-11-27,Instagram,web search,,2026-11-30,quoted
+E-295,2026-11-28,web form,post,P-15,2026-11-30,not for us
+E-296,2026-12-01,Instagram,customer already,,2026-12-02,quoted
+E-297,2026-12-01,web form,word of mouth,,2026-12-02,visit booked
+E-298,2026-12-02,web form,customer already,,2026-12-04,quoted
+E-299,2026-12-02,Instagram,post,P-26,2026-12-04,quoted
+E-300,2026-12-03,web form,post,P-27,2026-12-04,visit booked
+E-301,2026-12-03,web form,web search,,,waiting
+E-302,2026-12-03,email,customer already,,,waiting
+E-303,2026-12-03,phone note,word of mouth,,,waiting
+E-304,2026-12-04,Instagram,post,P-26,,waiting
+E-305,2026-12-04,web form,not known,,,waiting
+E-306,2026-12-04,email,customer already,,,waiting
+E-307,2026-12-04,web form,customer already,,,waiting
+E-308,2026-12-04,email,web search,,,waiting
+E-309,2026-12-04,web form,customer already,,,waiting
+E-310,2026-12-05,email,not known,,,waiting
+E-311,2026-12-05,Instagram,post,P-26,,waiting
+E-312,2026-12-06,web form,not known,,,waiting
+E-313,2026-12-07,phone note,customer already,,,waiting
+E-314,2026-12-07,web form,customer already,,,waiting

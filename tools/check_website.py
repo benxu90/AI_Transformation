@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the website folder against the documents it repeats, and the prices in everything else that a firm reads.
+"""Checks the website folder against the documents it repeats, and the prices in everything else that a business reads.
 
     python3 tools/check_website.py
 
@@ -11,6 +11,7 @@ It changes nothing and needs nothing installed. It reports two things:
 Run it after you change a price, a repeated sentence, the session terms or the
 policy template, and again before you put the site online.
 """
+import csv
 import filecmp
 import re
 import shutil
@@ -27,12 +28,17 @@ from make_word_copies import COPIES, NOTES
 
 REPO = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "website"
+HOME, DETAILS = "index.html", "details/index.html"  # the two pages that sell: the short one, and the one with everything in it
 PRICE_SHEET = REPO / "launch_kit" / "2-price-sheet.md"
 FREE_FILES = REPO / "content" / "free-files"
+SAMPLE_DATA = REPO / "practice_lab" / "sample-data"
 
-# Sentences that must read the same in every document. See CLAUDE.md.
+# Sentences that must read the same in every document. See CLAUDE.md. The details page has all of them.
 SAME_EVERYWHERE = {
-    "what the audit is": "our recurring work reviewed and measured, one workflow built around your own "
+    "what the practice does": "I'm starting a practice that sets up marketing and sales workflows inside Australian businesses of "
+                              "5 to 50 people.",
+    "not an agency": "I do not run your marketing or your sales for you. I set up the workflows, and your own people run them.",
+    "what the audit is": "our recurring marketing and sales work reviewed and measured, one workflow built around your own "
                          "procedure and run by your team on live work, a one-page AI policy and a written roadmap",
     "how long the audit takes": "hree weeks, plus a follow-up measurement about 30 days later",
     "the refund": "If the workflow has not run on at least one example by the end of the session, tell me within "
@@ -44,45 +50,93 @@ SAME_EVERYWHERE = {
                                         "a change of mind after that point, because I will have prepared for your session "
                                         "and held the time.",
     "recording": "I record only if you ask for it and everyone on the call has said yes.",
-    "clients agreeing first": "A client's records go into an AI tool, or in front of me, only after that client has agreed.",
-    "what the regulator says": "The Tax Practitioners Board's guidance of 22 July 2026 says tax practitioners must get each "
-                               "client's permission before they pass client information to a third party, which can include "
-                               "entering it into an AI tool.",
+    "a person approving": "Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business "
+                          "approving.",
+    "the blocks": "Before the first live run we block the tools that send, post, spend, share or delete. Claude writes the draft, and "
+                  "one of your people sends it.",
+    "the business deciding first": "Your customers' details go into an AI tool, or in front of me, only after your business has checked "
+                                   "its privacy policy and decided in writing which details may go in.",
+    "work before that decision": "Until then we work on sample data, or on records that nobody could link to a person.",
     "where Claude keeps data": "Anthropic stores data from its Claude apps in the United States. It may process the data in "
                                "other countries too.",
     "no setting in Australia": "I found no setting that keeps it in Australia.",
-    "what to take out of a record": "take out at least names, ABNs, ACNs, trading names, addresses, phone numbers, email "
-                                    "addresses and account numbers, in the file name and the header rows too.",
-    "a doubtful record": "If in doubt, treat it as that client's record.",
-    "what the founder is not": "Not a registered tax agent or BAS agent",
-    "tax and GST": "Your firm's registered agent decides every tax and GST rule and checks the work.",
+    "what to take out of a record": "take out at least names, business names, addresses, phone numbers, email addresses, social media "
+                                    "names, and quote, order and invoice numbers, in the file name and the header rows too.",
+    "a doubtful record": "If in doubt, treat it as that customer's record.",
+    "no legal advice": "I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when "
+                       "it is not sure.",
+    "Anthropic's plugin": "Anthropic's Small Business plugin already does versions of these jobs, and Anthropic says it is available on "
+                          "every paid Claude plan. Try it first. What I add is a job that follows your own rules, is tested on "
+                          "your own past cases and is run by your own people.",
+    "no promised results": "I have no results to show yet, and I do not promise more sales. We count before and after, on your own work.",
     "independence": "is independent and is not affiliated with or endorsed by Anthropic.",
 }
 
-# Where the main page states each price. {0} and {1} are the amounts in that row of the price sheet.
+# The main page is short, so it repeats only these.
+ON_THE_MAIN_PAGE = ("what the practice does", "not an agency", "what the audit is", "how long the audit takes", "the refund",
+                    "the refund and the consumer law", "a person approving", "independence")
+
+# Where each page states each price. {0} and {1} are the amounts in that row of the price sheet.
 PRICE_PLACES = {
-    "Working session": ("90 minutes {0}", "Paid at booking Fee {0}"),
-    "Audit plus first workflow": ("about 30 days later {0} fixed", "comes next, for a fixed {0}.", "Fixed fee {0}"),
-    "Rollout": ("{0} to {1} fixed and quoted", "quoted after the audit {0} to {1}"),
-    "Care plan": ("Monthly {0} to {1} a month", "Monthly fee {0} to {1}"),
-    "Team workshop": ("{0} or {1} half day or full day", "Half day {0} Full day {1}"),
+    HOME: {
+        "Working session": ("Start here {0} credited",),
+        "Audit plus first workflow": ("{0} fixed",),
+        "Rollout": ("{0} to {1}",),
+        "Care plan": ("{0} to {1} a month",),
+        "Team workshop": ("{0} half day {1} full day",),
+    },
+    DETAILS: {
+        "Working session": ("90 minutes {0} paid at booking", "session terms and pay the {0}."),
+        "Audit plus first workflow": ("about 30 days later {0} fixed", "comes next, for a fixed {0}."),
+        "Rollout": ("4 to 6 weeks {0} to {1} fixed and quoted",),
+        "Care plan": ("notice {0} to {1} a month",),
+        "Team workshop": ("{0} or {1} half day or full day",),
+    },
+}
+
+# What the main page counts in the practice files, which belong to an invented sign maker. {} is the number of rows, and "open"
+# counts only the rows with that status.
+SAMPLE_COUNTS = {
+    "{} messages from 4 places": ("new-enquiries",),
+    "{} open quotes": ("quotes: open",),
+    "{} finished jobs": ("finished-jobs",),
+    "{} comments": ("customer-comments",),
+    "{} rows in 3 lists": ("enquiry-log", "quotes", "posts-and-emails"),
+    "{} rows in 8 files": ("new-enquiries", "price-guide", "quotes", "finished-jobs", "customer-comments", "contacts", "enquiry-log",
+                           "posts-and-emails"),
+}
+
+# What the main page says came out of the test, and the words in the answer key that say the same.
+ANSWER_KEY = REPO / "practice_lab" / "answer-key.md"
+SAMPLE_RESULTS = {
+    "6 replies and 3 call notes": "6 written replies, 3 call notes",
+    "7 follow-ups": "7 emails for 8 quotes",
+    "3 posts": "**Three posts,** one for each story",
+    "3 things to act on": "The three things to act on",
 }
 
 # Amounts that are not your prices. $110 is a public program's fee, in the conversation guide. Add others, such as a limit that
 # a lawyer sets, like this: {"$110", "$10,000"}
 OTHER_AMOUNTS = {"$110"}
 
-# A firm reads what starts with ">" in these files, and hears the answers in the conversation guide. The rest are your own notes.
+# A business reads what starts with ">" in these files, and hears the answers in the conversation guide. The rest are your own notes.
 MESSAGES = ("sales/booking-setup.md", "sales/conversation-guide.md", "sales/outreach-messages.md", "sales/working-session-runsheet.md")
 
 # The shared sentences that the session terms repeat too.
 IN_THE_TERMS = ("the refund", "the refund and the consumer law", "changing or cancelling a session", "recording",
-                "where Claude keeps data", "tax and GST")
+                "where Claude keeps data")
 
-# Every kind of information that stays out of a project. See rule 4 in CLAUDE.md.
-OFF_LIMITS = ["Tax file numbers", "Identity documents and their numbers", "Tax returns, notices of assessment and other ATO records",
-              "Full bank account and card numbers", "Payroll files with personal details", "Health information",
-              "Passwords, one-time codes, and myID or ATO logins", "Anything about a suspicious matter report"]
+# Every kind of information that stays out of a project, in the same words on both pages. See rule 4 in CLAUDE.md.
+OFF_LIMITS = (
+    "Passwords, door codes and one-time codes",
+    "Card and bank account numbers",
+    "Identity documents and tax file numbers",
+    "Health and other sensitive information",
+    "Details about children",
+    "Staff and payroll records",
+    "Bought or scraped contact lists",
+    "Anything told to you in confidence",
+)
 
 # Wording the business never uses about itself, or that the writing style rules out.
 NOT_ALLOWED = {
@@ -92,9 +146,13 @@ NOT_ALLOWED = {
     "a claim of status": r"re:(?i)\b(certified|official|officially|trusted by|approved by Anthropic|(Anthropic|Claude) partner)\b",
     "'in daily use'": "in daily use",
     "'I help' before the first client": r"re:\b(I|We) help\b",
-    "wording that could deny a firm its consumer rights": r"re:(?i)\bno refunds?\b|\b(non-?|not )refundable\b",
+    "wording that could deny a business its consumer rights": r"re:(?i)\bno refunds?\b|\b(non-?|not )refundable\b",
+    "a word from the earlier focus on accounting firms": r"re:(?i)\b(?:bookkeep\w*|month[- ]end|reconcil\w*|engagement letters?)\b|"
+                                                         r"(?<!\[)\byour firm\b(?!\])|(?<!law )\bfirms\b",
+    "a word that the writing rules leave out": r"re:(?i)\b(?:SMBs?|SMEs?|sales leads?|lead generation|funnels?|AI-powered|supercharg\w*|"
+                                               r"growth)\b|automate your marketing",
     "a word from the American version": r"re:\b(?i:attorneys?|Social Security|HIPAA|QuickBooks|sales tax|CPA firms?)\b|\bIRS\b",
-    "a word that promises too much about a client's record": r"re:(?i)\bde-?identified\b",
+    "a word that promises too much about a customer's record": r"re:(?i)\bde-?identified\b",
     "an American spelling": r"re:(?i)\b(?:organiz|specializ|summariz|recogniz|analyz|customiz|prioritiz)\w*|"
                             r"\b(?!(?:cap|down|mid|out|over|re)?siz|priz|seiz)\w+(?:iz|yz)(?:e[drs]?|ing|ations?)\b|"
                             r"\b(?:center|behavior|color|labor|toward|canceled|fulfill|enroll|judgment)\b",
@@ -108,10 +166,10 @@ SETTINGS_A_VISITOR_SEES = {
     "background": "two sentences about your background",
     "pricesValidFrom": "the month your prices apply from",
     "gstLine": "a line saying whether GST is added",
-    "email": "an email address, which a firm needs to ask a question or claim the refund",
+    "email": "an email address, which a visitor needs to ask a question or claim the refund",
 }
 
-# Needed once a firm can book, online or by email, because it agrees to the terms when it books.
+# Needed once a business can book, online or by email, because it agrees to the terms when it books.
 SETTINGS_IN_THE_TERMS = {
     "abnName": "the name on your ABN record",
     "abn": "your ABN",
@@ -138,15 +196,21 @@ SHAPES = {
 }
 
 
+NEVER_CLOSED = ("br", "hr", "img", "input", "link", "meta", "source", "wbr")
+
+
 class Page(HTMLParser):
-    """Collects the visible text, the ids, the addresses and the language of one page."""
+    """Collects the visible text, the prices, the ids, the addresses and the language of one page."""
 
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.path, self.parts, self.ids, self.links, self.loads, self.skip, self.lang = path, [], set(), [], [], 0, ""
         self.source = read(path)
+        self.sample, self.own = 0, []  # a part marked data-sample shows the invented business, so an amount in it is not a price
         self.feed(self.source)
         self.text = re.sub(r"\s+", " ", "".join(self.parts)).strip()
+        self.prices = dollars("".join(self.own))
+        self.said = re.sub(r"\s+", " ", "".join(self.own)).strip()  # without the words of the invented business and its customers
         self.plain = self.text.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
         # What stands between quotation marks: the whole scorecard, and the descriptions for search engines and link previews
         rest = re.sub(r' (?:class|style)="[^"]*"', "", self.source)
@@ -156,10 +220,14 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == "html":
             self.lang = attrs.get("lang", "")
+        if (self.sample or "data-sample" in attrs) and tag not in NEVER_CLOSED:
+            self.sample += 1
         if tag in ("script", "style"):
             self.skip += 1
         elif tag not in ("a", "b", "strong", "em", "i", "span", "abbr", "sup", "code", "time"):
-            self.parts.append(" ")
+            gap = " | " if tag in ("text", "tspan") else " "  # each piece of text in a drawing stands by itself
+            self.parts.append(gap)
+            self.own.append(gap)
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         if tag == "a" and attrs.get("href"):
@@ -168,12 +236,16 @@ class Page(HTMLParser):
             self.loads.append(attrs.get("src") or attrs["href"])
 
     def handle_endtag(self, tag):
+        if self.sample and tag not in NEVER_CLOSED:
+            self.sample -= 1
         if tag in ("script", "style"):
             self.skip -= 1
 
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
+            if not self.sample:
+                self.own.append(data)
 
 
 def dollars(text):
@@ -230,7 +302,7 @@ def is_abn(text):
 
 
 def check_firm_pages(prices, gst_line, problems):
-    """The prices and the GST line in the pages, contracts and messages for firms, and in the Word copies."""
+    """The prices and the GST line in the pages, contracts and messages for a business, and in the Word copies."""
     amounts = lambda text: dollars(text.replace("$[", "$"))  # the statement of work writes $[3,900]
     typed = lambda text: set(re.findall(SHAPES["gstLine"][0], " ".join(text.split())))
     texts = {source: NOTES.sub("", read(REPO / source)) for source, _, _ in COPIES}
@@ -271,11 +343,14 @@ def check_settings(settings, filled, sheet, problems):
             problems.append(f'site-settings.js: {key} is "{value}", which is not {what}')
         elif shape and re.search(r"(?i)\bexample\.(com|net|org)\b", value):
             problems.append(f'site-settings.js: {key} is still a stand-in, "{value}". Put the real one in, or leave it empty.')
+        elif key == "abn" and re.sub(r"\D", "", value) == "51824753556":
+            problems.append(f"site-settings.js: abn is still a stand-in, {value}. That one is the tax office's own, and guides use it as an "
+                            "example. Put yours in, or leave it empty.")
         elif key == "abn" and not is_abn(value):
             problems.append(f'site-settings.js: {value} is not a number that an ABN can have. Check it against your ABN record.')
         for name, pattern in NOT_ALLOWED.items():
             found = not shape and re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), value)
-            if found and not (name == "an American spelling" and key.endswith("Name")):  # a person or a firm can be called that
+            if found and not (name == "an American spelling" and key.endswith("Name")):  # a person or a business can be called that
                 problems.append(f'site-settings.js: {name}, "{found.group()}", in {key}')
     # A round price with GST on top can be divided by 11: $300 becomes $330. So can $5,500, the price planned for the audit,
     # before GST is added, so it counts as a price without GST. "US$" prices are Anthropic's own.
@@ -306,43 +381,69 @@ def first_slip(text):
     return 0
 
 
-def main():
-    home_path = SITE / "index.html"
-    if not home_path.is_file():
-        sys.exit(f"No page found at {home_path}")
-    pages = {path.resolve(): Page(path.resolve()) for path in sorted(SITE.rglob("*.html"))}
-    home, problems, missing = pages[home_path.resolve()], [], []
-
-    for name, sentence in SAME_EVERYWHERE.items():
-        if sentence not in home.plain:
-            problems.append(f"index.html: the sentence for {name} is missing or worded differently")
-    for item in OFF_LIMITS:
-        if f"<li>{item}".lower() not in home.source.lower():
-            problems.append(f"index.html: the off-limits list does not mention {item}")
-
-    price_sheet = read(PRICE_SHEET).split("\n---\n")[0]
+def check_prices(where, page, price_sheet, problems):
+    """Every price on the price sheet stands on the page, each in its place, and no other price does."""
     sheet = dollars(price_sheet.partition("\n## Payment")[0])  # Payment only repeats prices from the table above it
-    prices = sheet.union(OTHER_AMOUNTS)
-    for price in sorted(dollars(home.text) - prices):
-        problems.append(f"index.html: the price {price} is not on the price sheet")
-    for price in sorted(sheet - dollars(home.text)):
-        problems.append(f"index.html: the price {price} is on the price sheet but not on the page")
-
+    for price in sorted(page.prices - sheet - set(OTHER_AMOUNTS)):
+        problems.append(f"{where}: the price {price} is not on the price sheet")
+    if where == DETAILS:  # the main page leaves out Anthropic's own prices, and the places below cover all the others
+        for price in sorted(sheet - page.prices):
+            problems.append(f"{where}: the price {price} is on the price sheet but not on the page")
     # A half-day workshop can cost the same as the audit, so the two lists above can miss an old price. Look at each place.
-    for offer, places in PRICE_PLACES.items():
+    for offer, places in PRICE_PLACES[where].items():
         row = re.search(rf"\*\*{offer}\*\*.*", price_sheet)
         amounts = re.findall(r"\$[\d,]*\d", row.group()) if row else []
         for place in places:
             words = place.format(*amounts) if place.count("{") == len(amounts) else ""
-            if words not in home.plain:
-                problems.append(f'index.html: {offer} costs {" and ".join(amounts)} on the price sheet, but the page does not say "{words}". '
+            if words not in page.plain:
+                problems.append(f'{where}: {offer} costs {" and ".join(amounts)} on the price sheet, but the page does not say "{words}". '
                                 'If you changed those words on purpose, change PRICE_PLACES near the top of tools/check_website.py')
+
+
+def check_sample_counts(page, problems):
+    """The main page counts rows in the practice files and shows what came out of the test. If those change, the page must follow."""
+    for words, names in SAMPLE_COUNTS.items():
+        files = [(SAMPLE_DATA / f"{name.partition(':')[0]}.csv", name.partition(": ")[2]) for name in names]
+        if all(file.is_file() for file, _ in files):
+            count = sum(sum(not status or row["status"] == status for row in csv.DictReader(read(file).splitlines()))
+                        for file, status in files)
+            if words.format(count) not in page.plain:
+                problems.append(f'{HOME}: the practice files hold "{words.format(count)}", but the page does not say so')
+    for words, key in SAMPLE_RESULTS.items() if ANSWER_KEY.is_file() else ():
+        if words not in page.plain or key not in read(ANSWER_KEY):
+            problems.append(f'{HOME}: the page should say "{words}" and practice_lab/answer-key.md "{key}". If the result changed, '
+                            "change both, and SAMPLE_RESULTS near the top of tools/check_website.py")
+
+
+def main():
+    for name in (HOME, DETAILS):
+        if not (SITE / name).is_file():
+            sys.exit(f"No page found at {SITE / name}")
+    pages = {path.resolve(): Page(path.resolve()) for path in sorted(SITE.rglob("*.html"))}
+    home, details = (pages[(SITE / name).resolve()] for name in (HOME, DETAILS))
+    problems, missing = [], []
+
+    for where, page, names in ((HOME, home, ON_THE_MAIN_PAGE), (DETAILS, details, SAME_EVERYWHERE)):
+        for name in names:
+            if SAME_EVERYWHERE.get(name, "") not in page.plain:
+                problems.append(f"{where}: the sentence for {name} is missing or worded differently")
+    for where, page in ((HOME, home), (DETAILS, details)):
+        for item in OFF_LIMITS:
+            if not re.search(rf"<li>(<span>)?{item}", page.source):
+                problems.append(f'{where}: the list of what stays out does not say "{item}"')
+
+    price_sheet = read(PRICE_SHEET).split("\n---\n")[0]
+    prices = dollars(price_sheet.partition("\n## Payment")[0]).union(OTHER_AMOUNTS)
+    check_prices(HOME, home, price_sheet, problems)
+    check_prices(DETAILS, details, price_sheet, problems)
+    check_sample_counts(home, problems)
 
     # The price sheet is the master copy of the promise to take the session fee off the audit price.
     promise = re.search(r"If you go on to the audit[^.]* \$[\d,]+ comes off its price[^.]*\.", " ".join(price_sheet.split()))
-    if promise and promise.group() not in home.text:
-        problems.append(f'index.html: the price sheet says "{promise.group()}", but the page does not')
-    for where, text in (("index.html", home.text), ("launch_kit/2-price-sheet.md", price_sheet)):
+    for where, page in ((HOME, home), (DETAILS, details)):
+        if promise and promise.group() not in page.text:
+            problems.append(f'{where}: the price sheet says "{promise.group()}", but the page does not')
+    for where, text in ((HOME, home.text), (DETAILS, details.text), ("launch_kit/2-price-sheet.md", price_sheet)):
         if not promise and re.search(r"comes off|credited towards?|off the first half|less the \$", text):
             problems.append(f'{where}: it takes the session fee off the audit price, but the price sheet does not have the '
                             'sentence "If you go on to the audit, the $[amount] comes off its price."')
@@ -356,28 +457,28 @@ def main():
                 problems.append(f"session-terms/index.html: the terms are not the words in contracts/{CONTRACT.name}. {rebuild}")
         except ValueError as slip:
             problems.append(f"session-terms/index.html: {slip}, so the terms cannot be compared with the contract")
-    # The main page repeats these, so a lawyer's change to one of them must reach both pages.
+    # The details page repeats these, so a lawyer's change to one of them must reach both pages.
     for name in IN_THE_TERMS if terms else ():
         if SAME_EVERYWHERE.get(name, "") not in terms.plain:
-            problems.append(f"session-terms/index.html: the sentence for {name} is not the one on the main page. If the contract "
-                            "changed, change the main page to match, and the sentence near the top of tools/check_website.py")
+            problems.append(f"session-terms/index.html: the sentence for {name} is not the one on the details page. If the "
+                            "contract changed, change the details page to match, and the sentence near the top of tools/check_website.py")
 
     for page in pages.values():
         where = page.path.relative_to(SITE)
         if page.lang != "en-AU":
             problems.append(f'{where}: the language of the page is "{page.lang}" and should be "en-AU"')
-        if page is not home:
+        if page not in (home, details):
             if SAME_EVERYWHERE["independence"] not in page.plain:
                 problems.append(f"{where}: the sentence for independence is missing or worded differently")
             copied = (f". If it stands in a clause, change contracts/{CONTRACT.name}, then run: python3 tools/make_terms_page.py"
                       if page is terms else "")
-            for price in sorted(dollars(page.text) - prices):
+            for price in sorted(page.prices - prices):
                 problems.append(f"{where}: the price {price} is not on the price sheet{copied}")
         filled_in = re.findall(r'data-(?:site|firm-name)[^>]*>(\[[^<]*\])<', page.source)
         for gap in sorted(set(re.findall(r"\[[^\]]+\]", page.text)) - set(filled_in)):
             problems.append(f"{where}: a visitor reads {gap}, and no setting fills it in")
         for name, pattern in NOT_ALLOWED.items():
-            for text in (page.text, page.quoted):
+            for text in (page.said, page.quoted):
                 found = re.search(pattern[3:] if pattern.startswith("re:") else re.escape(pattern), text)
                 if found:
                     problems.append(f"{where}: {name}, in \"...{text[max(0, found.start() - 40):found.start() + 40]}...\"")
@@ -419,7 +520,7 @@ def main():
                             "has its Draft line or a [LAWYER] note")
         missing = [f"{what} ({key})" for key, what in SETTINGS_A_VISITOR_SEES.items() if not filled(key)]
         if not filled("email") and not filled("bookingUrl"):
-            missing.append("a booking link, unless firms book by email (bookingUrl)")
+            missing.append("a booking link, unless people book by email (bookingUrl)")
         else:
             missing += [f"{what} ({key})" for key, what in SETTINGS_IN_THE_TERMS.items() if not filled(key)]
 
@@ -447,7 +548,7 @@ def main():
         for item in [] if slip else missing:
             print(f"  - {item}")
         print(f"\nThe facts about Claude were last read on {settings.get('seatPriceCheckedOn')} (seat price) and "
-              f"{settings.get('trainingFactCheckedOn')} (data training, data storage, and the Xero and MYOB connections). Read them all again before you put the site online.")
+              f"{settings.get('trainingFactCheckedOn')} (data training and data storage). Read them all again before you put the site online.")
     return 1 if problems else 0
 
 

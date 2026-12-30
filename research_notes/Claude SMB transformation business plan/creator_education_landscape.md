@@ -1,3 +1,5 @@
+> Note, 30 December 2026: the focus is now marketing and sales workflows for Australian businesses. This file was written for the earlier focus and is kept as a record.
+
 > Note, 29 December 2026: this is the original research for US firms. The first firms are now Australian. See [research_notes/Australian market and rules.md](../Australian%20market%20and%20rules.md) for what changed.
 
 # Creator, educator and training landscape for Claude / AI education aimed at SMBs (as of 26 Dec 2026)

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>AI readiness scorecard</title>
-<meta name="claude:search" content="An AI readiness scorecard for Australian bookkeeping and accounting firms. A person answers twelve multiple-choice questions in four areas (foundations, process, people, governance) and gets a score out of 36, a result band, a bar for each area and one note on the area to start with. It is a calm, step-by-step form in charcoal, white and dark yellow, with the look of an advisory firm’s report. Also known as a self-assessment quiz, maturity assessment or readiness check.">
+<meta name="claude:search" content="An AI readiness scorecard for Australian businesses of 5 to 50 people, about their marketing and sales work. A person answers twelve multiple-choice questions in four areas (foundations, process, people, governance) and gets a score out of 36, a result band, a bar for each area and one note on the area to start with. It is a calm, step-by-step form in charcoal, white and dark yellow, with the look of a printed report. Also known as a self-assessment quiz, maturity assessment or readiness check.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">  <!-- an iPhone may turn a long number into a phone link -->
-<meta name="description" content="Twelve questions, about five minutes. See where an Australian bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
+<meta name="description" content="Twelve questions, about five minutes. See where an Australian business stands with AI in its marketing and sales work, and the one area to start with. No email address needed.">
 <meta property="og:title" content="AI readiness scorecard">
-<meta property="og:description" content="Twelve questions, about five minutes. See where an Australian bookkeeping or accounting firm stands with AI, and the one area to start with. No email address needed.">
+<meta property="og:description" content="Twelve questions, about five minutes. See where an Australian business stands with AI in its marketing and sales work, and the one area to start with. No email address needed.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../site.css">
@@ -304,7 +304,7 @@ legend { padding: 0; }
 .site-link { margin-top: 1.25rem; }
 .site-link a { display: inline-block; padding-block: 0.1875rem; }
 
-/* About your firm */
+/* About your business */
 .echo-row { display: grid; gap: 0.125rem; padding-block: 0.75rem; border-top: 1px solid var(--rule); }
 .echo-row:first-child { border-top-color: var(--ink); }
 .echo dt { color: var(--ink-soft); }
@@ -426,12 +426,12 @@ legend { padding: 0; }
         <div class="opening">
           <div>
             <h1 id="intro-title" tabindex="-1">AI readiness scorecard</h1>
-            <p class="lede">Twelve questions that take about five minutes. You will see where your firm stands with AI and which area to work on first.</p>
+            <p class="lede">Twelve questions that take about five minutes. You will see where your business stands with AI in its marketing and sales work, and which area to work on first.</p>
             <p class="actions no-print"><button type="button" class="btn btn-primary" id="btn-start">Start the scorecard</button></p>
             <p class="fine intro-privacy">Your answers stay on this page and are not sent to anyone. Closing or reloading the page clears them. You will not be asked for an email address.</p>
           </div>
           <dl class="account">
-            <div><dt>For</dt><dd>Australian bookkeeping and accounting firms</dd></div>
+            <div><dt>For</dt><dd>Australian businesses of 5 to 50 people</dd></div>
             <div><dt>Questions</dt><dd>12</dd></div>
             <div><dt>Time</dt><dd>About five minutes</dd></div>
             <div class="total"><dt>Score</dt><dd class="closed">Out of 36</dd></div>
@@ -442,7 +442,7 @@ legend { padding: 0; }
         <h2 class="row-side side-head" id="covers-title">What it covers</h2>
         <div class="row-main">
           <ol class="covers" id="covers" role="list" aria-labelledby="covers-title"></ol>
-          <p class="fine covers-note">Each answer scores 0 to 3, so the maximum is 36. A few optional questions about your firm come at the end.</p>
+          <p class="fine covers-note">Each answer scores 0 to 3, so the maximum is 36. A few optional questions about your business come at the end.</p>
         </div>
       </div>
     </section>
@@ -503,8 +503,8 @@ legend { padding: 0; }
           <p class="tip">
             <span id="tip-text"></span>
             <!-- FREE TEMPLATE LINK. It shows only when Governance is the area to start with.
-                 It opens the part of the main page where the template can be downloaded. -->
-            <a id="template-link" href="../index.html#free-material" hidden>Get the free template.</a>
+                 It opens the part of the details page where the template can be downloaded. -->
+            <a id="template-link" href="../details/index.html#free-material" hidden>Get the free template.</a>
           </p>
           <div class="cta no-print">
             <p class="cta-lead">Go through these results with me on a short call.</p>
@@ -512,12 +512,12 @@ legend { padding: 0; }
                  While that is empty, this button and the line above it stay hidden. -->
             <a class="btn btn-primary" id="book-link">Book a free 15-minute review</a>
           </div>
-          <p class="no-print site-link"><a id="site-link" href="../index.html#path">See how the process works and what each step costs</a></p>
+          <p class="no-print site-link"><a id="site-link" href="../details/index.html#path">See how the process works and what each step costs</a></p>
         </div>
       </div>
 
       <div class="row firm-row">
-        <h2 class="row-side side-head">About your firm</h2>
+        <h2 class="row-side side-head">About your business</h2>
         <dl class="row-main echo" id="firm-echo"></dl>
       </div>
 
@@ -589,25 +589,25 @@ legend { padding: 0; }
     {
       id: "foundations",
       name: "Foundations",
-      about: "Where books, documents and AI accounts live.",
-      tip: "AI works on what it can reach. Move books and documents into cloud systems before you connect them to AI. A first workflow can start from exported files. Either way, get the client’s agreement first.",
+      about: "Where enquiries, quotes and AI accounts live.",
+      tip: "AI works on what it can reach. Keep one list of enquiries, with the date, where each came from and who replied, and one list of quotes, with the status and the last note. A spreadsheet is enough to start. Before a list goes into an AI tool, decide in writing which customer details may go in.",
       questions: [
         {
-          text: "Where do your clients’ books live?",
+          text: "Where do new enquiries end up?",
           options: [
-            "Desktop software or spreadsheets on our own machines",
-            "A mix of desktop and cloud",
-            "Nearly all in a cloud ledger such as Xero or MYOB",
-            "All in a cloud ledger, set up to a firm standard"
+            "In people’s own inboxes and phones",
+            "In a shared inbox, but nobody keeps a list",
+            "Most are in one list or a customer database",
+            "Every one is in one list, with the date, where it came from and who replied"
           ]
         },
         {
-          text: "Where do documents and email live?",
+          text: "Where do you keep your quotes?",
           options: [
-            "Local drives, paper and personal inboxes",
-            "A mix",
-            "Google Workspace or Microsoft 365 for everyone",
-            "Workspace or 365, with the same folder structure for every client"
+            "In separate documents and emails",
+            "Numbered, but no list shows which are open",
+            "In one list, with the amount and the status",
+            "In one list, with the status, the last contact and the last note"
           ]
         },
         {
@@ -616,7 +616,7 @@ legend { padding: 0; }
             "Personal or free accounts, or I don’t know",
             "None",
             "A few individually paid accounts",
-            "A firm-owned business plan with a seat for each person"
+            "A business-owned plan with a seat for each person"
           ]
         }
       ]
@@ -624,34 +624,34 @@ legend { padding: 0; }
     {
       id: "process",
       name: "Process",
-      about: "The month end or BAS quarter, time tracking and review.",
-      tip: "A workflow that is not written down cannot be handed to AI or measured. Start with the checklist for the month end or BAS quarter.",
+      about: "How you answer, follow up, count and check.",
+      tip: "A workflow that is not written down cannot be handed to AI or measured. Start with the steps for answering an enquiry and following up a quote. Then look at your last 20 quotes and note what happened to each one.",
       questions: [
         {
-          text: "Is your process for the month end or BAS quarter written down?",
+          text: "Is the way you answer an enquiry and follow up a quote written down?",
           options: [
             "It lives in people’s heads",
             "Partly",
-            "A written checklist exists",
-            "A checklist is tracked for every client, every month or quarter"
+            "The steps are written down",
+            "The steps are written down, and everyone who does the job follows them"
           ]
         },
         {
-          text: "Do you know how long recurring work takes?",
+          text: "Do you know how long a customer waits for your first reply, and what happened to your last 20 quotes?",
           options: [
             "No",
             "A rough guess",
-            "Time is tracked per client",
-            "Time is tracked per task and reviewed monthly"
+            "We could count both from our lists",
+            "We count both every month"
           ]
         },
         {
-          text: "How does work get checked before it reaches a client?",
+          text: "How is a quote, a post or a newsletter checked before it goes out?",
           options: [
-            "It usually doesn’t",
-            "A partner catches things when there is time",
-            "A second person reviews most work",
-            "Every deliverable has a review step with a checklist"
+            "It usually isn’t",
+            "The owner reads it when there is time",
+            "A second person reads most of them",
+            "Every one has a review step, with a checklist for prices, dates and claims"
           ]
         }
       ]
@@ -663,7 +663,7 @@ legend { padding: 0; }
       tip: "Without an owner, AI tools tend to be quietly dropped. Name one person and give them time.",
       questions: [
         {
-          text: "Who would own AI at the firm?",
+          text: "Who would own AI in the business?",
           options: [
             "Nobody",
             "The owner, when there is time",
@@ -685,7 +685,7 @@ legend { padding: 0; }
           options: [
             "None",
             "People have watched videos on their own",
-            "One session for the whole firm",
+            "One session for the whole team",
             "Training by role, on our own work"
           ]
         }
@@ -694,8 +694,8 @@ legend { padding: 0; }
     {
       id: "governance",
       name: "Governance",
-      about: "AI policy, client data rules and what clients have agreed to.",
-      tip: "Check that your engagement letter covers AI tools and names the provider. If it does not, ask your adviser or professional body for the words. Then write a one-page policy that says which data may go into AI tools.",
+      about: "AI policy, customer details and who agreed to hear from you.",
+      tip: "Check your privacy policy, then decide in writing which customer details may go into AI tools. Keep a record of who agreed to get your news and offers, when and how. Then write a one-page AI policy for your team.",
       showTemplateLink: true,
       questions: [
         {
@@ -708,21 +708,21 @@ legend { padding: 0; }
           ]
         },
         {
-          text: "Do your security rules say which client data may go into AI tools?",
+          text: "Have you decided which customer details may go into AI tools?",
           options: [
-            "No rules",
-            "Unwritten",
-            "Written",
-            "Written, signed by everyone and reviewed in the last six months"
+            "No",
+            "We have talked about it, but nothing is written down",
+            "Yes, in writing",
+            "Yes, in writing, and checked against our privacy policy"
           ]
         },
         {
-          text: "Have clients agreed that you may put their information into AI tools?",
+          text: "Can you show who agreed to get your news and offers?",
           options: [
             "No, or I don’t know",
-            "Some know, but we haven’t asked them to agree",
-            "Some have agreed, or our engagement letter covers it only in general terms",
-            "Yes, in a signed engagement letter or consent that names the AI provider"
+            "For some of the people on our list",
+            "For most people on our list, in our email tool",
+            "For everyone on our list, with the date and how they agreed"
           ]
         }
       ]
@@ -741,13 +741,13 @@ legend { padding: 0; }
       min: 13,
       max: 24,
       name: "Ready for a first workflow",
-      message: "The firm has enough in place to get one workflow working and measured. Start on sample data, then go client by client as each one agrees."
+      message: "Your business has enough in place to get one workflow working and measured. Start on sample data. Customers’ details go in only after you have checked your privacy policy and decided in writing which ones may."
     },
     {
       min: 25,
       max: 36,
       name: "Ready to roll out",
-      message: "Most of the groundwork is done. Roll out client by client, as each one agrees."
+      message: "Most of the groundwork is done. Add one workflow at a time, and count before and after each one."
     }
   ];
 
@@ -756,23 +756,22 @@ legend { padding: 0; }
   const FIRM_QUESTIONS = [
     {
       id: "size",
-      text: "How many people work at the firm?",
+      text: "How many people work in the business?",
       options: ["1–4", "5–9", "10–24", "25–50", "51 or more"],
       columns: 5
     },
     {
       id: "role",
       text: "What is your role?",
-      options: ["Owner or partner", "Practice or operations manager", "Staff"],
-      columns: 3
+      options: ["Owner or general manager", "Sales or marketing", "Office or operations manager", "Something else"],
+      columns: 2
     },
     {
       id: "sink",
       text: "Which takes the most time each month?",
       options: [
-        "Reconciliations", "Chasing clients for documents", "Writing reports",
-        "Coding bills", "BAS", "Payroll prep",
-        "Workpapers and tax returns", "Client email", "Something else"
+        "Answering enquiries", "Writing quotes", "Following up quotes",
+        "Newsletter and posts", "The weekly or monthly numbers", "Something else"
       ],
       columns: 3
     },
@@ -808,7 +807,7 @@ legend { padding: 0; }
   });
   const TOTAL_MAX = AREA_MAX.reduce(function (sum, value) { return sum + value; }, 0);
 
-  // Steps: 0 is the intro, then one step per area, then the firm questions, then the results.
+  // Steps: 0 is the intro, then one step per area, then the questions about the business, then the results.
   const STEP_INTRO = 0;
   const STEP_FIRM = AREAS.length + 1;
   const STEP_RESULTS = AREAS.length + 2;
@@ -934,7 +933,7 @@ legend { padding: 0; }
   }
 
   function buildStepList() {
-    const names = AREAS.map(function (area) { return area.name; }).concat("Your firm");
+    const names = AREAS.map(function (area) { return area.name; }).concat("Your business");
     names.forEach(function (name, index) {
       const status = el("span", { class: "step-status" });
       const fill = el("span", { class: "step-bar-fill" });
@@ -1042,7 +1041,7 @@ legend { padding: 0; }
     });
 
     const firm = el("section", { class: "step", id: "step-" + STEP_FIRM, "aria-labelledby": "step-" + STEP_FIRM + "-title", hidden: true },
-      el("h1", { id: "step-" + STEP_FIRM + "-title", tabindex: "-1", text: "About your firm" }),
+      el("h1", { id: "step-" + STEP_FIRM + "-title", tabindex: "-1", text: "About your business" }),
       el("p", { class: "step-about", text: "These questions are optional and are not scored. Your answers appear with your results." })
     );
     FIRM_QUESTIONS.forEach(function (question) { firm.append(buildFirmQuestion(question)); });
@@ -1093,7 +1092,7 @@ legend { padding: 0; }
   function updateNavButtons() {
     const next = $("btn-next");
     if (state.step < AREAS.length) next.textContent = "Next: " + AREAS[state.step].name;
-    else if (state.step === AREAS.length) next.textContent = "Next: About your firm";
+    else if (state.step === AREAS.length) next.textContent = "Next: About your business";
     else next.textContent = "See my results";
   }
 
@@ -1312,7 +1311,7 @@ legend { padding: 0; }
     }
     lines.push("");
 
-    lines.push("About your firm");
+    lines.push("About your business");
     FIRM_QUESTIONS.forEach(function (question) {
       lines.push(question.text + " " + (firmAnswer(question) || "Not answered"));
     });

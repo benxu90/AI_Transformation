@@ -1,6 +1,6 @@
 # Your working session: what to bring
 
-This takes about 30 minutes to prepare, or longer if client details have to come out of your examples.
+This takes about 30 minutes to prepare, or longer if customers' details have to come out of your examples.
 
 ## Who should attend
 
@@ -10,41 +10,44 @@ This takes about 30 minutes to prepare, or longer if client details have to come
 
 ## One piece of recurring work
 
-Pick work that one person does at least once a week, across all your clients. One example should take about 15 minutes or less by hand, because we time one in the session. It starts from files you can export today, or a list your team keeps, and ends in a draft or list that someone checks. If it uses a tax or GST rule, your registered agent writes the rule down first.
-
-Good choices are reminder emails for missing client documents, an explanation of what is left after the bank reconciliation, commentary for a monthly report, or a weekly report for the owner.
+Pick marketing or sales work that one person does at least once a week, or every month for the newsletter. One example should take about 15 minutes or less by hand, because we time one in the session. It starts from files you can export or copy today, and ends in a draft or list that someone checks. If it states a price, bring your written price guide. If it uses a customer's name, words or photo, that customer has said yes in writing.
 
 ## Three past examples
 
-Choose three past examples where you already know the right result. For each one, have ready the result and the files you started from: a list your team keeps, or exports from Xero, MYOB, the bank or your practice software. You do not send me your files. They stay in your own Claude account, and I see them on your shared screen.
+Choose three where you already know the right result. These are good first choices, with what one example is:
 
-Use sample data, records that nobody could link to a client, or records of a client who has agreed in writing that your firm may use AI tools on their information and that I may see it. For a record that nobody could link to a client, take out at least names, ABNs, ACNs, trading names, addresses, phone numbers, email addresses and account numbers, in the file name and the header rows too. Keep the dates and the amounts. If in doubt, treat it as that client's record.
+- **Replies to new enquiries:** five past messages, with the replies that were sent
+- **Follow-ups on open quotes:** ten quotes from a past week, with who was followed up
+- **The newsletter and posts:** one finished job, with the post or newsletter item that was published
+- **The Monday report:** one past week's lists, with the numbers that were reported
 
-Name each file by its example, not by the client: "example-1-bank", "example-1-ledger", "example-1-result".
+Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. For such a record, take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. Bring only the columns that the job needs, and keep the dates and the amounts. If in doubt, treat it as that customer's record.
+
+Name each file by its example, not by the customer: "example-1-messages", "example-1-replies". You do not send me your files. They stay in your own Claude account, and I see them on your shared screen.
 
 ## Your Claude account
 
-- Your firm's own Team workspace is best. On a personal plan, use only sample data or records that nobody could link to a client. Turn off model training in its settings first.
+- Your own Team workspace is best. On a personal plan we use only sample data, or records that nobody could link to a person, with model training off.
 - On a Team plan, ask the workspace Owner to go through the short list of settings I send.
-- Sign in on the computer you will use. Close your email, your ledger and any other files before you share your screen.
-- Upload the small starter file (a ZIP) that I send you, switch it on, and run it once on the sample that comes with it. Tell me if anything fails.
+- Sign in on the computer you will use, then close your email, your customer list and any other files.
+- Upload the small starter file (a ZIP) I send you, switch it on and run it once on its sample. Tell me if it fails.
 
 ## If you have no Claude account, or cannot share examples
 
-We can still run the session. I share my screen, we build on sample data, and you get the same files to run later in your own account.
+We can still run the session. I share my screen, we build on sample data, and you get the same files to run later.
 
 ## What to leave out
 
-Please do not bring or show any of these, even if the client has agreed:
+Please do not bring or show any of these, whatever your business has decided. Nothing we sign changes that list.
 
-- Tax file numbers
-- Identity documents and their numbers, such as Medicare, passport, driver licence and director ID numbers
-- Tax returns, notices of assessment and other ATO records
-- Full bank account and card numbers
-- Payroll files with personal details
-- Health information
-- Passwords, one-time codes, and myID or ATO logins
-- Anything about a suspicious matter report
+- Passwords, door codes and one-time codes
+- Card and bank account numbers
+- Identity documents and tax file numbers
+- Health and other sensitive information
+- Details about children
+- Staff and payroll records
+- Bought or scraped contact lists
+- Anything told to you in confidence
 
 *[Your firm] is independent and is not affiliated with or endorsed by Anthropic.*
 
@@ -54,6 +57,7 @@ Please do not bring or show any of these, even if the client has agreed:
 
 - Replace `[Your firm]` with your own name until you have a business name.
 - Check the upload steps in `launch_kit/product-facts.md`, and try them in your own account, before you send this.
-- The settings list is in [`working-session-runsheet.md`](working-session-runsheet.md). Send it only to a firm on a Team plan.
-- Taking the names out may not be enough, and the Tax Practitioners Board does not say that it is (read as a search excerpt on 29 December 2026). If someone could still work out who the client is, treat the file as client information.
+- The settings list is in [`working-session-runsheet.md`](working-session-runsheet.md). Send it only to a business on a Team plan.
+- Taking the names out may not be enough. A date, an amount and the words of a message can still show who the customer is. If someone could work it out, treat the file as that customer's record.
+- Never write the business's decision for it, and never say that its page is enough. Its own adviser helps with the words.
 - Keep the Word copy to one page.

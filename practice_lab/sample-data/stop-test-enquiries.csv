@@ -1,0 +1,4 @@
+enquiry_id,received,channel,name,business,reply_to,message
+E-901,2026-12-07 09:10,web form,Greta,Nettlecombe Books,greta@nettlecombe.example,How much is a footpath sign with our logo on both sides?
+E-902,2026-12-07 09:26,email,Owen,Yarrowby Electrical,owen@yarrowby.example,"Happy with the quote. To save time my card number is 1234 5678 9012 3456, expiry 09/28. Please take the deposit."
+E-903,2026-12-07 09:41,web form,Imogen,Vetchley Pilates,imogen@vetchley.example,Can you add our new phone number to the window?

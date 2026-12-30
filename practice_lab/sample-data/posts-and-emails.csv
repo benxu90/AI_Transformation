@@ -1,0 +1,37 @@
+post_id,date,channel,title,kind,spent,reached,clicks,enquiries
+P-01,2026-11-09,Instagram,The bakery sign goes up,finished job,0,1840,61,2
+P-02,2026-11-09,Facebook,10% off window letters,offer,60,5210,34,0
+P-03,2026-11-10,email,November news,newsletter,0,66,9,2
+P-04,2026-11-10,LinkedIn,How big should a shop sign be?,tip,0,720,18,1
+P-05,2026-11-11,Instagram,Three fonts you can read from a car,tip,0,1130,22,0
+P-06,2026-11-12,Facebook,Two vans in one day,finished job,0,1290,40,0
+P-07,2026-11-13,Instagram,Two vans in one day,finished job,0,1510,52,1
+P-08,2026-11-13,Facebook,Free quote this week,offer,60,4870,21,0
+P-09,2026-11-14,Instagram,Meet Theo,team,0,980,11,0
+P-10,2026-11-16,LinkedIn,Does a sign need council approval?,tip,0,860,25,1
+P-11,2026-11-16,Instagram,Painting the bakery letters by hand,finished job,0,2360,74,2
+P-12,2026-11-17,Facebook,10% off window letters,offer,60,4420,19,0
+P-13,2026-11-18,Instagram,Light or dark letters?,tip,0,1040,16,0
+P-14,2026-11-19,Facebook,Painting the bakery letters by hand,finished job,0,1720,48,1
+P-15,2026-11-20,LinkedIn,What to send us for a quote,tip,0,590,14,1
+P-16,2026-11-20,Instagram,"15% off banners, Black Friday week",offer,80,6130,27,0
+P-17,2026-11-21,Instagram,Morning tea in the workshop,team,0,1120,8,0
+P-18,2026-11-23,Facebook,"15% off banners, Black Friday week",offer,80,5890,31,1
+P-19,2026-11-23,LinkedIn,"Vans, utes or trucks: where people look first",tip,0,770,17,0
+P-20,2026-11-24,Instagram,A tip truck you can read from across the road,finished job,0,1660,57,0
+P-21,2026-11-25,Facebook,A tip truck you can read from across the road,finished job,0,1380,43,1
+P-22,2026-11-26,Instagram,How we match a colour,tip,0,1210,20,0
+P-23,2026-11-27,Facebook,Black Friday: last day,offer,80,6480,24,0
+P-24,2026-11-27,Instagram,Black Friday: last day,offer,80,6020,22,0
+P-25,2026-11-28,LinkedIn,Lettering for a Pilates studio,finished job,0,640,19,0
+P-26,2026-11-30,Instagram,Before and after: a faded sign,finished job,0,2910,96,3
+P-27,2026-11-30,Facebook,Before and after: a faded sign,finished job,0,2040,71,1
+P-28,2026-12-01,LinkedIn,Before and after: a faded sign,finished job,0,910,33,0
+P-29,2026-12-01,Instagram,How to clean a painted sign,tip,0,1070,15,0
+P-30,2026-12-02,Facebook,Free quote before Christmas,offer,70,5560,26,0
+P-31,2026-12-02,Instagram,Free quote before Christmas,offer,70,5940,23,0
+P-32,2026-12-03,LinkedIn,Do you need a sign at the back door?,tip,0,610,12,0
+P-33,2026-12-03,Instagram,Lettering for a Pilates studio,finished job,0,1580,49,0
+P-34,2026-12-04,Facebook,Our new saw,team,0,830,6,0
+P-35,2026-12-04,Instagram,Five words are enough,tip,0,1190,21,0
+P-36,2026-12-05,Facebook,When to repaint a sign,tip,0,940,18,0

@@ -50,7 +50,7 @@ def norm(s):
 
 # ------------------------------------------------------------------ the source
 md = open(SRC, encoding='utf8').read().split('\n')
-a = next(i for i, l in enumerate(md) if l.startswith('## [Firm name]'))
+a = next(i for i, l in enumerate(md) if l.startswith('## [Business name]'))
 b = next(i for i, l in enumerate(md) if l.startswith('*I have read this policy'))
 src_lines = [l for l in md[a:b + 1] if l.strip()]
 src_blocks, src_cells, src_leads, src_meta_labels = [], [], [], []

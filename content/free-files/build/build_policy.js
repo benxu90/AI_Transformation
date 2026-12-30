@@ -64,7 +64,7 @@ const hp = (pt) => Math.round(pt * 2);                // points -> half-points
 
 // ---------------------------------------------------------------- read the source
 const md = fs.readFileSync(SRC, 'utf8').split(/\r?\n/);
-const first = md.findIndex((l) => /^##\s+\[Firm name\]/.test(l));
+const first = md.findIndex((l) => /^##\s+\[Business name\]/.test(l));
 const last = md.findIndex((l) => /^\*I have read this policy/.test(l));
 if (first < 0 || last < 0 || last < first) throw new Error('policy block not found in source');
 const block = md.slice(first, last + 1).filter((l) => l.trim() !== '');
@@ -203,7 +203,7 @@ const doc = new Document({
   creator: '',
   lastModifiedBy: '',
   title: 'AI acceptable-use policy template',
-  description: 'One-page AI acceptable-use policy template for a bookkeeping or accounting firm.',
+  description: 'One-page AI acceptable-use policy template for a business that uses Claude in its marketing and sales work.',
   styles: {
     default: {
       document: {
@@ -214,7 +214,7 @@ const doc = new Document({
         run: { font: C.titleFont, size: hp(C.titleSize), bold: true, color: C.accent, ...kern },
         paragraph: { spacing: { before: 0, after: 80, line: 240, lineRule: LineRuleType.AUTO }, keepNext: true },
       },
-      // Not used on the page; styled so that a heading a firm adds stays in the same palette.
+      // Not used on the page; styled so that a heading a business adds stays in the same palette.
       ...Object.fromEntries([13, 12, 11, 10.5, 10.5, 10.5].map((pt, i) => ['heading' + (i + 1), {
         run: { font: C.bodyFont, size: hp(pt), bold: true, color: C.accent },
         paragraph: { spacing: { before: 200, after: 80 }, keepNext: true },

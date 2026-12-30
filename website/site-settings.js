@@ -1,6 +1,6 @@
 // Settings for the whole website. This is the only file you need to edit to put
-// in your name, your links and your dates. The main page, the session terms and
-// the scorecard all read it.
+// in your name, your links and your dates. All four pages read it: the main page,
+// the details, the session terms and the scorecard.
 //
 // Put each value between the quotation marks, all on one line, and keep the comma
 // after it. Do not put a quotation mark (") inside a text. Leave a value empty
@@ -19,18 +19,18 @@ window.SITE_SETTINGS = {
   // tested yourself. Do the practice exercises before you write the second one.
   background: "",
 
-  // The address firms can write to. It is shown on the page and in the session
-  // terms, because a firm needs it to ask a question, to ask for the audit or to
-  // claim the refund.
+  // The address people can write to. The main page, the details page and the
+  // session terms show it, because a visitor needs it to ask a question, to ask
+  // for the audit or to claim the refund.
   email: "",
 
-  // Where a firm books a working session: a scheduling page or a payment link.
+  // Where someone books a working session: a scheduling page or a payment link.
   // While it is empty, the button turns into an email link.
   bookingUrl: "",
 
   // Optional. When you hold working sessions, for example "weekday mornings, Perth
-  // time". Say whose time it is, because the states differ. The page leaves the
-  // times out while this is empty.
+  // time". Say whose time it is, because the states differ. The details page leaves
+  // the times out while this is empty.
   sessionTimes: "",
 
   // Optional. Where someone books a 15-minute call about a scorecard result.
@@ -51,25 +51,25 @@ window.SITE_SETTINGS = {
 
   // For the session terms: the name and the number on your ABN record, and the
   // state or territory whose law applies. The ABN is also shown at the foot of
-  // the main page.
+  // the main page and the details page.
   abnName: "",
   abn: "",
   homeState: "",
 
   // The day your session terms start, for example "1 February 2027". Fill it in
   // before bookingUrl, once a lawyer has reviewed the terms. While it is empty,
-  // the terms page says that it is a draft, and no firm should pay under a draft.
+  // the terms page says that it is a draft, and nobody should pay under a draft.
   sessionTermsFrom: "",
 
   // The day you last read each fact on Anthropic's own pages. Check them again
   // before you put the site online. The sources are in launch_kit/product-facts.md.
-  // The second date stands beside three facts: model training, where data is
-  // stored, and the Xero and MYOB connections.
+  // The second date stands beside two facts: model training, and where data is
+  // stored.
   seatPriceCheckedOn: "29 December 2026",
   trainingFactCheckedOn: "29 December 2026",
 
   // Change to true once you have taken Anthropic's free AI Fluency for Small
-  // Business course and tried its Small Business plugin. The site then shows
-  // the answer that compares your work with them.
+  // Business course. The details page then shows one more answer, which
+  // compares your work with the course.
   takenAnthropicCourse: false
 };

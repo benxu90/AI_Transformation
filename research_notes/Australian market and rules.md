@@ -1,3 +1,5 @@
+> Note, 30 December 2026: the focus is now marketing and sales workflows for Australian businesses. This file was written for the earlier focus and is kept as a record.
+
 # Australian market and rules
 
 *Research on Australian bookkeeping and accounting firms of 5 to 50 people, read on 29 December 2026. "$" means Australian dollars.*

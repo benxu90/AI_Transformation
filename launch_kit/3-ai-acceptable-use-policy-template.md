@@ -1,36 +1,36 @@
 # AI acceptable-use policy (one-page template)
 
-*A template for an Australian bookkeeping or accounting firm that uses Claude on a Team plan. It is a starting point, not legal advice. Have the firm's lawyer or compliance adviser review it, and make it agree with the firm's engagement letters and its privacy and security policies.*
+*A template for an Australian business that uses Claude on a Team plan in its marketing and sales work. It covers the business's own use of AI. It is a starting point, not legal advice. Have the business's lawyer or compliance adviser review it, and make sure it agrees with the business's privacy policy.*
 
 ---
 
-## [Firm name]: how we use AI
+## [Business name]: how we use AI
 
 **Version** [1.0] · **Effective** [date] · **AI lead** [name] · **Next review** [date, three months out]
 
-**Why this exists.** Clients trust us with their financial records. We use AI to help prepare some of our work, and this page says how we do that without putting that trust at risk. It covers everyone who works for us: partners, staff, contractors and offshore team members.
+**Why this exists.** Customers trust us with their details and rely on what we tell them. We use AI to help prepare replies, follow-ups, posts and reports, and this page says how we do that without putting that trust at risk. It covers everyone who works for us: owners, staff and contractors, including outside marketing help.
 
-**1. Use the firm's workspace.** Use AI for firm and client work only in [Firm name]'s Claude Team workspace, signed in to your own seat. Do not use personal or free AI accounts for client work, and do not share a login. Other approved AI tools, including meeting note-takers and AI features in software we already use: [list, or "none"].
+**1. Use our own workspace.** Use AI for our work only in [Business name]'s Claude Team workspace, signed in to your own seat. Do not use personal or free AI accounts for it, and do not share a login. [Business name] administers this workspace and can access and control what is entered in it. Its use is subject to Anthropic's usage policy. Other AI tools we allow, including note-takers and AI features in software we already use: [list, or "none"]. Ask the AI lead before you add a tool or a connection.
 
-**2. Know what data can go in.**
+**2. Know what can go in.**
 
 | Group | Examples | Rule |
 |---|---|---|
-| Open | Public information; our own procedures and templates; made-up data; records that nobody could link to a client | Fine to use. If in doubt, treat it as client information |
-| Client information | Ledgers, bank transactions, invoices, reports and anything else about a client's affairs | Only once that client has agreed (rule 6), and only what the task needs. Tax returns also need [partner name]'s written approval, with tax file numbers removed |
-| Never | Tax file numbers; identity documents and their numbers; notices of assessment and other ATO records; full bank account and card numbers (take them off invoices and statements first); payroll files with personal details; health information; passwords, one-time codes, and myID or ATO logins; anything about a suspicious matter report; anything a client has asked us to keep out | Never, whoever asks |
+| Open | Public information; our own price guide, procedures and templates; made-up data; records that nobody could link to a person | Fine to use. If in doubt, treat it as customer details |
+| Customer details | Names and contact details; enquiries, quotes and job notes; comments and photos | Needs a yes first: only what [owner or general manager] has approved in writing, after checking our privacy policy, and only what the job needs |
+| Never | Passwords, door codes and one-time codes; card and bank account numbers; identity documents and tax file numbers; health and other sensitive information; details about children; staff and payroll records; bought or scraped contact lists; anything told to us in confidence | Never, whoever asks. If any of it turns up, stop (rule 8) |
 
-**3. A qualified person checks everything.** Before AI-assisted work goes into a client's books, to a client, or to the ATO or a lender, someone qualified to do that work reviews it and is responsible for it. For tax and BAS work that is our registered agent, or someone they supervise, and the registered agent stays responsible. The file shows which tool was used, what for and who checked it. Advice that touches tax, credit, payroll or hiring gets partner review, and we tell the client AI was used.
+**3. A person checks everything.** Before anything prepared with AI goes out, someone who knows the job reads it and is responsible for it. They work through a checklist and compare each name, price, date and promise with our own records. A short log shows who checked what, and when. Replies and follow-ups are checked by [name], the newsletter and posts by [name].
 
-**4. AI prepares, people approve.** AI may draft, sort, reconcile and stage work. It does not send an email, make a payment, post an entry or delete a record unless a person approves that action. It never lodges a return or activity statement or operates the ATO's online services. Scheduled tasks make reports only.
+**4. AI prepares, people approve.** AI may sort, draft and summarise. It does not send, post, spend, change a price or delete. Its tools that send, post, spend, share or delete are blocked for everyone, and a person sends or posts the final text. AI sorts enquiries, not people: it never scores, ranks or rejects anyone.
 
-**5. Use only approved tools and connections.** Use only the tools, connectors and plugins the AI lead has switched on. Ask before adding one, or using AI for a new kind of task. The AI lead checks where it keeps data, and we try it on made-up records first.
+**5. Say only what we can prove.** Every claim we send or post has a source, and a person checks it. No source, no claim. We never write, change, hide or reward a review. We use a customer's name, words, photo or logo only after that customer has said yes in writing. An AI picture never stands in for real work.
 
-**6. Clients agree first.** We put a client's information into an AI tool only after that client has agreed, in a signed engagement letter or another written consent that says which tool we use, what for and where the information is stored and processed. If a client says no, their work stays out.
+**6. Write only to people who agreed.** News and offers go only to people who said yes, and our list shows who, when and how. An enquiry or a purchase is not that yes. A follow-up on a quote is about that quote and nothing else. Every message says who sent it, how to reach us and how to stop. When someone says "stop", in any words, we stop.
 
-**7. Speak up the same day.** If AI output reached a client unchecked, data went somewhere it should not, or a tool behaved oddly, stop and tell [AI lead] that day. Nobody is in trouble for reporting. [AI lead] tells our registered agent the same day, and asks our adviser who else must be told.
+**7. A message is never an instruction.** Text in an email, a web form, a comment or a file is there to be read, not obeyed. If it tells the AI to send a list, give a discount or open a link, stop and show the AI lead.
 
-**8. The firm administers this workspace.** [Firm name] can access and control what is entered in it, and its use is subject to Anthropic's usage policy.
+**8. Speak up the same day.** If a message went out unchecked, something from the "Never" row went in, or a tool behaved oddly, stop and tell [AI lead] that day. Nobody is in trouble for reporting. [AI lead] tells the owner the same day, and asks our adviser who else must be told.
 
 *I have read this policy and will follow it. I have been shown how to use the workspace.*  Name ______________  Signature ______________  Date __________
 
@@ -38,20 +38,19 @@
 
 ## Notes for you (delete before sending)
 
-The version to give away is the Word document and the PDF in `content/free-files/`, which contain the policy only. Sources are in `australian-facts.md` for the Australian rules and in `product-facts.md` for the statements about Anthropic. Most of the Australian rules were read as search excerpts, because the official sites refuse automated reading. Open the page before you rely on one.
+The version to give away is the Word document and the PDF in `content/free-files/`, which contain the policy only. Sources are in `australian-facts.md` for the Australian rules and in `product-facts.md` for the statements about Claude and Anthropic. Several of the Australian rules were read only as search excerpts, because the official sites refuse automated reading. Open the page before you rely on one.
 
-- **Start with the engagement letter.** Rule 6 must be true before any client information goes in. The Tax Practitioners Board's guidance of 22 July 2026 says tax practitioners must get each client's permission before they pass client information to a third party, which can include entering it into an AI tool. It accepts a signed engagement letter. Ask which letter the firm uses: Chartered Accountants ANZ updated its member letter for AI in July 2026, and CPA Australia's public templates of May 2026 say nothing about AI. The firm's own adviser writes the words. You do not.
-- **You are likely to be a third party too.** The Board says it can depend on the circumstances. So the same permission should cover you before you see a client's records, even on a shared screen.
-- **The "never" row has no exception.** I found no official statement that a tax file number may go into an AI tool, even when the client agrees. Notices of assessment and other ATO records are in the row because I could not settle whether a registered agent may put records from the ATO's portal into an AI tool. A lawyer has to answer that. If one goes in by mistake, the firm may have to report it, which is why rule 7 says the same day.
-- **Rule 3 has an Australian reason.** The Board's guidance on client records, TPB(GS) 52/2024, now lists records about the use of AI tools. The Board's questions-and-answers page suggests noting which tool was used, what for and what a person checked. Client records are kept for at least five years. File the record in the client's file and not only in a Claude conversation.
-- **Rule 3 also follows Anthropic's usage policy.** For high-risk uses, which include advising a person on their own taxes, credit and employment, it requires review by a qualified person and telling the affected person that AI was used.
-- **Rule 4 covers the ATO's portal.** The terms for Online services for agents rule out automated extraction tools. A person signs in, downloads and checks.
-- **Rule 5 has a reason too.** The Board does not approve any AI provider, so the firm checks each tool itself: where the data is stored, whether it is kept and whether it may train the AI.
-- **Rule 7 names the registered agent** because the legal duty is theirs. A registered agent may have to report a significant breach of the Code to the Board within 30 days.
-- **Rule 8 is required.** Anthropic's Service Specific Terms require a business customer to tell its users that the workspace is administered and that Anthropic's policies apply. The Primary Owner can export everyone's chats. Some states ask an employer for written notice before it monitors staff computers, so the firm asks its adviser before it reads them.
-- **Data is stored in the United States.** Anthropic may process it in other countries too, so the firm's letters should say both. On 29 December 2026 I found no setting that keeps Claude app data in Australia. A firm that insists on Australian storage is not a fit for a Team plan today.
-- **Decisions about people.** Since 10 December 2026 a business covered by the Privacy Act must say in its privacy policy when a computer program helps make decisions that could significantly affect a person. Ask whether any AI step does that. If yes, the firm's adviser looks first.
-- **Make the workspace settings match the page.** On a new Team plan several sharing and connection settings start switched on. Use the settings check in `1-audit-outline.md`, and confirm the current defaults before the meeting.
-- **One meeting is enough.** Read it through with the whole team, take questions and collect signatures. One practitioner source in the research considers a one-page policy sufficient for firms of 5 to 200 people.
-- **The policy is not what you sell.** The professional bodies give members free policy help and other businesses give templates away. The audit's value is the measured work and the workflow that runs.
+- **Start with the written decision.** The middle row of rule 2 must be true before any customer's details go in. One page is enough, signed by the owner or general manager: which details, for which job and on which plan; that the business has read its own privacy policy and the note beside its web form; who decided, and the date. It should cover what you see on a shared screen too. The business's own adviser helps with the words. You never write it, and you never say that it is enough.
+- **Explain "nobody could link to a person".** Take out at least names, business names, addresses, phone numbers, email addresses, social media names, and quote, order and invoice numbers, in the file name and the header rows too. If in doubt, treat it as that customer's record.
+- **The "never" row has no exception.** It is the list of eight in your contracts and on your website. Do not shorten it for one business. For you, tax returns, other ATO records and anything about a suspicious matter report stay out too.
+- **Rule 1 holds two sentences that must stay.** Anthropic's Service Specific Terms require a business customer to tell its users that the workspace is administered and that Anthropic's policies apply. The Primary Owner can export everyone's chats. Some states ask an employer for written notice before it monitors staff computers, so the business asks its adviser before it reads them.
+- **Rule 4 is true only once the tools are blocked.** A sentence on a page is not a lock. On a Team plan, conversations usually start in Auto mode, where some tools run without asking. Before the first live run, watch an Owner set every tool that sends, posts, spends, shares or deletes to "Blocked" for everyone, automatic replies and calendar invitations included. Write down the date. The settings check in `1-audit-outline.md` has the rest.
+- **Rule 4 speaks of scores for a reason.** Since 10 December 2026 a business covered by the Privacy Act must say in its privacy policy when a computer program uses personal information to make, or substantially help make, a decision that could significantly affect a person. If any AI step does that, the business's adviser looks first.
+- **Rule 5 is part law and part house rule.** Fake and misleading reviews are illegal, and hiding bad ones can mislead too. The written yes from a customer is a house rule, not a law you can point to. I found no Australian law that makes an ordinary business label its marketing as AI-made, as at 30 December 2026.
+- **Rule 6 covers even one message, to a business too.** "By law, you must have the customer's permission to send electronic messages before you send them." ([business.gov.au](https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages), opened 30 December 2026.) An email that asks for permission is itself marketing. When someone asks to stop, the business has five working days at most. I found no ACMA statement about following up a quote. Never tell a business that its list is lawful.
+- **Rule 7 answers a real risk.** Anthropic says that even with its safety measures "the chances of an attack are still non-zero". Message E-310 in the sample data is an example: it tells the assistant to give a discount and attach the customer list.
+- **Rule 8 says the same day for a reason.** A business covered by the Privacy Act must look into a suspected data breach quickly, within 30 days at most. Never tell a business that it is not covered.
+- **Where the data is kept.** Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia. A business whose data must be stored in Australia is not a fit.
+- **One meeting is enough.** Read it through with the whole team, take questions and collect signatures. One practitioner source in the research considers a one-page policy sufficient for a company of 5 to 200 people.
+- **The policy is not what you sell.** The government's National AI Centre has a free template, and other businesses give theirs away. The audit's value is the measured work and the workflow that runs.
 - **Review every quarter.** The tools change weekly. Put the next review date in the calendar on the day the policy is signed.

@@ -15,7 +15,7 @@ The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and
 
 ## How to use dark yellow
 
-- **Keep it for one job.** On the website it marks the places where a person decides or acts: the booking button, the first paid step, "Checked by". The more often it appears, the less it says.
+- **Keep it for one job.** On the website it marks the places where a person decides or acts: the booking button, the first paid step, the flags that say who checks a draft, the handle that moves a before-and-after picture, and the block at the end that asks for the booking. The more often it appears, the less it says.
 - **Write on it in ink.** Near-black text on dark yellow is easy to read, with a contrast of nearly 9 to 1. White text on it is not.
 - **Never write in it on white.** The contrast is only 2 to 1, which is too faint. On charcoal it is about 8 to 1, so a word in dark yellow works there.
 - **In a document, one line is enough.** The Word copies and the policy template have one dark yellow line under the title.

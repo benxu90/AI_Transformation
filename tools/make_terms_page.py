@@ -5,7 +5,7 @@
 
 contracts/working-session-terms.md is the master copy. This script writes its
 clauses into website/session-terms/index.html, without the notes for the lawyer
-and for you, so that a firm reads the same words it agrees to. It changes only
+and for you, so that a business reads the same words it agrees to. It changes only
 the part of the page between the two TERMS comments.
 
 Run it after you change the contract, then run: python3 tools/check_website.py

@@ -1,9 +1,0 @@
-client_id,client_name,industry,contact_first_name,contact_email,ledger_system,close_due_day
-C01,Fernhollow Bakehouse,Bakery and cafe,Ines,ines.fernhollow@example.com,Xero,10
-C02,Quarrystone Landscaping,Landscaping,Mateo,mateo.quarrystone@example.com,Xero,15
-C03,Hobnail Auto Repairs,Car servicing and repairs,Bronwyn,bronwyn.hobnail@example.com,MYOB,10
-C04,Inkberry Print Shop,Printing,Kofi,kofi.inkberry@example.com,Xero,8
-C05,Tumbledown Bicycle Works,Bicycle sales and repairs,Astrid,astrid.tumbledown@example.com,QuickBooks Online,10
-C06,Pipewort Plumbing and Gas,Plumbing and gasfitting,Desmond,desmond.pipewort@example.com,MYOB,8
-C07,Wrenfield Architects,Architecture,Henrik,henrik.wrenfield@example.com,Xero,18
-C08,Ladlewick Catering,Catering,Sofia,sofia.ladlewick@example.com,Xero,15

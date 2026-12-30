@@ -12,53 +12,55 @@ Choose the business name by the end of month one and have a trade marks attorney
 
 ## What you say you do
 
-Until you have a first paying client, say "I'm starting a practice that helps". After that, say "I help".
+Until you have a first paying client, say "I'm starting a practice that sets up". After that, say "I set up".
 
-**The full sentence**
+**The full sentence, and the idea behind it**
 
-> I'm starting a practice that helps Australian bookkeeping and accounting firms of 5 to 50 people put Claude to work on their own processes.
+> I'm starting a practice that sets up marketing and sales workflows inside Australian businesses of 5 to 50 people. Claude prepares. Your people decide.
 
-**To a firm owner**
+In public, name no industry. Which businesses to approach first, and which to leave for later, is in [`sales/outreach-messages.md`](../sales/outreach-messages.md).
 
-> I start with one workflow, built around your own procedure and run by your own team.
+**To an owner**
 
-**To someone who serves these firms**
+> I start with one workflow, such as the follow-ups on your open quotes. It is built around your own procedure and run by your own team.
 
-> When your clients ask about AI, I can set it up properly and hand it over to them.
+**To someone who serves these businesses,** such as an IT provider or a web designer
 
-**Where you sit next to Anthropic's free material**
+> When your customers ask you about AI, I can set up one workflow with them and hand it over to their own people.
 
-> Anthropic's free course and its small-business plugin are the first step. What I offer is the step after: your procedures, your data rules, measured on your own work.
+**Next to Anthropic's own plugin**
 
-The course is free. The plugin comes with every paid Claude plan. Take the course and try the plugin yourself before you say this.
+> Anthropic's Small Business plugin already does versions of these jobs, and Anthropic says it is available on every paid Claude plan. Try it first. What I add is a job that follows your own rules, is tested on your own past cases and is run by your own people.
 
-**Where you sit next to other trainers**
+Try the plugin yourself before you say this, and take Anthropic's free course, AI Fluency for Small Business. Never call the plugin free.
 
-Others already teach AI to Australian accounting firms, so never say you are the first or the only one. Say what a firm can check for itself: one workflow, its own procedure, its own team, measured before and after.
+**Next to everyone else**
+
+Agencies, CRM consultants and AI trainers already sell to Australian businesses. Never say you are the first or the only one. Say what an owner can check: one workflow, the business's own procedure, its own team, counted before and after.
 
 ## Your background
 
 You will be asked who you are and whether you have done this before. Write one true sentence about your background and one about what you have built and tested, and use them wherever a message says `[one line on your background]`.
 
-If you have no paying client yet, say so. "You would be among my first" is a reason for the low first price, and people who know you will accept it.
+If you have no paying client yet, say so: "Not for a paying business yet." "You would be among my first" is a reason for the low first price, and people who know you will accept it.
 
 ## What you are not
 
 Say these plainly when asked. They build trust.
 
 - **Not part of Anthropic.** You are independent. You hold no partner, certified or approved title until Anthropic gives you one.
-- **Not a reseller.** The firm buys its own seats from Anthropic.
-- **Not an accounting, tax or legal adviser.** "I am not a registered tax agent or BAS agent. Your firm's registered agent decides every tax and GST rule and checks the work." Never list tax, BAS or GST as something you offer.
-- **Not a shortcut past client permission.** "A client's records go into an AI tool, or in front of me, only after that client has agreed."
-- **Not a seller of automation that runs unattended.** "Nothing I set up sends, pays, posts, lodges or deletes without a person at your firm approving."
+- **Not a reseller.** The business buys its own seats from Anthropic.
+- **Not a marketing agency.** "I do not run your marketing or your sales for you. I set up the workflows, and your own people run them."
+- **Not a lawyer.** "I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure."
+- **Not a promise of more sales.** "I have no results to show yet, and I do not promise more sales. We count before and after, on your own work."
 
 ## Rules for the business name
 
 - **Leave out "Claude" and "Anthropic".** Anthropic's published guidance says its names may not be part of a company, product or feature name or a logo. Treat the domain and the channel name the same way. The source is in `launch_kit/product-facts.md`.
 - **Leave out "official", "certified", "approved" and "partner".**
-- **Leave out "tax", "BAS" and "GST",** which suggest work that only a registered agent may offer. Leave out other accounting words if you might later serve another industry.
+- **Leave out "agency" and "media".** They suggest that you run a business's marketing for it.
 - **Make it easy to say and spell** on a phone call.
-- **Promise no result.** Avoid words like "faster", "10x" or "profit".
+- **Promise no result.** Avoid words like "faster", "boost" or "profit".
 
 Before you commit, check IP Australia's trade mark search, ASIC's business names register, the `.com.au` domain (you need an ABN to get one), and the YouTube and LinkedIn names.
 
@@ -73,9 +75,9 @@ None of these has been checked against trade marks, the business names register,
 | Name | The idea behind it |
 |---|---|
 | First Workflow | The first thing a client gets |
-| Measured Workflows | You measure before and after |
+| Measured Workflows | You count before and after |
 | Clean Handover | The client can run everything without you at the end |
 | Staged for Review | The work is prepared, and a person approves it |
-| Put to Work | From "put Claude to work" |
-| The Step After | The step after Anthropic's free course |
-| Baseline & Build | Measure first, then build |
+| Ready to Send | The draft is written, and a person sends it |
+| The Step After | The step after Anthropic's own course and plugin |
+| Baseline & Build | Count first, then build |

@@ -1,6 +1,6 @@
 # Set up booking and payment
 
-When this is done, a firm can book a working session without writing to you. It opens your booking page, picks a time, answers a few questions, agrees to the session terms and pays $300 by card. The session then appears in your calendar and in theirs, with a link to the video call.
+When this is done, a business can book a working session without writing to you. Someone there opens your booking page, picks a time, answers a few questions, agrees to the session terms and pays $300 by card. The session then appears in your calendar and in theirs, with a link to the video call.
 
 Three tools do the work:
 
@@ -32,7 +32,7 @@ Stripe asks for a separate account for each business that runs independently of 
 
 1. Sign in to Stripe. If you already have an account there, click its name in the upper left corner and choose **New account**. If not, sign up at stripe.com.
 2. Have these ready: your ABN, your legal name as it appears on the ABN, an email address for this business, a bank account for the payouts, and either a website or a description of what you sell.
-3. Describe the business in plain words. For example: "Paid 90-minute video sessions and consulting projects that help accounting and bookkeeping firms set up AI workflows. Sessions are paid by card at booking. Cancellations up to 24 hours before the session are refunded in full."
+3. Describe the business in plain words. For example: "Paid 90-minute video sessions and consulting projects that set up marketing and sales workflows with AI tools inside Australian businesses. Sessions are paid by card at booking. Cancellations up to 24 hours before the session are refunded in full."
 4. Open **Settings**, then **Business**, then **Public details**. Customers see these on receipts and card statements. Use your business email and not your home address or personal phone number, unless you are happy for customers to see them.
 5. In **Settings**, **Business**, **Customer emails**, turn on **Successful payments** and **Refunds**. Stripe then emails a receipt for each payment. By law you must give a receipt for anything over $75. To put your colour on it, open **Business**, then **Branding**, and use the codes in [`content/brand-colour.md`](../content/brand-colour.md).
 
@@ -43,9 +43,9 @@ Stripe asks for a separate account for each business that runs independently of 
 | Not registered for GST | 300 | "I am not registered for GST, so no GST is added." |
 | Registered for GST | 330 | "Prices include GST." |
 
-If you are registered, every $300 a firm sees becomes $330, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
+If you are registered, every $300 a business sees becomes $330, the refund and the credit included. Change it on the booking page, in the session terms and on the website. Your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
 
-**Invoices.** Use the words "tax invoice" only if you are registered. A firm then needs one from you before it can claim the GST back. Stripe's receipt may not count as one, so ask your accountant, or send a tax invoice yourself after each payment. If you are not registered, call it an "invoice".
+**Invoices.** Use the words "tax invoice" only if you are registered. A business then needs one from you before it can claim the GST back. Stripe's receipt may not count as one, so ask your accountant, or send a tax invoice yourself after each payment. If you are not registered, call it an "invoice".
 
 **Card fees.** Do not add a card fee to the price. Since 1 October 2026 businesses in Australia can no longer add a surcharge to card payments.
 
@@ -63,7 +63,7 @@ Connecting it lets Claude create the pages for you. If you would rather do it by
 
 Claude shows you both pages first and creates them after you agree. If you do it by hand, these are the settings.
 
-**Your hours.** One schedule for both pages: [your hours], in [your time zone]. Use the hours you will really keep. Weekday times that end by 7 pm suit a firm best: later, or on a Saturday, it may have to pay its staff a higher rate (read as a search excerpt). Each firm sees the times in its own time zone.
+**Your hours.** One schedule for both pages: [your hours], in [your time zone]. Use the hours you will really keep. Weekday times that end by 7 pm suit a business best: later, or on a Saturday, it may have to pay its staff a higher rate (read as a search excerpt). Each business sees the times in its own time zone.
 
 | Setting | Working session | Scorecard review |
 |---|---|---|
@@ -80,13 +80,15 @@ Claude shows you both pages first and creates them after you agree. If you do it
 
 **Text for the working session page.** Put in your GST line and the link to your session terms.
 
-> We take one piece of your recurring work, write down how your team does it, and build it into a Claude workflow that prepares the work for a person to approve. It is a 90-minute video call. The person who does the work today operates Claude while I guide.
+> We take one piece of your recurring marketing or sales work, write down how your team does it, and build it into a Claude workflow that prepares the work for a person to approve. Good first choices are replies to new enquiries, follow-ups on open quotes, the newsletter and posts, or the Monday report. It is a 90-minute video call. The person who does the work today operates Claude while I guide.
 >
 > **You keep** the workflow file and a one-page summary with a reviewer's checklist.
 >
-> **Your clients agree first.** A client's records go into an AI tool, or in front of me, only after that client has agreed. Until then we work on sample data, or on records that nobody could link to a client. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia.
+> **You approve.** Nothing I set up sends, posts, spends, changes a price or deletes without a person at your business approving.
 >
-> **Tax and GST.** I am not a registered tax agent or BAS agent. Your firm's registered agent decides every tax and GST rule and checks the work.
+> **Your business decides first.** Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. Anthropic stores data from its Claude apps in the United States. It may process the data in other countries too. On 29 December 2026 I found no setting that keeps it in Australia.
+>
+> **What I do not do.** I do not run your marketing or your sales for you. I set up the workflows, and your own people run them. I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure.
 >
 > **Price.** $300 in Australian dollars, paid by card when you book. [GST line] If you go on to the audit, the $300 comes off its price.
 >
@@ -94,7 +96,7 @@ Claude shows you both pages first and creates them after you agree. If you do it
 >
 > **Changes.** You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. If you cancel later or do not attend, I will move the session once to a new time at no charge. I do not refund a change of mind after that point, because I will have prepared for your session and held the time. If I have to cancel, you choose a new time or a full refund.
 >
-> **After you book** I send a short note on what to bring and a small starter file to load before we meet. Allow about 30 minutes to prepare, or longer if client details have to come out of your examples.
+> **After you book** I send a short note on what to bring and a small starter file to load before we meet. Allow about 30 minutes to prepare, or longer if customers' details have to come out of your examples.
 >
 > **Session terms.** [Link to your session terms] You accept them by ticking the box when you book, or by replying "I agree" to the booking email.
 >
@@ -104,23 +106,23 @@ Claude shows you both pages first and creates them after you agree. If you do it
 
 | Question | Type | Needed? |
 |---|---|---|
-| Firm name | Short text | Yes |
-| Which piece of work would you like to build? | One choice: Reminder emails for records that clients still owe, before the month end or BAS quarter. An explanation of what is left after the bank reconciliation. Commentary for a client's monthly report. A weekly report for the firm owner. Something else, or not sure yet. | Yes |
+| Business name | Short text | Yes |
+| Which piece of work would you like to build? | One choice: Replies to new enquiries. Follow-ups on open quotes. The newsletter and posts. The Monday report. Something else, or not sure yet. | Yes |
 | Who will operate Claude in the session? First name and role | Short text | Yes |
-| Which Claude plan does your firm have? | One choice: Team or Enterprise. A personal plan. None yet. | Yes |
+| Which Claude plan does your business have? | One choice: Team or Enterprise. A personal plan. None yet. | Yes |
 | Would you like a recording? I record only if you ask for it and everyone on the call has said yes. | One choice: Yes. No. Decide on the day. | Yes |
-| Anything I should know? Please leave out client names and client data. | Long text | No |
-| I have read the session terms and agree to them for my firm. | Tick box, with a link to the terms | Yes |
+| Anything I should know? Please leave out your customers' names and details. | Long text | No |
+| I have read the session terms and agree to them for my business. | Tick box, with a link to the terms | Yes |
 
-A tick box can hold a link. Type the words "session terms" as `[session terms](https://...)`, with the address of your terms. Your website has a page for the terms, and its address ends in `/session-terms/`. While the website is not online, attach the terms to your message and write "I have read the session terms you sent me and agree to them for my firm."
+A tick box can hold a link. Type the words "session terms" as `[session terms](https://...)`, with the address of your terms. Your website has a page for the terms, and its address ends in `/session-terms/`. While the website is not online, attach the terms to your message and write "I have read the session terms you sent me and agree to them for my business."
 
 **Text for the scorecard review page.**
 
-> Fifteen minutes on a video call to go through your scorecard result and the one area to start with. It is free. Bring your score. Please do not send client information.
+> Fifteen minutes on a video call to go through your scorecard result and the one area to start with. It is free. Bring your score. Please do not send customer information.
 >
 > [Your firm] is independent and is not affiliated with or endorsed by Anthropic.
 
-Ask for two things: the firm's name (needed) and the score out of 36 (not needed).
+Ask for two things: the business's name (needed) and the score out of 36 (not needed).
 
 ## 4. Connect your calendar
 
@@ -155,22 +157,24 @@ Give Claude the two links. They go into `website/site-settings.js` as `bookingUr
 
 Both links contain your name. While this repository is public, put them only in the copy of the website that you publish.
 
-Until the website is online, send the working session link in a message to a firm that has said yes, with the session terms attached.
+Until the website is online, send the working session link in a message to a business that has said yes, with the session terms attached.
 
 ## Before you share the paid link
 
-- [ ] An Australian lawyer has reviewed the session terms, and the copy a firm gets has no "Draft" line and no `[LAWYER]` note in it. Until then, keep the paid link to yourself.
-- [ ] A firm can read the terms before it pays: on your website, or attached to your message.
+- [ ] An Australian lawyer has reviewed the session terms, and the copy a business gets has no "Draft" line and no `[LAWYER]` note in it. Until then, keep the paid link to yourself.
+- [ ] A business can read the terms before it pays: on your website, or attached to your message.
 - [ ] You have a business email address, and it is the one Stripe and Cal.com show.
 - [ ] The price and the GST line are right, and they match on the booking page, in the session terms and on the website.
 - [ ] Every test above passed.
 
 ## After each booking
 
-Cal.com sends the confirmation. On the free plan you cannot change its wording, so send your own email within one working day. Read the firm's answers first:
+Cal.com sends the confirmation. On the free plan you cannot change its wording, so send your own email within one working day. Read the answers first:
 
 - **"Something else, or not sure yet."** Agree the work before you send the email, using the fit test in the [run-sheet](working-session-runsheet.md). If nothing fits, refund the full amount.
-- **No Claude plan yet.** Leave out "One file to load first". You share your own screen.
+- **A personal plan.** Their person operates in their own account, and only on sample data or on records that nobody could link to a person. Ask them to switch off model training in settings first. If taking the details out is too much work, they need no examples.
+- **No Claude plan yet.** They need no examples either. You share your own screen, so leave out "One file to load first".
+- **A health service, a school or childcare centre, or a business in finance, gambling, alcohol, or political or charity fundraising.** They have rules of their own that nobody here has checked. Offer the session on sample data only, or refund the full amount.
 
 The email:
 
@@ -180,7 +184,7 @@ The email:
 >
 > Thank you for booking. We meet on [day, date and time] by video call. The link is in your calendar invitation.
 >
-> **What to bring.** The attached note says who should attend and how to prepare three examples. It takes about 30 minutes, or longer if client details have to come out first. Use sample data, records that nobody could link to a client, or records of a client who has agreed in writing that your firm may use AI tools on their information and that I may see it.
+> **What to bring.** The attached note says who should attend and how to prepare three examples. It takes about 30 minutes, or longer if customers' details have to come out first. Your customers' details go into an AI tool, or in front of me, only after your business has checked its privacy policy and decided in writing which details may go in. Until then we work on sample data, or on records that nobody could link to a person. If your business has already decided, please send me a copy of that decision by [two days before].
 >
 > **One file to load first.** I've attached a small starter file, a sample and one sentence to try. Please have [the person who will operate Claude] upload it, switch it on and run the sentence once by [two days before]. If it doesn't work, tell me and we'll fix it before the session.
 >
@@ -188,7 +192,7 @@ The email:
 >
 > [Your name]
 
-Attach the Word copies of [`working-session-what-to-bring.md`](working-session-what-to-bring.md) and the session terms, and the starter file for the workflow they chose. Fill in the brackets first. The terms must have no "Draft" line and no `[LAWYER]` note left. The table in [`practice_lab/README.md`](../practice_lab/README.md) says which file, sample and sentence go together. For a firm on a Team plan, add the settings list from the [run-sheet](working-session-runsheet.md).
+Attach the Word copies of [`working-session-what-to-bring.md`](working-session-what-to-bring.md) and the session terms, and the starter file for the workflow they chose. Fill in the brackets first. The terms must have no "Draft" line and no `[LAWYER]` note left. The table in [`practice_lab/README.md`](../practice_lab/README.md) says which file, sample and sentence go together. For a business on a Team plan, add the settings list from the [run-sheet](working-session-runsheet.md).
 
 ## When plans change
 

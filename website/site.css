@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The look of all three pages: the report of an advisory firm, in charcoal,
+   The look of all four pages: a well-printed business report, in charcoal,
    white and dark yellow.
 
    White pages, charcoal fields, a fine serif for headings and a clear sans for
@@ -8,15 +8,15 @@
 
      SOLID DARK YELLOW MARKS WHERE A PERSON DECIDES OR ACTS.
 
-   The button that books, the first paid step, the cell a partner has to sign,
+   The button that books, the first paid step, the line a person has to approve,
    the last section. Do not fill anything else with it.
 
    Words on dark yellow are always near-black, never white. Dark yellow is never
    the colour of words or of a thin line on white: it is too pale to read there.
    Links are therefore near-black and underlined.
 
-   The home page, the scorecard and the session terms all load this file, so
-   change a colour, a font or a button here once. What only one page needs is in
+   The main page, the details, the scorecard and the session terms all load this
+   file, so change a colour, a font or a button here once. What only one page needs is in
    the <style> block of that page.
 
    The fonts are Source Serif 4 and Source Sans 3. Both are free to use on any
@@ -126,7 +126,7 @@ body {
 
 h1, h2, h3, h4, p, dl, dd, ul, ol, figure, table { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; font-optical-sizing: auto; font-variant-numeric: proportional-nums lining-nums; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto; font-variant-numeric: proportional-nums lining-nums; text-wrap: balance; }
 p, dt, dd, li, th, td { text-wrap: pretty; }
 h1 { font-size: var(--t6); line-height: 1.07; letter-spacing: -0.018em; }
 h2 { font-size: var(--t5); line-height: 1.12; letter-spacing: -0.012em; }
@@ -223,6 +223,31 @@ header.cover { border-bottom: 1px solid var(--rule); background: var(--paper); }
   .brand:not(:has(a)) { padding-block: 0.5rem; }
 }
 
+/* The main page and the details page have a menu in the masthead, and the button that books */
+.with-menu ul { display: flex; flex-wrap: wrap; gap: 0 1.625rem; }
+.with-menu li a, .masthead-book a { font-size: var(--t1); }
+.with-menu li a { color: var(--ink-soft); text-decoration-color: transparent; }
+.with-menu [aria-current] { color: var(--ink); font-weight: 600; text-decoration-color: currentColor; }
+@media (hover: hover) { .with-menu li a:hover { color: var(--ink); text-decoration-color: var(--mark); } }
+.masthead-book { margin-left: auto; font-weight: 600; }
+.masthead-book a { -webkit-tap-highlight-color: var(--tap-dark); }  /* it stands on yellow */
+@media (max-width: 61.99rem) {
+  .with-menu .masthead { padding-block: 0.625rem 0.25rem; }
+  .with-menu nav { order: 1; flex-basis: 100%; }
+  .with-menu ul { gap: 0 1.25rem; }
+  .with-menu li a { padding-block: 0.5625rem; }
+}
+/* On a narrow phone the button is a plain link, so that it fits beside the name */
+@media (min-width: 24rem) {
+  .masthead-book { align-self: center; }
+  .masthead-book a { padding: 0.6875rem 1.125rem 0.625rem; border-radius: 2px; background: var(--mark); color: var(--on-mark); line-height: 1.25; text-decoration: none; }
+  @media (hover: hover) { .masthead-book a:hover { background: var(--ink); color: var(--paper); } }
+}
+/* On a window tall enough, the menu stays in view, and so does the button in it */
+@media screen and (min-width: 62rem) and (min-height: 40rem) {
+  header.with-menu { position: sticky; top: 0; z-index: 3; }
+}
+
 /* The title of the page, and beside it the particulars or a sample */
 .opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem var(--gap); padding-block: 2.25rem 2.5rem; }
 .opening .lede { margin-top: 1.5rem; }
@@ -282,7 +307,7 @@ header.cover { border-bottom: 1px solid var(--rule); background: var(--paper); }
 
 /* Windows contrast themes drop backgrounds, so what a colour marks gets a line */
 @media (forced-colors: active) {
-  .flag { outline: 1px solid; }
+  .flag, .masthead-book a:not(:focus-visible) { outline: 1px solid; }
 }
 
 @media print {
@@ -302,7 +327,7 @@ header.cover { border-bottom: 1px solid var(--rule); background: var(--paper); }
   }
   @page { size: A4; margin: 16mm; }
 
-  .skip, .preview, .no-print { display: none !important; }
+  .skip, .preview, .no-print, .with-menu nav { display: none !important; }
   header.cover { border: 0; }
   .masthead { min-height: 0; padding-block: 0 0.625rem; }
   .opening { padding-block: 1.375rem; }
