@@ -15,10 +15,11 @@ Only you can do these steps, because each one needs your own sign-in, your ident
 
 ## Before you start
 
-- **Your ABN, and your name as it stands there.** Look it up at [ABN Lookup](https://abr.business.gov.au/), or take the letter that came with your ABN. The first name and surname in a `.com.au` address must stand there beside **Entity name**, where the surname comes first. Leaving out a middle name is fine, adding a word is not. If you find another name there, or a company or a trust, see "Another name on your ABN" in step 1 before you buy.
+- **Your ABN, and your name as it stands there.** To buy a web address that ends in `.com.au` you need an ABN, or an ACN as a company, and the name has to match. If you already run another business as a sole trader, use the same ABN. Look it up at [ABN Lookup](https://abr.business.gov.au/), or take the letter that came with it. Beside **Entity name** must stand the first name and surname from your web address, with the surname first. Leaving out a middle name is fine, adding a word is not. If you find another name there, or a company or a trust, see "Another name on your ABN" in step 1 before you buy.
 - **A name for the address.** Use your own. If it is taken, ask Claude for others. Leave out "Claude" and "Anthropic".
 - **What goes before the @.** Your first name is enough. It is the address people will see everywhere, so keep it short.
 - **A computer, a payment card and your bank's app.** Google asks for the card before it opens the mailbox, and may test it.
+- **Another business of yours already has a Google Workspace mailbox?** Ask Claude before step 2. You can add this web address to that account at no extra cost, and then you need no second mailbox.
 
 **Never sign in with your personal Google account while you open the mailbox, and say no if Google offers to use it for the business.** Once you prove that you own the web address, Google can turn that personal account into the business one. As a contact or a recovery address, the personal one is right.
 
