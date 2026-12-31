@@ -8,7 +8,7 @@ Rules, dates and programs change. This page is the one place where each Australi
 - **"Public"** at the start of a fact means that it may go on a web page, in a post or in a video, with its date. "In these words" marks a sentence of our own, so do not make it stronger. The other facts are for your own planning and for preparing a conversation.
 - **This is not legal, tax or insurance advice.** Never tell a business how a rule applies to it, that a rule does not cover it, or that a message, a claim, a review, a price or a list is lawful. Its own adviser answers that.
 
-"28 Dec", "29 Dec" and "30 Dec" are days in December 2026. "Above" means that the link stands higher up in the same table.
+"28 Dec" to "31 Dec" are days in December 2026. "Above" means that the link stands higher up in the same table.
 
 ## Messages a business sends
 
@@ -100,8 +100,8 @@ Rules, dates and programs change. This page is the one place where each Australi
 | Only a registered business writes "tax invoice", and it gives one for a sale over $82.50 including GST. Otherwise write "invoice". | [How to invoice](https://business.gov.au/finance/payments-and-invoicing/how-to-invoice) | 30 Dec, opened |
 | An ABN is free. The Business Registration Service on business.gov.au is offline from 24 December 2026 to 4 January 2027. So is the Australian Business Register's own online service, where you apply ([ATO](https://www.ato.gov.au/online-services/ato-systems-december-2026-to-january-2027), 30 Dec, excerpt). | [ABN](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) and [service availability](https://business.gov.au/about-us/service-availability) | 29 Dec, opened |
 | **Public.** A business must keep most tax records, payment records included, for at least five years. | [ATO](https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business) | 30 Dec, excerpt |
-| A sole trader who trades under their own name needs no business name registration. A name that is different from your own does. | [Choose a business name](https://business.gov.au/planning/new-businesses/choose-a-business-name) | 29 Dec, opened |
-| A business name costs $47 for one year or $108 for three. It goes on your invoices and quotes. It gives no exclusive rights; a trade mark does. | [Register your business name](https://business.gov.au/registrations/register-your-business-name) | 29 Dec, opened |
+| A sole trader who trades under their own name needs no business name registration. A name that is different from your own does. "It's an offence to trade under an unregistered business name unless it's the same as your own name (for example, Mary Jones)." No official page was found on an English first name that is not on the documents, so treat it as a different name. | [Choose a business name](https://business.gov.au/planning/new-businesses/choose-a-business-name) and [names compared](https://business.gov.au/planning/new-businesses/business-names-trading-names-and-legal-names) | 31 Dec, opened |
+| A business name costs $47 for one year or $108 for three. The answer comes within two business days if you pay by card, and within five by bank transfer or BPAY. You cannot change the name afterwards, so check the spelling. It goes on your invoices and quotes. It gives no exclusive rights; a trade mark does. Applications and the search for free names are off until 9 am on 4 January 2027 ([ASIC](https://www.asic.gov.au/about-asic/news-centre/news-items/asic-statement-temporary-changes-to-asic-online-services)). | [Register your business name](https://business.gov.au/registrations/register-your-business-name) and "Choose a business name", above | 31 Dec, opened; ASIC, excerpt |
 
 ## Your web address and email address
 
@@ -110,12 +110,12 @@ The steps are in [`email-setup.md`](../sales/email-setup.md).
 | Fact | Source | Read |
 |---|---|---|
 | A `.com.au` address needs an ABN or an ACN. "Most Australian businesses use .com.au domains." | [Register a domain name](https://business.gov.au/online-and-digital/business-website/register-a-domain-name) | 30 Dec, opened |
-| The address has to match the holder's own legal name, business name or trade mark: some or all of its words, in the same order, with nothing added. The rules allow a few other grounds. Nothing was found that lets a nickname pass for `.com.au`. | [auDA's licensing rules, July 2026](https://files.auda.org.au/documents/au-Licensing-Rules-July-2026.pdf) | 30 Dec, excerpt |
-| An address that ends in `.au` alone needs no ABN. A citizen or permanent resident may hold one. | [auDA](https://www.auda.org.au/au-domain-names/the-different-au-domain-names/au-direct-domain-names/) | 30 Dec, excerpt |
+| The address has to match the holder's own legal name, business name or trade mark: some or all of its words, in the same order, with nothing added. The rules allow a few other grounds. Nothing was found that lets a nickname, a short form or an English first name pass for `.com.au`, unless it is part of a business name, and that counts only once it is registered. The holder has to qualify for as long as the address runs, or it can be suspended or cancelled. | [auDA's licensing rules, July 2026](https://files.auda.org.au/documents/au-Licensing-Rules-July-2026.pdf) | 30 and 31 Dec, excerpt |
+| An address that ends in `.au` alone needs no ABN and does not have to match a name. A citizen or permanent resident may hold one. | [auDA](https://www.auda.org.au/au-domain-names/the-different-au-domain-names/au-direct-domain-names/) | 30 and 31 Dec, excerpt |
 | Anyone can look up the holder's legal name, ABN, contact name and contact email, but not the street address or phone number. A privacy service is not allowed. | [auDA's policy](https://www.auda.org.au/au-domain-names/au-rules-and-policies/whois-policy-2025-11/) and its licensing rules, above | 30 Dec, excerpt |
 | If the ABN is cancelled, the right to a `.com.au` address ends too. | [auDA](https://www.auda.org.au/au-domain-names/the-different-au-domain-names/com-au-domain-names/) | 30 Dec, excerpt |
 | A business email address is "better for your business than a free email address from services like gmail.com, outlook.com or yahoo.com", and some newsletter tools restrict free ones. | [Get a business email address](https://business.gov.au/online-and-digital/get-a-business-email-address) | 30 Dec, opened |
-| Contact details on the ABN register are changed within 28 days. | [Australian Business Register](https://www.abr.gov.au/business-super-funds-charities/updating-or-cancelling-your-abn/update-your-abn-details) | 30 Dec, excerpt |
+| You have 28 days to update the details on an ABN after they change, such as an address or what the business does. A move from sole trader to company may need a new ABN. | [ABN](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) and the [Australian Business Register](https://www.abr.gov.au/business-super-funds-charities/updating-or-cancelling-your-abn/update-your-abn-details) | 31 Dec, opened; the register, excerpt |
 
 ## Your own outreach
 

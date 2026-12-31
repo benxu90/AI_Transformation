@@ -4,7 +4,7 @@
 
 Do not wait for a business name before you start conversations. For the first month, work as "[Your name], independent consultant". A sole trader who trades under their own name has no business name to register. Adding a word changes that: "[Your name] Consulting" must be registered.
 
-Get an ABN first. It is free, and it goes on every message, quote and invoice you send.
+Your own name means the name on your ABN, and the number goes on every message, quote and invoice you send. If you work under another name, such as an English first name, register that one as a business name first.
 
 Wherever a document says `[Your firm]`, put your own name for now.
 
@@ -62,7 +62,7 @@ Say these plainly when asked. They build trust.
 - **Make it easy to say and spell** on a phone call.
 - **Promise no result.** Avoid words like "faster", "boost" or "profit".
 
-Before you commit, check IP Australia's trade mark search, ASIC's business names register, the `.com.au` domain (you need an ABN to get one), and the YouTube and LinkedIn names.
+Before you commit, check IP Australia's trade mark search, ASIC's business names register, the `.com.au` domain, and the YouTube and LinkedIn names.
 
 You do not have to wait for a name to get a web address and a business email. Your own name works for both, and you can add the new one later: [`sales/email-setup.md`](../sales/email-setup.md).
 

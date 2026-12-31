@@ -10,6 +10,7 @@ This repository is the working folder for a new one-person business. The busines
 - **The four jobs:** replies to new enquiries, follow-ups on open quotes, the newsletter and posts, and the Monday report.
 - **Launch offers, in Australian dollars:** working session $300 (rising to $450 after five businesses), credited towards the audit; audit plus first workflow $3,900 (rising to $5,500 after five businesses); rollout $11,500 to $23,000; care plan $1,500 to $3,000 a month; team workshop $2,500 or $4,500. The founder chose these on 29 December 2026.
 - **GST:** the founder is not registered (30 December 2026), so these are the full prices and no GST is added.
+- **ABN:** the founder has an active one (31 December 2026). The web address, the contracts and Stripe need the name that stands on it. The number never goes into this repository while it is public.
 - **Month-one targets:** 20 owner conversations, 5 paid working sessions, 4 videos.
 - **Name:** not chosen. Use the placeholder `[Your firm]`. Until a name is chosen, the founder puts their own name in its place.
 

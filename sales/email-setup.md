@@ -15,7 +15,7 @@ Only you can do these steps, because each one needs your own sign-in, your ident
 
 ## Before you start
 
-- **Your ABN, and your name as it stands there.** Look it up at [ABN Lookup](https://abr.business.gov.au/), or take the letter that came with your ABN. A `.com.au` address made from your own name has to match that name: first name first, nothing added, no short form. A middle name may be left out. If people know you by another name, a `.com.au` may be refused, so ask VentraIP before you buy.
+- **Your ABN, and your name as it stands there.** Look it up at [ABN Lookup](https://abr.business.gov.au/), or take the letter that came with your ABN. The first name and surname in a `.com.au` address must stand there beside **Entity name**, where the surname comes first. Leaving out a middle name is fine, adding a word is not. If you find another name there, or a company or a trust, see "Another name on your ABN" in step 1 before you buy.
 - **A name for the address.** Use your own. If it is taken, ask Claude for others. Leave out "Claude" and "Anthropic".
 - **What goes before the @.** Your first name is enough. It is the address people will see everywhere, so keep it short.
 - **A computer, a payment card and your bank's app.** Google asks for the card before it opens the mailbox, and may test it.
@@ -30,9 +30,9 @@ Only you can do these steps, because each one needs your own sign-in, your ident
 4. Check the spelling before you pay. A processed order is not refunded.
 5. When VentraIP shows the address under **Domains** as registered, turn on automatic renewal there. It is off at first. Then see under **Billing** that a card is saved: without one nothing renews, and if the address lapses, your email stops with it. VentraIP tries the card only once, so set a reminder in your calendar too, for a month before.
 
-**VentraIP may hold your order until 4 January 2027,** because the ABN register's online services are off until then. If it is refused, order again that day. Open the mailbox only when the address is registered: Google may refuse it before that, and its free days run from the moment you sign up.
+**VentraIP may hold your order until 4 January 2027,** because the ABN register's online services are off until then. If it waits, do not order the address elsewhere. If it is refused, order again that day. Open the mailbox only when the address is registered: Google may refuse it before that, and its free days run from the moment you sign up.
 
-**No ABN yet?** You can apply from 4 January 2027. A complete application can get its number at once, but a review can take 20 business days, so into February. If you cannot wait, buy the same name with the ending `.au`. A citizen or permanent resident needs no ABN for it, but Stripe and the signature in step 5 need yours. Until it comes, go on with step 6. VentraIP checks a driver licence, passport or Medicare card, and you type its number on its page only. First make sure that nobody else holds the `.com.au`, because you will want to add it later. The two cost about $50 a year together.
+**Another name on your ABN?** If you work under a name that is not your legal one, such as an English first name, you have two ways. The quick one: use the name on your ABN, in the address and for the business, and keep your everyday first name before the @. Or first register the other name [as a business name](https://business.gov.au/registrations/register-your-business-name), which the law asks for if you trade under it: $47 for one year, from 4 January 2027, with an answer within two business days if you pay by card. Do not order first and sort it out later: an address that does not match can be cancelled, even if the order went through. If the ABN belongs to a company or a trust, ask Claude before you buy, because the address has to match that name then, and so do your contracts.
 
 ## 2. Open the mailbox
 
