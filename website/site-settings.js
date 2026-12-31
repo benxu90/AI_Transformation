@@ -25,7 +25,8 @@ window.SITE_SETTINGS = {
   email: "",
 
   // Where someone books a working session: a scheduling page or a payment link.
-  // While it is empty, or while sessionTermsFrom is empty, the button is an email link.
+  // While it is empty, or while sessionTermsFrom is empty, the button is an email link,
+  // so the site can go online before anyone can book.
   bookingUrl: "",
 
   // Optional. When you hold working sessions, for example "weekday mornings, Perth
@@ -34,7 +35,7 @@ window.SITE_SETTINGS = {
   sessionTimes: "",
 
   // Optional. Where someone books a 15-minute call about a scorecard result.
-  // The scorecard hides that button while this is empty.
+  // The scorecard hides that button while this or sessionTermsFrom is empty.
   reviewCallUrl: "",
 
   // Optional. Your YouTube channel. The videos line is hidden while it is empty.
@@ -56,10 +57,15 @@ window.SITE_SETTINGS = {
   abn: "",
   homeState: "",
 
-  // The day your session terms start, for example "1 February 2027". Fill it in
-  // before bookingUrl, once a lawyer has reviewed the terms. While it is empty,
-  // the terms page says that it is a draft, and nobody should pay under a draft.
+  // The day your session terms start, for example "1 February 2027". Fill it in on
+  // that day, not earlier, because it opens the booking. A lawyer must have reviewed
+  // the terms. While it is empty, visitors can write to you but not book, and the
+  // copy that goes online leaves the draft terms out.
   sessionTermsFrom: "",
+
+  // Change to true once a lawyer has reviewed the free policy template. Until
+  // then the site does not offer it.
+  policyTemplateReviewed: false,
 
   // The day you last read each fact on Anthropic's own pages. Check them again
   // before you put the site online. The sources are in launch_kit/product-facts.md.

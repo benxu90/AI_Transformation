@@ -8,7 +8,7 @@ Fill in the brackets and send these yourself. Keep every reply in writing.
 
 ## 1. Lawyer: the session terms and the policy template first
 
-Ask for a fixed fee and a date. The law society of your state or territory can help you find someone. Attach the Word copies from `contracts/word/` and the policy template from `content/free-files/`. Add the text of "Your booking details" at the end of the email. It stands only on the website's terms page, so ask Claude to copy it for you. The questions follow the list in [`contracts/README.md`](../contracts/README.md), which has the detail and the sources.
+Ask for a fixed fee and a date. The law society of your state or territory can help you find someone. Attach the Word copies from `contracts/word/` and the policy template from `content/free-files/`. Ask Claude to copy two texts from the website to the end of the email: "Your booking details", and its promises on data, the refund and the credit. The questions follow the list in [`contracts/README.md`](../contracts/README.md), which has the detail and the sources.
 
 > **Subject:** Fixed-fee review of consulting contract templates
 >
@@ -40,6 +40,7 @@ Ask for a fixed fee and a date. The law society of your state or territory can h
 > - Is a month-by-month support plan a "subscription contract" under the unfair trading law that starts on 1 July 2027?
 > - Is ticking a box at booking enough to accept the session terms?
 > - Stripe asks for the link to a privacy policy. I plan to link to the part of my terms page called "Your booking details", which I have copied below. Is it enough for a one-person practice?
+> - My website goes online at [web address] before you have answered, but nobody can book or pay there yet. May its promises about customers' data, the refund and the credit, copied below, stay as they are? Does it need a line about the record of visits that the web host keeps?
 > - Does giving away a policy template marked "not legal advice" create exposure for me?
 > - Should I be a sole trader or a company, and does anything in these drafts depend on it?
 >
@@ -165,5 +166,6 @@ Put these questions in the application's free-text field, or send them to whiche
 > Thank you,
 > [Your name]
 
+- **If you run another business under the same ABN,** say so in this email and in the one to the broker. Ask the accountant whether a company for one of them is worth its cost, and the broker whether one policy can cover both.
 - **The same GST line stands everywhere:** "I am not registered for GST, so no GST is added." It is on the price sheet, on the website, in the contracts and in the messages. Put it on your booking page and your invoices too. If you register, it becomes "Prices include GST." and every price changes to its total, such as $330 for the session. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
 - **Watch the threshold.** You must register within 21 days of becoming aware that your turnover will go over $75,000, and a new business should register if it expects to reach that in its first year ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), read on 30 December 2026). Turnover is your business income, not your profit. Two care plans at $3,000 a month come to $72,000 a year, and one audit on top of them goes over it. So does the report's full plan for the first year.

@@ -5,7 +5,7 @@
 <title>Working session terms</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
-<meta name="description" content="What a business and I agree to when it books a 90-minute working session: data, recording, the fee, changes, the refund and who owns the files.">
+<meta name="description" content="The terms of a 90-minute working session, which a business agrees to when it books one.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
@@ -70,8 +70,10 @@
         <div>
           <h1>Working session terms</h1>
           <p class="lede">What your business and I agree to when you book a 90-minute working session.</p>
-          <!-- Shown until sessionTermsFrom is set -->
+          <!-- Shown until sessionTermsFrom is set. The first line is for the owner. In the copy that goes online,
+               tools/make_upload.py puts the second line in its place and leaves the draft clauses out. -->
           <p class="text draft" data-draft><span class="flag">Draft</span> A lawyer has not read these terms yet.</p>
+          <p class="text draft" data-not-final hidden>These terms are not final yet, and nobody books or pays for a session before they are. Write to me at <span data-site="email">[email]</span>, and I’ll send them to you then.</p>
           <noscript><p class="text draft">This page needs JavaScript to show my name, my ABN and whether these terms are final. Turn it on in your browser to see them.</p></noscript>
         </div>
         <dl class="account">
@@ -219,7 +221,8 @@
   // 3. The booking action, as on the main page.
   const mail = "mailto:" + email + "?subject=" + encodeURIComponent("Working session");
   const bookingLink = address("bookingUrl"), standIn = /^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(bookingLink);
-  const booking = standIn || filled("sessionTermsFrom") ? bookingLink : "";  // nobody pays while the terms are a draft
+  const open = standIn || filled("sessionTermsFrom");  // nobody pays while the terms are a draft
+  const booking = open ? bookingLink : "";
 
   all("[data-book]", function (text) {
     const line = document.createElement("span");
@@ -229,7 +232,7 @@
       if (email) line.append("Or write to ", link(mail, email));
       else line.remove();
     } else if (email) {
-      text.replaceWith(link(mail, "Email me to book a working session", "btn btn-primary"));
+      text.replaceWith(link(mail, open ? "Email me to book a working session" : "Email me about a working session", "btn btn-primary"));
       line.append(email);
     } else {
       line.append("The booking link is not set yet.");
@@ -248,13 +251,13 @@
   if (!filled("sessionTermsFrom")) missing.push("the day these terms start, once a lawyer has read them");
 
   const note = document.getElementById("preview-note");
-  if (!window.SITE_SETTINGS || missing.length) {
+  if (note && (!window.SITE_SETTINGS || missing.length)) {
     const last = missing.pop();
     document.getElementById("preview-text").textContent = window.SITE_SETTINGS
       ? "Still missing from site-settings.js: " + (missing.length ? missing.join(", ") + " and " + last : last) + "."
       : "The page cannot read site-settings.js, so none of your settings show. The main page says what to look for.";
     note.hidden = false;
-  } else {
+  } else if (note) {
     note.remove();
   }
 })();

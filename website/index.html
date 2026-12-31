@@ -6,9 +6,9 @@
 <meta name="claude:search" content="The public page of a new one-person practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people, and teaches their own people to run them. It shows one made-up business before and after: 307 rows in eight files become 21 drafts, and dark yellow marks every place where a person decides. Below stand four jobs (new enquiries, quotes with no answer, the newsletter, the Monday report), the steps with their prices, what data stays out and how to book.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
-<meta name="description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one desk before and after, the steps and what they cost.">
+<meta name="description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one sample desk before and after, the steps and what they cost.">
 <meta property="og:title" content="Marketing and sales, before and after AI">
-<meta property="og:description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one desk before and after, the steps and what they cost.">
+<meta property="og:description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one sample desk before and after, the steps and what they cost.">
 <meta property="og:type" content="website">
 <!-- A page on charcoal, with one line still to be signed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231D1E21'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%231D1E21' stroke-width='1.75'/%3E%3Cpath d='M8 19h16v8H8z' fill='%23DDB300'/%3E%3C/svg%3E">
@@ -767,7 +767,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       <h3><a href="details/index.html#working-session">Working session</a></h3>
       <p>90 minutes by video call. We build one workflow on your own work.</p>
       <p>You keep it.</p>
-      <div class="pay"><a class="tab start" data-book-here>Start here</a>
+      <div class="pay"><a class="tab start" href="#promise" data-book-here>Start here</a>
       <p class="price">$300 <small>credited towards the audit</small></p></div>
     </li>
     <li class="offer offer-audit">
@@ -844,9 +844,11 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     <li style="--m: 15">Test <b>15</b></li>
     <li style="--m: 10">Wrap up <b>10</b></li>
   </ol>
-  <div class="promise">
+  <div class="promise" id="promise">
     <p>If the workflow has not run on at least one example by the end of the session, tell me within seven days and I will refund the $300. This is in addition to your rights under the Australian Consumer Law.</p>
     <p>If you go on to the audit, the $300 comes off its price.</p>
+    <!-- Shown until sessionTermsFrom is set -->
+    <p data-soon hidden><b>The first sessions open once my session terms are final.</b> Write to me, and I’ll tell you when.</p>
   </div>
   <div class="actions">
     <strong data-book>Book a working session</strong>
@@ -1256,6 +1258,10 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     return typeof value === "string" && value.trim() !== "" && !/[\[\]]/.test(value);
   }
 
+  function isTrue(name) {
+    return String(SITE[name]).trim().toLowerCase() === "true";
+  }
+
   // Until the business has a name, your own name stands in its place.
   if (!filled("firmName") && filled("yourName")) SITE.firmName = SITE.yourName;
 
@@ -1291,8 +1297,8 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed) ? typed : "";
   const mail = "mailto:" + email + "?subject=" + encodeURIComponent("Working session");
   const bookingLink = address("bookingUrl"), standIn = /^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(bookingLink);
-  const booking = standIn || filled("sessionTermsFrom") ? bookingLink : "";  // nobody pays while the terms are a draft
-
+  const open = standIn || filled("sessionTermsFrom");  // nobody pays while the terms are a draft
+  const booking = open ? bookingLink : "";
 
   all("[data-book]", function (text) {
     const line = document.createElement("span");
@@ -1302,20 +1308,22 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       if (email) line.append("Or write to ", link(mail, email));
       else line.remove();
     } else if (email) {
-      text.replaceWith(link(mail, "Email me to book a working session", "btn btn-primary"));
+      text.replaceWith(link(mail, open ? "Email me to book a working session" : "Email me about a working session", "btn btn-primary"));
       line.append(email);
     } else {
       line.append("The booking link is not set yet.");
     }
   });
 
-  all("[data-book-here]", function (a) { if (booking || email) a.href = booking || mail; });
+  all("[data-book-here]", function (a) { if (booking) a.href = booking; });
 
   all("[data-book-top]", function (box) {
     if (booking) box.append(link(booking, "Book a working session"));
-    else if (email) box.append(link(mail, "Email me to book"));
+    else if (email) box.append(link(mail, open ? "Email me to book" : "Email me"));
     box.hidden = !booking && !email;
   });
+
+  all("[data-soon]", function (node) { node.hidden = open || !email; });
 
   // A long name can put the menu on two lines. A jump, or the Tab key, then stops
   // below the menu as it really is.
@@ -1328,37 +1336,43 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   if (window.ResizeObserver) new ResizeObserver(makeRoom).observe(menu);
 
   // 3. The preview bar lists what is still missing, and goes when nothing is.
+  //    tools/make_upload.py leaves it out of the copy that goes online.
   const missing = [];
   if (!filled("yourName")) missing.push("your name");
-  if (!bookingLink && !email) missing.push("a booking link");
   if (!email) missing.push("an email address");
   if (!filled("background")) missing.push("two sentences about your background");
   if (!filled("pricesValidFrom")) missing.push("the month your prices apply from");
   if (!filled("gstLine")) missing.push("a line saying whether GST is added");
-  if ((bookingLink || email) && ["abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); })) {
+  if (filled("sessionTermsFrom") && ["abnName", "abn", "homeState"].some(function (name) { return !filled(name); })) {
     missing.push("the details that the session terms need");
   }
 
   const say = [];
+  const list = function (items) { return items.slice(0, -1).join(", ") + (items.length > 1 ? " and " : "") + items.slice(-1); };
   if (!window.SITE_SETTINGS) {
     say.push("The page cannot read site-settings.js, so none of your settings show. Look for a missing comma, a missing or curly quotation mark, a quotation mark inside a text, or a text that runs over two lines. Undo your last change, or ask Claude to repair the file.");
   } else if (missing.length) {
-    const last = missing.pop();
-    say.push("Still missing from site-settings.js: " + (missing.length ? missing.join(", ") + " and " + last : last) + ".");
+    say.push("Still missing from site-settings.js: " + list(missing) + ".");
+  }
+  if (window.SITE_SETTINGS) {
+    const held = [];
+    if (!filled("sessionTermsFrom")) held.push("the session terms", "the booking link");
+    if (!isTrue("policyTemplateReviewed")) held.push("the free policy template");
+    if (held.length) say.push("The site can go online before a lawyer has answered. Until then it holds back " + list(held) + ".");
   }
   ["bookingUrl", "reviewCallUrl", "youtubeUrl"].forEach(function (name) {
     if (filled(name) && !address(name)) say.push(name + " in site-settings.js is not a web address, so the page leaves it out: " + SITE[name]);
   });
   if (typed && !email) say.push("The email address in site-settings.js does not look right, so the page leaves it out: " + typed);
   if (standIn) say.push("The booking buttons still open a stand-in address: " + bookingLink);
-  else if (bookingLink && !booking) say.push("Nobody can book yet: the booking link shows once sessionTermsFrom is filled in, because nobody should pay while the terms are a draft.");
+  if (/[@.]example\.(com|net|org)$/i.test(email)) say.push("The email address is still a stand-in: " + email);
 
   const note = document.getElementById("preview-note");
-  if (say.length) {
+  if (note && say.length) {
     document.getElementById("preview-text").textContent = say.join(" ");
     note.hidden = false;
     document.documentElement.style.setProperty("--note", note.offsetHeight + "px");  // the picture leaves room for it
-  } else {
+  } else if (note) {
     note.remove();
   }
 })();

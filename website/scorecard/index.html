@@ -503,14 +503,15 @@ legend { padding: 0; }
           <p class="tip-note" id="tip-note"></p>
           <p class="tip">
             <span id="tip-text"></span>
-            <!-- FREE TEMPLATE LINK. It shows only when Governance is the area to start with.
+            <!-- FREE TEMPLATE LINK. It shows only when Governance is the area to start with, and
+                 only once policyTemplateReviewed is true in site-settings.js.
                  It opens the part of the details page where the template can be downloaded. -->
             <a id="template-link" href="../details/index.html#free-material" hidden>Get the free template.</a>
           </p>
           <div class="cta no-print">
             <p class="cta-lead">Go through these results with me on a short call.</p>
-            <!-- BOOKING LINK. The address comes from reviewCallUrl in site-settings.js.
-                 While that is empty, this button and the line above it stay hidden. -->
+            <!-- BOOKING LINK, from reviewCallUrl in site-settings.js. While that or
+                 sessionTermsFrom is empty, this button and the line above stay hidden. -->
             <a class="btn btn-primary" id="book-link">Book a free 15-minute review</a>
           </div>
           <p class="no-print site-link"><a id="site-link" href="../details/index.html#path">See how the process works and what each step costs</a></p>
@@ -573,6 +574,9 @@ legend { padding: 0; }
 
   // The header, the footer and the copied summary all use this one value.
   const FIRM_NAME = [SITE.firmName, SITE.yourName].find(isFilled) || "[Your firm]";
+
+  // The free policy template waits until a lawyer has read it.
+  const TEMPLATE_READY = String(SITE.policyTemplateReviewed).trim().toLowerCase() === "true";
 
   // True when the page runs inside another page, such as the Claude viewer.
   const FRAMED = (function () {
@@ -1250,7 +1254,7 @@ legend { padding: 0; }
     $("tip-area").textContent = startArea.name;
     $("tip-note").textContent = lowestNote(result);
     $("tip-text").textContent = startArea.tip;
-    $("template-link").hidden = !startArea.showTemplateLink;
+    $("template-link").hidden = !(startArea.showTemplateLink && TEMPLATE_READY);
     if (templateAddress()) $("template-link").setAttribute("data-address", templateAddress());
 
     const echo = $("firm-echo");
@@ -1308,7 +1312,7 @@ legend { padding: 0; }
     lines.push("Where to start: " + startArea.name);
     lines.push(lowestNote(result));
     lines.push(startArea.tip);
-    if (startArea.showTemplateLink && templateAddress()) {
+    if (startArea.showTemplateLink && TEMPLATE_READY && templateAddress()) {
       lines.push("Free template: " + templateAddress());
     }
     lines.push("");
@@ -1635,9 +1639,9 @@ legend { padding: 0; }
       wasOpen = null;
     });
 
-    // Until the review link is a web address, the button stays hidden. Once it is, it
-    // also prints with the results. An address typed without https:// still works.
-    const review = isFilled(SITE.reviewCallUrl) ? SITE.reviewCallUrl.trim().replace(/^https?:\/\//i, "") : "";
+    // The button stays hidden until the review link is a web address and the session
+    // terms are final. Then it also prints with the results. An address typed without https:// still works.
+    const review = isFilled(SITE.reviewCallUrl) && isFilled(SITE.sessionTermsFrom) ? SITE.reviewCallUrl.trim().replace(/^https?:\/\//i, "") : "";
     if (/^[^\s@\/:]+\.[^\s@\/]+(\/\S*)?$/.test(review)) $("book-link").setAttribute("href", "https://" + review);
     if (realLink("book-link")) $("book-link").closest(".cta").classList.remove("no-print");
     else $("book-link").closest(".cta").hidden = true;

@@ -150,7 +150,7 @@ section[id] { scroll-margin-top: 0; }      /* a section brings its own white spa
 .whole { display: inline-block; }  /* words that stay on one line, unless the line is too short for them */
 
 /* Links that stand alone are at least 24px tall */
-.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; }
 .links a { display: inline-block; padding-block: 0.1875rem; }
 
 /* Shown only when the keyboard reaches it */

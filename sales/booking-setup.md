@@ -26,14 +26,14 @@ Steps 1, 2, 4 and 5 need your own sign-in, so only you can do them.
 | 4. Connect your calendar | You |
 | 5. Connect Stripe and set the price | You |
 | 6. Test a booking, then hold a 90-minute test call | You, with someone to help |
-| 7. Put the links on the website | Claude |
+| 7. Put the links on the website | Claude makes the new file, you upload it |
 
 ## 1. Open a Stripe account for this business
 
 Stripe asks for a separate account for each business that runs independently of the others. You can keep the same login.
 
 1. Sign in to Stripe. If you already have an account there, click its name in the upper left corner and choose **New account**. If not, sign up at stripe.com with your business email address. A new account under an old login keeps that login. Customers do not see it: they see the support email in point 4.
-2. Have these ready: your ABN, your legal name as it appears on the ABN, your business email address, a bank account for the payouts, and the address of your website. While the website is not online, try the full link to your LinkedIn profile, with a description of what you sell. Stripe looks there for your name, what you sell, how to reach you, and your refund and cancellation rules, and may hold the account back until it finds them.
+2. Have these ready: your ABN, your legal name as it appears on the ABN, your business email address, a bank account for the payouts, best one that you use for this business only, and the address of your website. Put the website online first, because it can go there before anyone can book ([`website/README.md`](../website/README.md)). If it is not online yet, try the full link to your LinkedIn profile, with a description of what you sell. Stripe looks there for your name, what you sell, how to reach you, and your refund and cancellation rules, and may hold the account back until it finds them.
 3. Describe the business in plain words. For example: "Paid 90-minute video sessions and consulting projects that set up marketing and sales workflows with AI tools inside Australian businesses. Sessions are paid by card at booking. Cancellations up to 24 hours before the session are refunded in full."
 4. Open **Settings**, **Business**, **Business details**, and choose **Edit** under **Public details**. Every receipt shows your legal name and three things you enter here:
    - **Support email:** your business email address.
@@ -45,7 +45,7 @@ Stripe asks for a separate account for each business that runs independently of 
 
 **GST.** You are not registered (30 December 2026), so the price in step 5 is $300 and no GST is added. One registration covers every business you run under the same ABN, and the $75,000 threshold counts the income of all of them together, including what you expect in the next 12 months. If you register, every $300 a business sees becomes $330, the refund and the credit included, and your other prices change to their totals with GST too. The steps are under ["If you register for GST"](../website/README.md#if-you-register-for-gst) in the website's README.
 
-**Invoices.** Write "invoice", never "tax invoice", because you are not registered. An invoice has to show that GST was not included, so put this line on it: "I am not registered for GST, so no GST is added."
+**Invoices.** Write "invoice", never "tax invoice", because you are not registered. An invoice has to show that GST was not included, so put this line on it: "I am not registered for GST, so no GST is added." If a business pays by bank transfer, its bank can show it the name on your account. So use an account in the name that stands on the invoice.
 
 **Card fees.** Do not add a card fee to the price. Since 1 October 2026 businesses in Australia can no longer add a surcharge to card payments.
 
@@ -114,7 +114,7 @@ Claude shows you both pages first and creates them after you agree. If you do it
 | Anything I should know? Please leave out your customers' names and details. | Long text | No |
 | I have read the session terms and agree to them for my business. | Tick box, with a link to the terms | Yes |
 
-A tick box can hold a link. Type the words "session terms" as `[session terms](https://...)`, with the address of your terms. Your website has a page for the terms, and its address ends in `/session-terms/`. While the website is not online, attach the terms to your message and write "I have read the session terms you sent me and agree to them for my business."
+A tick box can hold a link. Type the words "session terms" as `[session terms](https://www.[your web address]/session-terms/)`. That page shows the terms once a lawyer has reviewed them, and nobody gets the link to book before that. No website? Attach the terms to your message and write "I have read the session terms you sent me and agree to them for my business."
 
 **Text for the scorecard review page.**
 
@@ -154,13 +154,13 @@ If the call drops or the quality is poor, change the place to Google Meet, which
 
 ## 7. Put the links on the website
 
-Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. "Book a working session" becomes a button once `sessionTermsFrom` is filled in too, and the scorecard offers the 15-minute review. Fill in the settings for the session terms at the same time. [`website/README.md`](../website/README.md) lists them.
+Give Claude the two links. They go into `website/site-settings.js` as `bookingUrl` and `reviewCallUrl`. The website shows them only once a lawyer has reviewed the session terms, so there is nothing to upload before that. The steps are under ["Once a lawyer has answered"](../website/README.md#once-a-lawyer-has-answered).
 
-On the day the website goes online, put its address and the privacy link into Stripe.
+If the website went online after step 1, put its address and the privacy link into Stripe now.
 
 Both links contain your name. While this repository is public, put them only in the copy of the website that you publish.
 
-Until the website is online, send the working session link in a message to a business that has said yes, with the session terms attached.
+Once a lawyer has reviewed the session terms, you can also send the link in a message to a business that has said yes, with the terms attached.
 
 ## Before you share the paid link
 

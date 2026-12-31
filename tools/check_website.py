@@ -3,13 +3,15 @@
 
     python3 tools/check_website.py
 
-It changes nothing and needs nothing installed. It reports two things:
+It changes nothing and needs nothing installed. It reports three things:
 
   Problems      wording, prices, links, files or settings that are not right
   Still to fill what a visitor would see as a placeholder
+  Waiting       what the site holds back until a lawyer has read it
 
 Run it after you change a price, a repeated sentence, the session terms or the
-policy template, and again before you put the site online.
+policy template. tools/make_upload.py runs it before it makes the copy that goes
+online, and stops if there is a problem or something is still to fill in.
 """
 import csv
 import filecmp
@@ -23,11 +25,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # leave no __pycache__ folder behind
+sys.stdout.reconfigure(errors="backslashreplace")  # Windows cannot always print every letter
 from make_terms_page import CONTRACT, read, with_terms
 from make_word_copies import COPIES, NOTES
 
 REPO = Path(__file__).resolve().parent.parent
-SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "website"
+FOR_UPLOAD = "--online" in sys.argv  # then something still to fill in counts as a problem, too
+FOLDERS = [word for word in sys.argv[1:] if not word.startswith("--")]
+SITE = Path(FOLDERS[0]).resolve() if FOLDERS else REPO / "website"
 HOME, DETAILS = "index.html", "details/index.html"  # the two pages that sell: the short one, and the one with everything in it
 PRICE_SHEET = REPO / "launch_kit" / "2-price-sheet.md"
 FREE_FILES = REPO / "content" / "free-files"
@@ -167,14 +172,15 @@ SETTINGS_A_VISITOR_SEES = {
     "pricesValidFrom": "the month your prices apply from",
     "gstLine": "a line saying whether GST is added",
     "email": "an email address, which a visitor needs to ask a question or claim the refund",
+    "seatPriceCheckedOn": "the day you last read the seat price",
+    "trainingFactCheckedOn": "the day you last read the facts about data training and storage",
 }
 
-# Needed once a business can book, online or by email, because it agrees to the terms when it books.
+# Needed from the day the session terms start, because a business agrees to them when it books.
 SETTINGS_IN_THE_TERMS = {
     "abnName": "the name on your ABN record",
     "abn": "your ABN",
     "homeState": "the state or territory whose law applies",
-    "sessionTermsFrom": "the day the session terms start, once a lawyer has read them",
 }
 
 # What some settings must look like. The rest are text, and follow the wording rules above.
@@ -192,6 +198,7 @@ SHAPES = {
     "trainingFactCheckedOn": A_DATE,
     "abn": (r"(\d ?){10}\d", "the 11 digits of an ABN"),
     "takenAnthropicCourse": (r"(?i)true|false", "true or false"),
+    "policyTemplateReviewed": (r"(?i)true|false", "true or false"),
     "gstLine": (r"I am not registered for GST, so no GST is added\.|Prices include GST\.", "one of the two lines in the file"),
 }
 
@@ -339,7 +346,7 @@ def check_settings(settings, filled, sheet, problems):
             if value:
                 problems.append(f"site-settings.js: {key} has a square bracket in it, so the site leaves it out")
             continue
-        if shape and not re.fullmatch(shape, value):
+        if shape and not (value.isprintable() and re.fullmatch(shape, value)):  # a copied text can end in a character that nobody sees
             problems.append(f'site-settings.js: {key} is "{value}", which is not {what}')
         elif shape and re.search(r"(?i)\bexample\.(com|net|org)\b", value):
             problems.append(f'site-settings.js: {key} is still a stand-in, "{value}". Put the real one in, or leave it empty.')
@@ -374,7 +381,7 @@ def first_slip(text):
         if place in (1, len(lines)):
             fine = line == ("window.SITE_SETTINGS = {" if place == 1 else "};")
         else:
-            entry = re.fullmatch(r'\w+:\s*(?:"(?:[^"\\]|\\.)*"|true|false)\s*(,?)\s*(?://.*)?', line)
+            entry = re.fullmatch(r'(?:\w+:\s*"(?:[^"\\]|\\.)*"|(?:policyTemplateReviewed|takenAnthropicCourse):\s*(?:true|false))\s*(,?)\s*(?://.*)?', line)
             fine = entry and (entry[1] or place == len(lines) - 1)
         if not fine:
             return number
@@ -489,12 +496,13 @@ def main():
         check_scripts(page, problems)
     check_styles(problems)
 
-    for copy in sorted((SITE / "files").glob("*")):
+    # A copy of the site somewhere else can have your name in the policy template, so only the folder in here is compared.
+    for copy in sorted((SITE / "files").glob("*")) if SITE == REPO / "website" else ():
         source = FREE_FILES / copy.name
         if source.is_file() and not filecmp.cmp(source, copy, shallow=False):
             problems.append(f"files/{copy.name}: older than the one in content/free-files/. Copy that one here.")
 
-    settings, missing, slip = {}, [], 0
+    settings, missing, waiting, slip = {}, [], [], 0
     filled = lambda key: settings.get(key, "").strip() and not re.search(r"[\[\]]", settings[key])
     settings_path = SITE / "site-settings.js"
     if settings_path.is_file():
@@ -509,6 +517,7 @@ def main():
                             "make a browser skip the whole file. Put each value on one line, between straight double "
                             "quotation marks, with a comma after it.")
         settings = dict(re.findall(r'^\s*(\w+):\s*"((?:[^"\\]|\\.)*)"', text, re.M))
+        template = re.search(r'(?im)^\s*policyTemplateReviewed:\s*"?\s*true\b', text)
         for key in settings:
             if not any(re.search(rf'SITE\.{key}\b|"{key}"', page.source) for page in pages.values()):
                 problems.append(f"site-settings.js: no page uses a setting called {key}. Is it misspelt?")
@@ -519,10 +528,14 @@ def main():
             problems.append(f"site-settings.js: sessionTermsFrom hides the word Draft on the terms page, but contracts/{CONTRACT.name} still "
                             "has its Draft line or a [LAWYER] note")
         missing = [f"{what} ({key})" for key, what in SETTINGS_A_VISITOR_SEES.items() if not filled(key)]
-        if not filled("email") and not filled("bookingUrl"):
-            missing.append("a booking link, unless people book by email (bookingUrl)")
+        in_the_terms = [f"{what} ({key})" for key, what in SETTINGS_IN_THE_TERMS.items() if not filled(key)]
+        if filled("sessionTermsFrom"):
+            missing += in_the_terms
         else:
-            missing += [f"{what} ({key})" for key, what in SETTINGS_IN_THE_TERMS.items() if not filled(key)]
+            waiting.append("the session terms. Visitors can write to you but not book until sessionTermsFrom has a date"
+                           + (". The terms also need: " + ", ".join(in_the_terms) if in_the_terms else ""))
+        if not template:
+            waiting.append("the free policy template. The site does not offer it until policyTemplateReviewed is true")
 
     check_firm_pages(prices, settings["gstLine"].strip() if filled("gstLine") else "", problems)
 
@@ -535,7 +548,8 @@ def main():
         name = next((settings[key].strip() for key in ("firmName", "yourName") if filled(key)), "")
         rebuild = "bash content/free-files/build/final.sh"
         if "[Your firm]" in footer:
-            missing.append(f"your name in the policy template. Once it is in the settings, run: {rebuild}")
+            (missing if settings and template else waiting).append(
+                f"your name in the policy template. Once it is in the settings, run: {rebuild}")
         elif name and name.replace("'", "\u2019") not in footer.replace("'", "\u2019"):  # the build prints curly ones
             problems.append(f'files/{policy.name}: the name at the bottom is not "{name}". Run: {rebuild}')
 
@@ -544,12 +558,17 @@ def main():
     for problem in problems:
         print(f"  - {problem}")
     if settings_path.is_file():
-        print(f"\nStill to fill in: {'not known until site-settings.js is repaired' if slip else len(missing) or 'nothing'}")
+        print(f"\nStill to fill in before the site goes online: {'not known until site-settings.js is repaired' if slip else len(missing) or 'nothing'}")
         for item in [] if slip else missing:
             print(f"  - {item}")
+        if waiting and not slip:
+            print("\nWaiting for a lawyer. The site can go online without these:")
+            for item in waiting:
+                print(f"  - {item}")
         print(f"\nThe facts about Claude were last read on {settings.get('seatPriceCheckedOn')} (seat price) and "
-              f"{settings.get('trainingFactCheckedOn')} (data training and data storage). Read them all again before you put the site online.")
-    return 1 if problems else 0
+              f"{settings.get('trainingFactCheckedOn')} (data training and data storage). Read them all again before you put the site online."
+              + ("" if shutil.which("node") else "\nNode.js is not on this computer, so the scripts in the pages were not checked. Open each page and try its buttons."))
+    return 1 if problems or FOR_UPLOAD and (missing or slip) else 0
 
 
 if __name__ == "__main__":

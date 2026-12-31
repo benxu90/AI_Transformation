@@ -6,6 +6,9 @@ private/
 notes-private/
 *.private.*
 
+# The finished copy of the website has your details in it
+website-upload*
+
 # Local clutter
 .DS_Store
 __pycache__/

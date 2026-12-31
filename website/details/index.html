@@ -453,7 +453,7 @@
       <ul role="list">
         <li><a href="../index.html#before-after">Before and after</a></li>
         <li><a href="../index.html#prices">Prices</a></li>
-        <li><a href="index.html" aria-current="page">Details</a></li>
+        <li><a href="../details/index.html" aria-current="page">Details</a></li>
         <li><a href="../index.html#about">About me</a></li>
       </ul>
     </nav>
@@ -478,17 +478,18 @@
       <noscript><p class="fine">My name and my booking link need JavaScript. Turn it on in your browser to see them.</p></noscript>
     </div>
     <details class="chapter quiet" id="scorecard">
-      <summary><h3>Readiness scorecard</h3> <span class="ch-what">Twelve questions that show where to start, and a free AI policy template</span> <span class="ch-length">About five minutes</span> <span class="ch-fee"><span class="closed">Free</span></span></summary>
+      <summary><h3>Readiness scorecard</h3> <span class="ch-what">Twelve questions that show where to start<span data-template hidden>, and a free AI policy template</span></span> <span class="ch-length">About five minutes</span> <span class="ch-fee"><span class="closed">Free</span></span></summary>
       <div class="ch-body">
         <div class="halves">
           <div class="half">
             <p class="lede">Twelve questions about your marketing and sales work give you a score out of 36 and show the one area to start with.</p>
             <p class="actions after"><a class="btn" href="../scorecard/index.html">Take the free scorecard</a></p>
           </div>
-          <div class="half free" id="free-material">
+          <!-- Shown once policyTemplateReviewed is true or youtubeUrl is set -->
+          <div class="half free" id="free-material" hidden>
             <h4>Also free</h4>
-            <p class="text">A one-page AI acceptable-use policy template, a draft for your lawyer or compliance adviser to review. It covers your own team’s use of AI in marketing and sales, and its list of what never goes in is the same as mine. Like the scorecard, it asks for no email address.</p>
-            <p class="links"><a href="../files/ai-acceptable-use-policy-template.docx">Policy template for Word</a> <a href="../files/ai-acceptable-use-policy-template.pdf">Policy template as a PDF</a></p>
+            <p class="text" data-template hidden>A one-page AI acceptable-use policy template, a draft for your lawyer or compliance adviser to review. It covers your own team’s use of AI in marketing and sales, and its list of what never goes in is the same as mine. Like the scorecard, it asks for no email address.</p>
+            <p class="links" data-template hidden><a href="../files/ai-acceptable-use-policy-template.docx">Policy template for Word</a> <a href="../files/ai-acceptable-use-policy-template.pdf">Policy template as a PDF</a></p>
             <!-- Shown only when youtubeUrl is set -->
             <p data-youtube hidden>I publish what I learn on <a href="#scorecard" data-youtube-link>my YouTube channel</a>.</p>
           </div>
@@ -579,7 +580,7 @@
         </div>
 
         <div class="close">
-          <div class="actions"><strong data-book>Book a working session</strong></div>
+          <div class="actions"><span data-soon hidden><b>The first sessions open once my session terms are final.</b> Write to me, and I’ll tell you when.</span> <strong data-book>Book a working session</strong></div>
           <div class="next">
             <div><h4 class="label">If you stop here</h4><p>You keep the files, and there is nothing more to pay me.</p></div>
             <div><h4 class="label">If you go on</h4><p>The <a href="#audit">audit</a> comes next, for a fixed $3,900. The $300 you paid comes off that price.</p></div>
@@ -916,9 +917,9 @@
       <details><summary>“How much more will we sell?”</summary><p>I have no results to show yet, and I do not promise more sales. We count before and after, on your own work. I would distrust anyone who gave you a number before counting.</p></details>
       <details><summary>“It will sound like a robot.”</summary><p>It might, until it follows your own words. We start from replies you have already sent, and your person edits each draft before it goes.</p></details>
       <details><summary>“Will this replace my staff?”</summary><p>That is not what I set up. Everything I build prepares work for a person to approve.</p></details>
-      <details><summary>“Can’t my team do this themselves?”</summary><p>Yes, they can. It takes time, and one person who owns it. The <a href="#free-material">policy template and the scorecard</a> are yours either way.</p></details>
+      <details><summary>“Can’t my team do this themselves?”</summary><p>Yes, they can. It takes time, and one person who owns it. <span data-template hidden>The <a href="#free-material">policy template and the scorecard</a> are</span><span data-no-template>The <a href="#scorecard">scorecard</a> is</span> yours either way.</p></details>
       <details><summary>“We already use ChatGPT or Copilot.”</summary><p>Good. I would ask what you use it for, and on which accounts. Written rules, checking and counting matter with any tool. I have chosen to specialise in Claude.</p></details>
-      <details><summary>“The government offers free help.”</summary><p>Yes, and some of it may suit you better. <a href="https://business.gov.au/expertise-and-advice/ai-adopt-centres">AI Adopt Centres</a> give free help with AI in some industries, to businesses that trade between states or overseas. Their funded work ends by 31&nbsp;March 2027. <a href="https://business.gov.au/expertise-and-advice/digital-solutions-australian-small-business-advisory-services">Digital Solutions</a> gives a business with fewer than 20 <span class="whole">full-time</span> staff up to five hours of advice for <a href="https://business.gov.au/grants-and-programs/australian-small-business-advisory-services-digital-solutions-round-3">$110</a> (both read on 30 December 2026). What I add is one workflow, built on your own work with the person who does it.</p></details>
+      <details><summary>“The government offers free help.”</summary><p>Yes, and some of it may suit you better. <a href="https://business.gov.au/expertise-and-advice/ai-adopt-centres">AI Adopt Centres</a> give free help with AI in some industries, to businesses that trade between states or overseas. Their funded work ends by <a href="https://business.gov.au/-/media/grants-and-programs/ai-adopt/ai-adopt---grant-opportunity-guidelines-pdf.pdf?sc_lang=en">31&nbsp;March 2027</a>. <a href="https://business.gov.au/expertise-and-advice/digital-solutions-australian-small-business-advisory-services">Digital Solutions</a> gives a business with fewer than 20 <span class="whole">full-time</span> staff up to five hours of advice for <a href="https://business.gov.au/grants-and-programs/australian-small-business-advisory-services-digital-solutions-round-3">$110</a> (both read on 30 December 2026). What I add is one workflow, built on your own work with the person who does it.</p></details>
       <!-- Shown only when takenAnthropicCourse is true -->
       <details data-course hidden><summary>“Anthropic gives away training. Why would we pay you?”</summary><p>Use it. Its free AI Fluency for Small Business course is a good starting point. What I offer is the step after: your own procedure, your own rules on customers’ details, and a count on your own work, before and after.</p></details>
     </div></div>
@@ -928,7 +929,7 @@
   <section class="row sun" id="book" aria-labelledby="book-title">
     <div class="row-side"><h2 id="book-title">The next step</h2></div>
     <div class="row-main">
-      <p class="lede">You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="../session-terms/index.html">session terms</a> and pay the $300. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p>
+      <p class="lede"><span data-soon hidden><b>The first sessions open once my session terms are final.</b> Write to me, and I’ll tell you when.</span> You choose a time<span data-times hidden> (<span data-site="sessionTimes"></span>)</span>, agree to the <a href="../session-terms/index.html">session terms</a> and pay the $300. A receipt comes by email. I send a short note on what to bring and the starter workflow file.</p>
       <p class="text after">You can stop after the session. If you go on to the audit, the $300 comes off its price. You can move or cancel the session up to 24 hours before it starts, and a cancellation in that time is refunded in full. <a class="whole" href="#refund">If the workflow does not run, or you cancel later</a></p>
       <div class="actions after">
         <strong data-book>Book a working session</strong>
@@ -941,7 +942,7 @@
 <footer class="colophon cloth">
   <p><span data-site="firmName">[Your firm]</span> is independent and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC.</p>
   <p>Nothing on this page is legal advice.</p>
-  <p><span data-abn hidden>ABN <span data-site="abn"></span>. </span><a href="../session-terms/index.html">Session terms</a></p>
+  <p class="links"><span data-abn hidden>ABN <span data-site="abn"></span></span> <a href="../session-terms/index.html">Session terms</a></p>
 </footer>
 
 <!-- Your name, links and dates are in this file, which every page reads. -->
@@ -992,7 +993,8 @@
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed) ? typed : "";
   const mail = "mailto:" + email + "?subject=" + encodeURIComponent("Working session");
   const bookingLink = address("bookingUrl"), standIn = /^https:\/\/([\w-]+\.)*example\.(com|net|org)\b/i.test(bookingLink);
-  const booking = standIn || filled("sessionTermsFrom") ? bookingLink : "";  // nobody pays while the terms are a draft
+  const open = standIn || filled("sessionTermsFrom");  // nobody pays while the terms are a draft
+  const booking = open ? bookingLink : "";
 
   all("[data-book]", function (text) {
     const line = document.createElement("span");
@@ -1002,7 +1004,7 @@
       if (email) line.append("Or write to ", link(mail, email));
       else line.remove();
     } else if (email) {
-      text.replaceWith(link(mail, "Email me to book a working session", "btn btn-primary"));
+      text.replaceWith(link(mail, open ? "Email me to book a working session" : "Email me about a working session", "btn btn-primary"));
       line.append(email);
     } else {
       line.append("The booking link is not set yet.");
@@ -1011,9 +1013,11 @@
 
   all("[data-book-top]", function (box) {
     if (booking) box.append(link(booking, "Book a working session"));
-    else if (email) box.append(link(mail, "Email me to book"));
+    else if (email) box.append(link(mail, open ? "Email me to book" : "Email me"));
     box.hidden = !booking && !email;
   });
+
+  all("[data-soon]", function (node) { node.hidden = open || !email; });
 
   //    An audit starts with an email, so these words become a link once email is
   //    set, with the audit as the subject unless data-subject says otherwise. The
@@ -1051,6 +1055,12 @@
     all("[data-youtube-link]", function (a) { a.href = address("youtubeUrl"); });
     all("[data-youtube]", function (node) { node.hidden = false; });
   }
+  const template = String(SITE.policyTemplateReviewed).trim().toLowerCase() === "true";
+  if (template) {
+    all("[data-template]", function (node) { node.hidden = false; });
+    all("[data-no-template]", function (node) { node.hidden = true; });
+  }
+  document.getElementById("free-material").hidden = !template && !address("youtubeUrl");
   if (filled("sessionTimes")) all("[data-times]", function (node) { node.hidden = false; });
   if (filled("abn")) all("[data-abn]", function (node) { node.hidden = false; });
   if (String(SITE.takenAnthropicCourse).trim().toLowerCase() === "true") {
@@ -1058,15 +1068,16 @@
   }
 
   // 4. The preview bar shows until the settings are filled in. The home page
-  //    has the list of what is missing.
+  //    has the list of what is missing. tools/make_upload.py leaves the bar out
+  //    of the copy that goes online.
   const note = document.getElementById("preview-note");
-  if (!window.SITE_SETTINGS) {
-    document.getElementById("preview-text").textContent = "The page cannot read site-settings.js. The main page says what to look for.";
+  const missing = ["firmName", "pricesValidFrom", "gstLine", "abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); }) || !email || !template;
+  if (note && (!window.SITE_SETTINGS || missing)) {
+    document.getElementById("preview-text").textContent = window.SITE_SETTINGS
+      ? "Some settings are still missing. The main page lists them."
+      : "The page cannot read site-settings.js. The main page says what to look for.";
     note.hidden = false;
-  } else if (["firmName", "pricesValidFrom", "gstLine", "abnName", "abn", "homeState", "sessionTermsFrom"].some(function (name) { return !filled(name); }) || !email) {
-    document.getElementById("preview-text").textContent = "Some settings are still missing. The main page lists them.";
-    note.hidden = false;
-  } else {
+  } else if (note) {
     note.remove();
   }
 

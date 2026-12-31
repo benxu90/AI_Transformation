@@ -158,7 +158,7 @@ A general address such as info@ is not published for a role, so phone instead. G
 >
 > [Footer]
 
-Link to the template on your website. If the site is not online yet, offer to send the file. An attachment from a stranger can look like a scam.
+Link to the template on your website. If it is not there yet, offer to send the file. An attachment from a stranger can look like a scam.
 
 ### 7. A phone call to the office
 

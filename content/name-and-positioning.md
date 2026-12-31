@@ -6,6 +6,8 @@ Do not wait for a business name before you start conversations. For the first mo
 
 Your own name means the name on your ABN, and the number goes on every message, quote and invoice you send. If you work under another name, such as an English first name, register that one as a business name first.
 
+Anyone can look up that number, and sees every business name registered to it. If another business of yours stands there, a registered name for this one, $47 for a year, would stand beside it.
+
 Wherever a document says `[Your firm]`, put your own name for now.
 
 Choose the business name by the end of month one and have a trade marks attorney or lawyer check it. Only then put it on the channel, the price sheet and the contracts.

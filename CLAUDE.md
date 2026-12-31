@@ -10,6 +10,8 @@ This repository is the working folder for a new one-person business. The busines
 - **The four jobs:** replies to new enquiries, follow-ups on open quotes, the newsletter and posts, and the Monday report.
 - **Launch offers, in Australian dollars:** working session $300 (rising to $450 after five businesses), credited towards the audit; audit plus first workflow $3,900 (rising to $5,500 after five businesses); rollout $11,500 to $23,000; care plan $1,500 to $3,000 a month; team workshop $2,500 or $4,500. The founder chose these on 29 December 2026.
 - **GST:** the founder is not registered (30 December 2026), so these are the full prices and no GST is added.
+- **Stands on its own:** the business gets its own web address, website, mailbox and accounts, and shares none of them with any other business that the founder may have. Never name one here or on the website (founder's decision, 31 December 2026).
+- **Web host:** the steps in `website/README.md` use Netlify's Personal plan, US$9 a month (31 December 2026). The founder has not opened an account, and nothing is online yet.
 - **ABN:** the founder has an active one (31 December 2026). The web address, the contracts and Stripe need the name that stands on it. The number never goes into this repository while it is public.
 - **Month-one targets:** 20 owner conversations, 5 paid working sessions, 4 videos.
 - **Name:** not chosen. Use the placeholder `[Your firm]`. Until a name is chosen, the founder puts their own name in its place.
@@ -25,10 +27,10 @@ This repository is the working folder for a new one-person business. The busines
 | `sales/` | Outreach messages, conversation guide, business email guide, booking set-up guide, working-session run-sheet, "what to bring" note, the audit on one page, the first four emails (`three-inquiries.md`), pipeline template |
 | `contracts/` | Drafts for a lawyer to review |
 | `content/` | Positioning, brand colour, video scripts, LinkedIn copy, free downloads |
-| `website/` | The public website: a short main page that shows four jobs before and after, a details page with the steps, fees and rules, the session terms, the readiness scorecard, and copies of the free downloads. Names, links and dates are in `website/site-settings.js` only, and the look is in `website/site.css` |
+| `website/` | The public website: a short main page that shows four jobs before and after, a details page with the steps, fees and rules, the session terms, the readiness scorecard, and copies of the free downloads. It can go online before a lawyer has answered: until `sessionTermsFrom` and `policyTemplateReviewed` are filled in, nobody can book, and the terms and the policy template stay back. Names, links and dates are in `website/site-settings.js` only, and the look is in `website/site.css` |
 | `practice_lab/` | An invented sign maker's sample data, answer key, practice exercises and skill ZIP files |
 | `.claude/skills/` | Four starter skills used in the practice lab and in client sessions |
-| `tools/` | Scripts that write the Word copies in `sales/word/` and `contracts/word/`, `make_terms_page.py`, and `check_website.py` |
+| `tools/` | Scripts that write the Word copies in `sales/word/` and `contracts/word/`, `make_terms_page.py`, `check_website.py`, and `make_upload.py`, which makes the ZIP file for the web host |
 
 ## Rules that hold in every document
 
@@ -99,6 +101,7 @@ Dark yellow, `#DDB300`, chosen by the founder on 29 December 2026. It goes with 
 - After changing a `SKILL.md`, run `python3 practice_lab/make_skill_zips.py`, and rerun the matching exercise against the answer key.
 - After changing the policy template, run `bash content/free-files/build/final.sh`. It also refreshes the copies in `website/files/`.
 - The website repeats the prices, the wording listed above and the working-session and audit pages in `sales/`. After changing any of these, change `website/index.html` and `website/details/index.html` to match and run `python3 tools/check_website.py`.
+- The website that is online does not change with this folder. After a change, run `python3 tools/make_upload.py www.[web address]` and give the founder the new ZIP file to upload. If the top of `website/index.html` changes, make `website/share.png` again too: it is a picture of that part, 1200 by 630 pixels, with the sample-data line in it.
 - The pictures on `website/index.html` show the results of the practice lab. If a count in the answer key changes, the pictures must change too.
 - Change the sample data only through `practice_lab/generate_sample_data.py`.
 
