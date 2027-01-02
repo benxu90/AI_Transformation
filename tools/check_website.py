@@ -107,7 +107,7 @@ SAMPLE_COUNTS = {
     "{} finished jobs": ("finished-jobs",),
     "{} comments": ("customer-comments",),
     "{} rows in 3 lists": ("enquiry-log", "quotes", "posts-and-emails"),
-    "{} rows in 8 files": ("new-enquiries", "price-guide", "quotes", "finished-jobs", "customer-comments", "contacts", "enquiry-log",
+    "{} rows in 8 lists": ("new-enquiries", "price-guide", "quotes", "finished-jobs", "customer-comments", "contacts", "enquiry-log",
                            "posts-and-emails"),
 }
 
@@ -241,6 +241,9 @@ class Page(HTMLParser):
             self.links.append(attrs["href"])
         elif tag != "a" and attrs.get("rel") not in ("canonical", "me") and (attrs.get("src") or attrs.get("href")):
             self.loads.append(attrs.get("src") or attrs["href"])
+        for choice in (attrs.get("srcset") or "").split(","):  # the same picture for another size of screen
+            if choice.strip():
+                self.loads.append(choice.split()[0])
 
     def handle_endtag(self, tag):
         if self.sample and tag not in NEVER_CLOSED:

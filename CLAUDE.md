@@ -27,7 +27,7 @@ This repository is the working folder for a new one-person business. The busines
 | `sales/` | Outreach messages, conversation guide, business email guide, booking set-up guide, working-session run-sheet, "what to bring" note, the audit on one page, the first four emails (`three-inquiries.md`), pipeline template |
 | `contracts/` | Drafts for a lawyer to review |
 | `content/` | Positioning, brand colour, video scripts, LinkedIn copy, free downloads |
-| `website/` | The public website: a short main page that shows four jobs before and after, a details page with the steps, fees and rules, the session terms, the readiness scorecard, and copies of the free downloads. It can go online before a lawyer has answered: until `sessionTermsFrom` and `policyTemplateReviewed` are filled in, nobody can book, and the terms and the policy template stay back. Names, links and dates are in `website/site-settings.js` only, and the look is in `website/site.css` |
+| `website/` | The public website: a short main page that shows four jobs before and after on screens of real programs with sample data, a details page with the steps, fees and rules, the session terms, the readiness scorecard, and copies of the free downloads. It can go online before a lawyer has answered: until `sessionTermsFrom` and `policyTemplateReviewed` are filled in, nobody can book, and the terms and the policy template stay back. Names, links and dates are in `website/site-settings.js` only, and the look is in `website/site.css` |
 | `practice_lab/` | An invented sign maker's sample data, answer key, practice exercises and skill ZIP files |
 | `.claude/skills/` | Four starter skills used in the practice lab and in client sessions |
 | `tools/` | Scripts that write the Word copies in `sales/word/` and `contracts/word/`, `make_terms_page.py`, `check_website.py`, and `make_upload.py`, which makes the ZIP file for the web host |
@@ -92,7 +92,7 @@ Plain English and short sentences. Be specific and avoid hype. Use Australian sp
 
 ## Brand colour
 
-Dark yellow, `#DDB300`, chosen by the founder on 29 December 2026. It goes with charcoal `#1D1E21`, ink `#18191B`, greys and white: no green, no blue, no gold effects. Use it as a solid block behind near-black text or as one thick line, never as text on white. On the website it marks only the places where a person decides or acts. The codes and the rules are in `content/brand-colour.md`.
+Dark yellow, `#DDB300`, chosen by the founder on 29 December 2026. It goes with charcoal `#1D1E21`, ink `#18191B`, greys and white: no green, no blue, no gold effects. Use it as a solid block behind near-black text or as one thick line, never as text on white. On the website it marks only the places where a person decides or acts. The screens of real programs in its pictures keep their own colours. The codes and the rules are in `content/brand-colour.md`.
 
 ## When a source file changes
 
@@ -102,7 +102,7 @@ Dark yellow, `#DDB300`, chosen by the founder on 29 December 2026. It goes with 
 - After changing the policy template, run `bash content/free-files/build/final.sh`. It also refreshes the copies in `website/files/`.
 - The website repeats the prices, the wording listed above and the working-session and audit pages in `sales/`. After changing any of these, change `website/index.html` and `website/details/index.html` to match and run `python3 tools/check_website.py`.
 - The website that is online does not change with this folder. After a change, run `python3 tools/make_upload.py www.[web address]` and give the founder the new ZIP file to upload. If the top of `website/index.html` changes, make `website/share.png` again too: it is a picture of that part, 1200 by 630 pixels, with the sample-data line in it.
-- The pictures on `website/index.html` show the results of the practice lab. If a count in the answer key changes, the pictures must change too.
+- The pictures on `website/index.html` show the results of the practice lab. If a count in the answer key changes, the pictures must change too. Their screens, in `website/screens/`, are real programs with the practice lab's data. Never show a screen with real data, with a private name or address, or from a client's account. Before you show another company's program, read "The screens in the pictures" in `website/README.md`: most companies want to be asked first.
 - Change the sample data only through `practice_lab/generate_sample_data.py`.
 
 ## The founder's connected accounts

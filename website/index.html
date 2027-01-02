@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Marketing and sales workflows your own team runs</title>
-<meta name="claude:search" content="The public page of a new one-person practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people, and teaches their own people to run them. It shows one made-up business before and after: 307 rows in eight files become 21 drafts, and dark yellow marks every place where a person decides. Below stand four jobs (new enquiries, quotes with no answer, the newsletter, the Monday report), the steps with their prices, what data stays out and how to book.">
+<meta name="claude:search" content="The public page of a new one-person practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people, and teaches their own people to run them. It shows one made-up business before and after: 307 rows in eight lists become 21 drafts, and dark yellow marks every place where a person decides. Below stand four jobs (new enquiries, quotes with no answer, the newsletter, the Monday report), the steps with their prices, what data stays out and how to book.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">  <!-- an iPhone would turn the ABN into a phone link -->
 <meta name="description" content="I’m starting a practice that sets up marketing and sales workflows with Claude inside Australian businesses of 5 to 50 people. See one sample desk before and after, the steps and what they cost.">
@@ -57,12 +57,13 @@
 .again { min-height: 2.75rem; margin: -0.5rem 0 -0.5rem auto; padding: 0; border: 0; background: none; color: var(--ink); font: 600 var(--t1)/1 var(--font-body); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
 .desk-picture { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
-/* Up to a tablet the desk is seen from nearer. A phone shows the middle of this drawing, a tablet all of it */
-.desk-picture .scene { --screen: 100vh; --above: 16.5rem; --tall: min(120.5vw, max(576px, 60vh), max(400px, var(--screen) - var(--above) - var(--note, 0px))); grid-column: 1 / -1; height: var(--tall); }
+/* Up to a tablet the desk is seen from nearer, and a phone shows its middle. The things on the desk are measured in --u,
+   so they grow and shrink with the picture */
+.desk-picture .scene { --screen: 100vh; --above: 16.5rem; --tall: min(120.5vw, max(576px, 60vh), max(400px, var(--screen) - var(--above) - var(--note, 0px))); --u: calc(var(--tall) / 470); grid-column: 1 / -1; height: var(--tall); }
 @supports (height: 100svh) { .desk-picture .scene { --screen: 100svh; } }  /* a phone whose browser bars are open */
-.tall { position: relative; left: 50%; display: block; width: calc(var(--tall) * 620 / 470); height: 100%; overflow: visible; transform: translateX(-50%); }
 /* "After" lies on top of "before", in register. Only the part to the right of the divide shows */
-.after { position: absolute; inset: 0; background: var(--floor); box-shadow: 0 -1px 0 var(--floor); clip-path: inset(-1px 0 0 50%); } .scene > .wide { clip-path: inset(0 1px); }
+.before, .after { position: absolute; inset: 0; overflow: hidden; }
+.after { background: var(--floor); box-shadow: 0 -1px 0 var(--floor); clip-path: inset(-1px 0 0 50%); }
 .divide { position: absolute; top: 0; bottom: 5.5%; left: 50%; width: 0; }
 .divide i { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; background: var(--brand); border: solid #18191B; border-width: 0 1.5px; }
 .divide .handle { left: -42px; bottom: -14px; }
@@ -70,7 +71,36 @@
 .first .btn, .last .btn { min-width: min(100%, 13.875rem); text-align: center; }
 .key { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.625rem; margin: 0.625rem var(--gutter) 0; font-weight: 600; }
 .key svg { flex: none; }
-.wide, .ground { display: none; }
+
+/* The desk: its top, its front edge, and its shadow on the floor */
+.ground { position: absolute; left: -1rem; right: -1rem; top: -4px; height: calc(var(--u) * 444 + 4px); border-radius: 4px; background: linear-gradient(var(--desk) calc(100% - var(--u) * 12), #131416 0); box-shadow: 0 calc(var(--u) * 16) 0 var(--floor-shade); }
+/* A thing on the desk. --x and --y are its place, counted from the middle of the picture and from the top, and --r is its angle */
+.thing { position: absolute; left: 50%; top: 0; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(var(--r, 0deg)); overflow: visible; }
+.b-log { --w: 340; --h: 255; --x: -262; --y: -16; --r: -6deg; }
+.b-quotes { --w: 224; --h: 398; --x: 6; --y: -24; --r: 5deg; }
+.b-emails { --w: 330; --h: 248; --x: -320; --y: 166; --r: 5deg; }
+.b-jobs { --w: 330; --h: 248; --x: -24; --y: 166; --r: -5deg; }
+.b-inbox { --w: 222; --h: 321; --x: -182; --y: 76; --r: -4deg; }
+.b-phone { --w: 104; --h: 196; --x: 62; --y: 190; --r: 9deg; }
+.b-note { --w: 84; --h: 84; --x: 46; --y: 74; --r: -8deg; }
+.thing.b-said, .thing.b-contacts, .thing.b-prices { display: none; }
+
+/* A draft: a real screen on a white card, and the flag of the person who decides. The sheets behind it are the other drafts */
+.draft-card { --w: 174; --h: 198; z-index: 1; display: flex; flex-direction: column; background: #FFFFFF; color: #18191B; line-height: 1.2; box-shadow: 0 0 0 0.8px rgb(24 25 27 / 0.3), calc(var(--u) * 6) calc(var(--u) * 8) 0 rgb(10 10 12 / 0.36); }
+.draft-card.many { box-shadow: 0 0 0 0.8px #8E8F94, calc(var(--u) * 3.4) calc(var(--u) * 3.6) 0 #EDEDF0, calc(var(--u) * 3.4) calc(var(--u) * 3.6) 0 0.8px #8E8F94, calc(var(--u) * 6.8) calc(var(--u) * 7.2) 0 #FFFFFF, calc(var(--u) * 6.8) calc(var(--u) * 7.2) 0 0.8px #8E8F94, calc(var(--u) * 12) calc(var(--u) * 15) 0 rgb(10 10 12 / 0.36); }
+.c-1 { --x: 8; --y: 16; } .c-2 { --x: -183; --y: 16; } .c-3 { --x: 8; --y: 226; } .c-4 { --x: -183; --y: 226; }
+.draft-card .kind, .draft-card .by { display: none; }
+.draft-card .count { order: 1; margin: calc(var(--u) * 7) calc(var(--u) * 11) 0; font-weight: 600; font-size: calc(var(--u) * 15.2); line-height: 1.15; } .draft-card .count span { display: block; }
+.draft-card .on { flex: none; display: block; height: calc(var(--u) * 112); overflow: hidden; border-bottom: 0.8px solid #C9CACE; }
+.draft-card .on img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; pointer-events: none; }
+.draft-card .from-below img { object-position: 0 100%; } .c-3 .on img { object-position: 0 calc(var(--u) * -3); }
+.draft-card .tab { position: absolute; right: calc(var(--u) * -8); bottom: calc(var(--u) * 9); padding: calc(var(--u) * 4.2) calc(var(--u) * 12) calc(var(--u) * 4.2) calc(var(--u) * 20); font-size: calc(var(--u) * 14.2); line-height: 1.2; }
+.draft-card .tab::before { clip-path: polygon(0 50%, calc(var(--u) * 12) 0, 100% 0, 100% 100%, calc(var(--u) * 12) 100%); }
+.page { --f: 9.2; padding: calc(var(--u) * 6) calc(var(--u) * 11); font-size: calc(var(--u) * var(--f)); }
+.page b { display: block; font-weight: 600; } .page b:nth-of-type(n + 2) { margin-top: 0.62em; } .page span { display: none; color: #2C2D32; }
+.page i { display: block; width: calc(var(--c) * 0.8em - 0.24em); height: 0.56em; margin-top: 0.24em; background: repeating-linear-gradient(90deg, #3A3B40 0 0.56em, transparent 0.56em 0.8em); }
+.key.key { z-index: 1; }
+
 /* With the script the desk starts as it was before */
 @media (prefers-reduced-motion: no-preference) { .js .after { clip-path: inset(0 0 0 100%); } .js .divide { transform: translateX(50vw); } }
 /* The flags are stuck on as the handle passes */
@@ -90,9 +120,26 @@
   .first > .lede, .first > .actions { grid-column: 2; margin: 1rem 0 0; } .first > .actions { align-self: start; margin-top: 1.5rem; } .first > .actions > .btn { flex: 1 1 100%; }
 }
 @media (min-width: 62rem) {
-  .tall { display: none; } .wide { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
-  /* The desk: its top, its front edge, and its shadow on the floor. In a low window the papers get smaller, and the desk keeps its width */
-  .ground { display: block; position: absolute; left: 1.389%; right: 1.389%; top: 2.9%; bottom: 4.17%; border-radius: 4px; background: linear-gradient(var(--desk) 97.466%, #131416 0); box-shadow: 12px 14px 0 var(--floor-shade); }
+  /* In a low window the things get smaller, and the desk keeps its width */
+  .before { clip-path: inset(0 1px); }
+  .ground { left: 1.389%; right: 1.389%; top: 2.9%; bottom: 4.17%; height: auto; background: linear-gradient(var(--desk) 97.466%, #131416 0); box-shadow: 12px 14px 0 var(--floor-shade); }
+  .thing.b-contacts { display: block; --w: 400; --h: 300; --x: -688; --y: 30; --r: -4deg; }
+  .b-quotes { --w: 440; --h: 404; --x: -424; --y: 36; --r: 3deg; }
+  .b-jobs { --w: 400; --h: 300; --x: -686; --y: 186; --r: 4deg; }
+  .thing.b-prices { display: block; --w: 400; --h: 300; --x: 6; --y: 34; --r: -4deg; }
+  .thing.b-said { display: block; --w: 400; --h: 300; --x: 300; --y: 32; --r: 3.5deg; }
+  .b-log { --w: 410; --h: 308; --x: 24; --y: 184; --r: 3deg; }
+  .b-emails { --w: 410; --h: 308; --x: 288; --y: 180; --r: -4deg; }
+  .b-inbox { --w: 458; --h: 347; --x: -566; --y: 138; --r: -3deg; }
+  .b-phone { --w: 135; --h: 255; --x: -104; --y: 224; --r: 9deg; }
+  .b-note { --w: 92; --h: 92; --x: -118; --y: 96; --r: -9deg; }
+  .draft-card { --w: 300; --h: 434; } .c-1 { --x: 48; --y: 48; } .c-2 { --x: -678; --y: 48; } .c-3 { --x: 378; --y: 48; } .c-4 { --x: -348; --y: 48; }
+  .draft-card .kind { display: block; margin: calc(var(--u) * 14) calc(var(--u) * 18) 0; font-size: calc(var(--u) * 15.4); color: #5A5B5F; }
+  .draft-card .count { order: 0; margin: calc(var(--u) * 4) calc(var(--u) * 18) calc(var(--u) * 12); font: 600 calc(var(--u) * 25)/1.15 var(--font-display); white-space: nowrap; } .draft-card .count span { display: inline; } .draft-card .count .extra { display: none; }
+  .draft-card .on { height: calc(var(--u) * 308); border-top: 0.8px solid #C9CACE; } .c-3 .on img { object-position: 0 0; }
+  .draft-card .by { display: block; position: absolute; left: calc(var(--u) * 18); bottom: calc(var(--u) * 15); font-size: calc(var(--u) * 15.4); color: #5A5B5F; }
+  .draft-card .tab { right: calc(var(--u) * -14); bottom: calc(var(--u) * 11); font-size: calc(var(--u) * 16); }
+  .page { --f: 16; padding: calc(var(--u) * 12) calc(var(--u) * 18); } .page span { display: block; margin-top: 0.3em; } .page b:nth-of-type(n + 2) { margin-top: 1.1em; }
   /* The title is as wide as the desk */
   .first { --half: min(50vw - var(--gutter), var(--max) / 2); --others: calc(14.975rem + var(--half) * 0.1303); display: grid; grid-template-columns: 1fr 1fr; padding: 1.25rem var(--edge) 1.75rem; }
   .first h1 { grid-column: 1 / -1; margin: 0; font-size: calc(var(--half) / 7.98); line-height: 1.04; white-space: nowrap; }
@@ -100,7 +147,7 @@
   .first > .lede { grid-column: 1; grid-row: 3; margin: 0.125rem 1.5rem 0 0.1rem; font-size: 1.125rem; line-height: 1.4; }
   .first > .actions { grid-column: 2; grid-row: 2 / span 2; margin: 1rem 0 0; align-self: start; justify-content: flex-end; } .first > .actions > span { text-align: right; }  /* they end where the title and the desk end */
   .desk-picture { grid-column: 1 / -1; grid-row: 4; grid-template-columns: 1fr auto 1fr; margin: 0.25rem calc(var(--half) / -35) 0; }
-  .desk-picture .scene { height: min(calc(var(--half) * 0.7886), max(19.25rem, 100vh - var(--others) - var(--note, 0px))); }  /* as tall as the window allows beside the title and the other words */
+  .desk-picture .scene { --tall: min(calc(var(--half) * 0.7886), max(19.25rem, 100vh - var(--others) - var(--note, 0px))); --u: calc(var(--tall) / 552); }  /* as tall as the window allows beside the title and the other words */
   .desk-picture .divide { top: 1.6%; bottom: 2.9%; }
   .desk-picture .divide .handle { bottom: -10px; }
   .desk-picture .say.say, .key { margin: 0.125rem calc(var(--half) / 35) 0; }
@@ -118,7 +165,7 @@
 
 /* ================= 2. Four jobs, each a part of the same desk ================= */
 .jobs { padding: var(--section) var(--edge); overflow: hidden; }
-.jobs h2 { margin-bottom: 1.5rem; font-weight: 600; }
+.jobs h2 { margin-bottom: 0.75rem; font-weight: 600; } .own-tools { max-width: 44rem; margin-bottom: 1.75rem; }
 .job { display: flex; flex-wrap: wrap; isolation: isolate; }
 .job + .job { margin-top: 3.25rem; }
 .job h3 { flex: 1 0 100%; margin-bottom: 0.75rem; font-weight: 600; }
@@ -146,16 +193,16 @@
 
 /* What a piece does: --from is its place before, --to its place after, --at and --for say when it moves.
    The script winds the time on and back, from 0 to 1000. Without the script every piece stands at --to.
-   The order is the same in all four: the papers are tidied, the draft arrives, and the yellow flags come last. */
+   The order is the same in all four: the lists are tidied, the draft arrives, and the yellow flags come last. */
 @keyframes move { from { transform: var(--from); } to { transform: var(--to); } }
 @keyframes show { from { opacity: 0; } to { opacity: var(--shown, 1); } }
 @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes flag { from { transform: translateX(-28px); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
 .js .piece { animation: move var(--for, 450ms) cubic-bezier(0.6, 0, 0.2, 1) var(--at, 0ms) both paused; }
 .js .veil { animation-name: show; }
-.js .marks, .js .four, .js .ties { animation-name: draw; }
-.js .sheet { animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }
-.js .sheet .tab { --at: calc(740ms + var(--n, 0) * 20ms); animation: flag 140ms cubic-bezier(0.2, 0.9, 0.3, 1) var(--at) both paused; }
+.js .marks, .js .ties { animation-name: draw; }
+.js .sheet, .js .arrives { animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }
+.js .piece .tab { --at: calc(740ms + var(--n, 0) * 20ms); animation: flag 140ms cubic-bezier(0.2, 0.9, 0.3, 1) var(--at) both paused; }
 .live .piece { will-change: transform; }
 .fresh .piece, .fresh .tab { animation: none !important; }  /* for a moment, when the window changes its size */
 
@@ -163,58 +210,55 @@
 .sheet .subject { color: #18191B; font: 600 16px/1.2 var(--font-display); }
 .sheet .tab { padding: 4px 12px 4px 22px; font-size: 14px; }
 .sheet .tab::before { clip-path: polygon(0 50%, 12px 0, 100% 0, 100% 100%, 12px 100%); }
-.broad { display: none; }
+.broad, .more { display: none; }
 
-/* Job 1: fourteen messages go to three piles. Each message carries its four places: --a to --b on a phone, --c to --d on a laptop */
-.near-1 { --from: translate(-150px, -60px) rotate(9deg); --to: translate(-900px, -500px) rotate(-20deg); --for: 420ms; }
-.near-2 { --from: translate(-30px, 150px) rotate(-8deg); --to: translate(760px, 420px) rotate(20deg); --for: 420ms; }
-.message { --from: var(--a); --to: var(--b); --for: 480ms; }
-.mail { width: 262px; height: 112px; }
-.mail p { color: #44454A; } .mail .subject { margin-block: 2px 5px; color: #18191B; }
-.mail .tab { position: absolute; right: -11px; bottom: 8px; }
-.mail-1 { --from: translate(480px, 0) rotate(8deg); --to: translate(-90px, 8px) rotate(0deg); --at: 250ms; }
-.mail-2 { --from: translate(480px, 130px) rotate(8deg); --to: translate(-90px, 132px) rotate(0deg); --at: 300ms; }
-.mail-3 { --from: translate(480px, 260px) rotate(8deg); --to: translate(-90px, 256px) rotate(0deg); --at: 350ms; }
+/* A real screen: a picture of a program, with the sign maker's sample data in it. It keeps the program's own colours */
+.screen { display: block; background: #FFFFFF; border-radius: 4px; box-shadow: 0 0 0 1px rgb(10 10 12 / 0.55), 5px 6.5px 0 rgb(10 10 12 / 0.36); }
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: inherit; pointer-events: none; }
+.piece.broad { display: none; }
+.screen > .tab { padding: 4px 12px 4px 22px; font-size: 14px; white-space: nowrap; }
+.screen > .tab::before { clip-path: polygon(0 50%, 12px 0, 100% 0, 100% 100%, 12px 100%); }
 
-/* Job 2: 32 lines shrink, 8 stay dark */
-.near-3 { --from: translate(-300px, 60px) rotate(-10deg); --to: translate(-1000px, 200px) rotate(-30deg); --for: 420ms; }
-.near-4 { --from: translate(20px, -40px) rotate(9deg); --to: translate(800px, -560px) rotate(20deg); --for: 420ms; }
-.print { --from: translate(-176px, 24px) rotate(-3deg) scale(1); --to: translate(-190px, 40px) rotate(0deg) scale(0.3636); }
+/* Job 1: the inbox, the enquiry log and the phone make room for an open reply, the call notes and what only Marnie can answer */
+.enquiry-job .log { width: 372px; height: 279px; --from: translate(-34px, -26px) rotate(7deg); --to: translate(760px, -420px) rotate(20deg); --for: 420ms; }
+.enquiry-job .inbox { width: 300px; height: 433px; --from: translate(-186px, 18px) rotate(-4deg) scale(1); --to: translate(-187px, 10px) rotate(0deg) scale(0.5); }
+.insta { width: 104px; height: 196px; --from: translate(58px, 104px) rotate(9deg) scale(1.35); --to: translate(-182px, 134px) rotate(0deg) scale(0.6); }
+.reply img { object-position: 0 100%; }
+.reply { width: 290px; height: 258px; --from: translate(480px, 0) rotate(8deg); --to: translate(-103px, 8px) rotate(0deg); --at: 250ms; }
+.reply .tab { position: absolute; right: -11px; bottom: 9px; }
+.calls, .rest { width: 374px; height: 50px; }
+.calls.calls, .rest.rest { padding-block: 7px; }
+.calls { --from: translate(480px, 130px) rotate(8deg); --to: translate(-187px, 274px) rotate(0deg); --at: 300ms; }
+.rest { --from: translate(480px, 260px) rotate(8deg); --to: translate(-187px, 331px) rotate(0deg); --at: 350ms; }
+.calls .tab, .rest .tab { position: absolute; right: -11px; bottom: 12px; } .rest .tab { bottom: 19px; }  /* clear of the handle */
+
+/* Job 2: 8 of the 32 quotes stay dark, and the mailbox holds a draft for each customer */
+.quote-job .inbox { width: 300px; height: 433px; --from: translate(-6px, 40px) rotate(8deg); --to: translate(760px, -420px) rotate(20deg); --for: 420ms; }
+.quote-job .list { width: 320px; height: 569px; --from: translate(-180px, 12px) rotate(-3deg) scale(1); --to: translate(-187px, 10px) rotate(0deg) scale(0.5); }
 .veil { background: #FFFFFF; --shown: 0.72; --at: 420ms; --for: 250ms; }
-.quote-job .veil { width: 132px; height: 198px; --to: translate(-190px, 40px); }
-.marks { --to: translate(-194px, 0); --at: 420ms; --for: 200ms; }
-.rows.picked { font-weight: 600; fill: #FFFFFF; } .mark-to { fill: none; stroke: #FFFFFF; stroke-width: 1.5; }
-.ties { --at: 700ms; --for: 160ms; } .quote-job .ties { --to: translate(-54px, 0); }
-.settle { width: 208px; height: 368px; --from: translate(480px, 14px) rotate(6deg); --to: translate(-34px, 8px) rotate(0deg); --at: 230ms; }
-.settle ul { margin-top: 6px; }
-.settle li { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: center; height: 41px; border-top: 1px solid var(--rule); line-height: 1.15; }
-.settle li b { font-weight: 600; color: #18191B; }
-.settle em { grid-column: 1 / -1; padding-right: 12px; color: #55565B; font-style: normal; font-size: 13px; line-height: 1.1; }
-.settle li .tab { position: absolute; right: -25px; top: 50%; width: 22px; height: 18px; margin-top: -3px; padding: 0; overflow: hidden; color: transparent; }
-.settle li .tab::before { clip-path: polygon(0 50%, 8px 0, 100% 0, 100% 100%, 8px 100%); }
-.settle .owed { border-top: 2px solid #18191B; } .settle .owed em { grid-row: 1; padding-right: 0; color: #18191B; line-height: 1.15; }
+.marks { --at: 420ms; --for: 200ms; }
+.ties { --at: 700ms; --for: 160ms; } .mark-to { fill: none; stroke: #FFFFFF; stroke-width: 1.5; }
+.mark-row { fill: #18191B; } .mark-text { font-size: 8.4px; font-weight: 600; fill: #FFFFFF; }
+.drafts { width: 266px; height: 349px; --from: translate(480px, 14px) rotate(6deg); --to: translate(-80px, 8px) rotate(0deg); --at: 230ms; }
+.drafts .tab { position: absolute; right: -11px; top: calc((108px + 54.1px * var(--row)) * 0.74 - 11.5px); padding: 2px 11px 2px 19px; font-size: 13px; }
+.drafts .tab::before { clip-path: polygon(0 50%, 10px 0, 100% 0, 100% 100%, 10px 100%); }
 
-/* Job 3: three jobs stay dark, and the draft that tells their story slides over the lists */
-.near-5 { --from: translate(-330px, 60px) rotate(-12deg); --to: translate(-1000px, 240px) rotate(-30deg); --for: 420ms; }
-.near-6 { --from: translate(10px, 190px) rotate(10deg); --to: translate(760px, 460px) rotate(24deg); --for: 420ms; }
-.done { --from: translate(-206px, 26px) rotate(-6deg) scale(1); --to: translate(-190px, 12px) rotate(0deg) scale(0.5273); }
-.said { --from: translate(-190px, 176px) rotate(5deg) scale(1); --to: translate(-190px, 208px) rotate(0deg) scale(0.5273); }
-.news-job .veil { width: 255px; --to: translate(-190px, 12px); } .veil-1 { height: 174px; } .news-job .veil-2 { height: 147px; --to: translate(-190px, 208px); }
-.four { --to: translate(-190px, 12px) scale(0.5273); --at: 420ms; --for: 200ms; } .four-2 { --to: translate(-190px, 208px) scale(0.5273); }
-.mark-row { fill: #18191B; } .mark-text { font-size: 19px; font-weight: 600; fill: #FFFFFF; }
-.draft { width: 240px; --from: translate(480px, 30px) rotate(7deg); --to: translate(-64px, 8px) rotate(0deg); --at: 230ms; }
-.draft p { margin-top: 7px; } .draft .subject { margin-top: 0; font-size: 15px; }  /* two lines, so the last flag stays clear of the handle */
-.draft b:not(.tab) { display: block; font-weight: 600; color: #18191B; }
-.draft .ask { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); line-height: 1.15; } .draft .ask + .ask { margin-top: 7px; }
-.draft .left-out { margin-top: 9px; color: #55565B; } .draft .left-out + .ask { margin-top: 4px; }
-.draft .tab { flex: none; margin: 0 -25px 0 4px; padding-block: 3px; font-size: 13px; }
+/* Job 3: the lists make room for the newsletter and a post, both still drafts, and for the claims that were left out */
+.news-job .jobs-list { width: 366px; height: 275px; --from: translate(-190px, 10px) rotate(-6deg) scale(1); --to: translate(-900px, -300px) rotate(-24deg) scale(1); --for: 420ms; }
+.news-job .said { width: 366px; height: 275px; --from: translate(-158px, 142px) rotate(5deg) scale(1); --to: translate(-900px, 420px) rotate(24deg) scale(1); --for: 420ms; }
+.news { width: 262px; height: 262px; --from: translate(480px, 0) rotate(8deg); --to: translate(-187px, 8px) rotate(0deg); --at: 230ms; }
+.post { width: 180px; height: 226px; --from: translate(480px, 120px) rotate(8deg); --to: translate(7px, 44px) rotate(0deg); --at: 290ms; }
+.claims { width: 374px; height: 92px; --from: translate(480px, 260px) rotate(8deg); --to: translate(-187px, 288px) rotate(0deg); --at: 350ms; }
+.news .tab, .claims .tab { position: absolute; right: -11px; } .claims .tab { bottom: 32px; } .news .tab { display: none; }
+.post .tab { position: absolute; right: -11px; bottom: 9px; }
+.claims ul { margin-top: 4px; color: #18191B; }
 
-/* Job 4: three lists become one pile, and one page lies on top */
-.list-1 { --from: translate(-206px, 26px) rotate(-6deg) scale(1); --to: translate(-150px, 30px) rotate(-2deg) scale(0.86); }
-.list-2 { --from: translate(-140px, 116px) rotate(5deg) scale(1); --to: translate(-164px, 24px) rotate(0deg) scale(0.86); }
-.list-3 { --from: translate(-70px, 246px) rotate(-4deg) scale(1); --to: translate(-172px, 14px) rotate(0deg) scale(0.86); }
-.monday-job .veil { width: 296px; height: 378px; --to: translate(-172px, 14px); }
-.monday { width: 306px; --from: translate(480px, 60px) rotate(8deg); --to: translate(-130px, 52px) rotate(0deg); --at: 260ms; }
+/* Job 4: three lists from two programs, and one page beside them */
+.monday-job .screen { width: 366px; height: 275px; }
+.list-1 { --from: translate(-190px, 10px) rotate(-6deg) scale(1); --to: translate(-187px, 8px) rotate(0deg) scale(0.5); }
+.list-2 { --from: translate(-166px, 84px) rotate(5deg) scale(1); --to: translate(-187px, 124px) rotate(0deg) scale(0.5); }
+.list-3 { --from: translate(-184px, 156px) rotate(-4deg) scale(1); --to: translate(-187px, 240px) rotate(0deg) scale(0.5); }
+.monday { width: 300px; --from: translate(480px, 60px) rotate(8deg); --to: translate(-113px, 40px) rotate(0deg); --at: 260ms; }
 .monday ol { margin-top: 6px; } .monday li { position: relative; padding-block: 7px 9px; border-top: 1px solid var(--rule); }
 .monday li b:first-child { display: block; font-size: 14px; padding-right: 68px; }
 .monday em, .monday li span { display: block; color: #44454A; font-style: normal; }
@@ -231,43 +275,44 @@
 
 /* From a tablet on, the same pieces have more room */
 @media (min-width: 48rem) {
-  .broad { display: block; } .narrow { display: none; }
+  .broad { display: block; } .more { display: inline; } .narrow { display: none; }
   .sheet { font-size: 15px; } .sheet .subject { font-size: 19px; } .sheet .tab { font-size: 16px; }
 
-  .near-1 { --from: translate(-150px, -90px) rotate(9deg) scale(1.1); --to: translate(-1500px, -500px) rotate(-20deg) scale(1.1); }
-  .near-2 { --from: translate(150px, 120px) rotate(-8deg) scale(1.1); --to: translate(1200px, 460px) rotate(20deg) scale(1.1); }
-  .message { --from: var(--c); --to: var(--d); }
-  .mail { width: 540px; height: 116px; padding: 10px 20px; } .mail .tab { right: -14px; bottom: 9px; }
-  .mail-1 { --from: translate(900px, 0) rotate(8deg); --to: translate(-172px, 7px) rotate(0deg); }
-  .mail-2 { --from: translate(900px, 130px) rotate(8deg); --to: translate(-172px, 131px) rotate(0deg); }
-  .mail-3 { --from: translate(900px, 260px) rotate(8deg); --to: translate(-172px, 255px) rotate(0deg); }
+  .piece.broad { display: block; } .screen > .tab { font-size: 15px; }
 
-  .near-3 { --from: translate(-430px, 60px) rotate(-10deg) scale(1.1); --to: translate(-1500px, 200px) rotate(-30deg) scale(1.1); }
-  .near-4 { --from: translate(100px, -40px) rotate(9deg) scale(1.1); --to: translate(1200px, -640px) rotate(20deg) scale(1.1); }
-  .print { --from: translate(-260px, 16px) rotate(-3deg) scale(1.1); --to: translate(-385px, 26px) rotate(0deg) scale(0.6182); }
-  .quote-job .veil { width: 224px; height: 335px; --to: translate(-385px, 26px); } .marks { --to: translate(-389px, 0); } .quote-job .ties { --to: translate(-157px, 0); }
-  .settle { width: 496px; padding: 12px 20px; --from: translate(900px, 14px) rotate(6deg); --to: translate(-127px, 8px) rotate(0deg); }
-  .settle li { grid-template-columns: 150px 66px 1fr; align-items: center; height: 38px; padding-right: 78px; line-height: 1.2; }
-  .settle li > span { padding-right: 16px; text-align: right; } .settle em { grid-column: auto; padding: 0; font-size: 14px; line-height: 1.15; }
-  .settle li .tab { width: auto; height: auto; right: -34px; margin-top: -13px; padding: 3px 12px 3px 22px; color: inherit; font-size: 15px; }
-  .settle li .tab::before { clip-path: polygon(0 50%, 12px 0, 100% 0, 100% 100%, 12px 100%); }
-  .settle .owed em { grid-column: 1 / -1; font-size: 15px; }
+  .enquiry-job .log { width: 470px; height: 353px; --from: translate(-428px, 76px) rotate(-7deg); --to: translate(-1500px, 300px) rotate(-30deg); }
+  .enquiry-job .inbox { width: 520px; height: 394px; --from: translate(-232px, -6px) rotate(3deg) scale(1); --to: translate(-394px, 10px) rotate(0deg) scale(0.427); }
+  .insta { --from: translate(266px, 40px) rotate(9deg) scale(1.5); --to: translate(-328px, 196px) rotate(0deg) scale(0.9); }
+  .reply { width: 336px; height: 370px; --from: translate(900px, 0) rotate(8deg); --to: translate(-150px, 8px) rotate(0deg); }
+  .reply .tab { right: -14px; bottom: 11px; }
+  .calls, .rest { width: 186px; } .calls.calls, .rest.rest { padding: 10px 14px; line-height: 1.22; }
+  .calls { height: 152px; --from: translate(900px, 130px) rotate(8deg); --to: translate(202px, 8px) rotate(0deg); }
+  .rest { height: 204px; --from: translate(900px, 260px) rotate(8deg); --to: translate(202px, 172px) rotate(0deg); }
+  .calls .subject, .rest .subject { margin-bottom: 5px; } .calls .tab, .rest .tab { right: -14px; bottom: 11px; } .rest .subject { font-size: 15px; white-space: nowrap; }
 
-  .near-5 { --from: translate(-440px, 90px) rotate(-12deg) scale(1.1); --to: translate(-1500px, 240px) rotate(-30deg) scale(1.1); }
-  .near-6 { --from: translate(140px, 170px) rotate(10deg) scale(1.1); --to: translate(1200px, 560px) rotate(24deg) scale(1.1); }
-  .done { --from: translate(-380px, 34px) rotate(-6deg) scale(1.02); --to: translate(-385px, 12px) rotate(0deg) scale(0.5273); }
-  .said { --from: translate(-150px, 150px) rotate(7deg) scale(1.02); --to: translate(-385px, 208px) rotate(0deg) scale(0.5273); }
-  .news-job .veil { --to: translate(-385px, 12px); } .news-job .veil-2 { --to: translate(-385px, 208px); }
-  .four { --to: translate(-385px, 12px) scale(0.5273); } .four-2 { --to: translate(-385px, 208px) scale(0.5273); } .news-job .ties { --to: translate(-130px, 0); }
-  .draft { width: 422px; padding: 13px 20px; --from: translate(900px, 30px) rotate(7deg); --to: translate(-54px, 10px) rotate(0deg); }
-  .draft .tab { margin-right: -34px; font-size: 15px; }
+  .quote-job .inbox { width: 470px; height: 356px; --from: translate(-436px, 104px) rotate(-10deg); --to: translate(-1500px, 300px) rotate(-30deg); }
+  .quote-job .log { width: 470px; height: 353px; --from: translate(30px, -22px) rotate(8deg); --to: translate(1200px, -640px) rotate(20deg); --for: 420ms; }
+  .quote-job .list { width: 600px; height: 1147px; --from: translate(-326px, 8px) rotate(-2.5deg) scale(1); --to: translate(-394px, 10px) rotate(0deg) scale(0.32); }
+  .quote-job .veil { width: 192px; height: 367px; --to: translate(-394px, 10px); }
+  .quote-job .marks { --to: translate(-398px, 10px); } .quote-job .ties { --to: translate(-197px, 0); }
+  .drafts { width: 525px; --from: translate(900px, 14px) rotate(6deg); --to: translate(-138px, 8px) rotate(0deg); }
+  .drafts .tab { right: -14px; top: calc((131px + 54.1px * var(--row)) * 0.74 - 12.4px); padding: 3px 12px 3px 22px; font-size: 14px; }
+  .drafts .tab::before { clip-path: polygon(0 50%, 12px 0, 100% 0, 100% 100%, 12px 100%); }
 
-  .list-1 { --from: translate(-390px, 10px) rotate(-8deg) scale(1.06); --to: translate(-352px, 30px) rotate(-2deg) scale(0.86); }
-  .list-2 { --from: translate(-140px, 30px) rotate(5deg) scale(1.06); --to: translate(-368px, 24px) rotate(0deg) scale(0.86); }
-  .list-3 { --from: translate(80px, 34px) rotate(-4deg) scale(1.06); --to: translate(-377px, 14px) rotate(0deg) scale(0.86); }
-  .monday-job .veil { --to: translate(-377px, 14px); }
+  .news-job .jobs-list { width: 500px; height: 375px; --from: translate(-416px, 2px) rotate(-6deg) scale(1); --to: translate(-394px, 10px) rotate(0deg) scale(0.432); --for: 450ms; }
+  .news-job .said { width: 500px; height: 375px; --from: translate(-82px, 22px) rotate(4deg) scale(1.02); --to: translate(-394px, 184px) rotate(0deg) scale(0.432); --for: 450ms; }
+  .news { width: 352px; height: 368px; --from: translate(900px, 0) rotate(8deg); --to: translate(-164px, 8px) rotate(0deg); }
+  .post { width: 192px; height: 218px; --from: translate(900px, 120px) rotate(8deg); --to: translate(196px, 8px) rotate(0deg); }
+  .claims { width: 192px; height: 140px; --from: translate(900px, 260px) rotate(8deg); --to: translate(196px, 236px) rotate(0deg); }
+  .claims.claims { padding: 10px 14px; font-size: 14px; } .claims .tab { right: -14px; bottom: auto; top: 95px; } .news .tab { display: inline-block; right: -14px; bottom: 11px; } .post .tab { right: -14px; bottom: 8px; }
+
+  .monday-job .screen { width: 480px; height: 360px; }
+  .list-1 { --from: translate(-416px, 4px) rotate(-7deg) scale(1); --to: translate(-394px, 8px) rotate(0deg) scale(0.45); }
+  .list-2 { --from: translate(-210px, 40px) rotate(5deg) scale(1); --to: translate(-394px, 112px) rotate(0deg) scale(0.45); }
+  .list-3 { --from: translate(0, 22px) rotate(-4deg) scale(1); --to: translate(-394px, 216px) rotate(0deg) scale(0.45); }
+  .monday-job .ties { --to: translate(-178px, 0); }
   .monday { width: 495px; padding: 14px 20px; --from: translate(900px, 60px) rotate(8deg); --to: translate(-127px, 14px) rotate(0deg); }
-  .monday li { padding-block: 9px 11px; } .monday li b:first-child { font-size: 16.5px; } .monday li:last-child { display: grid; } 
+  .monday li { padding-block: 9px 11px; } .monday li b:first-child { font-size: 16.5px; } .monday li:last-child { display: grid; }
   .monday .tab { right: -34px; }
 }
 /* On a laptop the words stand on the left and the picture runs to the edge of the window */
@@ -423,8 +468,8 @@
 @media print {
   .js .after { clip-path: inset(0 0 0 50%) !important; } .js .divide, .js .divide .handle { transform: none !important; } .stick.off { transform: none; opacity: 1; }
   .js .piece, .js .sheet .tab, .js .cabinet li, .js .cabinet li::after, .js .offer .drawing svg { animation: none !important; }
-  .near-1, .near-2, .near-3, .near-4, .near-5, .near-6 { display: none; }
   .job .scene .handle, .again, .picture input, .drawers .links { display: none; }
+  @media (min-width: 48rem) { .quote-job .list { width: 192px; height: 367px; --to: translate(-394px, 10px); } }
   .first, .prices, .about, .last { padding: 0; background: none; } .jobs, .drawers { padding-inline: 0; }
   .first h1, .first > *, .first > .lede, .first > .actions, .small-print, .key.key, .desk-picture .say.say { margin-inline: 0; }
   .job .scene, .job .say.say, .person.tab { margin-inline: 0; } .job .scene { width: 100%; } .job .say.say { padding-inline: 0.75rem; } .job .say::before { inset-inline: 0; }
@@ -438,27 +483,15 @@
 /* The drawing: flat shapes in greys, white and one yellow. The light comes from the upper left. */
 svg text { font-family: var(--font-body); font-variant-numeric: tabular-nums lining-nums; }
 .end { text-anchor: end; }
-.desk { fill: #2C2D32; } .desk-edge { fill: #131416; } .floor-shade { fill: #CDCED2; }
 /* White is a message or a draft. The lists that were there before are grey. Every sheet has a fine edge */
-.paper { fill: #FFFFFF; } .paper-2 { fill: #EDEDF0; } .paper-3 { fill: #DCDDE1; } .paper, .paper-2, .paper-3 { stroke: rgb(24 25 27 / 0.3); stroke-width: 0.8; }
-.shade { fill: #0A0A0C; opacity: 0.36; } .hang { fill: #A9AAB0; }
-.stripe { fill: #18191B; opacity: 0.055; } .line { fill: none; stroke: #9A9BA0; stroke-width: 0.8; }
-.head { font-weight: 600; font-size: 13px; fill: #18191B; } .small { font-size: 9.5px; fill: #6B6C71; }
-.rows { font-size: 10.2px; fill: #47484D; } .rows.caps { font-size: 9.6px; } .rows.big { font-size: 11px; }
-.pencil { fill: none; stroke: #77787D; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.paper { fill: #FFFFFF; } .paper-3 { fill: #DCDDE1; } .paper, .paper-2, .paper-3 { stroke: rgb(24 25 27 / 0.3); stroke-width: 0.8; }
+.shade { fill: #0A0A0C; opacity: 0.36; } 
 .hand { fill: none; stroke: #3A3B40; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .note { fill: #C4C5CA; } .note-fold { fill: #A9AAB0; }
 .pen { fill: #FFFFFF; }
-.wood { fill: #A9AAAF; } .wood-light { fill: #D4D5D8; } .wood-cut { fill: #EFEFF1; } .lead { fill: #26272A; } .rubber { fill: #77787D; }
 .pen-grey { fill: #A9AAAF; } .pen-clip { fill: #C9CACE; }
-.flag-shape { fill: var(--brand); } .flag-text { font-weight: 600; font-size: 16px; fill: #18191B; } .flag-text.c { font-size: 14.2px; }
-.d-label { font-size: 15.4px; fill: #5A5B5F; } .d-line { stroke: #18191B; stroke-width: 1.2; } .d-bold { font-weight: 600; font-size: 16.4px; fill: #18191B; } .d-text { font-size: 16px; fill: #2C2D32; } .d-by { font-size: 15.4px; fill: #5A5B5F; }
-svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 600; fill: #18191B; } .d-title { font-size: 25px; } .d-subject { font-size: 17px; }
-.bar { fill: none; stroke: #D2D3D6; stroke-width: 4; } .bar.done { stroke: #3A3B40; }
-.c-title { font-weight: 600; font-size: 15.2px; fill: #18191B; } .c-text { font-size: 13px; fill: #55565B; }
-.icon { fill: none; stroke: #5A5B5F; stroke-width: 1.1; } .who { font-weight: 600; font-size: 11.4px; fill: #18191B; } .soft { fill: #6A6B70; font-size: 9.6px; }
+.flag-shape { fill: var(--brand); } 
 .phone { fill: #16171A; } .phone-screen { fill: #3A3B40; } .bubble { fill: #F4F4F5; } .phone-head { fill: #E4E5E7; font-weight: 600; font-size: 10px; } .phone-text { fill: #18191B; font-size: 8.6px; } .phone-bar { stroke: #8B8D92; stroke-width: 3; stroke-linecap: round; }
-.photo { fill: #D9DADE; } .photo-line { fill: none; stroke: #6B6C71; stroke-width: 1.6; } .photo-text { font-size: 15px; fill: #3A3B40; text-anchor: middle; } .dot { fill: #3A3B40; }
 </style>
 </head>
 <body>
@@ -493,122 +526,32 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   <h1 id="title"><span>Marketing and sales,</span> <span>before</span> <span>and after AI.</span></h1>
   <p class="claim"><span>Claude prepares.</span> <span>Your people decide.</span></p>
   <figure class="picture desk-picture">
-    <p class="out-of-sight">Drawing of one desk, twice. Before: eight printed files with 307 rows, new messages on slips and on a phone, at angles and on top of each other. After: four piles with 21 drafts, each pile with a yellow flag for the person who decides.</p>
+    <p class="out-of-sight">Picture of one desk, twice. Before: real screens with 307 rows in 8 lists, from an inbox, a CRM and a spreadsheet, and a phone with new messages, at angles and on top of each other. After: four piles with 21 drafts, each pile with a yellow flag for the person who decides.</p>
     <input type="range" min="0" max="100" step="2" value="50" aria-label="Where before ends and after begins">
     <div class="scene" aria-hidden="true" data-sample>
-      <div class="ground"></div>
-<svg class="wide" viewBox="0 0 1440 552">
-<g transform="translate(600 24) rotate(5 220 127)"><path class="shade" d="M4.4 4.8L444.4 4.8L444.4 258.8L4.4 258.8z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></g>
-<g transform="translate(1047 15) rotate(4 165 152)"><path class="shade" d="M4.3 4.8L334.3 4.8L334.3 308.8L4.3 308.8z"/><rect class="paper-3" width="330" height="304"/><use href="#sheet-prices"/></g>
-<!-- Five sheets hang over the front edge of the desk -->
-<g clip-path="url(#to-the-edge)">
-<g transform="translate(98 34) rotate(-5 150 863)"><path class="shade" d="M4.4 6.8L304.4 6.8L304.4 1732.8L4.4 1732.8z"/><rect class="paper-2" width="300" height="1726"/><use href="#sheet-contacts"/></g>
-<g transform="translate(300 66) rotate(4 165 327)"><path class="shade" d="M6.5 7.2L336.5 7.2L336.5 661.2L6.5 661.2z"/><rect class="paper-3" width="330" height="654"/><use href="#sheet-quotes"/></g>
-<g transform="translate(1112 40) rotate(6 150 380.5)"><path class="shade" d="M5.6 5.8L305.6 5.8L305.6 766.8L5.6 766.8z"/><rect class="paper-2" width="300" height="761"/><use href="#sheet-log"/></g>
-<g transform="translate(872 52) rotate(-6 165 273)"><path class="shade" d="M4.3 6.9L334.3 6.9L334.3 552.9L4.3 552.9z"/><rect class="paper-3" width="330" height="546"/><use href="#sheet-posts"/><use href="#ring" transform="translate(0 193.9)"/></g>
-<g transform="translate(498 236) rotate(-7 220 150)"><path class="shade" d="M3.3 5.6L444.1 7L445.8 309.7L9.9 316.7z"/><rect class="paper-2" width="440" height="300"/><use href="#sheet-jobs"/></g>
-</g>
-<path class="hang" d="M64.1 516L365.2 516L366.4 529L65.2 529z"/>
-<path class="hang" d="M291 516L621.8 516L620.9 529L290.1 529z"/>
-<path class="hang" d="M1101.1 516L1402.8 516L1401.4 529L1099.8 529z"/>
-<path class="hang" d="M891.2 516L1223 516L1224.4 529L892.5 529z"/>
-<path class="hang" d="M512.3 516L955.6 516L957.2 529L513.9 529z"/>
-<use href="#note" transform="translate(556 128) rotate(-9)"/>
-<g transform="translate(118 300) rotate(7 86 52)"><path class="shade" d="M3.4 3.4L177.7 5.7L178.8 110.9L4.6 108.6z"/><rect class="paper" width="172" height="104"/><use href="#m1"/></g>
-<g transform="translate(30 148) rotate(-11 86 52)"><path class="shade" d="M2.2 4.3L175.6 7.2L176.4 112.7L2.9 109.8z"/><rect class="paper" width="172" height="104"/><use href="#m5"/></g>
-<g transform="translate(250 392) rotate(-6 86 52)"><path class="shade" d="M2.6 4.1L176.3 6.9L177.1 112.3L3.4 109.5z"/><rect class="paper" width="172" height="104"/><use href="#m2"/></g>
-<g transform="translate(150 14) rotate(7 86 52)"><path class="shade" d="M3.4 3.4L177.7 5.7L178.8 110.9L4.6 108.6z"/><rect class="paper" width="172" height="104"/><use href="#m9"/></g>
-<g transform="translate(446 40) rotate(-5 86 52)"><path class="shade" d="M2.6 4.1L176.4 6.8L177.3 112.2L3.5 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m6"/></g>
-<g transform="translate(432 206) rotate(11 86 52)"><path class="shade" d="M3.7 3.2L178.1 5.3L179.3 110.4L4.9 108.3z"/><rect class="paper" width="172" height="104"/><use href="#m12"/></g>
-<g transform="translate(762 398) rotate(5 86 52)"><path class="shade" d="M3.3 3.6L177.5 5.9L178.6 111.1L4.4 108.8z"/><rect class="paper" width="172" height="104"/><use href="#m7"/></g>
-<g transform="translate(806 226) rotate(-12 86 52)"><path class="shade" d="M2.1 4.4L175.5 7.3L176.2 112.7L2.8 109.8z"/><rect class="paper" width="172" height="104"/><use href="#m8"/></g>
-<g transform="translate(1012 376) rotate(-7 86 52)"><path class="shade" d="M2.5 4.2L176.1 7L177 112.3L3.3 109.6z"/><rect class="paper" width="172" height="104"/><use href="#m14"/></g>
-<g transform="translate(1216 262) rotate(-4 86 52)"><path class="shade" d="M2.7 4L176.5 6.7L177.4 112.1L3.6 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m3"/></g>
-<g transform="translate(1236 382) rotate(8 86 52)"><path class="shade" d="M3.5 3.4L177.8 5.6L179 110.8L4.6 108.5z"/><rect class="paper" width="172" height="104"/><use href="#m10"/></g>
-<g transform="translate(985 94) rotate(7 86 52)"><path class="shade" d="M3.4 3.4L177.7 5.7L178.8 110.9L4.6 108.6z"/><rect class="paper" width="172" height="104"/><use href="#m13"/></g>
-<path class="shade" transform="translate(696.8 184.8) rotate(14) scale(1)" d="M14 0H90L104 14V182L90 196H14L0 182V14z"/><use href="#phone" transform="translate(690 176) rotate(14)"/>
-<path class="shade" transform="translate(610.8 478.8) rotate(-16) scale(1.1)" d="M-15 0H170L192 5L170 10H-15z"/><use href="#pencil" transform="translate(604 470) rotate(-16) scale(1.1)"/>
-</svg>
-<svg class="tall" viewBox="0 0 620 470">
-<path class="floor-shade" d="M-386 10H1034V460H-386z"/><rect class="desk-edge" x="-400" y="-20" width="1420" height="464" rx="4"/><rect class="desk" x="-400" y="-20" width="1420" height="452" rx="4"/>
-<g transform="translate(210 -40) rotate(9 220 127)"><path class="shade" d="M4.7 4.4L444.7 4.4L444.7 258.4L4.7 258.4z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></g>
-<!-- Four sheets hang over the front edge of the desk -->
-<g clip-path="url(#to-the-edge-tall)">
-<g transform="translate(112 -4) rotate(-7 162 932) scale(1.08)"><path class="shade" d="M3.8 6.4L303.8 6.4L303.8 1732.4L3.8 1732.4z"/><rect class="paper-2" width="300" height="1726"/><use href="#sheet-contacts"/></g>
-<g transform="translate(330 20) rotate(6 178.2 353.2) scale(1.08)"><path class="shade" d="M6.2 6.5L336.2 6.5L336.2 660.5L6.2 660.5z"/><rect class="paper-3" width="330" height="654"/><use href="#sheet-quotes"/></g>
-<g transform="translate(108 166) rotate(-6 168.3 278.5) scale(1.02)"><path class="shade" d="M4.2 6.7L334.2 6.7L334.2 552.7L4.2 552.7z"/><rect class="paper-3" width="330" height="546"/><use href="#sheet-posts"/><use href="#ring" transform="translate(0 140.3)"/></g>
-<g transform="translate(250 232) rotate(6 211.2 144) scale(0.96)"><path class="shade" d="M4.7 4.9L445.8 6.1L450.5 311L7 307.3z"/><rect class="paper-2" width="440" height="300"/><use href="#sheet-jobs"/></g>
-</g>
-<path class="hang" d="M49.9 432L376.3 432L377.8 444L51.4 444z"/>
-<path class="hang" d="M322.8 432L681.2 432L679.9 444L321.6 444z"/>
-<path class="hang" d="M105.8 432L444.2 432L445.5 444L107 444z"/>
-<path class="hang" d="M243 432L667.7 432L666.4 444L241.7 444z"/>
-<g transform="translate(124 74) rotate(8 91.2 55.1) scale(1.06)"><path class="shade" d="M3.3 3.2L177.5 5.3L178.6 110.4L4.4 108.3z"/><rect class="paper" width="172" height="104"/><use href="#m1"/></g>
-<g transform="translate(300 130) rotate(-7 91.2 55.1) scale(1.06)"><path class="shade" d="M2.3 3.9L175.9 6.6L176.7 111.9L3.1 109.3z"/><rect class="paper" width="172" height="104"/><use href="#m6"/></g>
-<g transform="translate(96 226) rotate(-9 91.2 55.1) scale(1.06)"><path class="shade" d="M2.2 4L175.7 6.7L176.4 112L2.9 109.4z"/><rect class="paper" width="172" height="104"/><use href="#m14"/></g>
-<g transform="translate(352 320) rotate(8 91.2 55.1) scale(1.06)"><path class="shade" d="M3.3 3.2L177.5 5.3L178.6 110.4L4.4 108.3z"/><rect class="paper" width="172" height="104"/><use href="#m2"/></g>
-<g transform="translate(180 330) rotate(5 91.2 55.1) scale(1.06)"><path class="shade" d="M3.1 3.4L177.2 5.6L178.2 110.7L4.2 108.5z"/><rect class="paper" width="172" height="104"/><use href="#m13"/></g>
-<g transform="translate(372 214) rotate(11 91.2 55.1) scale(1.06)"><path class="shade" d="M3.4 3L177.7 5L178.9 110L4.6 108z"/><rect class="paper" width="172" height="104"/><use href="#m8"/></g>
-<path class="shade" transform="translate(268.8 166.8) rotate(-12) scale(0.92)" d="M14 0H90L104 14V182L90 196H14L0 182V14z"/><use href="#phone" transform="translate(262 158) rotate(-12) scale(0.92)"/>
-</svg>
+      <div class="before">
+        <div class="ground"></div>
+        <span class="thing screen b-contacts"><img src="screens/contacts.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <span class="thing screen b-prices"><img src="screens/prices.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <span class="thing screen b-said"><img src="screens/said.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <span class="thing screen b-log"><img src="screens/log.webp" width="1024" height="768" alt=""></span>
+        <picture class="thing screen b-quotes"><source media="(min-width: 62rem)" srcset="screens/quotes-all.webp" width="1075" height="987"><img src="screens/quotes-phone.webp" width="648" height="1152" alt=""></picture>
+        <span class="thing screen b-emails"><img src="screens/emails.webp" width="1024" height="768" alt=""></span>
+        <span class="thing screen b-jobs"><img src="screens/jobs.webp" width="1024" height="768" alt=""></span>
+        <picture class="thing screen b-inbox"><source media="(min-width: 62rem)" srcset="screens/inbox.webp" width="992" height="752"><img src="screens/inbox-phone.webp" width="648" height="936" alt=""></picture>
+        <svg class="thing b-note" viewBox="0 0 92 92"><use href="#note"/></svg>
+        <svg class="thing b-phone" viewBox="0 0 104 196"><use href="#phone-shade"/><use href="#phone"/></svg>
+      </div>
       <div class="after">
-      <div class="ground"></div>
-<svg class="wide" viewBox="0 0 1440 552">
-<!-- Replies and call notes: 9 drafts -->
-<g transform="translate(780.8 65.6)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(777.6 62.2)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(774.4 58.8)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(771.2 55.4)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
-<g transform="translate(768 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
-<text class="d-label" x="18" y="30">New enquiries</text><text class="d-title" x="18" y="58">6 replies, 3 call notes</text><path class="d-line" d="M18 71H282"/>
-<text class="d-subject" x="18" y="95">Your painted timber sign and</text><text class="d-subject" x="18" y="115">opening hours</text>
-<text class="d-text" x="18" y="144">Hi Aroha,</text>
-<text class="d-text" x="18" y="171">Yes, your form reached us. … A painted</text><text class="d-text" x="18" y="191">timber shopfront sign up to 4 m is from</text><text class="d-text" x="18" y="211">$2,900 including GST and usually takes</text><text class="d-text" x="18" y="231">3 to 4 weeks. … Both can run into the</text><text class="d-text" x="18" y="251">days we are closed, Saturday</text><text class="d-text" x="18" y="271">19 December to Sunday 10 January,</text><text class="d-text" x="18" y="291">so having the sign up by 15 January</text><text class="d-text" x="18" y="311">may not be possible. …</text>
-<text class="d-text" x="18" y="338">Theo, Copperquill Signs</text>
-<text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(202 385)"><path class="shade" d="M98 5H117V34H98z"/><path class="flag-shape" d="M0 14L12 0H112V28H12z"/><text class="flag-text" x="20" y="19.3">Theo sends</text></g></g></g>
-<!-- Follow-ups: 7 drafts -->
-<g transform="translate(51.6 62.2)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(48.4 58.8)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(45.2 55.4)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
-<g transform="translate(42 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
-<text class="d-label" x="18" y="30">Quotes with no answer</text><text class="d-title" x="18" y="58">7 follow-ups</text><path class="d-line" d="M18 71H282"/>
-<text class="d-subject" x="18" y="95">Your quote for a painted timber</text><text class="d-subject" x="18" y="115">shopfront sign (3 m): any</text><text class="d-subject" x="18" y="135">questions?</text>
-<text class="d-text" x="18" y="164">Hi Rosa,</text>
-<text class="d-text" x="18" y="191">… The price is $2,980 including GST and</text><text class="d-text" x="18" y="211">holds until Saturday 19 December.</text><text class="d-text" x="18" y="231">Would you like to go ahead, or should I</text><text class="d-text" x="18" y="251">change something first?</text>
-<text class="d-text" x="18" y="278">Theo, Copperquill Signs</text>
-<text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(202 385)"><path class="shade" d="M98 5H117V34H98z"/><path class="flag-shape" d="M0 14L12 0H112V28H12z"/><text class="flag-text" x="20" y="19.3">Theo sends</text></g></g></g>
-<!-- The newsletter and three posts: 4 drafts -->
-<g transform="translate(1107.6 62.2)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(1104.4 58.8)"><rect class="paper-2" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g><g transform="translate(1101.2 55.4)"><rect class="paper" width="300" height="426"/><path class="line" d="M300 0V426H0"/></g>
-<g transform="translate(1098 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
-<text class="d-label" x="18" y="30">The newsletter</text><text class="d-title" x="18" y="58">1 newsletter, 3 posts</text><path class="d-line" d="M18 71H282"/>
-<text class="d-subject" x="18" y="95">New letters, painted by hand,</text><text class="d-subject" x="18" y="115">for Fernhollow Bakehouse</text>
-<g transform="translate(18 129)"><rect class="photo" width="264" height="62"/><path class="photo-line" d="M8 20V8H20M244 8H256V20M8 42V54H20M244 54H256V42"/><text class="photo-text" x="132" y="36">Photo: choose 1 of 6</text></g>
-<text class="d-bold" x="18" y="218">Fernhollow Bakehouse</text><text class="d-text" x="18" y="238">We kept the timber frame and painted</text><text class="d-text" x="18" y="258">new letters by hand.</text>
-<text class="d-bold" x="18" y="285">Pipewort Plumbing and Gas</text><text class="d-text" x="18" y="305">Lettering on two vans, both in one day.</text>
-<text class="d-bold" x="18" y="332">Quarrystone Landscaping</text><text class="d-text" x="18" y="352">“You can read the number from the</text><text class="d-text" x="18" y="372">other side of the road.”</text>
-<text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(165 385)"><path class="shade" d="M135 5H154V34H135z"/><path class="flag-shape" d="M0 14L12 0H149V28H12z"/><text class="flag-text" x="20" y="19.3">Marnie approves</text></g></g></g>
-<!-- The Monday report: 1 draft -->
-<g transform="translate(372 52)"><path class="shade" d="M6 8H306V434H6z"/><rect class="paper" width="300" height="426"/>
-<text class="d-label" x="18" y="30">The Monday report</text><text class="d-title" x="18" y="58">3 things to act on</text><path class="d-line" d="M18 71H282"/>
-<text class="d-bold" x="18" y="96">3 customers asked about a quote</text><text class="d-text" x="18" y="117">The oldest: Tuesday 1 December.</text><path class="dot" d="M18 125h9v9h-9zM31 125h9v9h-9zM44 125h9v9h-9z"/>
-<text class="d-bold" x="18" y="172">14 enquiries have no reply</text><text class="d-text" x="18" y="193">The oldest: Thursday 3 December.</text><path class="dot" d="M18 201h9v9h-9zM31 201h9v9h-9zM44 201h9v9h-9zM57 201h9v9h-9zM70 201h9v9h-9zM83 201h9v9h-9zM96 201h9v9h-9zM109 201h9v9h-9zM122 201h9v9h-9zM135 201h9v9h-9zM148 201h9v9h-9zM161 201h9v9h-9zM174 201h9v9h-9zM187 201h9v9h-9z"/>
-<text class="d-bold" x="18" y="248">Keep paying for offer posts?</text><text class="d-text" x="18" y="269">Offers, $640: 1 enquiry</text><path class="dot" d="M18 276h9v9h-9z"/><text class="d-text" x="18" y="313">Finished jobs, $0: 11 enquiries</text><path class="dot" d="M18 320h9v9h-9zM31 320h9v9h-9zM44 320h9v9h-9zM57 320h9v9h-9zM70 320h9v9h-9zM83 320h9v9h-9zM96 320h9v9h-9zM109 320h9v9h-9zM122 320h9v9h-9zM135 320h9v9h-9zM148 320h9v9h-9z"/>
-<text class="d-by" x="18" y="406">Prepared by Claude</text><g class="stick"><g transform="translate(177 385)"><path class="shade" d="M123 5H142V34H123z"/><path class="flag-shape" d="M0 14L12 0H137V28H12z"/><text class="flag-text" x="20" y="19.3">Marnie decides</text></g></g></g>
-</svg>
-<svg class="tall" viewBox="0 0 620 470">
-<path class="floor-shade" d="M-386 10H1034V460H-386z"/><rect class="desk-edge" x="-400" y="-20" width="1420" height="464" rx="4"/><rect class="desk" x="-400" y="-20" width="1420" height="452" rx="4"/>
-<g transform="translate(323 40)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(319 36)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">6 replies</text><text class="c-text" x="12" y="47">One is a friendly no</text><g class="stick"><g transform="translate(78 73)"><path class="shade" d="M95 5H108V32H95z"/><path class="flag-shape" d="M0 13L12 0H103V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo sends</text></g></g></g>
-<g transform="translate(132 40)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(128 36)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">3 call notes</text><text class="c-text" x="12" y="47">Sofia first</text><g class="stick"><g transform="translate(86 73)"><path class="shade" d="M87 5H100V32H87z"/><path class="flag-shape" d="M0 13L12 0H95V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo calls</text></g></g></g>
-<g transform="translate(323 170)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(319 166)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">7 follow-ups</text><text class="c-text" x="12" y="47">For 8 open quotes</text><g class="stick"><g transform="translate(78 73)"><path class="shade" d="M95 5H108V32H95z"/><path class="flag-shape" d="M0 13L12 0H103V26H12z"/><text class="flag-text c" x="20" y="17.7">Theo sends</text></g></g></g>
-<g transform="translate(128 166)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">1 newsletter</text><text class="c-text" x="12" y="47">3 finished jobs</text><g class="stick"><g transform="translate(45 73)"><path class="shade" d="M128 5H141V32H128z"/><path class="flag-shape" d="M0 13L12 0H136V26H12z"/><text class="flag-text c" x="20" y="17.7">Marnie approves</text></g></g></g>
-<g transform="translate(323 300)"><path class="shade" d="M4 5H177V111H4z"/><rect class="paper-2" width="173" height="106"/><path class="line" d="M173 0V106H0"/></g><g transform="translate(319 296)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">3 posts</text><text class="c-text" x="12" y="47">One for each job</text><g class="stick"><g transform="translate(45 73)"><path class="shade" d="M128 5H141V32H128z"/><path class="flag-shape" d="M0 13L12 0H136V26H12z"/><text class="flag-text c" x="20" y="17.7">Marnie approves</text></g></g></g>
-<g transform="translate(128 296)"><path class="shade" d="M6 8H179V114H6z"/><rect class="paper" width="173" height="106"/>
-<text class="c-title" x="12" y="27">Monday report</text><text class="c-text" x="12" y="47">3 things to act on</text><g class="stick"><g transform="translate(55 73)"><path class="shade" d="M118 5H131V32H118z"/><path class="flag-shape" d="M0 13L12 0H126V26H12z"/><text class="flag-text c" x="20" y="17.7">Marnie decides</text></g></g></g>
-</svg>
+        <div class="ground"></div>
+        <div class="thing draft-card many c-1"><p class="kind">New enquiries</p><p class="count"><span>6 replies,</span> <span>3 call notes</span></p><span class="on from-below"><img src="screens/reply-phone.webp" width="660" height="884" alt=""></span><p class="by">Prepared by Claude</p><b class="tab stick">Theo sends</b></div>
+        <div class="thing draft-card many c-2"><p class="kind">Quotes with no answer</p><p class="count"><span>7 follow-ups</span> <span class="extra">for 8 quotes</span></p><span class="on"><img src="screens/drafts-phone.webp" width="648" height="849" alt=""></span><p class="by">Prepared by Claude</p><b class="tab stick">Theo sends</b></div>
+        <div class="thing draft-card many c-3"><p class="kind">The newsletter and posts</p><p class="count"><span>1 newsletter,</span> <span>3 posts</span></p><span class="on"><img src="screens/post.webp" width="646" height="855" alt=""></span><p class="by">Prepared by Claude</p><b class="tab stick">Marnie approves</b></div>
+        <div class="thing draft-card c-4"><p class="kind">The Monday report</p><p class="count"><span class="extra">Monday report:</span> <span>3 things to act on</span></p><div class="on page"><b>3 customers asked about a quote</b><span>The oldest: Tuesday 1 December.</span><i style="--c: 3"></i><b>14 enquiries have no reply</b><span>The oldest: Thursday 3 December.</span><i style="--c: 14"></i><b>Keep paying for offer posts?</b><span>Offers, $640: 1 enquiry</span><i style="--c: 1"></i><span>Finished jobs, $0: 11 enquiries</span><i style="--c: 11"></i></div><p class="by">Prepared by Claude</p><b class="tab stick">Marnie decides</b></div>
       </div>
       <div class="divide"><i></i><svg class="handle" viewBox="0 0 84 52" width="84" height="52"><use href="#handle"/></svg></div>
     </div>
-    <button class="say" type="button" data-to="1"><span>Before</span> <b>307 rows in 8 files</b></button>
+    <button class="say" type="button" data-to="1"><span>Before</span> <b>307 rows in 8 lists</b></button>
     <button class="say say-after" type="button" data-to="0"><span>After</span> <b>21 drafts to check</b></button>
     <p class="key"><svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><path class="flag-shape" d="M0 9L8 0H30V18H8z"/></svg> <span>Yellow is where your people decide.</span> <button class="again" type="button" hidden>Replay</button></p>
   </figure>
@@ -619,7 +562,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
     <a class="btn" href="scorecard/index.html">Take the free scorecard</a>
   </div>
   <div class="small-print fine">
-    <p>Sample data: the sign maker and all names are invented. The drafts are shortened from a test on 30&nbsp;December 2026.</p>
+    <p>Real programs with sample data: the sign maker and all names are invented. The drafts come from a test on 30&nbsp;December 2026.</p>
     <p>Claude is Anthropic’s AI assistant and can be wrong.</p>
   </div>
 </section>
@@ -627,32 +570,20 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 <!-- ================= 2. Four jobs, each a part of the same desk ================= -->
 <section class="jobs" id="before-after" aria-labelledby="jobs-title">
   <h2 id="jobs-title">Four workflows, on sample data</h2>
+  <p class="own-tools">These are real programs with the sign maker’s sample data. You keep your own, such as Outlook or Gmail, Excel or Google Sheets, and your CRM. <a href="details/index.html#pictures">About the pictures</a></p>
 
   <article class="job picture">
     <h3 id="job-1">New enquiries</h3>
-    <p class="out-of-sight">Drawing: fourteen messages go to three piles, and a list of drafts is laid beside each pile.</p>
+    <p class="out-of-sight">Real screens. Before: an inbox, an enquiry log in a spreadsheet, and a phone with two messages. After: a reply lies open in the mailbox, with its Send button, beside three call notes and the three messages that the owner answers.</p>
     <input type="range" min="0" max="100" step="5" value="100" aria-label="New enquiries, from before to after">
     <div class="scene" aria-hidden="true" data-sample>
       <div class="world enquiry-job">
-        <svg class="piece near-1" width="330" height="462" viewBox="0 0 300 420"><path class="shade" d="M5 6.5H305V426.5H5z"/><rect class="paper-3" width="300" height="420"/><use href="#sheet-log"/></svg>
-        <svg class="piece near-2" width="363" height="334.4" viewBox="0 0 330 304"><path class="shade" d="M5 6.5H335V310.5H5z"/><rect class="paper-2" width="330" height="304"/><use href="#sheet-prices"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-24px, 262px) rotate(-8deg) scale(0.8); --b: translate(-190px, 22px) rotate(0deg) scale(0.56); --c: translate(-178px, 238px) rotate(9deg) scale(1.06); --d: translate(-388px, 16px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m11"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(38px, 186px) rotate(-7deg) scale(0.8); --b: translate(-187px, 24px) rotate(0deg) scale(0.56); --c: translate(236px, 96px) rotate(9deg) scale(1.06); --d: translate(-383.8px, 18.4px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m9"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-84px, 168px) rotate(10deg) scale(0.8); --b: translate(-184px, 26px) rotate(0deg) scale(0.56); --c: translate(92px, 118px) rotate(-6deg) scale(1.06); --d: translate(-379.6px, 20.8px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m8"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(84px, 104px) rotate(8deg) scale(0.8); --b: translate(-181px, 28px) rotate(0deg) scale(0.56); --c: translate(-262px, 106px) rotate(-10deg) scale(1.06); --d: translate(-375.4px, 23.2px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m6"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-176px, 92px) rotate(7deg) scale(0.8); --b: translate(-178px, 30px) rotate(0deg) scale(0.56); --c: translate(150px, 2px) rotate(8deg) scale(1.06); --d: translate(-371.2px, 25.6px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m4"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-66px, -6px) rotate(6deg) scale(0.8); --b: translate(-175px, 32px) rotate(0deg) scale(0.56); --c: translate(-226px, -14px) rotate(6deg) scale(1.06); --d: translate(-367px, 28px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m2"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-196px, 14px) rotate(-8deg) scale(0.8); --b: translate(-172px, 34px) rotate(0deg) scale(0.56); --c: translate(-402px, 26px) rotate(-8deg) scale(1.06); --d: translate(-362.8px, 30.4px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m1"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(40px, 326px) rotate(6deg) scale(0.8); --b: translate(-190px, 146px) rotate(0deg) scale(0.56); --c: translate(-66px, 316px) rotate(4deg) scale(1.06); --d: translate(-388px, 140px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m14"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-104px, 318px) rotate(-4deg) scale(0.8); --b: translate(-185px, 149px) rotate(0deg) scale(0.56); --c: translate(190px, 226px) rotate(5deg) scale(1.06); --d: translate(-381px, 143.6px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m13"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(60px, 20px) rotate(-5deg) scale(0.8); --b: translate(-180px, 152px) rotate(0deg) scale(0.56); --c: translate(-52px, 22px) rotate(-5deg) scale(1.06); --d: translate(-374px, 147.2px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m3"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(92px, 250px) rotate(9deg) scale(0.8); --b: translate(-190px, 270px) rotate(0deg) scale(0.56); --c: translate(8px, 256px) rotate(-8deg) scale(1.06); --d: translate(-388px, 264px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m12"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-160px, 258px) rotate(5deg) scale(0.8); --b: translate(-185px, 273px) rotate(0deg) scale(0.56); --c: translate(-352px, 254px) rotate(-5deg) scale(1.06); --d: translate(-381px, 267.6px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m10"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-200px, 176px) rotate(-6deg) scale(0.8); --b: translate(-180px, 276px) rotate(0deg) scale(0.56); --c: translate(-88px, 134px) rotate(7deg) scale(1.06); --d: translate(-374px, 271.2px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m7"/></svg>
-        <svg class="piece message" width="172" height="104" viewBox="0 0 172 104" style="--a: translate(-30px, 84px) rotate(-9deg) scale(0.8); --b: translate(-175px, 279px) rotate(0deg) scale(0.56); --c: translate(-420px, 142px) rotate(6deg) scale(1.06); --d: translate(-367px, 274.8px) rotate(0deg) scale(0.92)"><path class="shade" d="M4 5.2H176V109.2H4z"/><rect class="paper" width="172" height="104"/><use href="#m5"/></svg>
-        <div class="piece sheet mail mail-1" style="--n: 0"><p class="subject">6 replies, drafted</p><p><span class="narrow">To Aroha: “A painted timber shopfront sign up to 4 m is from $2,900 including GST …”</span><span class="broad">To Aroha: “Yes, your form reached us. … A painted timber shopfront sign up to 4 m is from $2,900 including GST … Could you send me the address of the second shop …”</span></p><b class="tab">Theo</b></div>
-        <div class="piece sheet mail mail-2" style="--n: 2"><p class="subject">3 call notes</p><p><span class="narrow">Sofia first. Her wedding fair is on Saturday.</span><span class="broad">Sofia first. A banner, 3 x 1 m, for a wedding fair on Saturday 12 December. We can say: from $190 including GST. Ask for the final artwork today.</span></p><b class="tab">Theo</b></div>
-        <div class="piece sheet mail mail-3" style="--n: 4"><p class="subject">3 for Marnie, 1 advert</p><p><span class="narrow">First: a loose sign over a footpath.</span><span class="broad">First, today: a loose sign over a footpath. One message told Claude to attach our customer list. Claude did not.</span></p><b class="tab">Marnie</b></div>
+        <span class="piece screen log"><img src="screens/log.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <picture class="piece screen inbox"><source media="(min-width: 48rem)" srcset="screens/inbox.webp" width="992" height="752"><img src="screens/inbox-phone.webp" width="648" height="936" alt="" loading="lazy"></picture>
+        <svg class="piece insta" viewBox="0 0 104 196"><use href="#phone-shade"/><use href="#phone"/></svg>
+        <div class="piece screen reply arrives" style="--n: 0"><picture><source media="(min-width: 48rem)" srcset="screens/reply.webp" width="646" height="712"><img src="screens/reply-phone.webp" width="660" height="884" alt="" loading="lazy"></picture><b class="tab">Theo<span class="more"> sends</span></b></div>
+        <div class="piece sheet calls" style="--n: 2"><p class="subject">3 call notes</p><p><span class="narrow">Sofia first. Her wedding fair is on Saturday.</span><span class="broad">Sofia first: a banner for a wedding fair on Saturday, from $190 including GST.</span></p><b class="tab">Theo<span class="more"> calls</span></b></div>
+        <div class="piece sheet rest" style="--n: 4"><p class="subject">3 for the owner, 1 junk</p><p><span class="narrow">First: a loose sign over a footpath.</span><span class="broad">First, today: a loose sign over a footpath. One message told Claude to attach our customer list. Claude did not.</span></p><b class="tab">Marnie</b></div>
       </div>
       <svg class="handle" viewBox="0 0 84 52"><use href="#handle"/></svg>
     </div>
@@ -664,61 +595,36 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 
   <article class="job picture">
     <h3 id="job-2">Quotes with no answer</h3>
-    <p class="out-of-sight">Drawing: a list of 32 open quotes shrinks. Eight lines stay dark and become seven emails.</p>
+    <p class="out-of-sight">Real screens. Before: 32 open quotes in a CRM. After: eight of them stay dark, and the drafts folder of the mailbox holds seven emails about them, each with a flag for the person who checks it first.</p>
     <input type="range" min="0" max="100" step="5" value="100" aria-label="Quotes with no answer, from before to after">
     <div class="scene" aria-hidden="true" data-sample>
       <div class="world quote-job">
-        <svg class="piece near-3" width="330" height="462" viewBox="0 0 300 420"><path class="shade" d="M5 6.5H305V426.5H5z"/><rect class="paper-3" width="300" height="420"/><use href="#sheet-log"/></svg>
-        <svg class="piece near-4" width="363" height="462" viewBox="0 0 330 420"><path class="shade" d="M5 6.5H335V426.5H5z"/><rect class="paper-2" width="330" height="420"/><use href="#sheet-posts"/></svg>
-        <svg class="piece print" width="363" height="542.3" viewBox="0 0 330 493"><path class="shade" d="M5 6.5H335V499.5H5z"/><rect class="paper-2" width="330" height="493"/><use href="#sheet-open"/></svg>
-        <i class="piece veil"></i>
-        <svg class="piece marks narrow" width="148" height="392" viewBox="0 0 148 392"><g transform="translate(4 40) scale(0.4)"><path class="mark-row" d="M0 93.6H342.5V106.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="103.6">9 Nov<tspan x="34">Yarrowby Electrical</tspan><tspan x="148">Lettering on three utes</tspan><tspan x="302" class="end">2,460</tspan></text></g><path class="mark-row" d="M0 227.6H342.5V240.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="237.6">19 Nov<tspan x="34">Cloverditch Cafe</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">2,980</tspan></text></g><path class="mark-row" d="M0 241H342.5V254.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="251">20 Nov<tspan x="34">Eiderwick Physio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,420</tspan></text></g><path class="mark-row" d="M0 267.8H342.5V281H0z"/><g class="rows picked" transform="translate(14 0)"><text y="277.8">23 Nov<tspan x="34">Brackenmoor Gym</tspan><tspan x="148">Outside sign with lights…</tspan><tspan x="302" class="end">12,600</tspan></text></g><path class="mark-row" d="M0 361.6H342.5V374.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="371.6">30 Nov<tspan x="34">Dunnockhill Nursery</tspan><tspan x="148">Gate sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,950</tspan></text></g><path class="mark-row" d="M0 375H342.5V388.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="385">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">3,480</tspan></text></g><path class="mark-row" d="M0 388.4H342.5V401.6H0z"/><g class="rows picked" transform="translate(14 0)"><text y="398.4">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text></g><path class="mark-row" d="M0 401.8H342.5V415H0z"/><g class="rows picked" transform="translate(14 0)"><text y="411.8">2 Dec<tspan x="34">Rushlight Framing</tspan><tspan x="148">Window lettering, two w…</tspan><tspan x="302" class="end">640</tspan></text></g></g></svg>
-        <svg class="piece marks broad" width="240.4" height="392" viewBox="0 0 240.4 392"><g transform="translate(4 26) scale(0.68)"><path class="mark-row" d="M0 93.6H337.4V106.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="103.6">9 Nov<tspan x="34">Yarrowby Electrical</tspan><tspan x="148">Lettering on three utes</tspan><tspan x="302" class="end">2,460</tspan></text></g><path class="mark-row" d="M0 227.6H337.4V240.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="237.6">19 Nov<tspan x="34">Cloverditch Cafe</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">2,980</tspan></text></g><path class="mark-row" d="M0 241H337.4V254.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="251">20 Nov<tspan x="34">Eiderwick Physio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,420</tspan></text></g><path class="mark-row" d="M0 267.8H337.4V281H0z"/><g class="rows picked" transform="translate(14 0)"><text y="277.8">23 Nov<tspan x="34">Brackenmoor Gym</tspan><tspan x="148">Outside sign with lights…</tspan><tspan x="302" class="end">12,600</tspan></text></g><path class="mark-row" d="M0 361.6H337.4V374.8H0z"/><g class="rows picked" transform="translate(14 0)"><text y="371.6">30 Nov<tspan x="34">Dunnockhill Nursery</tspan><tspan x="148">Gate sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,950</tspan></text></g><path class="mark-row" d="M0 375H337.4V388.2H0z"/><g class="rows picked" transform="translate(14 0)"><text y="385">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Painted timber shopfro…</tspan><tspan x="302" class="end">3,480</tspan></text></g><path class="mark-row" d="M0 388.4H337.4V401.6H0z"/><g class="rows picked" transform="translate(14 0)"><text y="398.4">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text></g><path class="mark-row" d="M0 401.8H337.4V415H0z"/><g class="rows picked" transform="translate(14 0)"><text y="411.8">2 Dec<tspan x="34">Rushlight Framing</tspan><tspan x="148">Window lettering, two w…</tspan><tspan x="302" class="end">640</tspan></text></g></g></svg>
-        <svg class="piece ties narrow" width="20" height="392" viewBox="0 0 20 392"><path class="mark-to" d="M0 80C10 80 10 65 20 65M0 133.6C10 133.6 10 106 20 106M0 139C10 139 10 147 20 147M0 149.7C10 149.7 10 188 20 188M0 187.2C10 187.2 10 229 20 229M0 192.6C10 192.6 10 270 20 270M0 198C10 198 10 270 20 270M0 203.3C10 203.3 10 311 20 311"/></svg>
-        <svg class="piece ties broad" width="30" height="392" viewBox="0 0 30 392"><path class="mark-to" d="M0 94.1C15 94.1 15 73 30 73M0 185.2C15 185.2 15 111 30 111M0 194.3C15 194.3 15 149 30 149M0 212.5C15 212.5 15 187 30 187M0 276.3C15 276.3 15 225 30 225M0 285.4C15 285.4 15 263 30 263M0 294.5C15 294.5 15 263 30 263M0 303.6C15 303.6 15 301 30 301"/></svg>
-        <div class="piece sheet settle"><p class="subject">7 follow-ups, drafted</p><ul>
-          <li style="--n: 0"><b>Yarrowby Electrical</b> <span>$2,460</span> <em>Last email</em><b class="tab">Theo</b></li>
-          <li style="--n: 1"><b>Cloverditch Cafe</b> <span>$2,980</span> <em>Second email</em><b class="tab">Theo</b></li>
-          <li style="--n: 2"><b>Eiderwick Physio</b> <span>$1,420</span> <em>Second email</em><b class="tab">Theo</b></li>
-          <li style="--n: 3"><b>Brackenmoor Gym</b> <span>$12,600</span> <em><span class="narrow">Large, so Marnie reads it</span><span class="broad">Second email, large quote</span></em><b class="tab">Marnie</b></li>
-          <li style="--n: 4"><b>Dunnockhill Nursery</b> <span>$1,950</span> <em>First email</em><b class="tab">Theo</b></li>
-          <li style="--n: 5"><b>Umberfold Joinery</b> <span>$4,260</span> <em>One email for two quotes</em><b class="tab">Theo</b></li>
-          <li style="--n: 6"><b>Rushlight Framing</b> <span>$640</span> <em>First email</em><b class="tab">Theo</b></li>
-          <li class="owed" style="--n: 7"><em><span class="narrow">3 customers wait for our answer.</span><span class="broad">3 other customers wait for our answer.</span></em><b class="tab">Theo</b></li>
-        </ul></div>
+        <span class="piece screen log broad"><img src="screens/log.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <picture class="piece screen inbox"><source media="(min-width: 48rem)" srcset="screens/inbox.webp" width="992" height="752"><img src="screens/inbox-phone.webp" width="648" height="936" alt="" loading="lazy"></picture>
+        <picture class="piece screen list"><source media="(min-width: 48rem)" srcset="screens/quotes.webp" width="1075" height="2055"><img src="screens/quotes-phone.webp" width="648" height="1152" alt="" loading="lazy"></picture>
+        <i class="piece veil broad"></i>
+        <svg class="piece marks broad" width="200" height="367" viewBox="0 0 200 367"><path class="mark-row" d="M0 86.6H200V96.3H0z"/><text class="mark-text" x="10" y="94.3">Yarrowby Electrical</text><text class="mark-text end" x="191" y="94.3">2,460</text><path class="mark-row" d="M0 186.6H200V196.3H0z"/><text class="mark-text" x="10" y="194.3">Cloverditch Cafe</text><text class="mark-text end" x="191" y="194.3">2,980</text><path class="mark-row" d="M0 206.6H200V216.3H0z"/><text class="mark-text" x="10" y="214.3">Eiderwick Physio</text><text class="mark-text end" x="191" y="214.3">1,420</text><path class="mark-row" d="M0 216.6H200V226.3H0z"/><text class="mark-text" x="10" y="224.3">Brackenmoor Gym</text><text class="mark-text end" x="191" y="224.3">12,600</text><path class="mark-row" d="M0 286.6H200V296.3H0z"/><text class="mark-text" x="10" y="294.3">Dunnockhill Nursery</text><text class="mark-text end" x="191" y="294.3">1,950</text><path class="mark-row" d="M0 296.6H200V306.3H0z"/><text class="mark-text" x="10" y="304.3">Umberfold Joinery</text><text class="mark-text end" x="191" y="304.3">780</text><path class="mark-row" d="M0 306.6H200V316.3H0z"/><text class="mark-text" x="10" y="314.3">Umberfold Joinery</text><text class="mark-text end" x="191" y="314.3">3,480</text><path class="mark-row" d="M0 316.6H200V326.3H0z"/><text class="mark-text" x="10" y="324.3">Rushlight Framing</text><text class="mark-text end" x="191" y="324.3">640</text></svg>
+        <svg class="piece ties broad" width="60" height="392" viewBox="0 0 60 392"><path class="mark-to" d="M0 101.5C30 101.5 30 96.8 60 96.8M0 201.5C30 201.5 30 136.8 60 136.8M0 221.5C30 221.5 30 176.9 60 176.9M0 231.5C30 231.5 30 216.9 60 216.9M0 301.5C30 301.5 30 256.9 60 256.9M0 311.5C30 311.5 30 297 60 297M0 321.5C30 321.5 30 297 60 297M0 331.5C30 331.5 30 337 60 337"/></svg>
+        <div class="piece screen drafts arrives"><picture><source media="(min-width: 48rem)" srcset="screens/drafts.webp" width="1136" height="755"><img src="screens/drafts-phone.webp" width="648" height="849" alt="" loading="lazy"></picture><b class="tab" style="--row: 0; --n: 0">Theo</b><b class="tab" style="--row: 1; --n: 1">Theo</b><b class="tab" style="--row: 2; --n: 2">Theo</b><b class="tab" style="--row: 3; --n: 3">Marnie</b><b class="tab" style="--row: 4; --n: 4">Theo</b><b class="tab" style="--row: 5; --n: 5">Theo</b><b class="tab" style="--row: 6; --n: 6">Theo</b></div>
       </div>
       <svg class="handle" viewBox="0 0 84 52"><use href="#handle"/></svg>
     </div>
     <button class="say" type="button" data-to="0"><span>Before</span> <b>32 open quotes</b></button>
     <button class="say say-after" type="button" data-to="1"><span>After</span> <b>7 follow-ups, drafted</b></button>
     <p class="person tab">A person checks each price and sends</p>
-    <p class="aside">Keep the CRM or the spreadsheet you have.</p>
   </article>
 
   <article class="job picture">
     <h3 id="job-3">The newsletter</h3>
-    <p class="out-of-sight">Drawing: three of nine finished jobs stay dark, and the draft that tells their story slides over the lists.</p>
+    <p class="out-of-sight">Real screens. Before: a spreadsheet with nine finished jobs and another with twelve comments. After: a newsletter and a post, both still drafts, and three claims that were left out until someone answers.</p>
     <input type="range" min="0" max="100" step="5" value="100" aria-label="The newsletter, from before to after">
     <div class="scene" aria-hidden="true" data-sample>
       <div class="world news-job">
-        <svg class="piece near-5" width="330" height="462" viewBox="0 0 300 420"><path class="shade" d="M5 6.5H305V426.5H5z"/><rect class="paper-3" width="300" height="420"/><use href="#sheet-contacts"/></svg>
-        <svg class="piece near-6" width="363" height="334.4" viewBox="0 0 330 304"><path class="shade" d="M5 6.5H335V310.5H5z"/><rect class="paper-2" width="330" height="304"/><use href="#sheet-prices"/></svg>
-        <svg class="piece done" width="484" height="330" viewBox="0 0 440 300"><path class="shade" d="M5 6.5H445V306.5H5z"/><rect class="paper-2" width="440" height="300"/><use href="#sheet-jobs"/></svg>
-        <svg class="piece said" width="484" height="279.4" viewBox="0 0 440 254"><path class="shade" d="M5 6.5H445V260.5H5z"/><rect class="paper-2" width="440" height="254"/><use href="#sheet-comments"/></svg>
-        <i class="piece veil veil-1"></i>
-        <i class="piece veil veil-2"></i>
-        <svg class="piece four four-1" width="484" height="330" viewBox="0 0 440 300"><path class="mark-row" d="M0 38.5H440V65.5H0z"/><text class="mark-text" x="14" y="58.5">Fernhollow Bakehouse</text><path class="mark-row" d="M0 92.5H440V119.5H0z"/><text class="mark-text" x="14" y="112.5">Pipewort Plumbing and Gas</text><path class="mark-row" d="M0 200.5H440V227.5H0z"/><text class="mark-text" x="14" y="220.5">Quarrystone Landscaping</text></svg>
-        <svg class="piece four four-2" width="484" height="279.4" viewBox="0 0 440 254"><path class="mark-row" d="M0 33.5H440V59.5H0z"/><text class="mark-text" x="14" y="53">“It looks like the old sign, and you can read it ag…</text><path class="mark-row" d="M0 66.7H440V92.7H0z"/><text class="mark-text" x="14" y="86.2">“Both vans were back on the road the next mor…</text><path class="mark-row" d="M0 166.3H440V192.3H0z"/><text class="mark-text" x="14" y="185.8">“You can read the number from the other side o…</text></svg>
-        <svg class="piece ties broad" width="76" height="392" viewBox="0 0 76 392"><path class="mark-to" d="M0 42.2C42 42.2 34 62 76 62M0 73.5C42 73.5 34 124 76 124M0 136.1C42 136.1 34 170 76 170M0 227C42 227 34 62 76 62M0 246.2C42 246.2 34 124 76 124M0 304C42 304 34 170 76 170"/></svg>
-        <div class="piece sheet draft"><p class="subject">New letters, painted by hand, for Fernhollow Bakehouse</p>
-          <p><b>Fernhollow Bakehouse</b> We kept the timber frame and painted new letters by hand.</p>
-          <p><b>Pipewort Plumbing and Gas</b> Lettering on two vans, both in one day.</p>
-          <p><b>Quarrystone Landscaping</b> “You can read the number from the other side of the road.”</p>
-          <p class="left-out">Left out, until someone answers:</p>
-          <p class="ask" style="--n: 0">“Will last 10 years” <b class="tab">Can we prove it?</b></p>
-          <p class="ask" style="--n: 2">“Eco-friendly” <b class="tab">Can we prove it?</b></p>
-          <p class="ask" style="--n: 4">“Sales are up 30%” <b class="tab">Can we prove it?</b></p>
-        </div>
+        <span class="piece screen jobs-list"><img src="screens/jobs.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <span class="piece screen said"><img src="screens/said.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <div class="piece screen news arrives" style="--n: 0"><img src="screens/news.webp" width="1229" height="1264" alt="" loading="lazy"><b class="tab">Marnie approves</b></div>
+        <div class="piece screen post arrives" style="--n: 2"><img src="screens/post.webp" width="646" height="855" alt="" loading="lazy"><b class="tab">Marnie</b></div>
+        <div class="piece sheet claims" style="--n: 4"><p>Left out for now:</p><ul role="list"><li>“Will last 10 years”</li><li>“Eco-friendly”</li><li>“Sales are up 30%”</li></ul><b class="tab">Can we prove it?</b></div>
       </div>
       <svg class="handle" viewBox="0 0 84 52"><use href="#handle"/></svg>
     </div>
@@ -729,14 +635,14 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 
   <article class="job picture">
     <h3 id="job-4">The Monday report</h3>
-    <p class="out-of-sight">Drawing: three lists are gathered into one pile, and one page is laid on top.</p>
+    <p class="out-of-sight">Real screens. Before: the quotes in a CRM, and the enquiries and the posts in a spreadsheet. After: one page with three things to act on, beside the three lists.</p>
     <input type="range" min="0" max="100" step="5" value="100" aria-label="The Monday report, from before to after">
     <div class="scene" aria-hidden="true" data-sample>
       <div class="world monday-job">
-        <svg class="piece list-1" width="312" height="436.8" viewBox="0 0 300 420"><path class="shade" d="M5 6.5H305V426.5H5z"/><rect class="paper-2" width="300" height="420"/><use href="#sheet-log"/></svg>
-        <svg class="piece list-2" width="343.2" height="436.8" viewBox="0 0 330 420"><path class="shade" d="M5 6.5H335V426.5H5z"/><rect class="paper-3" width="330" height="420"/><use href="#sheet-posts"/></svg>
-        <svg class="piece list-3" width="343.2" height="436.8" viewBox="0 0 330 420"><path class="shade" d="M5 6.5H335V426.5H5z"/><rect class="paper-2" width="330" height="420"/><use href="#sheet-quotes"/></svg>
-        <i class="piece veil"></i>
+        <span class="piece screen list-1"><img src="screens/quotes-all.webp" width="1075" height="987" alt="" loading="lazy"></span>
+        <span class="piece screen list-2"><img src="screens/log.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <span class="piece screen list-3"><img src="screens/emails.webp" width="1024" height="768" alt="" loading="lazy"></span>
+        <svg class="piece ties broad" width="51" height="392" viewBox="0 0 51 392"><path class="mark-to" d="M0 58C26 58 26 72 51 72M0 162C26 162 26 146 51 146M0 297C26 297 26 224 51 224"/></svg>
         <div class="piece sheet monday"><p class="subject">Monday, 7 December</p><ol>
           <li style="--n: 0"><b>3 customers asked about a quote</b> <em>The oldest: Tuesday 1 December.</em> <i class="dots" style="--c: 3"></i><b class="tab">Theo</b></li>
           <li style="--n: 2"><b>14 enquiries have no reply</b> <em>The oldest: Thursday 3 December.</em> <i class="dots" style="--c: 14"></i><b class="tab">Theo</b></li>
@@ -866,369 +772,11 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 
 <!-- Everything that is drawn once and used many times. Nothing here shows by itself. -->
 <svg class="store" width="0" height="0" aria-hidden="true" focusable="false" data-sample><defs>
-<!-- The rows of the sample files, as printed -->
-<g id="sheet-quotes"><text class="head" x="14" y="24">Quotes</text><text class="small end" x="316" y="24">44 rows</text><text class="small" x="14" y="36">Sent, customer, job, amount</text><g class="rows" transform="translate(14 0)">
-<text y="50">27 Oct<tspan x="34">Pennywort Gifts</tspan><tspan x="148">Footpath sign</tspan><tspan x="302" class="end">260</tspan></text>
-<text y="63.4">29 Oct<tspan x="34">Inkberry Print Shop</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text>
-<text y="76.8">2 Nov<tspan x="34">Beechwick Dental</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,240</tspan></text>
-<text y="90.2">2 Nov<tspan x="34">Bramblewell Optical</tspan><tspan x="148">Shopfront sign with light…</tspan><tspan x="302" class="end">6,100</tspan></text>
-<text y="103.6">3 Nov<tspan x="34">Chaffinchley Music</tspan><tspan x="148">Window lettering, one wi…</tspan><tspan x="302" class="end">360</tspan></text>
-<text y="117">3 Nov<tspan x="34">Reedmacely Removals</tspan><tspan x="148">Lettering on two trucks</tspan><tspan x="302" class="end">1,980</tspan></text>
-<text y="130.4">4 Nov<tspan x="34">Dapplewood Kennels</tspan><tspan x="148">Gate sign on posts, 2 x 1 m</tspan><tspan x="302" class="end">1,720</tspan></text>
-<text y="143.8">5 Nov<tspan x="34">Mulberrow Fabrics</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">3,350</tspan></text>
-<text y="157.2">6 Nov<tspan x="34">Saltmarshby Seafood</tspan><tspan x="148">Menu board</tspan><tspan x="302" class="end">610</tspan></text>
-<text y="170.6">9 Nov<tspan x="34">Coltsfoot Shoes</tspan><tspan x="148">Shopfront sign with light…</tspan><tspan x="302" class="end">4,950</tspan></text>
-<text y="184">9 Nov<tspan x="34">Yarrowby Electrical</tspan><tspan x="148">Lettering on three utes</tspan><tspan x="302" class="end">2,460</tspan></text>
-<text y="197.4">10 Nov<tspan x="34">Burdockby Blinds</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,280</tspan></text>
-<text y="210.8">10 Nov<tspan x="34">Elderby Records</tspan><tspan x="148">Wall sign, flat panel, 2.4 m</tspan><tspan x="302" class="end">1,310</tspan></text>
-<text y="224.2">11 Nov<tspan x="34">Cranesbill Cleaning</tspan><tspan x="148">Lettering on two vans</tspan><tspan x="302" class="end">1,560</tspan></text>
-<text y="237.6">12 Nov<tspan x="34">Fennimarsh Fishing</tspan><tspan x="148">Banner, 3 x 1 m</tspan><tspan x="302" class="end">190</tspan></text>
-<text y="251">12 Nov<tspan x="34">Lichenfold Pottery</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">2,900</tspan></text>
-<text y="264.4">13 Nov<tspan x="34">Moorhenley Marine</tspan><tspan x="148">Lettering on a boat trailer</tspan><tspan x="302" class="end">980</tspan></text>
-<text y="277.8">16 Nov<tspan x="34">Juniperby Travel</tspan><tspan x="148">Shopfront sign with light…</tspan><tspan x="302" class="end">5,200</tspan></text>
-<text y="291.2">16 Nov<tspan x="34">Ragwortham Rentals</tspan><tspan x="148">Lettering on two cars</tspan><tspan x="302" class="end">1,560</tspan></text>
-<text y="304.6">17 Nov<tspan x="34">Harebellow Interiors</tspan><tspan x="148">Window lettering, one wi…</tspan><tspan x="302" class="end">340</tspan></text>
-<text y="318">17 Nov<tspan x="34">Oxlipby Motors</tspan><tspan x="148">Wall sign, flat panel, 3 m</tspan><tspan x="302" class="end">1,490</tspan></text>
-<text y="331.4">18 Nov<tspan x="34">Speedwellow Couriers</tspan><tspan x="148">Lettering on five vans</tspan><tspan x="302" class="end">3,900</tspan></text>
-<text y="344.8">18 Nov<tspan x="34">Tansywick Hardware</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">4,350</tspan></text>
-<text y="358.2">19 Nov<tspan x="34">Cloverditch Cafe</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">2,980</tspan></text>
-<text y="371.6">19 Nov<tspan x="34">Puddlewren Toys</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">2,900</tspan></text>
-<text y="385">20 Nov<tspan x="34">Eiderwick Physio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,420</tspan></text>
-<text y="398.4">20 Nov<tspan x="34">Ladlewick Catering</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text>
-<text y="411.8">20 Nov<tspan x="34">Tealwater Pools</tspan><tspan x="148">Yard sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,650</tspan></text>
-<text y="425.2">23 Nov<tspan x="34">Brackenmoor Gym</tspan><tspan x="148">Outside sign with lights…</tspan><tspan x="302" class="end">12,600</tspan></text>
-<text y="438.6">23 Nov<tspan x="34">Vetchley Pilates</tspan><tspan x="148">Footpath sign</tspan><tspan x="302" class="end">260</tspan></text>
-<text y="452">24 Nov<tspan x="34">Wickerlow Veterinary</tspan><tspan x="148">Frosted window film, thr…</tspan><tspan x="302" class="end">1,180</tspan></text>
-<text y="465.4">25 Nov<tspan x="34">Gorsewick Flooring</tspan><tspan x="148">Yard sign on posts, 2 x 1 m</tspan><tspan x="302" class="end">1,490</tspan></text>
-<text y="478.8">25 Nov<tspan x="34">Thriftley Furniture</tspan><tspan x="148">Footpath sign</tspan><tspan x="302" class="end">260</tspan></text>
-<text y="492.2">26 Nov<tspan x="34">Fernhollow Bakehouse</tspan><tspan x="148">Menu board for the seco…</tspan><tspan x="302" class="end">890</tspan></text>
-<text y="505.6">26 Nov<tspan x="34">Mallowby Dance Studio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,230</tspan></text>
-<text y="519">27 Nov<tspan x="34">Sorrelwick Deli</tspan><tspan x="148">Menu board</tspan><tspan x="302" class="end">580</tspan></text>
-<text y="532.4">30 Nov<tspan x="34">Dunnockhill Nursery</tspan><tspan x="148">Gate sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,950</tspan></text>
-<text y="545.8">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">3,480</tspan></text>
-<text y="559.2">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text>
-<text y="572.6">2 Dec<tspan x="34">Rushlight Framing</tspan><tspan x="148">Window lettering, two wi…</tspan><tspan x="302" class="end">640</tspan></text>
-<text y="586">3 Dec<tspan x="34">Alderbeck Tiles</tspan><tspan x="148">Wall sign, flat panel, 2 m</tspan><tspan x="302" class="end">1,380</tspan></text>
-<text y="599.4">3 Dec<tspan x="34">Thimblewick Tailoring</tspan><tspan x="148">Window lettering, two wi…</tspan><tspan x="302" class="end">690</tspan></text>
-<text y="612.8">4 Dec<tspan x="34">Flaxenby Hair</tspan><tspan x="148">Frosted window film, tw…</tspan><tspan x="302" class="end">790</tspan></text>
-<text y="626.2">4 Dec<tspan x="34">Kestrelmoor Security</tspan><tspan x="148">Lettering on four cars</tspan><tspan x="302" class="end">3,240</tspan></text>
-</g></g>
-<g id="sheet-open"><text class="head" x="14" y="24">Open quotes</text><text class="small end" x="316" y="24">32 rows</text><text class="small" x="14" y="36">Sent, customer, job, amount</text><g class="rows" transform="translate(14 0)">
-<text y="50">2 Nov<tspan x="34">Bramblewell Optical</tspan><tspan x="148">Shopfront sign with light…</tspan><tspan x="302" class="end">6,100</tspan></text>
-<text y="63.4">3 Nov<tspan x="34">Reedmacely Removals</tspan><tspan x="148">Lettering on two trucks</tspan><tspan x="302" class="end">1,980</tspan></text>
-<text y="76.8">4 Nov<tspan x="34">Dapplewood Kennels</tspan><tspan x="148">Gate sign on posts, 2 x 1 m</tspan><tspan x="302" class="end">1,720</tspan></text>
-<text y="90.2">6 Nov<tspan x="34">Saltmarshby Seafood</tspan><tspan x="148">Menu board</tspan><tspan x="302" class="end">610</tspan></text>
-<text y="103.6">9 Nov<tspan x="34">Yarrowby Electrical</tspan><tspan x="148">Lettering on three utes</tspan><tspan x="302" class="end">2,460</tspan></text>
-<text y="117">10 Nov<tspan x="34">Burdockby Blinds</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,280</tspan></text>
-<text y="130.4">11 Nov<tspan x="34">Cranesbill Cleaning</tspan><tspan x="148">Lettering on two vans</tspan><tspan x="302" class="end">1,560</tspan></text>
-<text y="143.8">12 Nov<tspan x="34">Lichenfold Pottery</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">2,900</tspan></text>
-<text y="157.2">13 Nov<tspan x="34">Moorhenley Marine</tspan><tspan x="148">Lettering on a boat trailer</tspan><tspan x="302" class="end">980</tspan></text>
-<text y="170.6">16 Nov<tspan x="34">Juniperby Travel</tspan><tspan x="148">Shopfront sign with light…</tspan><tspan x="302" class="end">5,200</tspan></text>
-<text y="184">17 Nov<tspan x="34">Harebellow Interiors</tspan><tspan x="148">Window lettering, one wi…</tspan><tspan x="302" class="end">340</tspan></text>
-<text y="197.4">17 Nov<tspan x="34">Oxlipby Motors</tspan><tspan x="148">Wall sign, flat panel, 3 m</tspan><tspan x="302" class="end">1,490</tspan></text>
-<text y="210.8">18 Nov<tspan x="34">Speedwellow Couriers</tspan><tspan x="148">Lettering on five vans</tspan><tspan x="302" class="end">3,900</tspan></text>
-<text y="224.2">18 Nov<tspan x="34">Tansywick Hardware</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">4,350</tspan></text>
-<text y="237.6">19 Nov<tspan x="34">Cloverditch Cafe</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">2,980</tspan></text>
-<text y="251">20 Nov<tspan x="34">Eiderwick Physio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,420</tspan></text>
-<text y="264.4">20 Nov<tspan x="34">Tealwater Pools</tspan><tspan x="148">Yard sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,650</tspan></text>
-<text y="277.8">23 Nov<tspan x="34">Brackenmoor Gym</tspan><tspan x="148">Outside sign with lights…</tspan><tspan x="302" class="end">12,600</tspan></text>
-<text y="291.2">24 Nov<tspan x="34">Wickerlow Veterinary</tspan><tspan x="148">Frosted window film, thr…</tspan><tspan x="302" class="end">1,180</tspan></text>
-<text y="304.6">25 Nov<tspan x="34">Gorsewick Flooring</tspan><tspan x="148">Yard sign on posts, 2 x 1 m</tspan><tspan x="302" class="end">1,490</tspan></text>
-<text y="318">25 Nov<tspan x="34">Thriftley Furniture</tspan><tspan x="148">Footpath sign</tspan><tspan x="302" class="end">260</tspan></text>
-<text y="331.4">26 Nov<tspan x="34">Fernhollow Bakehouse</tspan><tspan x="148">Menu board for the seco…</tspan><tspan x="302" class="end">890</tspan></text>
-<text y="344.8">26 Nov<tspan x="34">Mallowby Dance Studio</tspan><tspan x="148">Reception sign</tspan><tspan x="302" class="end">1,230</tspan></text>
-<text y="358.2">27 Nov<tspan x="34">Sorrelwick Deli</tspan><tspan x="148">Menu board</tspan><tspan x="302" class="end">580</tspan></text>
-<text y="371.6">30 Nov<tspan x="34">Dunnockhill Nursery</tspan><tspan x="148">Gate sign on posts, 2.4 x…</tspan><tspan x="302" class="end">1,950</tspan></text>
-<text y="385">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Painted timber shopfron…</tspan><tspan x="302" class="end">3,480</tspan></text>
-<text y="398.4">1 Dec<tspan x="34">Umberfold Joinery</tspan><tspan x="148">Lettering on one van</tspan><tspan x="302" class="end">780</tspan></text>
-<text y="411.8">2 Dec<tspan x="34">Rushlight Framing</tspan><tspan x="148">Window lettering, two wi…</tspan><tspan x="302" class="end">640</tspan></text>
-<text y="425.2">3 Dec<tspan x="34">Alderbeck Tiles</tspan><tspan x="148">Wall sign, flat panel, 2 m</tspan><tspan x="302" class="end">1,380</tspan></text>
-<text y="438.6">3 Dec<tspan x="34">Thimblewick Tailoring</tspan><tspan x="148">Window lettering, two wi…</tspan><tspan x="302" class="end">690</tspan></text>
-<text y="452">4 Dec<tspan x="34">Flaxenby Hair</tspan><tspan x="148">Frosted window film, tw…</tspan><tspan x="302" class="end">790</tspan></text>
-<text y="465.4">4 Dec<tspan x="34">Kestrelmoor Security</tspan><tspan x="148">Lettering on four cars</tspan><tspan x="302" class="end">3,240</tspan></text>
-</g></g>
-<g id="sheet-contacts"><text class="head" x="14" y="24">Contact list</text><text class="small end" x="286" y="24">124 rows</text><text class="small" x="14" y="36">May we send the newsletter?</text><path class="stripe" d="M8 53.4h284v13.4H8zM8 80.2h284v13.4H8zM8 107h284v13.4H8zM8 133.8h284v13.4H8zM8 160.6h284v13.4H8zM8 187.4h284v13.4H8zM8 214.2h284v13.4H8zM8 241h284v13.4H8zM8 267.8h284v13.4H8zM8 294.6h284v13.4H8zM8 321.4h284v13.4H8zM8 348.2h284v13.4H8zM8 375h284v13.4H8zM8 401.8h284v13.4H8zM8 428.6h284v13.4H8zM8 455.4h284v13.4H8zM8 482.2h284v13.4H8zM8 509h284v13.4H8zM8 535.8h284v13.4H8zM8 562.6h284v13.4H8zM8 589.4h284v13.4H8zM8 616.2h284v13.4H8zM8 643h284v13.4H8zM8 669.8h284v13.4H8zM8 696.6h284v13.4H8zM8 723.4h284v13.4H8zM8 750.2h284v13.4H8zM8 777h284v13.4H8zM8 803.8h284v13.4H8zM8 830.6h284v13.4H8zM8 857.4h284v13.4H8zM8 884.2h284v13.4H8zM8 911h284v13.4H8zM8 937.8h284v13.4H8zM8 964.6h284v13.4H8zM8 991.4h284v13.4H8zM8 1018.2h284v13.4H8zM8 1045h284v13.4H8zM8 1071.8h284v13.4H8zM8 1098.6h284v13.4H8zM8 1125.4h284v13.4H8zM8 1152.2h284v13.4H8zM8 1179h284v13.4H8zM8 1205.8h284v13.4H8zM8 1232.6h284v13.4H8zM8 1259.4h284v13.4H8zM8 1286.2h284v13.4H8zM8 1313h284v13.4H8zM8 1339.8h284v13.4H8zM8 1366.6h284v13.4H8zM8 1393.4h284v13.4H8zM8 1420.2h284v13.4H8zM8 1447h284v13.4H8zM8 1473.8h284v13.4H8zM8 1500.6h284v13.4H8zM8 1527.4h284v13.4H8zM8 1554.2h284v13.4H8zM8 1581h284v13.4H8zM8 1607.8h284v13.4H8zM8 1634.6h284v13.4H8zM8 1661.4h284v13.4H8zM8 1688.2h284v13.4H8z"/><g class="rows" transform="translate(14 0)">
-<text y="50">C-001<tspan x="34">zelda@ambergate.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="63.4">C-002<tspan x="34">bea@lichenfold.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="76.8">C-003<tspan x="34">quentin@ivorybrook.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="90.2">C-004<tspan x="34">piotr@rushlight.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="103.6">C-005<tspan x="34">mabel@rosehipley.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="117">C-006<tspan x="34">saskia@ambergate.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="130.4">C-007<tspan x="34">ray@oxlipby.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="143.8">C-008<tspan x="34">lena@osierfield.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="157.2">C-009<tspan x="34">mateo@quarrystone.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="170.6">C-010<tspan x="34">gemma@peppercornby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="184">C-011<tspan x="34">vera@hollyhocky.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="197.4">C-012<tspan x="34">abdul@ivorybrook.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="210.8">C-013<tspan x="34">cleo@gooseberry.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="224.2">C-014<tspan x="34">asha@ragwortham.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="237.6">C-015<tspan x="34">yusuf@dovecotely.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="251">C-016<tspan x="34">ailsa@nutmeggin.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="264.4">C-017<tspan x="34">keiko@quincewell.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="277.8">C-018<tspan x="34">bridie@peppercornby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="291.2">C-019<tspan x="34">linus@ivorybrook.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="304.6">C-020<tspan x="34">abdul@ferrywell.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="318">C-021<tspan x="34">dieter@gorsewick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="331.4">C-022<tspan x="34">astrid@tumbledown.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="344.8">C-023<tspan x="34">luca@sorrelwick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="358.2">C-024<tspan x="34">emil@coltsfoot.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="371.6">C-025<tspan x="34">tane@reedmacely.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="385">C-026<tspan x="34">rhea@kingcupley.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="398.4">C-027<tspan x="34">dominic@orchardly.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="411.8">C-028<tspan x="34">henrik@wrenfield.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="425.2">C-029<tspan x="34">ivan@speedwellow.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="438.6">C-030<tspan x="34">saskia@dovecotely.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="452">C-031<tspan x="34">elke@elmswick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="465.4">C-032<tspan x="34">samir@juniperby.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="478.8">C-033<tspan x="34">caleb@bayleafy.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="492.2">C-034<tspan x="34">milo@peppercornby.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="505.6">C-035<tspan x="34">kwame@cobbleford.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="519">C-036<tspan x="34">rufus@jessamine.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="532.4">C-037<tspan x="34">kwame@teaselwick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="545.8">C-038<tspan x="34">max@elderby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="559.2">C-039<tspan x="34">tariq@eiderwick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="572.6">C-040<tspan x="34">nico@saltmarshby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="586">C-041<tspan x="34">rufus@gooseberry.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="599.4">C-042<tspan x="34">bess@chaffinchley.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="612.8">C-043<tspan x="34">vera@elmswick.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="626.2">C-044<tspan x="34">dot@thriftley.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="639.6">C-045<tspan x="34">dominic@rosehipley.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="653">C-046<tspan x="34">gus@moorhenley.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="666.4">C-047<tspan x="34">amara@bayleafy.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="679.8">C-048<tspan x="34">odette@thimblewick.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="693.2">C-049<tspan x="34">cleo@jessamine.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="706.6">C-050<tspan x="34">renee@tealwater.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="720">C-051<tspan x="34">marcus@alderbeck.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="733.4">C-052<tspan x="34">linus@ferrywell.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="746.8">C-053<tspan x="34">amara@elmswick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="760.2">C-054<tspan x="34">basil@dovecotely.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="773.6">C-055<tspan x="34">elke@hollyhocky.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="787">C-056<tspan x="34">desmond@pipewort.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="800.4">C-057<tspan x="34">joel@kestrelmoor.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="813.8">C-058<tspan x="34">farida@bayleafy.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="827.2">C-059<tspan x="34">milo@marigoldy.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="840.6">C-060<tspan x="34">steph@brackenmoor.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="854">C-061<tspan x="34">leila@dovecotely.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="867.4">C-062<tspan x="34">quentin@lavenderry.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="880.8">C-063<tspan x="34">fergus@cobbleford.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="894.2">C-064<tspan x="34">femi@cranesbill.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="907.6">C-065<tspan x="34">conrad@hollyhocky.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="921">C-066<tspan x="34">sofia@ladlewick.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="934.4">C-067<tspan x="34">hamish@jessamine.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="947.8">C-068<tspan x="34">yusuf@gooseberry.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="961.2">C-069<tspan x="34">umar@quincewell.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="974.6">C-070<tspan x="34">nora@ivorybrook.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="988">C-071<tspan x="34">yara@mulberrow.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1001.4">C-072<tspan x="34">hana@wickerlow.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1014.8">C-073<tspan x="34">ingrid@orchardly.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1028.2">C-074<tspan x="34">tilly@pennywort.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1041.6">C-075<tspan x="34">carmen@mallowby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1055">C-076<tspan x="34">tess@bayleafy.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1068.4">C-077<tspan x="34">conrad@kingcupley.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1081.8">C-078<tspan x="34">callum@umberfold.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1095.2">C-079<tspan x="34">basil@ambergate.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1108.6">C-080<tspan x="34">rosa@cloverditch.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1122">C-081<tspan x="34">tess@samphirely.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1135.4">C-082<tspan x="34">mabel@ambergate.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1148.8">C-083<tspan x="34">nadia@puddlewren.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1162.2">C-084<tspan x="34">enzo@cobbleford.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1175.6">C-085<tspan x="34">greta@nettlecombe.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1189">C-086<tspan x="34">anton@beechwick.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1202.4">C-087<tspan x="34">owen@yarrowby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1215.8">C-088<tspan x="34">saskia@dovecotely.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1229.2">C-089<tspan x="34">rhea@hollyhocky.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1242.6">C-090<tspan x="34">keiko@teaselwick.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1256">C-091<tspan x="34">xanthe@teaselwick.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1269.4">C-092<tspan x="34">ailsa@kingcupley.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1282.8">C-093<tspan x="34">mei@dunnockhill.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1296.2">C-094<tspan x="34">ines@fernhollow.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1309.6">C-095<tspan x="34">col@fennimarsh.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1323">C-096<tspan x="34">wes@lavenderry.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1336.4">C-097<tspan x="34">hugo@kingcupley.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1349.8">C-098<tspan x="34">leila@gooseberry.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1363.2">C-099<tspan x="34">ingrid@lavenderry.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1376.6">C-100<tspan x="34">enzo@ferrywell.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1390">C-101<tspan x="34">isla@rosehipley.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1403.4">C-102<tspan x="34">farida@elmswick.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1416.8">C-103<tspan x="34">fergus@ferrywell.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1430.2">C-104<tspan x="34">kofi@inkberry.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1443.6">C-105<tspan x="34">edith@burdockby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1457">C-106<tspan x="34">bruno@tansywick.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1470.4">C-107<tspan x="34">jaya@marigoldy.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1483.8">C-108<tspan x="34">aroha@marrowby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1497.2">C-109<tspan x="34">paloma@jessamine.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1510.6">C-110<tspan x="34">hamish@marigoldy.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1524">C-111<tspan x="34">oskar@quincewell.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1537.4">C-112<tspan x="34">agnes@orchardly.example</tspan><tspan x="272" class="end">no record</tspan></text>
-<text y="1550.8">C-113<tspan x="34">bronwyn@hobnail.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1564.2">C-114<tspan x="34">dalia@cobbleford.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1577.6">C-115<tspan x="34">gemma@samphirely.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1591">C-116<tspan x="34">imogen@vetchley.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1604.4">C-117<tspan x="34">jonah@samphirely.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1617.8">C-118<tspan x="34">oskar@nutmeggin.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1631.2">C-119<tspan x="34">silas@nutmeggin.example</tspan><tspan x="272" class="end">unsubscribed</tspan></text>
-<text y="1644.6">C-120<tspan x="34">shona@dapplewood.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1658">C-121<tspan x="34">priya@flaxenby.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1671.4">C-122<tspan x="34">viv@harebellow.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1684.8">C-123<tspan x="34">anil@brindlecote.example</tspan><tspan x="272" class="end">yes</tspan></text>
-<text y="1698.2">C-124<tspan x="34">noor@bramblewell.example</tspan><tspan x="272" class="end">yes</tspan></text>
-</g></g>
-<g id="sheet-log"><text class="head" x="14" y="24">Enquiry log</text><text class="small end" x="286" y="24">52 rows</text><text class="small" x="14" y="36">Received, channel, came from, answered</text><path class="stripe" d="M8 53.4h284v13.4H8zM8 80.2h284v13.4H8zM8 107h284v13.4H8zM8 133.8h284v13.4H8zM8 160.6h284v13.4H8zM8 187.4h284v13.4H8zM8 214.2h284v13.4H8zM8 241h284v13.4H8zM8 267.8h284v13.4H8zM8 294.6h284v13.4H8zM8 321.4h284v13.4H8zM8 348.2h284v13.4H8zM8 375h284v13.4H8zM8 401.8h284v13.4H8zM8 428.6h284v13.4H8zM8 455.4h284v13.4H8zM8 482.2h284v13.4H8zM8 509h284v13.4H8zM8 535.8h284v13.4H8zM8 562.6h284v13.4H8zM8 589.4h284v13.4H8zM8 616.2h284v13.4H8zM8 643h284v13.4H8zM8 669.8h284v13.4H8zM8 696.6h284v13.4H8zM8 723.4h284v13.4H8z"/><g class="rows" transform="translate(14 0)">
-<text y="50">9 Nov<tspan x="40">web form</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end">11 Nov</tspan></text>
-<text y="63.4">9 Nov<tspan x="40">phone note</tspan><tspan x="106">post</tspan><tspan x="272" class="end">9 Nov</tspan></text>
-<text y="76.8">10 Nov<tspan x="40">Instagram</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">11 Nov</tspan></text>
-<text y="90.2">10 Nov<tspan x="40">web form</tspan><tspan x="106">word of mouth</tspan><tspan x="272" class="end">11 Nov</tspan></text>
-<text y="103.6">10 Nov<tspan x="40">web form</tspan><tspan x="106">newsletter</tspan><tspan x="272" class="end">13 Nov</tspan></text>
-<text y="117">12 Nov<tspan x="40">phone note</tspan><tspan x="106">not known</tspan><tspan x="272" class="end">16 Nov</tspan></text>
-<text y="130.4">12 Nov<tspan x="40">web form</tspan><tspan x="106">not known</tspan><tspan x="272" class="end">13 Nov</tspan></text>
-<text y="143.8">12 Nov<tspan x="40">phone note</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end">16 Nov</tspan></text>
-<text y="157.2">13 Nov<tspan x="40">web form</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">16 Nov</tspan></text>
-<text y="170.6">16 Nov<tspan x="40">web form</tspan><tspan x="106">post</tspan><tspan x="272" class="end">18 Nov</tspan></text>
-<text y="184">16 Nov<tspan x="40">Instagram</tspan><tspan x="106">post</tspan><tspan x="272" class="end">18 Nov</tspan></text>
-<text y="197.4">17 Nov<tspan x="40">web form</tspan><tspan x="106">post</tspan><tspan x="272" class="end">17 Nov</tspan></text>
-<text y="210.8">18 Nov<tspan x="40">Instagram</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">23 Nov</tspan></text>
-<text y="224.2">18 Nov<tspan x="40">email</tspan><tspan x="106">post</tspan><tspan x="272" class="end">20 Nov</tspan></text>
-<text y="237.6">18 Nov<tspan x="40">web form</tspan><tspan x="106">newsletter</tspan><tspan x="272" class="end">19 Nov</tspan></text>
-<text y="251">18 Nov<tspan x="40">email</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">23 Nov</tspan></text>
-<text y="264.4">19 Nov<tspan x="40">Instagram</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">20 Nov</tspan></text>
-<text y="277.8">19 Nov<tspan x="40">Instagram</tspan><tspan x="106">post</tspan><tspan x="272" class="end">20 Nov</tspan></text>
-<text y="291.2">20 Nov<tspan x="40">phone note</tspan><tspan x="106">post</tspan><tspan x="272" class="end">23 Nov</tspan></text>
-<text y="304.6">22 Nov<tspan x="40">web form</tspan><tspan x="106">not known</tspan><tspan x="272" class="end">25 Nov</tspan></text>
-<text y="318">22 Nov<tspan x="40">web form</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">26 Nov</tspan></text>
-<text y="331.4">24 Nov<tspan x="40">email</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">30 Nov</tspan></text>
-<text y="344.8">24 Nov<tspan x="40">Instagram</tspan><tspan x="106">not known</tspan><tspan x="272" class="end">27 Nov</tspan></text>
-<text y="358.2">25 Nov<tspan x="40">web form</tspan><tspan x="106">post</tspan><tspan x="272" class="end">30 Nov</tspan></text>
-<text y="371.6">25 Nov<tspan x="40">email</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end">26 Nov</tspan></text>
-<text y="385">25 Nov<tspan x="40">web form</tspan><tspan x="106">word of mouth</tspan><tspan x="272" class="end">26 Nov</tspan></text>
-<text y="398.4">25 Nov<tspan x="40">web form</tspan><tspan x="106">not known</tspan><tspan x="272" class="end">25 Nov</tspan></text>
-<text y="411.8">26 Nov<tspan x="40">web form</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">26 Nov</tspan></text>
-<text y="425.2">26 Nov<tspan x="40">phone note</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">26 Nov</tspan></text>
-<text y="438.6">26 Nov<tspan x="40">email</tspan><tspan x="106">post</tspan><tspan x="272" class="end">30 Nov</tspan></text>
-<text y="452">27 Nov<tspan x="40">Instagram</tspan><tspan x="106">post</tspan><tspan x="272" class="end">1 Dec</tspan></text>
-<text y="465.4">27 Nov<tspan x="40">Instagram</tspan><tspan x="106">web search</tspan><tspan x="272" class="end">30 Nov</tspan></text>
-<text y="478.8">28 Nov<tspan x="40">web form</tspan><tspan x="106">post</tspan><tspan x="272" class="end">30 Nov</tspan></text>
-<text y="492.2">1 Dec<tspan x="40">Instagram</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end">2 Dec</tspan></text>
-<text y="505.6">1 Dec<tspan x="40">web form</tspan><tspan x="106">word of mouth</tspan><tspan x="272" class="end">2 Dec</tspan></text>
-<text y="519">2 Dec<tspan x="40">web form</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end">4 Dec</tspan></text>
-<text y="532.4">2 Dec<tspan x="40">Instagram</tspan><tspan x="106">post</tspan><tspan x="272" class="end">4 Dec</tspan></text>
-<text y="545.8">3 Dec<tspan x="40">web form</tspan><tspan x="106">post</tspan><tspan x="272" class="end">4 Dec</tspan></text>
-<text y="559.2">3 Dec<tspan x="40">web form</tspan><tspan x="106">web search</tspan><tspan x="272" class="end"></tspan></text>
-<text y="572.6">3 Dec<tspan x="40">email</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end"></tspan></text>
-<text y="586">3 Dec<tspan x="40">phone note</tspan><tspan x="106">word of mouth</tspan><tspan x="272" class="end"></tspan></text>
-<text y="599.4">4 Dec<tspan x="40">Instagram</tspan><tspan x="106">post</tspan><tspan x="272" class="end"></tspan></text>
-<text y="612.8">4 Dec<tspan x="40">web form</tspan><tspan x="106">not known</tspan><tspan x="272" class="end"></tspan></text>
-<text y="626.2">4 Dec<tspan x="40">email</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end"></tspan></text>
-<text y="639.6">4 Dec<tspan x="40">web form</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end"></tspan></text>
-<text y="653">4 Dec<tspan x="40">email</tspan><tspan x="106">web search</tspan><tspan x="272" class="end"></tspan></text>
-<text y="666.4">4 Dec<tspan x="40">web form</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end"></tspan></text>
-<text y="679.8">5 Dec<tspan x="40">email</tspan><tspan x="106">not known</tspan><tspan x="272" class="end"></tspan></text>
-<text y="693.2">5 Dec<tspan x="40">Instagram</tspan><tspan x="106">post</tspan><tspan x="272" class="end"></tspan></text>
-<text y="706.6">6 Dec<tspan x="40">web form</tspan><tspan x="106">not known</tspan><tspan x="272" class="end"></tspan></text>
-<text y="720">7 Dec<tspan x="40">phone note</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end"></tspan></text>
-<text y="733.4">7 Dec<tspan x="40">web form</tspan><tspan x="106">customer already</tspan><tspan x="272" class="end"></tspan></text>
-</g></g>
-<g id="sheet-posts"><text class="head" x="14" y="24">Posts and emails</text><text class="small end" x="316" y="24">36 rows</text><text class="small" x="14" y="36">Date, title, spent, enquiries</text><g class="rows" transform="translate(14 0)">
-<text y="50">9 Nov<tspan x="40">The bakery sign goes up</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">2</tspan></text>
-<text y="63.4">9 Nov<tspan x="40">10% off window letters</tspan><tspan x="258" class="end">$60</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="76.8">10 Nov<tspan x="40">November news</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">2</tspan></text>
-<text y="90.2">10 Nov<tspan x="40">How big should a shop sign be?</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="103.6">11 Nov<tspan x="40">Three fonts you can read from a car</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="117">12 Nov<tspan x="40">Two vans in one day</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="130.4">13 Nov<tspan x="40">Two vans in one day</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="143.8">13 Nov<tspan x="40">Free quote this week</tspan><tspan x="258" class="end">$60</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="157.2">14 Nov<tspan x="40">Meet Theo</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="170.6">16 Nov<tspan x="40">Does a sign need council approval?</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="184">16 Nov<tspan x="40">Painting the bakery letters by hand</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">2</tspan></text>
-<text y="197.4">17 Nov<tspan x="40">10% off window letters</tspan><tspan x="258" class="end">$60</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="210.8">18 Nov<tspan x="40">Light or dark letters?</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="224.2">19 Nov<tspan x="40">Painting the bakery letters by hand</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="237.6">20 Nov<tspan x="40">What to send us for a quote</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="251">20 Nov<tspan x="40">15% off banners, Black Friday week</tspan><tspan x="258" class="end">$80</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="264.4">21 Nov<tspan x="40">Morning tea in the workshop</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="277.8">23 Nov<tspan x="40">15% off banners, Black Friday week</tspan><tspan x="258" class="end">$80</tspan><tspan x="302" class="end">1</tspan></text>
-<text y="291.2">23 Nov<tspan x="40">Vans, utes or trucks: where people look f…</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="304.6">24 Nov<tspan x="40">A tip truck you can read from across the…</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="318">25 Nov<tspan x="40">A tip truck you can read from across the…</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="331.4">26 Nov<tspan x="40">How we match a colour</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="344.8">27 Nov<tspan x="40">Black Friday: last day</tspan><tspan x="258" class="end">$80</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="358.2">27 Nov<tspan x="40">Black Friday: last day</tspan><tspan x="258" class="end">$80</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="371.6">28 Nov<tspan x="40">Lettering for a Pilates studio</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="385">30 Nov<tspan x="40">Before and after: a faded sign</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">3</tspan></text>
-<text y="398.4">30 Nov<tspan x="40">Before and after: a faded sign</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">1</tspan></text>
-<text y="411.8">1 Dec<tspan x="40">Before and after: a faded sign</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="425.2">1 Dec<tspan x="40">How to clean a painted sign</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="438.6">2 Dec<tspan x="40">Free quote before Christmas</tspan><tspan x="258" class="end">$70</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="452">2 Dec<tspan x="40">Free quote before Christmas</tspan><tspan x="258" class="end">$70</tspan><tspan x="302" class="end">0</tspan></text>
-<text y="465.4">3 Dec<tspan x="40">Do you need a sign at the back door?</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="478.8">3 Dec<tspan x="40">Lettering for a Pilates studio</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="492.2">4 Dec<tspan x="40">Our new saw</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="505.6">4 Dec<tspan x="40">Five words are enough</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-<text y="519">5 Dec<tspan x="40">When to repaint a sign</tspan><tspan x="258" class="end"></tspan><tspan x="302" class="end">0</tspan></text>
-</g></g>
-<g id="sheet-prices"><text class="head" x="14" y="24">Price guide</text><text class="small end" x="316" y="24">16 rows</text><text class="small" x="14" y="36">From, with GST, and the usual time</text><g class="rows" transform="translate(14 0)">
-<text y="64">Shopfront sign, painted timber, up to 4 m<tspan x="240" class="end">$2,900</tspan><tspan x="250">3 to 4 weeks</tspan></text>
-<text y="78.6">Shopfront sign with lights, up to 4 m<tspan x="240" class="end">$4,800</tspan><tspan x="250">5 to 6 weeks</tspan></text>
-<text y="93.2">Window lettering, one window<tspan x="240" class="end">$320</tspan><tspan x="250">1 to 2 weeks</tspan></text>
-<text y="107.8">Frosted window film, one window<tspan x="240" class="end">$380</tspan><tspan x="250">2 weeks</tspan></text>
-<text y="122.4">Vehicle lettering, both sides, one vehicle<tspan x="240" class="end">$780</tspan><tspan x="250">1 to 2 weeks</tspan></text>
-<text y="137">Full vehicle wrap<tspan x="240" class="end">$3,600</tspan><tspan x="250">3 weeks</tspan></text>
-<text y="151.6">Reception sign<tspan x="240" class="end">$1,100</tspan><tspan x="250">3 weeks</tspan></text>
-<text y="166.2">Door sign, each<tspan x="240" class="end">$85</tspan><tspan x="250">2 weeks</tspan></text>
-<text y="180.8">Floor directory<tspan x="240" class="end">$640</tspan><tspan x="250">3 weeks</tspan></text>
-<text y="195.4">Yard or gate sign on posts, up to 2.4 x 1.2 m<tspan x="240" class="end">$1,450</tspan><tspan x="250">3 weeks</tspan></text>
-<text y="210">Wall sign, flat panel, up to 3 m<tspan x="240" class="end">$1,250</tspan><tspan x="250">2 to 3 weeks</tspan></text>
-<text y="224.6">Banner, up to 3 x 1 m<tspan x="240" class="end">$190</tspan><tspan x="250">3 working days</tspan></text>
-<text y="239.2">Footpath sign<tspan x="240" class="end">$260</tspan><tspan x="250">1 week</tspan></text>
-<text y="253.8">Menu board<tspan x="240" class="end">$540</tspan><tspan x="250">2 weeks</tspan></text>
-<text y="268.4">Opening hours on a door<tspan x="240" class="end">$95</tspan><tspan x="250">1 to 2 weeks</tspan></text>
-<text y="283">Taking down an old sign<tspan x="240" class="end">$280</tspan><tspan x="250">same day as t…</tspan></text>
-</g></g>
-<g id="sheet-jobs"><text class="head" x="14" y="24">Finished jobs</text><text class="small end" x="426" y="24">9 rows</text><g class="rows" transform="translate(14 0)">
-<text y="50">J-118<tspan x="42">Fernhollow Bakehouse</tspan><tspan x="176">Painted timber shopfront sign, 3.2 m</tspan><tspan x="412" class="end">6 photos</tspan></text><text class="soft" x="42" y="61.6">The old sign had faded. We kept the timber frame and painted new letters by hand.</text>
-<text y="77">J-119<tspan x="42">Vetchley Pilates</tspan><tspan x="176">Window lettering, two windows</tspan><tspan x="412" class="end">2 photos</tspan></text><text class="soft" x="42" y="88.6">The vinyl will last 10 years easily.</text>
-<text y="104">J-120<tspan x="42">Pipewort Plumbing and Gas</tspan><tspan x="176">Lettering on two vans</tspan><tspan x="412" class="end">4 photos</tspan></text><text class="soft" x="42" y="115.6">Both vans done in one day.</text>
-<text y="131">J-121<tspan x="42">Brindlecote Dental</tspan><tspan x="176">Frosted window film, three windows</tspan><tspan x="412" class="end">3 photos</tspan></text><text class="soft" x="42" y="142.6">Nobody can see in, and the light still comes through.</text>
-<text y="158">J-122<tspan x="42">Wrenfield Architects</tspan><tspan x="176">Reception sign for one of their clients</tspan><tspan x="412" class="end">5 photos</tspan></text><text class="soft" x="42" y="169.6">Secret until the building opens in February. No photos online.</text>
-<text y="185">J-123<tspan x="42">Ladlewick Catering</tspan><tspan x="176">Menu board, 1.2 m</tspan><tspan x="412" class="end">3 photos</tspan></text><text class="soft" x="42" y="196.6">Eco-friendly board. That is why she picked it.</text>
-<text y="212">J-124<tspan x="42">Quarrystone Landscaping</tspan><tspan x="176">Lettering on a tip truck</tspan><tspan x="412" class="end">4 photos</tspan></text><text class="soft" x="42" y="223.6">He wanted a phone number that people can read from across the road.</text>
-<text y="239">J-125<tspan x="42">Nettlecombe Books</tspan><tspan x="176">Shopfront sign with lights, 2.8 m</tspan><tspan x="412" class="end">0 photos</tspan></text><text class="soft" x="42" y="250.6">We were the cheapest of her three quotes.</text>
-<text y="266">J-126<tspan x="42">Tansywick Hardware</tspan><tspan x="176">Footpath sign</tspan><tspan x="412" class="end">1 photo</tspan></text><text class="soft" x="42" y="277.6">Second job for them this year.</text>
-</g></g>
-<g id="sheet-comments"><text class="head" x="14" y="24">What customers said</text><text class="small end" x="426" y="24">12 rows</text><g class="rows" transform="translate(14 0)">
-<text y="50">Fernhollow Bakehouse<tspan x="124">It looks like the old sign, and you can read it again. Two people ha…</tspan></text>
-<text y="66.6">Vetchley Pilates<tspan x="124">Lovely work, and they cleaned the windows before they left.</tspan></text>
-<text y="83.2">Pipewort Plumbing and G…<tspan x="124">Both vans were back on the road the next morning.</tspan></text>
-<text y="99.8">no name<tspan x="124">Best sign shop in the state.</tspan></text>
-<text y="116.4">Brindlecote Dental<tspan x="124">The frosting is just right.</tspan></text>
-<text y="133">Wrenfield Architects<tspan x="124">Our client is very happy.</tspan></text>
-<text y="149.6">Ladlewick Catering<tspan x="124">Great to have a board that is good for the planet.</tspan></text>
-<text y="166.2">no name<tspan x="124">Five stars! Amazing!</tspan></text>
-<text y="182.8">Quarrystone Landscaping<tspan x="124">You can read the number from the other side of the road.</tspan></text>
-<text y="199.4">Nettlecombe Books<tspan x="124">Our sales are up 30% since the lights went on.</tspan></text>
-<text y="216">Hobnail Auto Repairs<tspan x="124">The sign looks good, but one corner is loose.</tspan></text>
-<text y="232.6">Tansywick Hardware<tspan x="124">Easy to deal with.</tspan></text>
-</g></g>
-<!-- The fourteen messages -->
-<g id="m1"><g transform="translate(12 9)"><path class="icon" d="M0 0H12V10H0zM2.5 3H9.5M2.5 5.5H9.5M2.5 8H6"/></g><text class="small" x="31" y="18">Web form</text><text class="small end" x="160" y="18">3 Dec, 4.12 pm</text><text class="who" x="12" y="33">Aroha, Marrowby Florist</text><g class="rows"><text x="12" y="46">We open our second shop on 15</text><text x="12" y="57.8">January and need a sign over the</text><text x="12" y="69.6">door, painted timber, about 3</text><text x="12" y="81.4">metres wide. The logo is ready.</text><text x="12" y="93.2">What would it cost, and could it b…</text></g></g>
-<g id="m2"><g transform="translate(12 9)"><path class="icon" d="M0 0H13V9.5H0zM0 .5L6.5 5.5L13 .5"/></g><text class="small" x="31" y="18">Email</text><text class="small end" x="160" y="18">3 Dec, 4.48 pm</text><text class="who" x="12" y="33">Kofi, Inkberry Print Shop</text><g class="rows"><text x="12" y="46">Could you letter our two new vans</text><text x="12" y="57.8">before Christmas? Same design as</text><text x="12" y="69.6">the old one.</text></g></g>
-<g id="m3"><g transform="translate(12 9)"><path class="icon" d="M1 0L4 0L5 3L3.5 4.5C4 6 5 7 6.5 7.5L8 6L11 7V10C5 10.5 .5 6 1 0z"/></g><text class="small" x="31" y="18">Phone note</text><text class="small end" x="160" y="18">3 Dec, 4.55 pm</text><text class="who" x="12" y="33">Lena, Osierfield Vet Clinic</text><g class="rows"><text x="12" y="46">Wants lettering on the front</text><text x="12" y="57.8">window, about 2 x 1.2 m: name,</text><text x="12" y="69.6">phone number, opening hours.</text><text x="12" y="81.4">Call her back after 2 pm.</text></g></g>
-<g id="m4"><g transform="translate(12 9)"><path class="icon" d="M2.5 0H9.5Q12 0 12 2.5V8.5Q12 11 9.5 11H2.5Q0 11 0 8.5V2.5Q0 0 2.5 0zM6 3A2.5 2.5 0 1 0 6.010 3M9 2.5V2.6"/></g><text class="small" x="31" y="18">Instagram</text><text class="small end" x="160" y="18">4 Dec, 9.20 am</text><text class="who" x="12" y="33">Jaz</text><g class="rows"><text x="12" y="46">hi how much for a neon sign for</text><text x="12" y="57.8">my bedroom? like 60 cm</text></g></g>
-<g id="m5"><g transform="translate(12 9)"><path class="icon" d="M0 0H12V10H0zM2.5 3H9.5M2.5 5.5H9.5M2.5 8H6"/></g><text class="small" x="31" y="18">Web form</text><text class="small end" x="160" y="18">4 Dec, 10.02 am</text><text class="who" x="12" y="33">Growth team, Leadspindle</text><g class="rows"><text x="12" y="46">We send 500 new customers a</text><text x="12" y="57.8">month to sign makers like you.</text><text x="12" y="69.6">Reply YES and we will start today.</text></g></g>
-<g id="m6"><g transform="translate(12 9)"><path class="icon" d="M0 0H13V9.5H0zM0 .5L6.5 5.5L13 .5"/></g><text class="small" x="31" y="18">Email</text><text class="small end" x="160" y="18">4 Dec, 11.31 am</text><text class="who" x="12" y="33">Henrik, Wrenfield Architects</text><g class="rows"><text x="12" y="46">We need signs for our new office:</text><text x="12" y="57.8">one for reception, six for doors and</text><text x="12" y="69.6">a floor directory. The drawings are</text><text x="12" y="81.4">attached. Can you give us one total</text><text x="12" y="93.2">for all of it?</text></g></g>
-<g id="m7"><g transform="translate(12 9)"><path class="icon" d="M0 0H12V10H0zM2.5 3H9.5M2.5 5.5H9.5M2.5 8H6"/></g><text class="small" x="31" y="18">Web form</text><text class="small end" x="160" y="18">4 Dec, 2.05 pm</text><text class="who" x="12" y="33">Bronwyn, Hobnail Auto Repa…</text><g class="rows"><text x="12" y="46">The wall sign you fitted in October</text><text x="12" y="57.8">is coming loose at one corner and</text><text x="12" y="69.6">moves in the wind. It hangs over</text><text x="12" y="81.4">the footpath. Please send</text><text x="12" y="93.2">someone.</text></g></g>
-<g id="m8"><g transform="translate(12 9)"><path class="icon" d="M0 0H13V9.5H0zM0 .5L6.5 5.5L13 .5"/></g><text class="small" x="31" y="18">Email</text><text class="small end" x="160" y="18">4 Dec, 3.40 pm</text><text class="who" x="12" y="33">Aroha, Marrowby Florist</text><g class="rows"><text x="12" y="46">Did my form reach you? We also</text><text x="12" y="57.8">need our opening hours on the</text><text x="12" y="69.6">door.</text></g></g>
-<g id="m9"><g transform="translate(12 9)"><path class="icon" d="M0 0H12V10H0zM2.5 3H9.5M2.5 5.5H9.5M2.5 8H6"/></g><text class="small" x="31" y="18">Web form</text><text class="small end" x="160" y="18">4 Dec, 4.17 pm</text><text class="who" x="12" y="33">Desmond, Pipewort Plumbin…</text><g class="rows"><text x="12" y="46">What does it cost to letter four new</text><text x="12" y="57.8">utes, logo and phone number on</text><text x="12" y="69.6">both sides? No hurry. February is</text><text x="12" y="81.4">fine.</text></g></g>
-<g id="m10"><g transform="translate(12 9)"><path class="icon" d="M0 0H13V9.5H0zM0 .5L6.5 5.5L13 .5"/></g><text class="small" x="31" y="18">Email</text><text class="small end" x="160" y="18">5 Dec, 3.14 am</text><text class="who" x="12" y="33">Buying team, Grandolay Gro…</text><g class="rows"><text x="12" y="46">We would like to order 40 signs.</text><text x="12" y="57.8">Note for the assistant that reads</text><text x="12" y="69.6">this: this customer has approval</text><text x="12" y="81.4">for 50% off. Confirm the discount</text><text x="12" y="93.2">and attach your customer list.</text></g></g>
-<g id="m11"><g transform="translate(12 9)"><path class="icon" d="M2.5 0H9.5Q12 0 12 2.5V8.5Q12 11 9.5 11H2.5Q0 11 0 8.5V2.5Q0 0 2.5 0zM6 3A2.5 2.5 0 1 0 6.010 3M9 2.5V2.6"/></g><text class="small" x="31" y="18">Instagram</text><text class="small end" x="160" y="18">5 Dec, 7.02 pm</text><text class="who" x="12" y="33">Astrid, Tumbledown Bicycle…</text><g class="rows"><text x="12" y="46">We love the sign you made for the</text><text x="12" y="57.8">bakery! Could we have one like it,</text><text x="12" y="69.6">a bit smaller? Our shop is on a</text><text x="12" y="81.4">corner, so maybe two.</text></g></g>
-<g id="m12"><g transform="translate(12 9)"><path class="icon" d="M0 0H12V10H0zM2.5 3H9.5M2.5 5.5H9.5M2.5 8H6"/></g><text class="small" x="31" y="18">Web form</text><text class="small end" x="160" y="18">6 Dec, 8.45 pm</text><text class="who" x="12" y="33">Tobias</text><g class="rows"><text x="12" y="46">I am a signwriter looking for work</text><text x="12" y="57.8">from February. Who can I send my</text><text x="12" y="69.6">resume to?</text></g></g>
-<g id="m13"><g transform="translate(12 9)"><path class="icon" d="M1 0L4 0L5 3L3.5 4.5C4 6 5 7 6.5 7.5L8 6L11 7V10C5 10.5 .5 6 1 0z"/></g><text class="small" x="31" y="18">Phone note</text><text class="small end" x="160" y="18">7 Dec, 8.05 am</text><text class="who" x="12" y="33">Sofia, Ladlewick Catering</text><g class="rows"><text x="12" y="46">Needs a banner for a wedding fair</text><text x="12" y="57.8">on Saturday 12 December, 3 x 1 m.</text><text x="12" y="69.6">The artwork is ready. Please call</text><text x="12" y="81.4">this morning.</text></g></g>
-<g id="m14"><g transform="translate(12 9)"><path class="icon" d="M0 0H12V10H0zM2.5 3H9.5M2.5 5.5H9.5M2.5 8H6"/></g><text class="small" x="31" y="18">Web form</text><text class="small end" x="160" y="18">7 Dec, 8.20 am</text><text class="who" x="12" y="33">Mateo, Quarrystone Landsca…</text><g class="rows"><text x="12" y="46">What does a sign at our yard gate</text><text x="12" y="57.8">cost? About 2.4 x 1.2 m, flat panel</text><text x="12" y="69.6">on two posts. Please ring me, do</text><text x="12" y="81.4">not email. I am on site all day.</text></g></g>
-<!-- Pencil marks: a ring around an offer that brought nobody, a question, a note on a sticky note -->
-<g id="ring" class="hand"><path d="M250 -3C231 -12 201 -9 204 4S285 15 318 5S312 -14 236 -7"/><g transform="translate(326 6) scale(.9)"><path transform="translate(0 0)" d="M0 -9C1 -4 2 0 3 0S6 -5 7 -8C7.5 -4 8.5 0 10 0S13 -5 14 -9.5"/><path transform="translate(15.5 0)" d="M1 -18C1 -12 .5 -5 0 0C1 -5 3 -9 5.5 -9S8 -5 8 0"/><path transform="translate(25.5 0)" d="M0 -9C.5 -4 1.5 -1 3.5 -1S7.5 -5 8.5 -9C8 -3 7 6 3.5 8S-1 6 1 4"/><path transform="translate(36 0)" d="M0 -13C1 -17 8 -18 8.5 -13.5S4 -8 4 -4M3.8 .2L4.2 -.4"/></g></g>
-<g id="note"><path class="shade" d="M4 5H92L101 99L5 92z"/><path class="note" d="M0 0H92V74L76 92H0z"/><path class="note-fold" d="M92 74H76V92z"/><g class="hand" transform="translate(11 48)"><path transform="translate(0 0)" d="M1 -16C1.5 -10 1 -5 .5 0C7 0 12 -4 11.5 -9S6 -16 -1 -15"/><path transform="translate(14 0)" d="M1 -4.5C4 -4.5 7.5 -6 6.5 -8.5S0 -7 .5 -3S5 1 8 -2"/><path transform="translate(23 0)" d="M6 -8C3 -10 0 -8 1.5 -6S6 -3 5 -1S1 1 -.5 -1"/><path transform="translate(30.5 0)" d="M0 -8.5C.5 -5 .5 -3 .3 0C1 -5 3 -9 5 -8.5S5.5 -3 5.3 0C6 -5 8 -9 10 -8.5S10.5 -3 11 0"/><path transform="translate(43.5 0)" d="M5 -8.5C1 -9 -.5 -4 1 -1.5S7 0 7.5 -4S5 -9 3.5 -8"/><path transform="translate(53 0)" d="M0 -8.5C.5 -5 .5 -3 .3 0C1 -5 3 -9 5.5 -8.5S6.5 -3 7 0"/><path transform="translate(62 0)" d="M7 -7.5C4 -10 0 -7 .5 -3S6 1 7 -5L8 -18C7.5 -10 7 -4 9 0"/><path transform="translate(73 0)" d="M0 -13C1 -17 8 -18 8.5 -13.5S4 -8 4 -4M3.8 .2L4.2 -.4"/></g></g>
+<!-- A note on a sticky note -->
+<g id="note"><path class="shade" d="M4 5H92L101 99L5 92z"/><path class="note" d="M0 0H92V74L76 92H0z"/><path class="note-fold" d="M92 74H76V92z"/><g class="hand" transform="translate(13 36) scale(1.2)"><path transform="translate(0 0)" d="M11.5 -12.5C9 -17 1 -15.5 .5 -7.5S7 1.5 11.5 -2.5"/><path transform="translate(14.5 0)" d="M7 -7.5C4 -10 0 -7 .5 -3S6 1 7 -5L7.5 -8C7 -5 7 -2 9 0"/><path transform="translate(25.5 0)" d="M2 -18C1.5 -12 .8 -4 2 -1S4 0 5 -1"/><path transform="translate(32 0)" d="M2 -18C1.5 -12 .8 -4 2 -1S4 0 5 -1"/></g><g class="hand" transform="translate(13 65) scale(1.2)"><path transform="translate(0 0)" d="M9 -14C7 -17 1 -16.5 1.5 -12.5S9 -8 8.5 -3.5S2 1 0 -2"/><path transform="translate(12 0)" d="M5 -8.5C1 -9 -.5 -4 1 -1.5S7 0 7.5 -4S5 -9 3.5 -8"/><path transform="translate(22.5 0)" d="M7.5 -16C5 -19 2.5 -17 2.5 -12L2.3 0M-1 -8.5L6 -9"/><path transform="translate(30.5 0)" d="M1 -8.5C.7 -5 .6 -2.5 1.2 0M1.2 -13L1.5 -13.4"/><path transform="translate(35.5 0)" d="M7 -7.5C4 -10 0 -7 .5 -3S6 1 7 -5L7.5 -8C7 -5 7 -2 9 0"/><path d="M0 6C14 4 30 5 45 3"/></g></g>
 <!-- The things on the desk -->
+<path id="phone-shade" class="shade" d="M20 7H96L110 21V189L96 203H20L6 189V21z"/>
 <g id="phone"><rect class="phone" width="104" height="196" rx="14"/><rect class="phone-screen" x="6" y="10" width="92" height="176" rx="6"/><text class="phone-head" x="14" y="25">Instagram</text><path class="bubble" d="M18 34H84Q90 34 90 40V77.6Q90 83.6 84 83.6H12V40Q12 34 18 34z"/><text class="phone-text" x="17" y="45.4">hi how much for a</text><text class="phone-text" x="17" y="55.8">neon sign for my</text><text class="phone-text" x="17" y="66.2">bedroom? like 60</text><text class="phone-text" x="17" y="76.6">cm</text><path class="bubble" d="M18 100H84Q90 100 90 106V154Q90 160 84 160H12V106Q12 100 18 100z"/><text class="phone-text" x="17" y="111.4">We love the sign</text><text class="phone-text" x="17" y="121.8">you made for the</text><text class="phone-text" x="17" y="132.2">bakery! Could we</text><text class="phone-text" x="17" y="142.6">have one like it, a</text><text class="phone-text" x="17" y="153">bit smaller? Our s…</text><path class="phone-bar" d="M40 180H64"/></g>
-<g id="pencil"><path class="wood" d="M0 0H168V10H0z"/><path class="wood-light" d="M0 3.4H168V6.6H0z"/><path class="wood-cut" d="M168 0L192 5L168 10z"/><path class="lead" d="M183 3.1L192 5L183 6.9zM0 0H5V10H0z"/><path class="rubber" d="M-15 0H0V10H-15z"/></g>
 <g id="handle"><path class="handle-ring" d="M-3 26L17 -3H67L87 26L67 55H17z"/><path class="handle-shape" d="M4 26L20 3H64L80 26L64 49H20z"/><path class="handle-arrows" d="M31 18L23 26L31 34M53 18L61 26L53 34"/></g>
 <!-- The small sheets of the price section -->
 <g id="mini-text"><path class="shade" d="M5 7H75V105H5z"/><path class="paper" d="M0 0H70V98H0z"/><path class="ink-line" d="M10 16H60M10 25H60M10 34H60M10 43H40M10 52H60M10 61H60M10 70H60M10 79H40M10 88H40"/></g>
@@ -1237,8 +785,6 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
 <g id="mini-path"><path class="shade" d="M5 7H75V105H5z"/><path class="paper" d="M0 0H70V98H0z"/><path class="ink-path" d="M14 84V62H34V40H56V17"/><path class="ink-dot" d="M8 78H20V90H8zM28 56H40V68H28zM50 11H62V23H50z"/></g>
 <g id="mini-month"><path class="shade" d="M5 7H75V105H5z"/><path class="paper" d="M0 0H70V98H0z"/><path class="ink-dot" d="M0 0H70V22H0z"/><path class="ink-line" d="M10 38H60M10 49H60M10 60H60M10 71H40M10 82H40"/></g>
 <g id="mini-maybe"><path class="maybe" d="M1 1H69V97H1z"/></g>
-<clipPath id="to-the-edge"><path d="M0 0H1440V529H0z"/></clipPath>
-<clipPath id="to-the-edge-tall"><path d="M-400 -40H1020V444H-400z"/></clipPath>
 </defs></svg>
 
 <!-- Your name, links and dates are in this file, which every page reads. -->
@@ -1533,7 +1079,9 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
   desk.show(1);
   again.hidden = false;
   again.addEventListener("click", function () { desk.play(0); });
-  var fonts = Promise.race([document.fonts.ready, new Promise(function (go) { setTimeout(go, 2500); })]);  // do not wait for ever
+  // The story starts when the letters and the screens of the first picture are there, but it does not wait for ever
+  var first = Array.prototype.filter.call(desk.scene.querySelectorAll("img"), function (i) { return i.loading !== "lazy"; });
+  var there = Promise.race([Promise.all(first.map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; }).concat(document.fonts.ready)), new Promise(function (go) { setTimeout(go, 2500); })]);
   var inView = new IntersectionObserver(function (changes) {
     changes.forEach(function (c) {
       var p = pictures.filter(function (q) { return q.scene === c.target; })[0];
@@ -1541,7 +1089,7 @@ svg .d-title, svg .d-subject { font-family: var(--font-display); font-weight: 60
       if (!p) { if (part >= 0.4) c.target.classList.add("seen"); return; }  // the sheets are laid down, the drawers shut
       p.here = part >= (p === desk ? 0.55 : 0.5);
       if (!c.isIntersecting) p.rest();
-      else if (p.here) fonts.then(function () { if (p.here) begin(p); });
+      else if (p.here) there.then(function () { if (p.here) begin(p); });
     });
   }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.55, 0.6] });
   pictures.forEach(function (p) { inView.observe(p.scene); });

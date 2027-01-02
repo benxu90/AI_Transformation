@@ -4,7 +4,7 @@ This folder is a finished website called "Marketing and sales workflows your own
 
 | Page | File | What it does |
 |---|---|---|
-| **Main page** | `index.html` | Short and mostly pictures. It shows one desk and four jobs before and after, on sample data from an invented sign maker. Then come the steps and their prices |
+| **Main page** | `index.html` | Short and mostly pictures. It shows one desk and four jobs before and after, on screens of real programs with the sample data of an invented sign maker. Then come the steps and their prices |
 | **Details** | `details/index.html` | Everything each step includes, your rules, one whole example and the questions owners ask. Each part is one line that opens |
 | **Session terms** | `session-terms/index.html` | The terms for a working session, copied from the contract |
 | **Scorecard** | `scorecard/index.html` | The free readiness scorecard |
@@ -113,10 +113,33 @@ After every change, make the ZIP file again. At Netlify, open your app, choose *
 | **The look** | The colours, the fonts and the buttons of all four pages are in `site.css`. The brand colour is dark yellow, `#DDB300`. It marks where a person decides or acts, and nothing else. Use it as a filled area with dark text on it, never for text on white, where it is too pale to read. What only one page needs is at the top of that page. The rules for the colour are in [`content/brand-colour.md`](../content/brand-colour.md). |
 | **The top of the main page** | `share.png` is a picture of it, and it stands beside a link that someone shares. Ask Claude to make it again under the same name, 1200 by 630 pixels, with the sample-data line in it. |
 | **What a step includes** | Change the page in `sales/` first, then `details/index.html` to match. The main page has one line about each step, so read that too. |
-| **The practice data or a starter workflow** | The pictures on the main page show rows, drafts and counts from the practice lab. The check compares the counts. Ask Claude to compare the drafts too. |
+| **The practice data or a starter workflow** | The pictures on the main page show rows, drafts and counts from the practice lab. The check compares the counts. Ask Claude to compare the drafts too, and to take the [screens](#the-screens-in-the-pictures) and `share.png` again. |
 | **An answer, a data promise or a scorecard question** | The site repeats answers from the [conversation guide](../sales/conversation-guide.md), promises from the [data-handling statement](../contracts/data-handling-statement.md) and the questions in the [scorecard file](../launch_kit/4-readiness-scorecard.md). If you change one of these, change the site to match. Then open the scorecard and use it once to its result: one missing comma or an extra quotation mark stops it. |
 | **The policy template** | Rebuild it with `bash content/free-files/build/final.sh`. The same command refreshes the copies in `files/`. |
 | **Your business name** | Register it with ASIC first. Then fill in `firmName` and run `bash content/free-files/build/final.sh`, so that the policy template shows it too. If your web address changes too, first do steps 5 and 6 of ["Put it online"](#put-it-online) for it, then make its ZIP file. Nothing else on the site needs to change. |
+
+## The screens in the pictures
+
+The main page shows 13 screens of real programs, four of them also in a phone version. That makes 17 files in the folder `screens/`. Claude set the programs up on 2 January 2027, filled them with the practice lab's data and put the drafts from the test of 30 December 2026 into them. Nothing in them comes from a real business or from an account of yours. The phone, the notes and the Monday report are drawn.
+
+Three things differ from the practice lab. Two of the 14 messages came from Instagram, so they are on the drawn phone. The first post is shown as a website draft, because Meta wants to be asked first. That post has no title of its own, so its screen uses the newsletter's subject line.
+
+| Screens | Program | What its maker asks for |
+|---|---|---|
+| **Mailbox:** `inbox`, `reply`, `drafts` | Roundcube Webmail 1.7.7 with its look "Elastic" | A credit and the same licence, CC BY-SA 3.0. Both are on the details page, under "About the pictures" |
+| **CRM and email tool:** `quotes`, `quotes-all`, `news` | Odoo Community 18 | I found no rule about showing pictures of the program. Its name is a trade mark, so it only says what the program is |
+| **Website:** `post` | WordPress 7.2 | Free software under the GPL. Its name may explain your service, but not suggest a link, and not in adverts such as Google Ads ([policy](https://wordpressfoundation.org/trademark-policy/), search excerpt) |
+| **Spreadsheet:** `contacts`, `prices`, `said`, `log`, `emails`, `jobs` | Collabora Online Development Edition 26.04 | Its name may not suggest a link with the maker ([policy](https://www.collaboraonline.com/trademark-policy/), search excerpt). I found no rule about showing pictures of the program |
+
+No maker's logo shows in any of them. If the screens have to be taken again, Claude has to set up the four programs first. Keep each file's name and size, and make `share.png` again too.
+
+**Why not Gmail or Xero?** Most companies want to be asked before their screens stand on a business's website. These are their own rules, read on 2 January 2027, and not legal advice:
+
+- **Microsoft allows it for Outlook, Excel and Teams, with conditions** ([its page](https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions), opened). Show the whole window with invented data, and change only its size. Leave out photos of people, other people's content, start-up screens and preview versions. Use the full name, such as "Microsoft Outlook", without a logo. Write "Used with permission from Microsoft." beside it, with the trade mark line that its page gives. It may not make the product look bad, so never use it as the messy "before". Such a screen stands by itself, not in a picture with a handle, which hides a part of it. Take it in an account that holds only the practice lab's data.
+- **Ask in writing first:** [Google](https://partnermarketinghub.withgoogle.com/faq), [Xero](https://www.xero.com/au/legal/terms/), [MYOB](https://www.myob.com/au/legal/myob-business-terms), [Intuit](https://www.intuit.com/legal/permissions/) for QuickBooks and Mailchimp, [HubSpot](https://legal.hubspot.com/tm-usage-guidelines), [Meta](https://www.meta.com/brand/resources/meta/my-request/) for Facebook, Instagram and WhatsApp (all search excerpts), and [Anthropic](https://www.anthropic.com/legal/trademark-guidelines) for the Claude app (opened). For Google and Intuit this is the careful reading: both allow some screenshots that teach or illustrate something.
+- **[LinkedIn](https://brand.linkedin.com/policies) generally says no,** except for an unaltered home, company or product page that teaches or illustrates something (search excerpt).
+
+Read the company's page again before you show its program here or in a video. Naming a tool in words, such as "Outlook or Gmail", is a different matter, as long as nothing suggests that its maker supports you.
 
 ## Change a price
 

@@ -2,7 +2,7 @@
 
 *Chosen on 29 December 2026.*
 
-The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and greys, and nothing else: no green, no blue and no gold effects. The scorecard has two exceptions: a pale tint of the yellow, `#F9F1D1`, behind a chosen answer, and dark red, `#A3271B` on `#FBECEA`, for a question that was missed.
+The brand colour is dark yellow, `#DDB300`. It stands beside charcoal, white and greys, and nothing else: no green, no blue and no gold effects. The scorecard has two exceptions: a pale tint of the yellow, `#F9F1D1`, behind a chosen answer, and dark red, `#A3271B` on `#FBECEA`, for a question that was missed. The screens of real programs in the website's pictures keep the colours of those programs.
 
 | Colour | Code | Red, green, blue | What it is for |
 |---|---|---|---|

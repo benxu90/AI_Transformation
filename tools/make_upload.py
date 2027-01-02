@@ -189,7 +189,9 @@ def main():
     # Every file that goes online is one that a page uses, and every file that a page links to goes online
     used = {"404.html", "fonts/OFL.txt", PICTURE}
     for name, content in files.items():
-        for link in re.findall(r'(?:(?:href|src)=|url\()"([^"#?:]+)["#?]', content.decode("utf-8") if name.endswith((".html", ".css")) else ""):
+        page = content.decode("utf-8") if name.endswith((".html", ".css")) else ""
+        sizes = [choice.split()[0] for group in re.findall(r'srcset="([^":]+)"', page) for choice in group.split(",") if choice.strip()]
+        for link in re.findall(r'(?:(?:href|src)=|url\()"([^"#?:]+)["#?]', page) + sizes:
             used.add(posixpath.normpath(posixpath.join("/", posixpath.dirname(name), unquote(unescape(link)))).strip("/") or "index.html")
     slips += [f"{name}: no page uses this file. Take it out of the website folder, or everyone can read it" for name in files if name not in used]
     slips += [f"{name} is left out or missing, but a page links to it" for name in sorted(used - set(files) - {PICTURE, "fonts/OFL.txt"})]

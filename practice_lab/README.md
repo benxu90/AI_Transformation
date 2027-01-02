@@ -186,7 +186,7 @@ The same files are made to be shown on screen.
 
 From the repository folder run `python3 practice_lab/generate_sample_data.py`, or ask Claude Code to run it. It needs Python 3 and nothing else. It was tested with Python 3.13. It rewrites the nine CSV files and `answer-key.md`, and stops with an error if one of its built-in checks fails.
 
-Do not edit the CSV files or the answer key by hand. To change the data, change the script and run it again, so that the data and the key stay in step. The pictures on the website's first page show the lab's results. If a count in the key changes, the pictures must change too.
+Do not edit the CSV files or the answer key by hand. To change the data, change the script and run it again, so that the data and the key stay in step. The pictures on the website's first page show the lab's results. If a count or a name changes, the pictures and the screens in `website/screens/` must change too.
 
 ## What the sample data leaves out
 

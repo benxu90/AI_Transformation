@@ -44,6 +44,7 @@ Month one has no client results to show. The first videos are therefore tutorial
 - **Claim no extra sales, income or savings.** Report what was counted and for whom, and say that it is one business's result.
 - **Give no legal advice.** Put this in every description: "I am not a lawyer. Your business decides who it may write to and what it may claim, and asks its own adviser when it is not sure."
 - **Use "Claude" in plain text only.** Use no Anthropic logos or lookalike styling, and put "not affiliated with or endorsed by Anthropic" in every description. Naming the tool in titles is common practice, but Anthropic's guidelines give no explicit permission for it. Avoid titles of the form "Claude for marketing", which can read like a product name.
+- **The Claude app on screen is an open question.** Its name and logo show there, and Anthropic's [guidelines](https://www.anthropic.com/legal/trademark-guidelines) allow both "only in materials we approve beforehand" (read on 2 January 2027). They do not mention screenshots or videos. Question 2 in `sales/three-inquiries.md` asks. Until there is an answer, it is your decision.
 - **Never teach how to sell AI services.** That audience belongs to a different business.
 
 ## Around the weekly video
